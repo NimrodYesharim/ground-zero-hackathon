@@ -1,0 +1,13 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the write-up is fictional.
+
+Java4Shell: AVX-512 Base64 intrinsic corruption in HotSpot
+
+We reproduced the bug on Jira, Jenkins and Keycloak running OpenJDK 17 on x86-64 servers with
+AVX-512 (VBMI). The Base64 decoder must run hot first so the JIT compiles the intrinsic.
+Some reports claim OpenJDK 21, 25 and 27 are affected as well; we could not confirm this.
+Reported CVSS 4.0 score: 9.2.
+
+Workarounds until you can upgrade (unofficial):
+Start the JVM with -XX:-UseBASE64Intrinsics to disable the vulnerable intrinsic.
+Or start the JVM with -XX:UseAVX=2 to stop the JIT from using AVX-512.
+Check the running flags with jcmd <PID> VM.flags -all.

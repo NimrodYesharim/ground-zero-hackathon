@@ -1,0 +1,7 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the note is fictional.
+
+Distribution security note for CVE-2026-109618 (PHP2Shell)
+Ubuntu and Debian ship PHP builds whose version string keeps the original upstream number, for
+example 8.1.2-1ubuntu2.x. Fixes are backported into these builds, so the upstream number alone does
+not tell whether a host is vulnerable. Check the package changelog for CVE-2026-109618 to decide.
+Upstream end-of-life branches can still be fixed by the distribution in this way.

@@ -1,0 +1,38 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the CVE and advisory are fictional.
+
+PHP Security Advisory PHPSA-2026-07
+Published: 2026-10-21
+CVE: CVE-2026-109618, CVE-2026-109619
+Name: PHP2Shell
+Title: PHP session upload-progress handling allows pre-auth remote code execution
+Severity: Critical, CVSS 9.2
+
+Summary
+A flaw in how PHP handles session upload-progress data lets a remote, unauthenticated attacker
+write attacker-controlled data into a session and execute code on the server.
+
+Affected versions
+All PHP versions from 5.4.0 up to and including 8.5.11.
+
+Fixed versions
+The flaw is fixed in PHP 8.2.35, 8.3.36, 8.4.27 and 8.5.12.
+
+End-of-life branches
+PHP 5.4, 5.5, 5.6, 7.x, 8.0 and 8.1 are end of life and will not receive an upstream fix.
+Users of these branches should upgrade to a supported branch or rely on their distribution.
+
+Deployment risk
+Apache with mod_php carries the highest risk: no preconditions are needed.
+PHP-FPM is at high risk when the application has any endpoint that calls session_start().
+
+Preconditions seen in some exploit chains
+session.upload_progress.enabled = On
+session.use_strict_mode = 0
+display_errors = On
+
+Interim mitigations until you can upgrade
+Set session.upload_progress.enabled = Off.
+Set session.use_strict_mode = 1.
+Set display_errors = Off.
+Set expose_php = Off.
+At the WAF, block PHP_SESSION_UPLOAD_PROGRESS fields in multipart POST requests.

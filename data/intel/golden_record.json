@@ -1,0 +1,65 @@
+[
+  {
+    "cve_ids": ["CVE-2026-109618", "CVE-2026-109619"],
+    "name": "PHP2Shell",
+    "title": "PHP session upload-progress handling allows pre-auth remote code execution",
+    "cvss": 9.2,
+    "vendor": "php",
+    "product": "php",
+    "affected": {"from": "5.4.0", "to_including": "8.5.11"},
+    "fixed": ["8.2.35", "8.3.36", "8.4.27", "8.5.12"],
+    "eol_no_upstream_fix": ["5.4", "5.5", "5.6", "7.x", "8.0", "8.1"],
+    "deployment_risk": {"apache_mod_php": "highest, no preconditions", "php_fpm": "high, needs any session_start() endpoint"},
+    "preconditions_some_chains": {
+      "session.upload_progress.enabled": "On",
+      "session.use_strict_mode": "0",
+      "display_errors": "On"
+    },
+    "interim_mitigations": [
+      "session.upload_progress.enabled = Off",
+      "session.use_strict_mode = 1",
+      "display_errors = Off",
+      "expose_php = Off",
+      "WAF: block PHP_SESSION_UPLOAD_PROGRESS in multipart POST"
+    ],
+    "iocs": {
+      "user_agent_contains": ["php2shell"],
+      "upload_filename_regex": "^MARKER_[0-9a-f]{8}\\.txt$",
+      "ips": ["206.188.197.105"]
+    },
+    "timeline": [
+      {"ts": "2026-10-21", "stage": "disclosed", "note": "advisory and patches"},
+      {"ts": "2026-10-22", "stage": "weaponized", "note": "lab-tested exploit tooling found on attacker server"},
+      {"ts": "2026-10-24", "stage": "itw", "note": "35 shells on honeypots"},
+      {"ts": "2026-10-26", "stage": "kev", "note": "CISA KEV listing"},
+      {"ts": "2026-10-27", "stage": "botnet", "note": "Potassium (Mirai fork) delivered via PHP2Shell", "approx": true}
+    ]
+  },
+  {
+    "cve_ids": ["CVE-2026-114938"],
+    "name": "Java4Shell",
+    "title": "AVX-512 Base64 intrinsic memory corruption in the HotSpot JIT allows remote code execution",
+    "cvss": {"oracle_v3_1": 8.1, "reported_v4_0": 9.2},
+    "vendor": "oracle",
+    "product": "openjdk / oracle java se",
+    "affected": {
+      "openjdk_17": "17.0.6 to before 17.0.21.1",
+      "other_lines": "21, 25, 27 listed by some sources; disputed"
+    },
+    "not_affected": ["Java 8", "Java 11", "ARM64", "x86-64 without AVX-512"],
+    "fixed": {"oracle": "November 2026 CSPU builds", "openjdk_17": "17.0.21.1", "openjdk_21": "21.0.13.1"},
+    "preconditions": {
+      "cpu": "x86-64 with AVX-512 (VBMI per reports)",
+      "input": "attacker-controlled Base64 reaching java.util.Base64 basic or URL decoder",
+      "jit": "decoder compiled after it runs hot"
+    },
+    "exposure_note": "internal reachability is enough; internet exposure not required",
+    "apps_shown_exploitable": ["Jira", "Jenkins", "Keycloak"],
+    "interim_mitigation_unofficial": ["-XX:-UseBASE64Intrinsics", "-XX:UseAVX=2 (x86-64 only)"],
+    "mitigation_check": "jcmd <PID> VM.flags -all",
+    "source_conflicts": ["CVSS 8.1 vs 9.2", "affected lines: 17 only vs 17/21/25/27"],
+    "timeline": [
+      {"ts": "2026-11-17", "stage": "disclosed", "note": "Oracle November CSPU; CVE published; Calif writeup after a leak"}
+    ]
+  }
+]

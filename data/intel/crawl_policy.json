@@ -1,0 +1,58 @@
+{
+  "_doc": "Scout pages enricher scope. Patterns are fnmatch globs over host/path. Fetch: deny, then allow, then default (unlisted hosts are skipped and logged so an analyst can add them). Class of a fetched page: vendor, then distro patterns, then NVD tags (Vendor Advisory / Patch -> vendor), else writeup; precedence is GZ_SOURCE_PRECEDENCE.",
+  "default": "skip",
+  "deny": [
+    "exploit-db.com/*",
+    "*.exploit-db.com/*",
+    "packetstormsecurity.com/*",
+    "*.packetstormsecurity.com/*",
+    "gist.github.com/*",
+    "raw.githubusercontent.com/*",
+    "pastebin.com/*",
+    "*.pastebin.com/*"
+  ],
+  "allow": [
+    "nvd.nist.gov/*",
+    "www.cve.org/*",
+    "www.cisa.gov/*",
+    "cisa.gov/*",
+    "github.com/*/security/advisories/*",
+    "github.com/advisories/*",
+    "www.php.net/*",
+    "php.net/*",
+    "www.openwall.com/*",
+    "seclists.org/*",
+    "lists.debian.org/*",
+    "security-tracker.debian.org/*",
+    "ubuntu.com/security/*",
+    "access.redhat.com/*",
+    "bugzilla.redhat.com/*",
+    "security.netapp.com/*",
+    "cert-portal.siemens.com/*",
+    "msrc.microsoft.com/*",
+    "sec.cloudapps.cisco.com/*",
+    "www.wiz.io/*",
+    "arcticwolf.com/*",
+    "www.tenable.com/*",
+    "www.rapid7.com/*",
+    "unit42.paloaltonetworks.com/*",
+    "www.huntress.com/*",
+    "www.mandiant.com/*",
+    "cloud.google.com/blog/*"
+  ],
+  "vendor": [
+    "github.com/*/security/advisories/*",
+    "www.php.net/*",
+    "php.net/*",
+    "msrc.microsoft.com/*",
+    "sec.cloudapps.cisco.com/*",
+    "cert-portal.siemens.com/*"
+  ],
+  "distro": [
+    "ubuntu.com/security/*",
+    "security-tracker.debian.org/*",
+    "lists.debian.org/*",
+    "access.redhat.com/*",
+    "bugzilla.redhat.com/*"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scenario": "php2shell",
+  "cve_id": "CVE-2026-109618",
+  "simulated": true,
+  "docs": [
+    {"file": "vendor_advisory.txt", "source": "vendor", "url": "https://www.php.net/security/PHPSA-2026-07"},
+    {"file": "nvd.txt", "source": "nvd", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618"},
+    {"file": "distro_note.txt", "source": "distro", "url": "https://ubuntu.com/security/CVE-2026-109618"},
+    {"file": "kev.txt", "source": "kev", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"},
+    {"file": "researcher_writeup.txt", "source": "writeup", "url": "https://example.org/php2shell-in-the-wild"}
+  ]
+}

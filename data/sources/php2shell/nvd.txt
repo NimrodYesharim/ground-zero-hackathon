@@ -1,0 +1,17 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the CVE record is fictional.
+
+CVE-2026-109618 Detail
+Published: 2026-10-21
+Description: PHP versions 5.4.0 through 8.5.11 mishandle session upload-progress data, which lets a
+remote unauthenticated attacker execute arbitrary code (PHP2Shell). Fixed in 8.2.35, 8.3.36, 8.4.27
+and 8.5.12.
+CVSS 3.1 base score: 9.2 Critical
+Weakness: CWE-94 Improper Control of Generation of Code
+
+Known affected software configurations
+cpe:2.3:a:php:php:*:*:*:*:*:*:*:*  from 5.4.0 (including) up to 8.2.35 (excluding)
+cpe:2.3:a:php:php:*:*:*:*:*:*:*:*  from 8.3.0 (including) up to 8.3.36 (excluding)
+cpe:2.3:a:php:php:*:*:*:*:*:*:*:*  from 8.4.0 (including) up to 8.4.27 (excluding)
+cpe:2.3:a:php:php:*:*:*:*:*:*:*:*  from 8.5.0 (including) up to 8.5.12 (excluding)
+
+Related: CVE-2026-109619 (same root cause, second code path).

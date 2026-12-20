@@ -1,0 +1,16 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the advisory is fictional.
+
+Oracle Critical Security Patch Update, November 2026
+CVE-2026-114938 (Java4Shell), component: Compiler (HotSpot JIT)
+
+Affected: Oracle Java SE and OpenJDK 17 builds from 17.0.6. Fixed in 17.0.21.1.
+Java 8 and Java 11 do not contain the vulnerable intrinsic and are not affected.
+
+The vulnerable code path is only used on x86-64 processors with AVX-512. ARM64 systems and
+x86-64 systems without AVX-512 are not affected.
+
+Exploitation requires attacker-controlled Base64 input reaching the java.util.Base64 basic or URL
+decoder after that decoder has been JIT-compiled. Internal network reachability is enough; the
+service does not have to face the internet.
+
+CVSS 3.1 base score: 8.1

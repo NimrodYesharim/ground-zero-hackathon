@@ -1,0 +1,11 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the catalog entry is fictional.
+
+Known Exploited Vulnerabilities Catalog entry
+CVE ID: CVE-2026-109618
+Vendor/Project: PHP Group
+Product: PHP
+Vulnerability name: PHP Session Upload-Progress Remote Code Execution (PHP2Shell)
+Date added: 2026-10-26
+Required action: Apply updates per vendor instructions or discontinue use of the product if updates
+are unavailable.
+Known ransomware campaign use: Unknown

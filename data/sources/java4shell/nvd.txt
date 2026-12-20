@@ -1,0 +1,14 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the CVE record is fictional.
+
+CVE-2026-114938 Detail
+Published: 2026-11-17
+Description: A memory corruption flaw in the HotSpot JIT's AVX-512 Base64 intrinsic lets an
+unauthenticated attacker with network access execute arbitrary code (Java4Shell) when attacker-
+controlled Base64 reaches java.util.Base64 after the decoder has been JIT-compiled.
+CVSS 3.1 base score: 8.1 High
+Weakness: CWE-787 Out-of-bounds Write
+
+Known affected software configurations
+cpe:2.3:a:oracle:openjdk:*:*:*:*:*:*:*:*  from 17.0.6 (including) up to 17.0.21.1 (excluding)
+
+Only x86-64 processors with AVX-512 run the vulnerable intrinsic.

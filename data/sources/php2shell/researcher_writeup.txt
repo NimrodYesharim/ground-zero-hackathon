@@ -1,0 +1,14 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the write-up is fictional and contains no
+exploit code.
+
+PHP2Shell: what we saw in the wild
+2026-10-22: exploit tooling, tested in a lab, was found on an attacker server.
+2026-10-24: 35 web shells were planted on our honeypots.
+2026-10-27 (approximately): the Potassium botnet, a Mirai fork, started spreading via PHP2Shell.
+
+Note: the 8.3 branch was fixed in 8.3.35 according to early reports.
+
+Indicators of compromise
+User-Agent strings containing "php2shell".
+Uploaded files named MARKER_ followed by 8 hex characters and .txt, for example MARKER_1a2b3c4d.txt.
+Source IP 206.188.197.105.

@@ -1,0 +1,5 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the note is fictional.
+
+Red Hat: CVE-2026-114938 (Java4Shell)
+Red Hat builds of OpenJDK 17 receive the fix in 17.0.21.1. Red Hat lists the 21 line as
+under investigation; some reports also name 21, 25 and 27, which Red Hat has not confirmed.

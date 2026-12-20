@@ -1,0 +1,11 @@
+{
+  "scenario": "java4shell",
+  "cve_id": "CVE-2026-114938",
+  "simulated": true,
+  "docs": [
+    {"file": "vendor_advisory.txt", "source": "vendor", "url": "https://www.oracle.com/security-alerts/cspunov2026.html"},
+    {"file": "nvd.txt", "source": "nvd", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114938"},
+    {"file": "distro_note.txt", "source": "distro", "url": "https://access.redhat.com/security/cve/CVE-2026-114938"},
+    {"file": "researcher_writeup.txt", "source": "writeup", "url": "https://example.org/java4shell-avx512"}
+  ]
+}

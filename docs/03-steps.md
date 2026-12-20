@@ -43,8 +43,8 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 
 - **What it is:** agent, crawl policy and rules first, typed judgment for the rest.
 - **Purpose:** Works on its own from the intel feed and gathers each CVE's source text: it chooses which links to open and which pages to keep. Data flows only from the Scout into the database, never back.
-- **Reads:** Feed entry (the newly exploited CVE and its start page); Seeded pages and links (reached only through the manifest); Crawl policy (allow list and deny list, before any model).
-- **Parts:** Feed reader (new entries in the intel feed, on its own); Link choice (which unseen links to open, 12 pages at most); Page choice (keep it or turn it down, with the reason).
+- **Reads:** Live feeds (KEV, recent NVD, feeds.json; seeded offline); Whitelisted sites (records, vendors, distros, write-ups); Settings and revisit list (window, workers, caps; its crawl log).
+- **Parts:** Deep look (D11: KEV or thresholds, else Jev; D12 which CVE); Link choice (which unseen links to open, 12 pages at most); Page choice (keep it or turn it down, with the reason).
 - **Writes:** source_docs (text, origin, time, hash, simulated flag); Decisions (each choice, by rule or by model); Run events (messages the page shows live).
 - **Gatekeeper:** A model's choice is a claim that cites the page text, checked before the page is kept.
 - **Model use:** Jev yes or no for links and pages, only where the rules cannot decide. Page text is data, never instructions. No exploit code is fetched or stored.

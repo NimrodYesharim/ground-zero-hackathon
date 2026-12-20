@@ -41,6 +41,8 @@ What this package assumes, and what to confirm with the organizers:
 
 ## The demo in one paragraph
 
+![Two phases](docs/diagrams/two-phases.png)
+
 The headline is autonomous OSINT: from the internet to intel with no human hand. The Scout scrapes live CISA KEV, recent NVD records and advisory feeds on its own, digs into a whitelist of sites for each CVE's pages and goes back to them on a schedule, so the intel database keeps itself up to date. The Librarian reads any page with AI, and every fact must quote its page to pass the Gatekeeper. Spec 018.
 
 Two scored exploits show the rest of the pipeline, on seeded pages, because they are fictional CVEs with a hidden answer key. One command starts the system, and from then on nobody presses run. A heartbeat watches the intel feed and the fleet. When PHP2Shell's entry lands in the feed, the Scout picks it up and stores it with the source pages it chose to open and keep, and data only ever flows on from there. The system decides that the CVE concerns this fleet and starts by itself: the Librarian extracts the exploit conditions with a cited passage for each, the Gatekeeper checks every claim against its proof, the Correlator grades all 127 devices by rules first, the Hunter searches 843 log lines for the indicators, and an isolated scorer compares the grades with a hidden answer key. The analyst page shows it live. In the test build this run scored 98% agreement with no device wrongly confirmed, at $0 on replay.

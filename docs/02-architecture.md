@@ -1,5 +1,21 @@
 # Architecture and data flow
 
+## Two phases
+
+![Two phases](diagrams/two-phases.png)
+
+Ground Zero works in two phases with the intel database between them. The stream is one way: phase 1 only writes into the database, phase 2 only reads it, and nothing flows back to the Scout.
+
+**Phase 1, autonomous OSINT: from the internet to the database.** The Scout scrapes on its own: new CVEs from live CISA KEV, recent NVD records and the listed feeds, inside a publish window. It decides which deserve a deep look (D11) and digs into a whitelist of sites for their pages. It goes back to every feed, record and page on a schedule, so the database keeps itself up to date. The Librarian reads any page with AI into a fixed card schema, and every fact quotes its page. The Gatekeeper rejects any quote that is not on the page, then judges the rest. The Compactor settles conflicts and writes a new card version. Nobody pastes, picks or presses anything. The analyst controls the scraper through settings (publish window, workers, feeds, intervals, thresholds, caps, the model per role), on the page's settings panel. Spec 018.
+
+![Phase 1](diagrams/phase-1-osint.png)
+
+**Phase 2, exposure, hunt and Splunk: from the database to the SOC.** A heartbeat watches the database. A new entry goes to triage: does this CVE concern our fleet (D1, the Profiler)? If it does, the Profiler collects the device facts the card needs, the Correlator grades all 127 devices rules first, the Hunter searches the web logs in Splunk, and the detection rule becomes a saved search that stays off until the analyst approves it. A new card version re-grades only the devices that rest on a changed field. Live CVEs show the Gatekeeper's counts. PHP2Shell and Java4Shell, the two fictional scored scenarios, also show a score against the hidden answer key. Specs 005 to 010, 015 to 017.
+
+![Phase 2](diagrams/phase-2-exposure.png)
+
+Offline, phase 1 reads the seeded pages and the models replay recordings, so the demo runs with Wi-Fi off.
+
 ## The whole system on one page
 
 ![Full flow](diagrams/full-flow.png)

@@ -31,25 +31,25 @@
         <mxCell id="c9" value="&lt;b&gt;Jev&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#ffffff;fillColor=#5b57c9;strokeColor=#4541a8;" parent="1" vertex="1">
           <mxGeometry x="554" y="152" width="64" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="c10" value="Reads the intel feed on its own and gathers each CVE's source text by following links. Data flows only from it into the database, never back." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+        <mxCell id="c10" value="Scrapes the live web on its own: new CVEs from the feeds, then digs into a whitelist of sites, and revisits. Data flows only into the database." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
           <mxGeometry x="56" y="202" width="564" height="58" as="geometry" />
         </mxCell>
         <mxCell id="c11" value="&lt;b&gt;Decides&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
           <mxGeometry x="56" y="264" width="60" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="c12" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Which links to open? Which pages to keep?&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+        <mxCell id="c12" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Deep look? Which CVE is a page about? Which links to open? Keep the page?&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
           <mxGeometry x="116" y="264" width="504" height="34" as="geometry" />
         </mxCell>
         <mxCell id="c13" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
           <mxGeometry x="56" y="298" width="60" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="c14" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Jev yes or no, only where the crawl policy cannot decide&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+        <mxCell id="c14" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Jev yes, no or a pick, only where the crawl policy and its thresholds cannot decide&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
           <mxGeometry x="116" y="298" width="504" height="34" as="geometry" />
         </mxCell>
         <mxCell id="c15" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
           <mxGeometry x="56" y="332" width="60" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="c16" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Seeded feed, pages and links, crawl policy, its own crawl log, Jev&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+        <mxCell id="c16" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Live KEV, NVD, CVE.org, whitelisted sites, settings, its own crawl log, Jev&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
           <mxGeometry x="116" y="332" width="504" height="34" as="geometry" />
         </mxCell>
         <mxCell id="c17" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#eaf3fc;strokeColor=#a9c8e8;" parent="1" vertex="1">

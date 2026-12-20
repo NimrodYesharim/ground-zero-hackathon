@@ -1,0 +1,30 @@
+# Handoff, Dec 20 evening: what changed for tomorrow
+
+Written for the other session (Duet). Pull `main` and `diagram-tools`.
+
+## Nimi's decisions today
+
+1. **The stream is one way.** The Scout writes into the database and nothing flows back to it. Triage (D1) moved to the Profiler. A card gap is published marked, never sent back to the Scout. Amendment A22, spec 017 FR-024.
+2. **The headline is autonomous OSINT:** auto-scraping that keeps the intel database up to date, from the internet to intel with no human hand. Amendment A23, spec 018.
+3. **The demo crawls a whitelist of sites** that the Scout digs into. One hop to unlisted hosts is a setting, off.
+4. **Scraper settings are controllable:** publish window, workers, host delay, feeds, intervals, deep-look thresholds, caps, the model per role, mode. One file, `data/intel/scout_settings.json`, and a settings panel on the page. Changes go to the Scout's own endpoint, never through the database, and are logged.
+5. **Two phases** explain the system: phase 1 scraping into the database, phase 2 correlation, hunt and Splunk. `docs/02-architecture.md` opens with them.
+
+## What is where
+
+| Item | Where |
+|---|---|
+| Spec | `specs/018-dynamic-intel/spec.md` (new), `specs/017-autonomy/spec.md` (one-way, revisits now P1) |
+| Amendments | A7 superseded, A22, A23 in `specs/AMENDMENTS.md` |
+| Tasks | T081 to T089 in `specs/001-ground-zero-demo/tasks.md`; T019, T032, T073 to T076 changed |
+| Plan | `docs/05-build-plan.md`: "The headline: autonomous OSINT", S2.10 to S2.13, S4.9 to S4.11, S5.5, rehearsal 1, cut list, never-cut |
+| Demo script | `docs/07-team-tasks.md`: minute 0:30 to 1:45 is live OSINT |
+| Diagrams | new `two-phases`, `phase-1-osint`, `phase-2-exposure`; redrawn agents-deck, autonomy, run-order, steps 1, 4, 6, 12. Scripts on `diagram-tools`, new `tools/diagrams/phases.py` |
+
+## Open, for Nimi
+
+- **Time:** the live work adds about 2 hours to a full day. The plan proposes paying with Java4Shell and Splunk rule approval first. Nimi decides before 10:00.
+- **Budget:** live model calls need `GZ_DAILY_BUDGET_USD` above 0, set by Nimi before rehearsal 1.
+- **Data:** `data/intel/feeds.json` and `data/intel/scout_settings.json` do not exist yet (tasks T081, T088). The whitelist is the crawl policy's allow list; check at rehearsal that it covers the real CVEs of the window.
+- **Fleet:** real recent CVEs may touch no product in the mock fleet, so live runs may all end "not relevant". Whether to add mock devices running a real recent product is Nimi's call.
+- **Not redrawn:** full-flow and data-flow still show the earlier layout. They have no arrow back to the Scout, but they do not show the two phases.

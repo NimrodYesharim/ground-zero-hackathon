@@ -1,5 +1,7 @@
 # Time plan for Mon Dec 21, 10:00 AM to 8:45 PM
 
+![Time plan](diagrams/time-plan.png)
+
 One build machine: Nimi's Mac. Three people. The builder is Claude Code on the Mac, driven by Nimi.
 
 ## Before 10:00 AM

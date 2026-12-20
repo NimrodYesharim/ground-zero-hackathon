@@ -6,6 +6,8 @@ Ground Zero is a vulnerability exposure and hunting system for a SOC. When a new
 
 ## How tomorrow works
 
+![What we bring](docs/diagrams/what-we-bring.png)
+
 The Dec 17 to 19 build on Windows was a test run. Tomorrow the code is written again from zero on one Apple silicon Mac, in this repo. The database and data are reused. Everything in this package exists so the rebuild starts with the decisions already made and the test run's mistakes already known.
 
 What this package assumes, and what to confirm with the organizers:
@@ -29,7 +31,7 @@ What this package assumes, and what to confirm with the organizers:
 | `docs/08-prep-today.md` | What to do on Sunday: export the database, check the Mac, settle the open decisions |
 | `docs/09-start-prompt.md` | The first message to paste into Claude Code tomorrow |
 | `docs/constitution.md` | The nine project principles, as ratified Dec 17 |
-| `docs/diagrams/` | Full flow, data flow and one diagram per step, each as an image and an editable draw.io file |
+| `docs/diagrams/` | 26 diagrams in one style, each as an image and an editable draw.io file: architecture, data flow, run order, life of a claim, trust design, what we bring, time plan, team tasks and one per step |
 | `specs/` | The 14 feature specs with data model and contracts, copied unchanged from the test repo |
 | `specs/AMENDMENTS.md` | What the test build showed the specs need, as requirements to build in from the start |
 

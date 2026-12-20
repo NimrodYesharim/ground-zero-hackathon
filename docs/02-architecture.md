@@ -26,6 +26,8 @@ Three parts cut across all groups:
 
 ## The order of one run
 
+![Run order](diagrams/run-order.png)
+
 1. Scout collects the source pages for the CVE.
 2. Librarian proposes facts, each citing a passage.
 3. Gatekeeper checks each fact.
@@ -74,6 +76,8 @@ The database announces changes, so nothing has to poll:
 
 ## Who may read and write what
 
+![Trust design](diagrams/trust-design.png)
+
 | Part | Reads | Writes |
 |---|---|---|
 | Agents (Librarian, Correlator, Advocate, Hunter, Narrator) | Only through gz-tools and the CyFleet API | Claims and drafts, through the evidence code |
@@ -84,6 +88,8 @@ The database announces changes, so nothing has to poll:
 | No one else | The answer key | |
 
 ## The trust design in four lines
+
+![Life of a claim](diagrams/claim-lifecycle.png)
 
 1. Proof before claim: every statement points to stored proof rows.
 2. Rules before models: a model is used only for what rules cannot decide, and its answer is checked like any other claim.

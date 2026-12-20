@@ -1,5 +1,7 @@
 # Team tasks for three people and one build machine
 
+![Team tasks](diagrams/team-tasks.png)
+
 The build runs on Nimi's Mac. Two teammates have no build to do, so they own everything that makes the demo win: checking, timing, the story and the slides. Names are left open: put a name on each role.
 
 ## Roles

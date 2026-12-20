@@ -1,0 +1,72 @@
+# Prep for Sunday Dec 20
+
+Four things to finish today, in this order. The first needs the Windows machine while the stack is still up.
+
+## 1. Export the database from the Windows machine
+
+Tomorrow's build starts from the database, so it has to leave Windows as one file. Paste this into the Ground-Zero-General Claude Code session on Windows:
+
+```
+Prepare the database for tomorrow's rebuild in a new repo. Do not change any code.
+1. Make a clean copy of the database as it is right after seeding: schema, roles, views, triggers,
+   the 345 CVEs with exploit events, the 127 devices with all their profile tables, the links and
+   the 843 log lines. Leave out everything a run creates: runs, run events, claims, proofs, cases,
+   intel cards, hunt hits, model calls, hallucinations, scores, rules, reports, decisions.
+2. Write it to one dump file with pg_dump inside the db container, then copy the file out of the
+   container. Do not pipe the dump through PowerShell, which can corrupt it.
+3. Prove the file works: restore it into a new scratch database and show the row counts for CVEs,
+   devices, links and log lines. Then drop the scratch database.
+4. Tell me the file's name, size and the exact restore command for a fresh Postgres 16 container.
+5. List the data files tomorrow's build needs besides the dump: seeded source pages, the detection
+   log set, the crawl policy, the intel reference used only by tests. Do not open the answer key.
+```
+
+Then bring three things to the Mac: the dump file, the data files it lists, and the answer key folder. Copy the answer key yourself, as a folder, without opening it in any tool the builder can see.
+
+If you prefer to do it by hand, these are the usual commands. I have not run them against your stack, so let the builder check them:
+
+```
+docker compose exec -T db pg_dump -U gz -d groundzero -Fc -f /tmp/groundzero.dump
+docker compose cp db:/tmp/groundzero.dump ./groundzero.dump
+```
+
+A dump made this way holds the run tables too. That is fine if the first task tomorrow empties them.
+
+## 2. Check the Mac
+
+The Mac has not run this stack yet. Today's check is about the machine, not the code:
+
+1. Docker Desktop for Mac starts and `docker run --rm hello-world` works.
+2. Run the old stack once with the Mac run list from this morning. It proves Docker, the Apple silicon images and the first-build time on your Mac. The code is not reused tomorrow, the experience is.
+3. Claude Code is installed and signed in on the Mac. Spec Kit is installed (`uv tool install specify-cli`, then `specify version`).
+4. Your Claude usage has room for a full day of building. If it resets at a known time, note it in the time plan.
+5. The two model keys are at hand for the `.env` file. Not in a chat, not in the repo.
+
+## 3. Settle the open decisions
+
+Each has a default. If you change nothing, the builder uses the default tomorrow.
+
+| # | Decision | Default | Why |
+|---|---|---|---|
+| 1 | Splunk | Off | Your decision today. The page shows the SPL as text |
+| 2 | How agents read data | Only through the read-only tools, from the first task | In the test build they read the database directly, which bent your own rule |
+| 3 | Gatekeeper stage 2 | The typed Jev judgment is the check; no separate quote step | Jev returns a choice, not a quote. The spec line that asks for a quote is amended |
+| 4 | CVEs that have no intel card | Rules only | $0, every device still gets a grade, and both demo scenarios have full cards |
+| 5 | Scans that start themselves on new intel or a new device | Not tomorrow | It has no spec yet. Mention it as "next" in the talk |
+| 6 | Default text size on the page | 18px, with a compact switch | It is shown on a projector |
+| 7 | Opening view of the page | The device queue | It is the view that looks like a real product. The spec is amended |
+| 8 | Switch that turns the planted claim off | Kept for checks only, on in every demo run | Spec 003 asks for a switch, the umbrella spec asks for the claim in every run |
+| 9 | Report view | Tied to its own run | The old one showed the newest rule whatever the run |
+| 10 | Live crawling on stage | Off. Seeded pages only | Three public sources were blocked on the test network |
+| 11 | Model budget for the day | Yours to set | The whole test build spent under one cent. A written budget lets the builder record without waiting for you |
+
+## 4. Confirm with the organizers
+
+1. Whether "the DB" covers data files beside the database itself: seeded source pages, the detection log set, the answer key.
+2. Whether specs, diagrams and a rules file for the coding assistant may be in the repo at 10:00 AM.
+3. When and where the presentation is, and how long.
+4. Whether the venue network reaches outside model services.
+
+## 5. Put this package in the repo
+
+Copy the package's contents into the root of `ground-zero-hackathon` and commit it before 10:00 AM, if the rules allow a prepared repo. The database dump and the answer key stay out of git: add them to the ignore file and carry them on the Mac.

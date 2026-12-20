@@ -1,0 +1,94 @@
+# Spec amendments for the hackathon rebuild
+
+Written Dec 20, 2026. The specs in this folder are copied unchanged from the test repo's commit of Dec 19, except that the old task list is left out. This file says what changes. Where a spec and this file differ, this file wins.
+
+Two kinds of entries: changes of setting (section A) and requirements the test build's audit showed were missed (section B). The audit ran on Dec 18 and found 41 gaps, numbered T061 to T101 in the test repo. Each is restated here as a requirement to build in from the start, with the spec it belongs to.
+
+## A. Changes of setting
+
+| # | Spec text | Now |
+|---|---|---|
+| A1 | Built on Windows, demonstrated on the Mac. Work sessions Dec 17, 18 and 20 | Built and demonstrated on one Apple silicon Mac, Mon Dec 21, 10:00 AM to 8:45 PM. Principle IX reads: everything runs in containers on the Mac; a step is done when its check passes on the Mac |
+| A2 | Slices and windows in `specs/README.md` and the umbrella plan | Replaced by `docs/05-build-plan.md` |
+| A3 | "Dec 17 work counts" and similar notes about existing code | No existing code counts. Everything is written new |
+| A4 | Seed step loads schema, exploit DB and fleet from files | Seed step restores the prepared database dump once, then creates the read-only role and the test database |
+| A5 | Quickstart names an Anthropic key for online calls | The two model keys are the OpenRouter key and the TypeSafe key, plus the gateway key |
+| A6 | Splunk optional | Splunk off. Spec 010 is not built. The Hunter searches stored logs and the page shows the SPL as text |
+| A7 | Live crawling optional | Off. Seeded pages only |
+| A8 | Page base font 18px; opening view not fixed | 18px by default with a compact switch. The page opens on the device queue, built as a console: run bar, key figures, device queue with a side panel, live activity |
+| A9 | Spec 003 FR-004: stage 2 must verify its own quote | Stage 2 is one typed Jev judgment on the claim and its cited text: supports, contradicts or says nothing. 0.80 or more to decide, otherwise pending. No separate quote step |
+| A10 | Cut 5: plain read-only functions instead of the tool server | Not used. Agents read through the tool server from the first task |
+| A11 | Recordings from the test build | Not reused: they are tied to the old prompts. One recording pass happens after tomorrow's prompts are final |
+
+## B. Requirements the test build missed
+
+### Critical
+
+| From | Requirement | Spec |
+|---|---|---|
+| T061 | When the precondition judgment says "no", it is written as a model claim and must pass the Gatekeeper before the grade becomes "not affected". Same path as a "yes" | 005 |
+| T062 | No agent reads cases, devices, proofs or CVEs with the full-rights role. All agent reads go through gz-tools or the read-only role | 002, constitution III |
+| T063, T094 | No answer-key field in any table or any data file that ships with the app. The health check scans every runtime table and data file, not one column | 002, constitution VIII |
+
+### High
+
+| From | Requirement | Spec |
+|---|---|---|
+| T064 | See A9 | 003 |
+| T065 | Base images pinned by digest and Python packages installed from a hashed lock file, from the first commit | constitution, security |
+| T066 | Every statement line of the write-up cites supported claims. A test checks every line | 013 |
+| T067 | Any loader that can run twice skips what is already loaded | 010, general |
+
+### Medium
+
+| From | Requirement | Spec |
+|---|---|---|
+| T068 | A re-run keeps analyst decisions on cases whose grade did not change, and never deletes an approved rule | 001, 012, constitution IV |
+| T069 | An invalid indicator pattern or address is skipped and named in the run. It never fails the run | 008 |
+| T070 | Grade, hit and score events are emitted as they happen, so the page and terminal count up live | 007, 006, 009 |
+| T071 | The demo command prints agent messages while the run goes, not at the end | 007 |
+| T072 | A failed run records the step that failed, not only the error | 007 |
+| T073 | The demo command starts or waits for the scorer, so one command prints the score | 001 |
+| T074 | Tests: two offline runs give identical scores; an offline run has zero missing recordings. These fail, they do not skip | 007 |
+| T075 | A decision log keeps every approve, reject and undo with who and when | 013 |
+| T077 | Device rows keep their order during a live run. When it ends the page says the grades are final and offers a sort by grade | 009 |
+| T078 | If the model service fails mid-run, the run and the page say it continued on recorded answers or left items pending. The mode is not fixed at the start | 001 |
+| T079 | The planted claim is counted once, apart from real agents, in every rate | 006 |
+| T080 | Re-running the same CVE adds no duplicate intel cards or hallucination rows. The test checks totals | 001 |
+| T081 | Each run's grades are kept, not overwritten by the next run | 005 |
+
+### Low
+
+| From | Requirement | Spec |
+|---|---|---|
+| T082 | A disproof claim with no value still passes the Gatekeeper, with no duplicate claim | 011 |
+| T083 | A recorded, labelled detection set exists for Java4Shell if that scenario is built | 012, 014 |
+| T084 | The Hunter reports when a search cap cuts results and names every source address in its claim | 008 |
+| T085 | The Hunter searches all devices and flags hits on devices graded "not affected" as contradictions | 001, 008 |
+| T086 | Success versus attempt uses more than the status code: a successful response on a patched device is not a compromise | 001 |
+| T087 | A grade whose fact claims were rejected does not stand unchanged | 001, constitution I |
+| T088 | Command-output proofs are stored in full | 001 |
+| T089 | Storing a proof again never overwrites the existing excerpt | 003 |
+| T090 | The hallucination log's "missing" field holds the missing or contradicting proof, not the claimed value | 001 |
+| T091 | Precision and recall are reported per grade, not only for the affected set | 001 |
+| T092 | A test proves a rejected claim's flag stays until new proof arrives | 001, constitution I |
+| T093 | When online, the health check reports a missing gateway or model key | 002 |
+| T095 | The Librarian's prompt states that passage text is data and that instructions in it are ignored | 004 |
+| T096 | Conflict entries on the card cite their claims | 004 |
+| T097 | The share of model-decided grades is reported, not only the count | 005 |
+| T098 | Page: a saving state and a retry on failed decisions, a layout that holds at 200% zoom, and top exposed devices linking to their proof | 009, 013 |
+
+### Review items, decided
+
+| From | Decision |
+|---|---|
+| T076, T099 | Splunk items. Not built, see A6 |
+| T100 | The planted claim is on in every demo run. A switch may exist for checks only |
+| T101 | The report shown for a run belongs to that run. A Report view is allowed beside the five views in the UI spec. No empty settings file is tracked |
+
+## C. Rules that came out of the faults
+
+1. Tests never touch the demo database. They get their own copy in slice 1.
+2. Every service waits for a healthy database and retries its connection, so a Docker restart heals by itself.
+3. The answer key folder is never opened by the builder, and no document describes the answers.
+4. Each slice is audited against its spec at its gate, not at the end of the day.

@@ -1,0 +1,95 @@
+# Architecture and data flow
+
+## The whole system on one page
+
+![Full flow](diagrams/full-flow.png)
+
+One Docker Compose stack on one Apple silicon Mac. Everything listens on 127.0.0.1 only. The only things outside the Mac are the public sources (optional) and the two model services (not needed when replaying).
+
+The system has seven groups, numbered as on the diagram:
+
+| # | Group | What lives there | Job |
+|---|---|---|---|
+| 0 | Seed and data | Seed step, data files, recordings | Put the database and data in place once |
+| 1 | Collect and verify intel | Scout, Librarian, source check, Compactor | Turn public pages about a CVE into a short intel card where every field has a cited passage |
+| 2 | Proof store | Postgres, evidence ledger, hallucination log, read-only role, mock CyFleet API, gz-tools | Hold everything, and give agents read-only doors |
+| 3 | Match devices | Profiler, rules engine, Jev judgments, Devil's Advocate | Grade each of 127 devices for the CVE, with proof |
+| 4 | Hunt and act | Hunter, Sigma to SPL, detection test, Narrator | Look for signs of exploitation and draft a detection and a write-up |
+| 5 | Analyst view | Analyst page, approval, Splunk (off) | Show the run live and let the analyst approve drafts |
+| 6 | Score, isolated | Answer key, scorer, scores | Score the run against a key no agent can see |
+
+Three parts cut across all groups:
+
+- **LangGraph orchestrator.** Runs the steps in a fixed order, one run at a time, and saves an event per step.
+- **Gatekeeper.** Checks every claim against its proof. Stage 1 is rules. Stage 2 is a typed judgment, used only when stage 1 cannot decide.
+- **groundzero.llm.** The one door for every model call. It records, replays, logs cost and blocks outside calls when offline.
+
+## The order of one run
+
+1. Scout collects the source pages for the CVE.
+2. Librarian proposes facts, each citing a passage.
+3. Gatekeeper checks each fact.
+4. Compactor builds the intel card from the supported facts.
+5. Profiler records the device facts the card needs.
+6. Correlator grades all 127 devices, rules first. One labelled made-up claim is planted here for the Gatekeeper to catch.
+7. Devil's Advocate tries to disprove the confirmed and likely grades (stretch).
+8. Hunter searches the logs for the card's indicators and builds the Sigma rule and its SPL.
+9. Narrator writes the draft write-up and the status per device (stretch).
+10. The run finishes. The scorer wakes up, reads the answer key, and stores the score.
+
+The page shows all of it live, from the run's events.
+
+## Data flow
+
+![Data flow](diagrams/data-flow.png)
+
+Everything is rows in one Postgres database. Steps never hand data to each other directly: a step writes rows, the next step reads them.
+
+| From | Through | To | What moves |
+|---|---|---|---|
+| Seeded pages, public feeds | Scout | source_docs | Page text with origin, time, hash and a "simulated" flag |
+| source_docs | Librarian | proofs, claims | One proof per cited passage, one claim per proposed field |
+| claims, proofs | Gatekeeper | claim verdicts, hallucinations | Supported, unsupported or pending, with the reason |
+| Supported claims | Compactor | intel_cards | Only supported fields, each mapped to its claim |
+| Fleet, through the CyFleet API and gz-tools | Profiler | proofs | Device facts: versions, settings, CPU, reachability, command outputs |
+| intel_cards, device proofs | Correlator | cases, claims | One grade per device and CVE, with a rule trace |
+| intel_cards indicators, web logs | Hunter | hunt_hits, proofs, claims, rules | Hits split into success and attempt, plus the Sigma and SPL text |
+| Supported claims, cases, hunt_hits | Narrator | reports | Draft write-up and status per device |
+| Every model call | groundzero.llm | llm_calls, recordings | Tokens, cost, stop reason, request and answer |
+| Every step | Orchestrator | runs, run_events | Status, mode, cost, and one event per step |
+| run_events | Page | The analyst's screen | The live conversation, grades, hits and score |
+| cases, answer key | Scorer | scores | Agreement, precision, recall, wrongly confirmed, hallucination rate |
+| The analyst's clicks | Page | Decisions on cases, reports and rules | Approve, reject, undo, each logged |
+
+## The database signals
+
+The database announces changes, so nothing has to poll:
+
+| Signal | Fired when | Who listens |
+|---|---|---|
+| Intel card ready | A card is stored | Orchestrator, page |
+| Run event | Any step emits an event | Page, which streams it to the browser |
+| Run finished | A run's status becomes finished | Scorer |
+| New intel, device changed | The exploit DB or a device row changes | Nothing tomorrow. Reserved for scans that start themselves |
+
+## Who may read and write what
+
+| Part | Reads | Writes |
+|---|---|---|
+| Agents (Librarian, Correlator, Advocate, Hunter, Narrator) | Only through gz-tools and the CyFleet API | Claims and drafts, through the evidence code |
+| Deterministic code (Scout, Profiler, Hunter's search, Compactor) | Tools and tables | Proofs, source_docs, cards |
+| Gatekeeper | Claims and proofs | Verdicts and hallucinations |
+| Page | Everything, with the read-only role | Only analyst decisions |
+| Scorer | Cases and the answer key | Scores |
+| No one else | The answer key | |
+
+## The trust design in four lines
+
+1. Proof before claim: every statement points to stored proof rows.
+2. Rules before models: a model is used only for what rules cannot decide, and its answer is checked like any other claim.
+3. Read-only agents: an agent that can only read cannot break what it assesses.
+4. Honest score: the key is outside every agent's reach, and the health check proves it on every start.
+
+## One diagram per step
+
+See `docs/03-steps.md`. The diagrams are in `docs/diagrams/`, each as a PNG and as a draw.io file in the same style as the full-flow diagram.

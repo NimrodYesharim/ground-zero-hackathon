@@ -1,0 +1,44 @@
+# Ground Zero: hackathon build package
+
+Prepared on Sun Dec 20, 2026 for the Sapir AI agents hackathon on Mon Dec 21, 10:00 AM to 8:45 PM.
+
+Ground Zero is a vulnerability exposure and hunting system for a SOC. When a new exploited CVE arrives, it says which of 127 devices are really exposed, with proof for every claim, hunts for signs of exploitation, catches made-up claims and scores itself against a hidden answer key.
+
+## How tomorrow works
+
+The Dec 17 to 19 build on Windows was a test run. Tomorrow the code is written again from zero on one Apple silicon Mac, in this repo. The database and data are reused. Everything in this package exists so the rebuild starts with the decisions already made and the test run's mistakes already known.
+
+What this package assumes, and what to confirm with the organizers:
+
+- **Allowed to bring:** specs, plans, diagrams, instructions, the database and its data files.
+- **Not brought:** any code file from the test repo. No Python, no Compose file, no Dockerfile, no page files, no tests.
+- **To confirm:** whether the recorded model answers, the seeded source pages and the answer key count as "the DB". This package assumes yes for data and treats anything that runs as code.
+
+## What is in here
+
+| File | What it is |
+|---|---|
+| `CLAUDE.md` | Standing rules for Claude Code in this repo |
+| `docs/01-lessons-from-test-build.md` | Every problem and fault from the test build, and what to do instead |
+| `docs/02-architecture.md` | The architecture and the data flow, with diagrams |
+| `docs/03-steps.md` | Each step: what it is (agent, script or service), its exact purpose, what it reads and writes |
+| `docs/04-tech-stack.md` | The tech stack with versions, and why each piece is there |
+| `docs/05-build-plan.md` | Build order in six slices, every task with a "done when" check, and the cut list |
+| `docs/06-time-plan.md` | Hour by hour, 10:00 AM to 8:45 PM |
+| `docs/07-team-tasks.md` | Who does what, for a team of three with one build machine |
+| `docs/08-prep-today.md` | What to do on Sunday: export the database, check the Mac, settle the open decisions |
+| `docs/09-start-prompt.md` | The first message to paste into Claude Code tomorrow |
+| `docs/constitution.md` | The nine project principles, as ratified Dec 17 |
+| `docs/diagrams/` | Full flow, data flow and one diagram per step, each as an image and an editable draw.io file |
+| `specs/` | The 14 feature specs with data model and contracts, copied unchanged from the test repo |
+| `specs/AMENDMENTS.md` | What the test build showed the specs need, as requirements to build in from the start |
+
+## The demo in one paragraph
+
+One command starts the system. One command runs the PHP2Shell scenario: the Scout collects source pages, the Librarian extracts the exploit conditions with a cited passage for each, the Gatekeeper checks every claim against its proof, the Correlator grades all 127 devices by rules first, the Hunter searches 843 log lines for the indicators, and an isolated scorer compares the grades with a hidden answer key. The analyst page shows it live. In the test build this run scored 98% agreement with no device wrongly confirmed, at $0 on replay.
+
+## Order of reading for tomorrow
+
+1. `docs/06-time-plan.md` and `docs/07-team-tasks.md`, for the whole team.
+2. `docs/09-start-prompt.md`, pasted into Claude Code at 10:00 AM.
+3. Claude Code reads `CLAUDE.md`, `docs/constitution.md`, `specs/`, `specs/AMENDMENTS.md` and `docs/05-build-plan.md` before writing anything.

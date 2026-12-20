@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Ground Zero analyst page: Devices tab with detail panel</title>
+<desc>1:1 mockup (1280x720) of specs/009-analyst-page/ui-ux.md. All data is simulated; grades shown are invented for the picture.</desc>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#F5F7FA"/>
+<rect x="0" y="0" width="1280" height="48" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="48" x2="1280" y2="48" stroke="#CBD2D9" stroke-width="1"/>
+<text x="16" y="31" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2933" text-anchor="start">Ground Zero</text>
+<text x="160" y="31" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">CVE-2026-109618 PHP2Shell</text>
+<rect x="440" y="8" width="186" height="32" rx="4" fill="#E3F4EC"/>
+<g transform="translate(452 16.0)"><path d="M2 9 L6 13 L14 3" fill="none" stroke="#0B5D3B" stroke-width="2.6"/></g>
+<text x="474" y="30.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0B5D3B" text-anchor="start">Run 12 finished</text>
+<rect x="642" y="8" width="143" height="32" rx="4" fill="#E8EEF9"/>
+<text x="654" y="30.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1F4E9C" text-anchor="start">Mode: Online</text>
+<text x="809" y="31" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Cost $0.0312</text>
+<rect x="1188" y="8" width="87" height="32" rx="4" fill="#E3F4EC"/>
+<g transform="translate(1200 16.0)"><circle cx="8" cy="8" r="5" fill="#0B5D3B"/></g>
+<text x="1222" y="30.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0B5D3B" text-anchor="start">Live</text>
+<rect x="0" y="48" width="340" height="672" rx="0" fill="#FFFFFF"/>
+<line x1="340" y1="48" x2="340" y2="720" stroke="#CBD2D9" stroke-width="1"/>
+<text x="16" y="80" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1F2933" text-anchor="start">Agent conversation</text>
+<text x="231.96087600000007" y="80" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">· finished</text>
+<line x1="0" y1="94" x2="340" y2="94" stroke="#CBD2D9" stroke-width="1"/>
+<text x="16" y="122" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">14:02:11</text>
+<text x="100" y="122" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2933" text-anchor="start">Scout</text>
+<text x="16" y="147" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Collected 5 sources</text>
+<text x="16" y="185" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">14:02:19</text>
+<text x="100" y="185" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2933" text-anchor="start">Librarian</text>
+<rect x="16" y="191" width="133" height="28" rx="4" fill="#E3F4EC"/>
+<g transform="translate(26 197.0)"><path d="M2 9 L6 13 L14 3" fill="none" stroke="#0B5D3B" stroke-width="2.6"/></g>
+<text x="48" y="211.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0B5D3B" text-anchor="start">Supported</text>
+<text x="16" y="240" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Affected: 8.1.0–8.1.28</text>
+<text x="16" y="278" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">14:02:31</text>
+<text x="100" y="278" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2933" text-anchor="start">Gatekeeper</text>
+<rect x="16" y="284" width="151" height="28" rx="4" fill="#5B2A9D"/>
+<g transform="translate(26 290.0)"><path d="M6 1.5 H10 M6.5 1.5 V6 L2.5 14 H13.5 L9.5 6 V1.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="48" y="304.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="start">Planted test</text>
+<rect x="175" y="284" width="122" height="28" rx="4" fill="#FDE8E8" stroke="#A4161A" stroke-width="2"/>
+<g transform="translate(185 290.0)"><path d="M3 3 L13 13 M13 3 L3 13" fill="none" stroke="#A4161A" stroke-width="2.6"/></g>
+<text x="207" y="304.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#A4161A" text-anchor="start">Rejected</text>
+<text x="16" y="333" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Proof 2231 shows PHP 8.1.30</text>
+<text x="16" y="371" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">14:02:40</text>
+<text x="100" y="371" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2933" text-anchor="start">Correlator</text>
+<text x="16" y="396" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Graded 127 devices: 9 confirmed,</text>
+<text x="16" y="421" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">14 likely, 6 mitigated,</text>
+<text x="16" y="446" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">11 unknown, 87 not affected</text>
+<text x="16" y="484" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">14:02:52</text>
+<text x="100" y="484" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2933" text-anchor="start">Hunter</text>
+<text x="16" y="509" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Hit on dcn-portal-web01:</text>
+<text x="16" y="534" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">POST /upload.php → 200</text>
+<text x="16" y="572" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">14:02:58</text>
+<text x="100" y="572" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2933" text-anchor="start">Scorer</text>
+<text x="16" y="597" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Score ready: agreement 94%,</text>
+<text x="16" y="622" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">false confirmed 0</text>
+<text x="16" y="660" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">Run finished in 48 s</text>
+<rect x="341" y="48" width="939" height="84" rx="0" fill="#FFFFFF"/>
+<line x1="340" y1="132" x2="1280" y2="132" stroke="#CBD2D9" stroke-width="1"/>
+<text x="356" y="67" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">Agreement</text>
+<text x="356" y="102" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#1F2933" text-anchor="start">94%</text>
+<text x="356" y="125" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">119 of 127 match</text>
+<line x1="575" y1="56" x2="575" y2="124" stroke="#CBD2D9" stroke-width="1"/>
+<text x="591" y="67" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">False confirmed</text>
+<text x="591" y="102" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#1F2933" text-anchor="start">0</text>
+<text x="591" y="125" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">must be 0</text>
+<line x1="810" y1="56" x2="810" y2="124" stroke="#CBD2D9" stroke-width="1"/>
+<text x="826" y="67" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">Rejected claims</text>
+<text x="826" y="102" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#1F2933" text-anchor="start">2 of 42</text>
+<text x="826" y="125" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">1 planted test</text>
+<line x1="1045" y1="56" x2="1045" y2="124" stroke="#CBD2D9" stroke-width="1"/>
+<text x="1061" y="67" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">Devices</text>
+<text x="1061" y="102" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#1F2933" text-anchor="start">127 of 127</text>
+<text x="1061" y="125" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">graded</text>
+<rect x="341" y="133" width="939" height="47" rx="0" fill="#EEF1F5"/>
+<line x1="340" y1="180" x2="1280" y2="180" stroke="#CBD2D9" stroke-width="1"/>
+<text x="366" y="165" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">1 Intel card</text>
+<rect x="483" y="136" width="163" height="45" rx="0" fill="#FFFFFF" stroke="#CBD2D9" stroke-width="1"/>
+<rect x="483" y="136" width="163" height="4" rx="0" fill="#1F4E9C"/>
+<line x1="484" y1="180" x2="645" y2="180" stroke="#FFFFFF" stroke-width="2"/>
+<text x="501" y="165" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2933" text-anchor="start">2 Devices 127</text>
+<text x="668" y="165" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">3 Gatekeeper 2</text>
+<text x="833" y="165" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">4 Hunt 3</text>
+<text x="941" y="165" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">5 Score</text>
+<rect x="341" y="181" width="939" height="539" rx="0" fill="#FFFFFF"/>
+<rect x="356" y="188" width="50" height="36" rx="18" fill="#1F4E9C" stroke="#1F4E9C" stroke-width="1"/>
+<text x="368" y="212.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="start">All</text>
+<rect x="414" y="188" width="126" height="36" rx="18" fill="#FFFFFF" stroke="#52606D" stroke-width="1"/>
+<text x="426" y="212.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Confirmed 9</text>
+<rect x="548" y="188" width="104" height="36" rx="18" fill="#FFFFFF" stroke="#52606D" stroke-width="1"/>
+<text x="560" y="212.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Likely 14</text>
+<rect x="660" y="188" width="120" height="36" rx="18" fill="#FFFFFF" stroke="#52606D" stroke-width="1"/>
+<text x="672" y="212.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Mitigated 6</text>
+<rect x="788" y="188" width="127" height="36" rx="18" fill="#FFFFFF" stroke="#52606D" stroke-width="1"/>
+<text x="800" y="212.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Unknown 11</text>
+<rect x="923" y="188" width="151" height="36" rx="18" fill="#FFFFFF" stroke="#52606D" stroke-width="1"/>
+<text x="935" y="212.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Not affected 87</text>
+<text x="1264" y="212.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="end">Showing 127 of 127</text>
+<rect x="341" y="232" width="939" height="44" rx="0" fill="#EEF1F5"/>
+<line x1="340" y1="232" x2="1280" y2="232" stroke="#CBD2D9" stroke-width="1"/>
+<line x1="340" y1="276" x2="1280" y2="276" stroke="#CBD2D9" stroke-width="1"/>
+<text x="356" y="260" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1F2933" text-anchor="start">Device</text>
+<text x="590" y="260" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1F2933" text-anchor="start">Grade</text>
+<path d="M648 250 L660 250 L654 260 Z" fill="#1F2933"/>
+<text x="356" y="304.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">hq-drupal01</text>
+<rect x="590" y="283" width="134" height="30" rx="4" fill="#A4161A"/>
+<g transform="translate(600 290.0)"><path d="M8 2 L15 14 H1 Z" fill="#FFFFFF"/></g>
+<text x="622" y="304.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="start">Confirmed</text>
+<line x1="340" y1="320" x2="760" y2="320" stroke="#CBD2D9" stroke-width="1"/>
+<text x="356" y="348.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">hq-nextcloud01</text>
+<rect x="590" y="327" width="134" height="30" rx="4" fill="#A4161A"/>
+<g transform="translate(600 334.0)"><path d="M8 2 L15 14 H1 Z" fill="#FFFFFF"/></g>
+<text x="622" y="348.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="start">Confirmed</text>
+<line x1="340" y1="364" x2="760" y2="364" stroke="#CBD2D9" stroke-width="1"/>
+<text x="356" y="392.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">dcn-dbadmin01</text>
+<rect x="590" y="371" width="100" height="30" rx="4" fill="#FFE8C2" stroke="#B45309" stroke-width="2"/>
+<g transform="translate(600 378.0)"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="none" stroke="#7A3E00" stroke-width="2"/><path d="M8 1 L1 8 L8 15 Z" fill="#7A3E00"/></g>
+<text x="622" y="392.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#7A3E00" text-anchor="start">Likely</text>
+<line x1="340" y1="408" x2="760" y2="408" stroke="#CBD2D9" stroke-width="1"/>
+<text x="356" y="436.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">dcs-glpi01</text>
+<rect x="590" y="415" width="100" height="30" rx="4" fill="#FFE8C2" stroke="#B45309" stroke-width="2"/>
+<g transform="translate(600 422.0)"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="none" stroke="#7A3E00" stroke-width="2"/><path d="M8 1 L1 8 L8 15 Z" fill="#7A3E00"/></g>
+<text x="622" y="436.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#7A3E00" text-anchor="start">Likely</text>
+<line x1="340" y1="452" x2="760" y2="452" stroke="#CBD2D9" stroke-width="1"/>
+<text x="356" y="480.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">dcs-moodle01</text>
+<rect x="590" y="459" width="100" height="30" rx="4" fill="#FFE8C2" stroke="#B45309" stroke-width="2"/>
+<g transform="translate(600 466.0)"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="none" stroke="#7A3E00" stroke-width="2"/><path d="M8 1 L1 8 L8 15 Z" fill="#7A3E00"/></g>
+<text x="622" y="480.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#7A3E00" text-anchor="start">Likely</text>
+<line x1="340" y1="496" x2="760" y2="496" stroke="#CBD2D9" stroke-width="1"/>
+<text x="356" y="524.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">drsite-webmail-26</text>
+<rect x="590" y="503" width="100" height="30" rx="4" fill="#FFE8C2" stroke="#B45309" stroke-width="2"/>
+<g transform="translate(600 510.0)"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="none" stroke="#7A3E00" stroke-width="2"/><path d="M8 1 L1 8 L8 15 Z" fill="#7A3E00"/></g>
+<text x="622" y="524.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#7A3E00" text-anchor="start">Likely</text>
+<line x1="340" y1="540" x2="760" y2="540" stroke="#CBD2D9" stroke-width="1"/>
+<text x="356" y="568.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">hq-drupal-25</text>
+<rect x="590" y="547" width="100" height="30" rx="4" fill="#FFE8C2" stroke="#B45309" stroke-width="2"/>
+<g transform="translate(600 554.0)"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="none" stroke="#7A3E00" stroke-width="2"/><path d="M8 1 L1 8 L8 15 Z" fill="#7A3E00"/></g>
+<text x="622" y="568.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#7A3E00" text-anchor="start">Likely</text>
+<line x1="340" y1="584" x2="760" y2="584" stroke="#CBD2D9" stroke-width="1"/>
+<text x="356" y="612.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">hq-intranet02</text>
+<rect x="590" y="591" width="100" height="30" rx="4" fill="#FFE8C2" stroke="#B45309" stroke-width="2"/>
+<g transform="translate(600 598.0)"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="none" stroke="#7A3E00" stroke-width="2"/><path d="M8 1 L1 8 L8 15 Z" fill="#7A3E00"/></g>
+<text x="622" y="612.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#7A3E00" text-anchor="start">Likely</text>
+<line x1="340" y1="628" x2="760" y2="628" stroke="#CBD2D9" stroke-width="1"/>
+<rect x="341" y="628" width="419" height="44" rx="0" fill="#E8EEF9"/>
+<rect x="341" y="628" width="5" height="44" rx="0" fill="#1F4E9C"/>
+<text x="356" y="656.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2933" text-anchor="start">hq-webmail01</text>
+<rect x="590" y="635" width="100" height="30" rx="4" fill="#FFE8C2" stroke="#B45309" stroke-width="2"/>
+<g transform="translate(600 642.0)"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="none" stroke="#7A3E00" stroke-width="2"/><path d="M8 1 L1 8 L8 15 Z" fill="#7A3E00"/></g>
+<text x="622" y="656.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#7A3E00" text-anchor="start">Likely</text>
+<line x1="340" y1="672" x2="760" y2="672" stroke="#CBD2D9" stroke-width="1"/>
+<text x="356" y="700.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">lab-dev-39</text>
+<rect x="590" y="679" width="100" height="30" rx="4" fill="#FFE8C2" stroke="#B45309" stroke-width="2"/>
+<g transform="translate(600 686.0)"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="none" stroke="#7A3E00" stroke-width="2"/><path d="M8 1 L1 8 L8 15 Z" fill="#7A3E00"/></g>
+<text x="622" y="700.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#7A3E00" text-anchor="start">Likely</text>
+<line x1="340" y1="716" x2="760" y2="716" stroke="#CBD2D9" stroke-width="1"/>
+<rect x="760" y="232" width="520" height="488" rx="0" fill="#FFFFFF"/>
+<rect x="756" y="232" width="4" height="488" rx="0" fill="#9AA5B1"/>
+<rect x="760" y="232" width="520" height="48" rx="0" fill="#EEF1F5"/>
+<line x1="760" y1="232" x2="1280" y2="232" stroke="#9AA5B1" stroke-width="1"/>
+<line x1="760" y1="280" x2="1280" y2="280" stroke="#CBD2D9" stroke-width="1"/>
+<text x="776" y="264" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1F2933" text-anchor="start">hq-webmail01</text>
+<rect x="940.9864600000001" y="241" width="100" height="30" rx="4" fill="#FFE8C2" stroke="#B45309" stroke-width="2"/>
+<g transform="translate(950.9864600000001 248.0)"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="none" stroke="#7A3E00" stroke-width="2"/><path d="M8 1 L1 8 L8 15 Z" fill="#7A3E00"/></g>
+<text x="972.9864600000001" y="262.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#7A3E00" text-anchor="start">Likely</text>
+<rect x="1098" y="238" width="166" height="36" rx="4" fill="#FFFFFF" stroke="#52606D" stroke-width="1"/>
+<text x="1110" y="262.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Close details</text>
+<g transform="translate(1236 248.0)"><path d="M3 3 L13 13 M13 3 L3 13" fill="none" stroke="#1F2933" stroke-width="2.6"/></g>
+<text x="776" y="306" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">Decided by Jev judgment · internet · HQ</text>
+<text x="776" y="342" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1F2933" text-anchor="start">Why this grade</text>
+<text x="776" y="368" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">1. PHP 8.1.12 is in the affected range</text>
+<text x="776" y="394" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">2. Reachable from the internet</text>
+<text x="776" y="420" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">3. Upload endpoint not confirmed: Jev not sure</text>
+<text x="776" y="458" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1F2933" text-anchor="start">Claims and proof (3)</text>
+<rect x="776" y="470" width="133" height="28" rx="4" fill="#E3F4EC"/>
+<g transform="translate(786 476.0)"><path d="M2 9 L6 13 L14 3" fill="none" stroke="#0B5D3B" stroke-width="2.6"/></g>
+<text x="808" y="490.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0B5D3B" text-anchor="start">Supported</text>
+<text x="919" y="490" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">stage 2, Jev</text>
+<text x="776" y="520" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">“File uploads are enabled”</text>
+<text x="776" y="546" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">Jev: supports 0.91 (needs 0.80)</text>
+<rect x="1128" y="535" width="120" height="10" rx="0" fill="#E4E7EB" stroke="#52606D" stroke-width="1"/>
+<rect x="1128" y="535" width="109" height="10" rx="0" fill="#0B5D3B"/>
+<line x1="1224" y1="529" x2="1224" y2="551" stroke="#1F2933" stroke-width="2"/>
+<text x="776" y="574" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">Proof 2207 · command output · collected 13:55</text>
+<rect x="776" y="584" width="484" height="58" rx="4" fill="#F5F7FA" stroke="#CBD2D9" stroke-width="1"/>
+<rect x="776" y="584" width="4" height="58" rx="0" fill="#52606D"/>
+<text x="790" y="607" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">$ php -i | grep file_uploads</text>
+<text x="790" y="631" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">file_uploads =&gt; On =&gt; On</text>
+<rect x="776" y="654" width="115" height="28" rx="4" fill="#E4E7EB" stroke="#52606D" stroke-width="2" stroke-dasharray="5 3"/>
+<g transform="translate(786 660.0)"><circle cx="3" cy="8" r="1.8" fill="#1F2933"/><circle cx="8" cy="8" r="1.8" fill="#1F2933"/><circle cx="13" cy="8" r="1.8" fill="#1F2933"/></g>
+<text x="808" y="674.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1F2933" text-anchor="start">Pending</text>
+<text x="901" y="674" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#52606D" text-anchor="start">stage 2, Jev</text>
+<text x="776" y="706" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#1F2933" text-anchor="start">“The upload endpoint is reachable”</text>
+<rect x="1270" y="284" width="6" height="432" rx="3" fill="#E4E7EB"/>
+<rect x="1270" y="284" width="6" height="250" rx="3" fill="#9AA5B1"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozOGM1MDQxNS02YzdhLTRlOWMtYmY5Yi05YjE3OGVmZDUzZDIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBjul7b7iPoXrYjQdBL7UEEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozZjg0ZDQxOC1iNDI1LTRjZTUtYTA4NS1mYjI3MzI0YmYyYTVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo3ZMCf1N/8nkKb129YFIomAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggq8RLJ98ygDPunEjlkt68QlR2lqNhfJmXPu9fv1QlUUKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIskujIMif2MWtO1Sm1uVWwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOBo3S4gj7p2TH+5e1/rEr7dIIrz5HLUSuY7dtbnX+WHZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GWkAZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM4YzUwNDE1LTZjN2EtNGU5Yy1iZjliLTliMTc4ZWZkNTNkMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRiMjQ2ZjdlLWQxMTQtNGNkOC1iYTc2LTdlNWY1N2U3ZjNhMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCrxEsn3zKAM+6cSOWS3rxCVHaWo2F8mZc+71+/VCVRQqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggyB6bE3oJdE1JjJr7QBXyG5a8b0S/4XPLppFt/nkhApWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggbjJBYnwULh1fzlnjF28/RVcgWsb2hSGRmJ/hhI0y2np0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHQ/23jLDyV/A4bj8Mv2DF8MoDQGCAi/Uk1mOBMKtdv5RjSorZG/z/lUgUimjRktmirhj2nBypcyS40tiaTvM9Q=</c2pa:manifest></metadata></svg>

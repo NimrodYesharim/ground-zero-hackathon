@@ -1,0 +1,13 @@
+# Secrets and local settings
+.env
+
+# The database dump and the answer key travel on the Mac, never in git
+*.dump
+*.sql.gz
+answer_key/
+lab/
+
+# Local noise
+.DS_Store
+__pycache__/
+.venv/

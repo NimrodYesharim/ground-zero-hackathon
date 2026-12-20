@@ -6,7 +6,7 @@ Payloads are small JSON; listeners re-read the row.
 |---------|----------|---------|-----------|
 | `intel_new` | existing trigger on `cves`, `exploit_events` | `{table, op, cve_id}` | (orchestrator, optional auto-run) |
 | `profile_changed` | existing trigger on `devices` | `{device_id, op}` | (Profiler refresh, optional) |
-| `intel_card` | insert on `intel_cards` | `{cve_id, run_id}` | orchestrator, page |
+| `intel_card` | insert of a new card version on `intel_cards` (A24) | `{cve_id, version, changed_fields}` | heartbeat, page |
 | `run_event` | insert on `run_events` | `{run_id, event_id}` | page (SSE) |
 | `run_finished` | `runs.status` → finished | `{run_id}` | scorer |
 

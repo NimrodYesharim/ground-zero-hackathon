@@ -90,6 +90,8 @@ supported fields enter `card`. Written only by the Compactor in phase 1, never b
 - A BEFORE INSERT trigger sets `version` to the previous version + 1 and computes
   `changed_fields` against it. An insert whose card equals the previous version's is skipped, so
   an unchanged revisit makes no new version.
+- Two cards are compared field by field in a fixed form: list fields sorted, text trimmed. A
+  revisit that only reorders a list makes no new version.
 - An AFTER INSERT trigger fires NOTIFY `intel_card` with `{cve_id, version, changed_fields}`.
 - View `intel_cards_current`: the highest version per CVE. The tools, triage and the page read
   this view; the scorer and the page's history read the table.

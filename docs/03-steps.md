@@ -86,10 +86,10 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 ![Step 4](diagrams/step-04-compactor.png)
 
 - **What it is:** agent, rules first, typed judgment for conflicts.
-- **Purpose:** Assembles the supported fields into the intel card, judges whether sources really conflict, decides whether the card is good enough, and writes a new version when a source changes.
+- **Purpose:** Builds the card from supported fields, settles real conflicts, and inserts a new version when a source changes.
 - **Reads:** Supported claims (fields that passed the Gatekeeper); Source precedence (vendor, NVD, distro, KEV, write-up).
 - **Parts:** Conflict kind (same value, different scope, or real conflict); Good enough (publish, or publish with the gap marked); Compactor (builds the card, records each conflict).
-- **Writes:** intel_cards (supported fields only, each mapped to its claim); Decisions (each conflict and how it was settled); Card announcement (database notice that a card is ready).
+- **Writes:** intel_cards (a new version, insert-only, supported fields only, each mapped to its claim); Decisions (each conflict and how it was settled); Card announcement (database notice naming the version and its changed fields).
 - **Gatekeeper:** A conflict judgment is a claim that cites both passages.
 - **Model use:** Jev pick for the kind of conflict, Jev yes or no for a field too vague to test. A real conflict is settled by the source order.
 - **Done when:** PHP2Shell's two disagreements are classed as one real conflict and one different scope, and every field resolves to a source passage.

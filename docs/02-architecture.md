@@ -138,7 +138,7 @@ Everything is rows in one Postgres database. Steps never hand data to each other
 | Seeded pages, public feeds | Scout | source_docs | Page text with origin, time, hash and a "simulated" flag |
 | source_docs | Librarian | proofs, claims | One proof per cited passage, one claim per proposed field |
 | claims, proofs | Gatekeeper | claim verdicts, hallucinations | Supported, unsupported or pending, with the reason |
-| Supported claims | Compactor | intel_cards | Only supported fields, each mapped to its claim |
+| Supported claims | Compactor | intel_cards | A new card version, insert-only: only supported fields, each mapped to its claim; the database numbers it, records the changed fields, skips an unchanged card and announces it |
 | Fleet, through the CyFleet API and gz-tools | Profiler | proofs | Device facts: versions, settings, CPU, reachability, command outputs |
 | intel_cards, device proofs | Correlator | cases, claims | One grade per device and CVE, with a rule trace |
 | intel_cards indicators, web logs | Hunter | hunt_hits, proofs, claims, rules | Hits split into success and attempt, plus the Sigma and SPL text |

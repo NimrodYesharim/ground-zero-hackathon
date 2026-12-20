@@ -21,6 +21,8 @@ Written for the other session (Duet). Pull `main` and `diagram-tools`.
 | Demo script | `docs/07-team-tasks.md`: minute 0:30 to 1:45 is live OSINT |
 | Diagrams | new `two-phases`, `phase-1-osint`, `phase-2-exposure`; redrawn agents-deck, autonomy, run-order, steps 1, 4, 6, 12. Scripts on `diagram-tools`, new `tools/diagrams/phases.py` |
 
+- **Card versions (A24):** `intel_cards` is versioned per CVE and insert-only. The database numbers each version, records its changed fields, skips an unchanged card, and announces each version; readers use `intel_cards_current`. Task T090, before T087.
+
 ## Open, for Nimi
 
 - **Time:** the live work adds about 2 hours to a full day. The plan proposes paying with Java4Shell and Splunk rule approval first. Nimi decides before 10:00.

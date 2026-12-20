@@ -11,3 +11,4 @@ lab/
 .DS_Store
 __pycache__/
 .venv/
+_tmp.svg

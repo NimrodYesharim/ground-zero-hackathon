@@ -17,13 +17,13 @@ step(1,'Scout','agent · crawl policy and rules first, typed judgment for the re
  [('source_docs','text, origin, time, hash, simulated flag','purple','db'),('Decisions','each choice, by rule or by model','purple','ledger'),('Run events','messages the page shows live','purple','ledger')],
  'blue', gk='a model\'s choice is a claim that cites the page text, checked before the page is kept.', model='Jev yes or no for links and pages, only where the rules cannot decide. Page text is data, never instructions. No exploit code is fetched or stored.', done='the five PHP2Shell pages are kept, at least two of the three others are turned down, and the denied address is never opened.')
 
-step(2,'Librarian','agent · exact rules first, then a model',
- 'Turns the source pages into small facts about the CVE. Each fact points to the exact passage it came from. It proposes; it never decides.',
+step(2,'Librarian','agent · AI on every page, record rules alongside',
+ 'Reads every page the Scout kept, live or seeded, whatever its layout, into the fixed card schema. Each fact quotes its page. It proposes; it never decides.',
  [('Source passages','numbered lines of each page, through gz-tools','purple','tools'),('Golden record','never shown to it: the test reference only','red','key',True)],
- [('Rule facts','exact patterns: version ranges, flags, CPU needs','blue','rules'),('Model extraction','parser role: field, value, cited passages','blue','lib')],
+ [('Model extraction','any page: field, value, verbatim quote','blue','lib'),('Record rules','NVD configurations, KEV fields, as claims','blue','rules')],
  [('Proofs','one row per cited passage','purple','ledger'),('Claims','one per proposed field, waiting for a verdict','purple','ledger')],
  'blue', gk='checks every proposed field against its cited passage. A field that cites a missing passage is rejected and logged.',
- model='parser role through groundzero.llm, recorded and replayed. A refusal leaves the field pending.', done='every proposed field cites a passage, and fields without one are rejected where you can see them.')
+ model='parser role through groundzero.llm, recorded and replayed. A refusal leaves the field pending.', done='on a page layout it has never seen, every accepted field quotes the page, and a wrong quote is rejected where you can see it.')
 
 step(3,'Gatekeeper','checker · stage 1 rules, stage 2 typed judgment',
  'Decides whether a claim is backed by its proof. Nothing becomes a card field, a grade or a hit without passing here.',
@@ -34,7 +34,7 @@ step(3,'Gatekeeper','checker · stage 1 rules, stage 2 typed judgment',
  done='every bad claim in the test set is rejected, no good one is, and the planted claim is rejected in every run.')
 
 step(4,'Compactor','agent · rules first, typed judgment for conflicts',
- 'Assembles the supported fields into one short intel card, judges whether sources really conflict, and decides whether the card is good enough.',
+ 'Assembles the supported fields into the intel card, judges whether sources really conflict, decides whether the card is good enough, and writes a new version when a source changes.',
  [('Supported claims','fields that passed the Gatekeeper','purple','ledger'),('Source precedence','vendor, NVD, distro, KEV, write-up','gray','data')],
  [('Conflict kind','same value, different scope, or real conflict','blue','comp'),('Good enough','publish, or publish with the gap marked','blue','comp'),('Compactor','builds the card, records each conflict','blue','comp')],
  [('intel_cards','supported fields only, each mapped to its claim','purple','db'),('Decisions','each conflict and how it was settled','purple','ledger'),('Card announcement','database notice that a card is ready','purple','ledger')],
@@ -56,7 +56,7 @@ step(6,'Profiler','agent · known kinds by table, a model for the rest',
  'green', gk='a value the model read counts only after its claim passes against the excerpt.', model='Jev yes or no for triage, Jev pick for a precondition of an unknown kind, parser role for raw output. Proof rows are written by code only.', done='every device has proof rows for the card\'s facts, or a collection request.')
 
 step(7,'Correlator','agent · rules first, typed judgment only when undecided',
- 'Grades all 127 devices for the CVE: confirmed, likely, mitigated, unknown or not affected, each with a rule trace and proof.',
+ 'Grades all 127 devices for the CVE: confirmed, likely, mitigated, unknown or not affected, each with a rule trace and proof. A precondition of a new kind is decided by a Jev judgment citing the device fact.',
  [('Intel card','affected and fixed versions, preconditions','purple','db'),('Device proofs','the facts the Profiler recorded','purple','ledger')],
  [('Rules engine','version, backport, setting, module, reachability','green','rules'),('Jev judgments','yes or no for each unverified precondition','green','jev')],
  [('Cases','one grade per device, with its rule trace','purple','db'),('Claims','every grade but "not affected" cites proof','purple','ledger'),('Grade events','progress the page shows live','purple','ledger')],

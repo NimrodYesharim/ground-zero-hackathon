@@ -1,0 +1,361 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Agents" id="gz">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" value="&lt;b&gt;Ground Zero&lt;/b&gt;   &lt;font color=&quot;#6b7785&quot;&gt;the agents: name, model type, tools and what each one is for&lt;/font&gt;" style="text;html=1;fontSize=22;align=left;verticalAlign=middle;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1880" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="" style="rounded=1;arcSize=1;whiteSpace=wrap;html=1;fillColor=#f5f6f8;strokeColor=#aeb8c3;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="76" width="1880" height="984" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMzZDRmNjMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iMTIiIHJ4PSIyIi8+PHBhdGggZD0iTTIgMjBoMjAiLz48L3N2Zz4=;" parent="1" vertex="1">
+          <mxGeometry x="38" y="90" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="&lt;b&gt;Nine agents, one order&lt;/b&gt;   &lt;font color=&quot;#6b7785&quot;&gt;rules first, a model only where rules cannot decide, and the Gatekeeper checks every claim before it counts.&lt;/font&gt;" style="text;html=1;fontSize=15;align=left;verticalAlign=middle;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="68" y="87" width="1820" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#eaf3fc;strokeColor=#a9c8e8;" parent="1" vertex="1">
+          <mxGeometry x="40" y="136" width="596" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyZjZmYjMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjExIiByPSI4Ii8+PHBhdGggZD0ibTIxIDIxLTQuMy00LjMiLz48L3N2Zz4=;" parent="1" vertex="1">
+          <mxGeometry x="58" y="152" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="&lt;b&gt;Scout&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="110" y="146" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="&lt;font color=&quot;#6b7785&quot;&gt;1 · collector script&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="110" y="174" width="330" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="&lt;b&gt;No model&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#4d5b6a;fillColor=#ffffff;strokeColor=#aeb8c3;" parent="1" vertex="1">
+          <mxGeometry x="514" y="152" width="104" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="Gathers the source text about one CVE from seeded copies of public pages. Page text is data, never instructions." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="56" y="202" width="564" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="56" y="264" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="&lt;font color=&quot;#4d5b6a&quot;&gt;None. Plain code.&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="106" y="264" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="56" y="298" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Seeded source pages, crawl policy. Live sources are off in the demo&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="106" y="298" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="&lt;b&gt;Makes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="56" y="332" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Source documents with origin, time and hash&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="106" y="332" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#eaf3fc;strokeColor=#a9c8e8;" parent="1" vertex="1">
+          <mxGeometry x="662" y="136" width="596" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyZjZmYjMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMiAzaDZhNCA0IDAgMCAxIDQgNHYxNGEzIDMgMCAwIDAtMy0zSDJ6Ii8+PHBhdGggZD0iTTIyIDNoLTZhNCA0IDAgMCAwLTQgNHYxNGEzIDMgMCAwIDEgMy0zaDd6Ii8+PC9zdmc+;" parent="1" vertex="1">
+          <mxGeometry x="680" y="152" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="&lt;b&gt;Librarian&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="732" y="146" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="&lt;font color=&quot;#6b7785&quot;&gt;2 · agent, exact rules first&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="732" y="174" width="330" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="&lt;b&gt;LLM&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#ffffff;fillColor=#2b6cb8;strokeColor=#1f5596;" parent="1" vertex="1">
+          <mxGeometry x="1176" y="152" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="Turns the pages into small facts about the CVE. Each fact points to the exact passage it came from. It proposes and never decides." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="678" y="202" width="564" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="678" y="264" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Parser role, DeepSeek V4 Flash. Only for prose the rules cannot read&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="728" y="264" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="678" y="298" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="&lt;font color=&quot;#4d5b6a&quot;&gt;intel_get_sources, intel_get_passage, the model client&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="728" y="298" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="&lt;b&gt;Makes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="678" y="332" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="&lt;font color=&quot;#4d5b6a&quot;&gt;One claim per field, with its cited passage as proof&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="728" y="332" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#fffaf0;strokeColor=#e8c27a;" parent="1" vertex="1">
+          <mxGeometry x="1284" y="136" width="596" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNhODY1MGYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMjJzOC00IDgtMTBWNWwtOC0zLTggM3Y3YzAgNiA4IDEwIDggMTB6Ii8+PHBhdGggZD0ibTkgMTIgMiAyIDQtNCIvPjwvc3ZnPg==;" parent="1" vertex="1">
+          <mxGeometry x="1302" y="152" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="&lt;b&gt;Gatekeeper&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="1354" y="146" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="&lt;font color=&quot;#6b7785&quot;&gt;3 · checker on every claim&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1354" y="174" width="330" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="&lt;b&gt;Jev&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#ffffff;fillColor=#5b57c9;strokeColor=#4541a8;" parent="1" vertex="1">
+          <mxGeometry x="1798" y="152" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="Decides whether a claim is backed by its proof. Nothing becomes a card field, a grade or a hit without passing here." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="202" width="564" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="264" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Stage 1 is rules. Stage 2 is one Jev Choice on the cited text: 0.80 to decide, else pending&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="264" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="298" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" value="&lt;font color=&quot;#4d5b6a&quot;&gt;evidence_get_proof, intel_get_passage, Jev through the model client&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="298" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" value="&lt;b&gt;Makes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="332" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Verdicts, and the hallucination log per agent and model&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="332" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#eaf3fc;strokeColor=#a9c8e8;" parent="1" vertex="1">
+          <mxGeometry x="40" y="390" width="596" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyZjZmYjMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTYuNSA5LjQgNy41NSA0LjI0Ii8+PHBhdGggZD0iTTIxIDE2VjhhMiAyIDAgMCAwLTEtMS43M2wtNy00YTIgMiAwIDAgMC0yIDBsLTcgNEEyIDIgMCAwIDAgMyA4djhhMiAyIDAgMCAwIDEgMS43M2w3IDRhMiAyIDAgMCAwIDIgMGw3LTRBMiAyIDAgMCAwIDIxIDE2eiIvPjxwYXRoIGQ9Ik0zLjI3IDYuOTYgMTIgMTIuMDFsOC43My01LjA1Ii8+PHBhdGggZD0iTTEyIDIyLjA4VjEyIi8+PC9zdmc+;" parent="1" vertex="1">
+          <mxGeometry x="58" y="406" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" value="&lt;b&gt;Compactor&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="110" y="400" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" value="&lt;font color=&quot;#6b7785&quot;&gt;4 · script&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="110" y="428" width="330" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" value="&lt;b&gt;No model&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#4d5b6a;fillColor=#ffffff;strokeColor=#aeb8c3;" parent="1" vertex="1">
+          <mxGeometry x="514" y="406" width="104" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" value="Builds one short intel card from the fields that passed the Gatekeeper, and settles conflicts between sources by a fixed order." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="56" y="456" width="564" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="56" y="518" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" value="&lt;font color=&quot;#4d5b6a&quot;&gt;None. Plain code.&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="106" y="518" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="56" y="552" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Supported claims from the evidence ledger, the source order&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="106" y="552" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" value="&lt;b&gt;Makes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="56" y="586" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" value="&lt;font color=&quot;#4d5b6a&quot;&gt;The intel card, each field tied to its claim&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="106" y="586" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ebf6ed;strokeColor=#a6d4ad;" parent="1" vertex="1">
+          <mxGeometry x="662" y="390" width="596" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyZjdhM2EiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSIyIi8+PHJlY3QgeD0iOSIgeT0iOSIgd2lkdGg9IjYiIGhlaWdodD0iNiIvPjxwYXRoIGQ9Ik0xNSAydjIiLz48cGF0aCBkPSJNMTUgMjB2MiIvPjxwYXRoIGQ9Ik0yIDE1aDIiLz48cGF0aCBkPSJNMiA5aDIiLz48cGF0aCBkPSJNMjAgMTVoMiIvPjxwYXRoIGQ9Ik0yMCA5aDIiLz48cGF0aCBkPSJNOSAydjIiLz48cGF0aCBkPSJNOSAyMHYyIi8+PC9zdmc+;" parent="1" vertex="1">
+          <mxGeometry x="680" y="406" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" value="&lt;b&gt;Profiler&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="732" y="400" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" value="&lt;font color=&quot;#6b7785&quot;&gt;5 · script&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="732" y="428" width="330" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" value="&lt;b&gt;No model&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#4d5b6a;fillColor=#ffffff;strokeColor=#aeb8c3;" parent="1" vertex="1">
+          <mxGeometry x="1136" y="406" width="104" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" value="Reads each of the 127 devices and records the facts the card needs: versions, settings, CPU, reachability." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="678" y="456" width="564" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="678" y="518" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" value="&lt;font color=&quot;#4d5b6a&quot;&gt;None. Plain code.&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="728" y="518" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="678" y="552" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" value="&lt;font color=&quot;#4d5b6a&quot;&gt;fleet_list_devices, fleet_get_device, intel_get_card&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="728" y="552" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" value="&lt;b&gt;Makes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="678" y="586" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Device facts as proofs, and &quot;not collected&quot; where a fact is missing&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="728" y="586" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ebf6ed;strokeColor=#a6d4ad;" parent="1" vertex="1">
+          <mxGeometry x="1284" y="390" width="596" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyZjdhM2EiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjEgNGgtNyIvPjxwYXRoIGQ9Ik0xMCA0SDMiLz48cGF0aCBkPSJNMjEgMTJoLTkiLz48cGF0aCBkPSJNOCAxMkgzIi8+PHBhdGggZD0iTTIxIDIwaC01Ii8+PHBhdGggZD0iTTEyIDIwSDMiLz48cGF0aCBkPSJNMTQgMnY0Ii8+PHBhdGggZD0iTTggMTB2NCIvPjxwYXRoIGQ9Ik0xNiAxOHY0Ii8+PC9zdmc+;" parent="1" vertex="1">
+          <mxGeometry x="1302" y="406" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" value="&lt;b&gt;Correlator&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="1354" y="400" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c68" value="&lt;font color=&quot;#6b7785&quot;&gt;6 · agent, rules first&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1354" y="428" width="330" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" value="&lt;b&gt;Jev&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#ffffff;fillColor=#5b57c9;strokeColor=#4541a8;" parent="1" vertex="1">
+          <mxGeometry x="1798" y="406" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c70" value="Grades every device for the CVE: confirmed, likely, mitigated, unknown or not affected, each with its rule trace and proof." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="456" width="564" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c71" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="518" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c72" value="&lt;font color=&quot;#4d5b6a&quot;&gt;One Jev yes or no per unverified precondition: yes at 0.7, no at 0.3. Code sets the grade&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="518" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="552" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c74" value="&lt;font color=&quot;#4d5b6a&quot;&gt;intel_get_card, evidence_get_proof, the rules engine, Jev&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="552" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c75" value="&lt;b&gt;Makes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="586" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" value="&lt;font color=&quot;#4d5b6a&quot;&gt;One case per device, and a claim for each grade&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="586" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#fdf2f2;strokeColor=#e3a5a5;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="644" width="596" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="c78" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiMDQ1NDUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJtMTYgMTYgMy04IDMgOGMtLjg3LjY1LTEuOTIgMS0zIDFzLTIuMTMtLjM1LTMtMVoiLz48cGF0aCBkPSJtMiAxNiAzLTggMyA4Yy0uODcuNjUtMS45MiAxLTMgMXMtMi4xMy0uMzUtMy0xWiIvPjxwYXRoIGQ9Ik03IDIxaDEwIi8+PHBhdGggZD0iTTEyIDN2MTgiLz48cGF0aCBkPSJNMyA3aDJjMiAwIDUtMSA3LTIgMiAxIDUgMiA3IDJoMiIvPjwvc3ZnPg==;" parent="1" vertex="1">
+          <mxGeometry x="58" y="660" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" value="&lt;b&gt;Devil's Advocate&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="110" y="654" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c80" value="&lt;font color=&quot;#6b7785&quot;&gt;7 · agent, extra&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="110" y="682" width="330" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c81" value="&lt;b&gt;Jev&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#ffffff;fillColor=#5b57c9;strokeColor=#4541a8;" parent="1" vertex="1">
+          <mxGeometry x="554" y="660" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c82" value="Tries to disprove each confirmed or likely grade before it is final, using three known traps: backported fix, blocking setting, hardware." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="56" y="710" width="564" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c83" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="56" y="772" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c84" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Trap rules first, then one Jev yes or no for what they cannot decide&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="106" y="772" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c85" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="56" y="806" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c86" value="&lt;font color=&quot;#4d5b6a&quot;&gt;fleet_get_device, evidence_get_proof, the trap rules, Jev&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="106" y="806" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c87" value="&lt;b&gt;Makes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="56" y="840" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c88" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Grade stands, is lowered or is rejected, with the reason&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="106" y="840" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c89" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#e7f5f3;strokeColor=#9fd6cf;" parent="1" vertex="1">
+          <mxGeometry x="662" y="644" width="596" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="c90" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyYTdjNzMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIvPjxwYXRoIGQ9Ik0yMiAxMmgtNCIvPjxwYXRoIGQ9Ik02IDEySDIiLz48cGF0aCBkPSJNMTIgNlYyIi8+PHBhdGggZD0iTTEyIDIydi00Ii8+PC9zdmc+;" parent="1" vertex="1">
+          <mxGeometry x="680" y="660" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c91" value="&lt;b&gt;Hunter&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="732" y="654" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c92" value="&lt;font color=&quot;#6b7785&quot;&gt;8 · agent with a fixed search&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="732" y="682" width="330" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c93" value="&lt;b&gt;No model&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#4d5b6a;fillColor=#ffffff;strokeColor=#aeb8c3;" parent="1" vertex="1">
+          <mxGeometry x="1136" y="660" width="104" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c94" value="Searches the 843 web log lines for the card's indicators and sorts each hit into a successful request or a failed attempt." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="678" y="710" width="564" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c95" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="678" y="772" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c96" value="&lt;font color=&quot;#4d5b6a&quot;&gt;None. The search and the detection rule are built by code from the indicators&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="728" y="772" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c97" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="678" y="806" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c98" value="&lt;font color=&quot;#4d5b6a&quot;&gt;intel_get_card, logs_search in Splunk or on stored logs, pySigma&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="728" y="806" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c99" value="&lt;b&gt;Makes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="678" y="840" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c100" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Hunt hits with their log lines, and the Sigma rule as SPL&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="728" y="840" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#e7f5f3;strokeColor=#9fd6cf;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="1284" y="644" width="596" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="c102" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyYTdjNzMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQgMkg2YTIgMiAwIDAgMC0yIDJ2MTZhMiAyIDAgMCAwIDIgMmgxMmEyIDIgMCAwIDAgMi0yVjh6Ii8+PHBhdGggZD0iTTE0IDJ2Nmg2Ii8+PHBhdGggZD0iTTE2IDEzSDgiLz48cGF0aCBkPSJNMTYgMTdIOCIvPjxwYXRoIGQ9Ik0xMCA5SDgiLz48L3N2Zz4=;" parent="1" vertex="1">
+          <mxGeometry x="1302" y="660" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c103" value="&lt;b&gt;Narrator&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#1f2b38;" parent="1" vertex="1">
+          <mxGeometry x="1354" y="654" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c104" value="&lt;font color=&quot;#6b7785&quot;&gt;9 · agent, extra&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1354" y="682" width="330" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c105" value="&lt;b&gt;LLM&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#ffffff;fillColor=#2b6cb8;strokeColor=#1f5596;" parent="1" vertex="1">
+          <mxGeometry x="1798" y="660" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c106" value="Writes the short case write-up and an exploitability status per device. A line whose claims are not all supported is left out." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="710" width="564" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c107" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="772" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c108" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Reasoner role, DeepSeek V4 Pro, for wording only. Counts come from the database&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="772" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c109" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="806" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c110" value="&lt;font color=&quot;#4d5b6a&quot;&gt;intel_get_card, evidence_get_proof, the model client&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="806" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c111" value="&lt;b&gt;Makes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="840" width="52" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c112" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Draft write-up and OpenVEX status, for the analyst to approve&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="840" width="514" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c113" value="&lt;b&gt;The Gatekeeper is the trust point&lt;/b&gt;   &lt;font color=&quot;#6b7785&quot;&gt;a field, a grade or a hit counts only after its proof is checked. One labelled made-up claim is planted in every run, and it is rejected in every run&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=52;fontSize=13;arcSize=20;fontColor=#33404d;fillColor=#fdf3e1;strokeColor=#d9a441;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="896" width="1840" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c114" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNhODY1MGYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMjJzOC00IDgtMTBWNWwtOC0zLTggM3Y3YzAgNiA4IDEwIDggMTB6Ii8+PHBhdGggZD0ibTkgMTIgMiAyIDQtNCIvPjwvc3ZnPg==;" parent="1" vertex="1">
+          <mxGeometry x="56" y="908" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c115" value="&lt;b&gt;One door for data, one for models&lt;/b&gt;   &lt;font color=&quot;#d6e6f7&quot;&gt;agents read only through the read-only gz-tools server. Every model call goes through one client that records, replays and logs its cost&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=52;fontSize=13;arcSize=20;fontColor=#ffffff;fillColor=#2b6cb8;strokeColor=#1f5596;" parent="1" vertex="1">
+          <mxGeometry x="40" y="954" width="1840" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c116" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjE4IiByPSIzIi8+PGNpcmNsZSBjeD0iNiIgY3k9IjYiIHI9IjMiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjYiIHI9IjMiLz48cGF0aCBkPSJNMTggOXYyYzAgLjYtLjQgMS0xIDFIN2MtLjYgMC0xLS40LTEtMVY5Ii8+PHBhdGggZD0iTTEyIDEydjMiLz48L3N2Zz4=;" parent="1" vertex="1">
+          <mxGeometry x="56" y="966" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c117" value="&lt;font color=&quot;#33404d&quot;&gt;&lt;b&gt;Model types&lt;/b&gt;&lt;/font&gt;   &lt;font color=&quot;#6b7785&quot;&gt;LLM is a text model reached through OpenRouter. Jev is TypeSafe's typed judgment: it answers yes, no or one pick, with a probability, and code makes the decision. A dashed card is an extra, built only if a gate passes early.&lt;/font&gt;" style="text;html=1;fontSize=13;align=left;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="46" y="1012" width="1828" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

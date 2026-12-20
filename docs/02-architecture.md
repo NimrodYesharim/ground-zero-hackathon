@@ -24,6 +24,26 @@ Three parts cut across all groups:
 - **Gatekeeper.** Checks every claim against its proof. Stage 1 is rules. Stage 2 is a typed judgment, used only when stage 1 cannot decide.
 - **groundzero.llm.** The one door for every model call. It records, replays, logs cost and blocks outside calls when offline.
 
+## The agents
+
+![The agents](diagrams/agents-deck.png)
+
+Nine agents, in run order. Three use a model, and only where rules cannot decide:
+
+| Agent | Model type | Tools | What it is for |
+|---|---|---|---|
+| Scout | No model | Seeded source pages, crawl policy | Gathers the source text about one CVE |
+| Librarian | LLM, parser role | `intel_get_sources`, `intel_get_passage`, the model client | Turns pages into facts, each citing its passage |
+| Gatekeeper | Jev, one Choice at stage 2 | `evidence_get_proof`, `intel_get_passage`, Jev | Decides whether a claim is backed by its proof |
+| Compactor | No model | Supported claims, the source order | Builds the intel card |
+| Profiler | No model | `fleet_list_devices`, `fleet_get_device`, `intel_get_card` | Records each device's facts as proofs |
+| Correlator | Jev, yes or no per unverified precondition | `intel_get_card`, `evidence_get_proof`, the rules engine, Jev | Grades all 127 devices |
+| Devil's Advocate, extra | Jev, yes or no | `fleet_get_device`, `evidence_get_proof`, trap rules, Jev | Tries to disprove confirmed and likely grades |
+| Hunter | No model | `intel_get_card`, `logs_search`, pySigma | Finds the indicators in the logs and writes the detection rule |
+| Narrator, extra | LLM, reasoner role | `intel_get_card`, `evidence_get_proof`, the model client | Writes the draft write-up and status |
+
+LLM means a text model reached through OpenRouter. Jev means TypeSafe's typed judgment: it answers yes, no or one pick with a probability, and code makes the decision. The tools per agent follow the tool contract in `specs/001-ground-zero-demo/contracts/mcp-tools.md` and each agent's spec.
+
 ## Two exploits, one pipeline
 
 ![The two demo exploits](diagrams/demo-scenarios.png)

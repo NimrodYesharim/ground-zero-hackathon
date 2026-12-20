@@ -31,7 +31,7 @@ What this package assumes, and what to confirm with the organizers:
 | `docs/08-prep-today.md` | What to do on Sunday: export the database, check the Mac, settle the open decisions |
 | `docs/09-start-prompt.md` | The first message to paste into Claude Code tomorrow |
 | `docs/constitution.md` | The nine project principles, as ratified Dec 17 |
-| `docs/diagrams/` | 28 diagrams in one style, each as an image and an editable draw.io file: architecture, data flow, run order, life of a claim, trust design, the two demo exploits, Splunk in the demo, what we bring, time plan, team tasks and one per step |
+| `docs/diagrams/` | 29 diagrams in one style, each as an image and an editable draw.io file: architecture, data flow, run order, life of a claim, trust design, the agents on one slide, the two demo exploits, Splunk in the demo, what we bring, time plan, team tasks and one per step |
 | `specs/` | The feature specs with data model and contracts: 14 copied from the test repo, the Splunk spec rewritten and two new Splunk specs added on Dec 20 |
 | `db/groundzero_seed.sql` | The seeded database, loaded once into an empty database |
 | `data/` | Seeded source pages for both exploits, the detection log set, the crawl policy and the intel reference |

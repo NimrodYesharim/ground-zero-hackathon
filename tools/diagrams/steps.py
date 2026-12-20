@@ -12,8 +12,8 @@ step(0,'Seed and data','one-shot script · no model',
 
 step(1,'Scout','agent · crawl policy and rules first, typed judgment for the rest',
  'Works on its own from the intel feed and gathers each CVE\'s source text: it chooses which links to open and which pages to keep. Data flows only from the Scout into the database, never back.',
- [('Feed entry','the newly exploited CVE and its start page','gray','data'),('Seeded pages and links','reached only through the manifest','gray','data'),('Crawl policy','allow list and deny list, before any model','gray','data')],
- [('Feed reader','new entries in the intel feed, on its own','blue','scout'),('Link choice','which unseen links to open, 12 pages at most','blue','scout'),('Page choice','keep it or turn it down, with the reason','blue','scout')],
+ [('Live feeds','KEV, recent NVD, feeds.json; seeded offline','gray','data'),('Whitelisted sites','records, vendors, distros, write-ups','gray','data'),('Settings and revisit list','window, workers, caps; its crawl log','gray','data')],
+ [('Deep look','D11: KEV or thresholds, else Jev; D12 which CVE','blue','scout'),('Link choice','which unseen links to open, 12 pages at most','blue','scout'),('Page choice','keep it or turn it down, with the reason','blue','scout')],
  [('source_docs','text, origin, time, hash, simulated flag','purple','db'),('Decisions','each choice, by rule or by model','purple','ledger'),('Run events','messages the page shows live','purple','ledger')],
  'blue', gk='a model\'s choice is a claim that cites the page text, checked before the page is kept.', model='Jev yes or no for links and pages, only where the rules cannot decide. Page text is data, never instructions. No exploit code is fetched or stored.', done='the five PHP2Shell pages are kept, at least two of the three others are turned down, and the denied address is never opened.')
 

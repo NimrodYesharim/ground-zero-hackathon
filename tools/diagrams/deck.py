@@ -12,10 +12,10 @@ BADGE = {  # fill, stroke, text colour
 AGENTS = [
  # name, what it is, pal, icon, badge, description, decides, model line, tools, extra
  ('Scout', '1 · agent, crawl policy first', 'blue', 'scout', 'Jev',
-  'Reads the intel feed on its own and gathers each CVE\'s source text by following links. Data flows only from it into the database, never back.',
-  'Which links to open? Which pages to keep?',
-  'Jev yes or no, only where the crawl policy cannot decide',
-  'Seeded feed, pages and links, crawl policy, its own crawl log, Jev', False),
+  'Scrapes the live web on its own: new CVEs from the feeds, then digs into a whitelist of sites, and revisits. Data flows only into the database.',
+  'Deep look? Which CVE is a page about? Which links to open? Keep the page?',
+  'Jev yes, no or a pick, only where the crawl policy and its thresholds cannot decide',
+  'Live KEV, NVD, CVE.org, whitelisted sites, settings, its own crawl log, Jev', False),
  ('Librarian', '2 · agent, exact rules first', 'blue', 'lib', 'LLM',
   'Turns the pages into small facts about the CVE. Each fact points to the exact passage it came from. It proposes and never decides.',
   'Which facts does this prose state, and where exactly?',

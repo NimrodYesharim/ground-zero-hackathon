@@ -28,4 +28,4 @@ Written for the other session (Duet). Pull `main` and `diagram-tools`.
 - **Data:** `data/intel/feeds.json` and `data/intel/scout_settings.json` do not exist yet (tasks T081, T088). The whitelist is the crawl policy's allow list; check at rehearsal that it covers the real CVEs of the window.
 - **Fleet:** checked against live KEV (catalog 2026.12.18): of 50 entries in the last 14 days, 21 share a vendor or product with the fleet's 80 products, and Drupal Core (CVE-2026-154269) matches exactly. No fleet change needed.
 - **Recorded example:** a named recorded live session, playable from the page online or offline at $0 (018 story 4, SC-010, T085). The first is recorded at gate 4.
-- **Not redrawn:** full-flow and data-flow still show the earlier layout. They have no arrow back to the Scout, but they do not show the two phases.
+- **Redrawn on Dec 20 evening:** full-flow and data-flow now show the two phases and the one-way stream (`tools/diagrams/flows.py` on `diagram-tools`). A tech stack diagram is new: `docs/diagrams/tech-stack.png`.

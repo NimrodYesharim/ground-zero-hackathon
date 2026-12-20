@@ -31,7 +31,7 @@ What this package assumes, and what to confirm with the organizers:
 | `docs/08-prep-today.md` | What to do on Sunday: export the database, check the Mac, settle the open decisions |
 | `docs/09-start-prompt.md` | The first message to paste into Claude Code tomorrow |
 | `docs/constitution.md` | The nine project principles, as ratified Dec 17 |
-| `docs/diagrams/` | 29 diagrams in one style, each as an image and an editable draw.io file: architecture, data flow, run order, life of a claim, trust design, the agents on one slide, the two demo exploits, Splunk in the demo, what we bring, time plan, team tasks and one per step |
+| `docs/diagrams/` | 30 diagrams in one style, each as an image and an editable draw.io file: architecture, data flow, run order, life of a claim, trust design, the agents on one slide, how it runs by itself, the two demo exploits, Splunk in the demo, what we bring, time plan, team tasks and one per step |
 | `specs/` | The feature specs with data model and contracts: 14 copied from the test repo, the Splunk spec rewritten and two new Splunk specs added on Dec 20 |
 | `db/groundzero_seed.sql` | The seeded database, loaded once into an empty database |
 | `data/` | Seeded source pages for both exploits, the detection log set, the crawl policy and the intel reference |
@@ -42,6 +42,8 @@ What this package assumes, and what to confirm with the organizers:
 ## The demo in one paragraph
 
 One command starts the system, and from then on nobody presses run. A heartbeat watches the intel feed and the fleet. When PHP2Shell's entry lands in the feed, the system decides that it concerns this fleet and starts by itself: the Scout chooses which source pages to open and keep, the Librarian extracts the exploit conditions with a cited passage for each, the Gatekeeper checks every claim against its proof, the Correlator grades all 127 devices by rules first, the Hunter searches 843 log lines for the indicators, and an isolated scorer compares the grades with a hidden answer key. The analyst page shows it live. In the test build this run scored 98% agreement with no device wrongly confirmed, at $0 on replay.
+
+![It runs by itself](docs/diagrams/autonomy.png)
 
 Then a second exploit arrives, Java4Shell, and the system starts again on the same code. There the answer depends on the CPU as well as the Java version, so two devices with the same version get different grades. In the test build it also scored 98% with no device wrongly confirmed.
 

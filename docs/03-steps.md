@@ -5,18 +5,18 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 | # | Step | What it is | Core or extra | Uses a model |
 |---|---|---|---|---|
 | 0 | Seed and data | one-shot script, no model | Core | No |
-| 1 | Scout | collector script, no model | Core | No |
+| 1 | Scout | agent, crawl policy and rules first, typed judgment for the rest | Core | Yes |
 | 2 | Librarian | agent, exact rules first, then a model | Core | Yes |
 | 3 | Gatekeeper | checker, stage 1 rules, stage 2 typed judgment | Core | Yes |
-| 4 | Compactor | script, no model | Core | No |
+| 4 | Compactor | agent, rules first, typed judgment for conflicts | Core | Yes |
 | 5 | Read-only doors | two services, no model | Core | No |
-| 6 | Profiler | script, no model | Core | No |
+| 6 | Profiler | agent, known kinds by table, a model for the rest | Core | Yes |
 | 7 | Correlator | agent, rules first, typed judgment only when undecided | Core | Yes |
 | 8 | Devil's Advocate | agent, extra | Extra | Yes |
-| 9 | Hunter and Sigma to SPL | agent with a deterministic search | Core | No |
+| 9 | Hunter and Sigma to SPL | agent, fixed search, typed judgment for outcomes | Core | Yes |
 | 10 | Detection test | script, slice 7 | Core, slice 7 | No |
 | 11 | Narrator | agent, extra | Extra | Yes |
-| 12 | Orchestrator | LangGraph graph, no model of its own | Core | No |
+| 12 | Orchestrator and heartbeat | LangGraph graph and a loop, no model of its own | Core | No |
 | 13 | Model gateway | client module and gateway service | Core | Yes |
 | 14 | Analyst page | web page, no model | Core | No |
 | 15 | Scorer | isolated service, no model | Core | No |
@@ -41,15 +41,16 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 
 ![Step 1](diagrams/step-01-scout.png)
 
-- **What it is:** collector script, no model.
-- **Purpose:** Gathers the source text about one CVE: seeded copies of public pages, and live sources only when online and allowed.
-- **Reads:** Seeded source pages (advisory, CVE record, KEV entry, distro notes); Public sources (online only: NVD, CISA KEV, EPSS, vendors); Crawl policy (allow list and deny list of sites).
-- **Parts:** Scout (collects pages, skips what it already has).
-- **Writes:** source_docs (text, origin, time, hash, simulated flag); Run events (messages the page shows live).
-- **Model use:** None. Page text is data, never instructions. No exploit code is fetched or stored.
-- **Done when:** PHP2Shell offline gives 5 to 8 documents, and a second run adds none.
-- **Spec:** 004 Intel card. **Priority:** Core.
-- **From the test build:** Seeded pages only on stage. Live crawling is an option, behind a switch, and three public sources were blocked on the test network.
+- **What it is:** agent, crawl policy and rules first, typed judgment for the rest.
+- **Purpose:** Decides whether a newly exploited CVE concerns this fleet, then gathers its source text: it chooses which links to open and which pages to keep.
+- **Reads:** Feed entry (the newly exploited CVE and its start page); Seeded pages and links (reached only through the manifest); Crawl policy (allow list and deny list, before any model).
+- **Parts:** Triage (does this CVE concern this fleet); Link choice (which unseen links to open, 12 pages at most); Page choice (keep it or turn it down, with the reason).
+- **Writes:** source_docs (text, origin, time, hash, simulated flag); Decisions (each choice, by rule or by model); Run events (messages the page shows live).
+- **Gatekeeper:** A model's choice is a claim that cites the page text, checked before the page is kept.
+- **Model use:** Jev yes or no for triage, links and pages, only where the rules cannot decide. Page text is data, never instructions. No exploit code is fetched or stored.
+- **Done when:** The five PHP2Shell pages are kept, at least two of the three others are turned down, and the denied address is never opened.
+- **Spec:** 004 Intel card and 017 decisions D1 to D3. **Priority:** Core.
+- **From the test build:** In the test build it only downloaded. Tomorrow it chooses, on seeded pages and their links. Live crawling stays behind a switch: three public sources were blocked on the test network.
 
 ## Step 2: Librarian
 
@@ -84,15 +85,16 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 
 ![Step 4](diagrams/step-04-compactor.png)
 
-- **What it is:** script, no model.
-- **Purpose:** Assembles the supported fields into one short intel card the rest of the pipeline works from, and settles source conflicts.
+- **What it is:** agent, rules first, typed judgment for conflicts.
+- **Purpose:** Assembles the supported fields into one short intel card, judges whether sources really conflict, and decides whether the card is good enough.
 - **Reads:** Supported claims (fields that passed the Gatekeeper); Source precedence (vendor, NVD, distro, KEV, write-up).
-- **Parts:** Compactor (builds the card, records each conflict).
-- **Writes:** intel_cards (supported fields only, each mapped to its claim); Card announcement (database notice that a card is ready).
-- **Model use:** None.
-- **Done when:** The PHP2Shell card is stored within 60 seconds and every field resolves to a source passage.
-- **Spec:** 004 Intel card. **Priority:** Core.
-- **From the test build:** When two sources disagree, the higher source wins and the conflict is recorded on the card.
+- **Parts:** Conflict kind (same value, different scope, or real conflict); Good enough (publish, or one more Scout pass); Compactor (builds the card, records each conflict).
+- **Writes:** intel_cards (supported fields only, each mapped to its claim); Decisions (each conflict and how it was settled); Card announcement (database notice that a card is ready).
+- **Gatekeeper:** A conflict judgment is a claim that cites both passages.
+- **Model use:** Jev pick for the kind of conflict, Jev yes or no for a field too vague to test. A real conflict is settled by the source order.
+- **Done when:** PHP2Shell's two disagreements are classed as one real conflict and one different scope, and every field resolves to a source passage.
+- **Spec:** 004 Intel card and 017 decisions D4 and D5. **Priority:** Core.
+- **From the test build:** In the test build the higher source always won. Tomorrow it first judges whether the two really conflict, and the card records which it was.
 
 ## Step 5: Read-only doors
 
@@ -112,14 +114,15 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 
 ![Step 6](diagrams/step-06-profiler.png)
 
-- **What it is:** script, no model.
-- **Purpose:** Reads each device through the read-only tools and records the facts the intel card needs as proof rows.
+- **What it is:** agent, known kinds by table, a model for the rest.
+- **Purpose:** Decides which device facts the intel card needs, reads them through the read-only tools, and reads raw output that no pattern can.
 - **Reads:** Intel card (which product and preconditions matter); Device profile (through gz-tools and the CyFleet API).
-- **Parts:** Profiler (device facts as proofs).
-- **Writes:** Proofs (versions, settings, CPU, reachability, outputs); Not collected facts (what could not be read, said plainly).
-- **Model use:** None.
-- **Done when:** Every device has proof rows for the card's facts, or a "not collected" fact.
-- **Spec:** 005 Exposure correlation. **Priority:** Core.
+- **Parts:** Collection plan (which facts this card needs); Profiler (device facts as proofs); Raw output (read by pattern, else by the parser).
+- **Writes:** Proofs (versions, settings, CPU, reachability, outputs); Fact claims (a model-read value cites its excerpt); Collection requests (what could not be read, said plainly).
+- **Gatekeeper:** A value the model read counts only after its claim passes against the excerpt.
+- **Model use:** Jev pick for a precondition of an unknown kind, parser role for raw output. Proof rows are written by code only.
+- **Done when:** Every device has proof rows for the card's facts, or a collection request.
+- **Spec:** 005 Exposure correlation and 017 decisions D6 and D7. **Priority:** Core.
 - **From the test build:** A fact that could not be read is recorded as "not collected". It later becomes an "unknown" grade with a collection request.
 
 ## Step 7: Correlator
@@ -156,15 +159,15 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 
 ![Step 9](diagrams/step-09-hunter-and-sigma-to-spl.png)
 
-- **What it is:** agent with a deterministic search.
-- **Purpose:** Searches the web logs for the card's indicators and records each hit, split into successful requests and failed attempts.
+- **What it is:** agent, fixed search, typed judgment for outcomes.
+- **Purpose:** Searches the web logs for the card's indicators, judges whether each hit succeeded, and decides whether a new address is worth a search on all devices.
 - **Reads:** Indicators (user agent, file name pattern, addresses); Web logs (843 lines, through the logs_search tool); Cases (grades, to flag hits on unaffected devices).
-- **Parts:** Sigma rule (built from the indicators, bad ones skipped); Log search (in Splunk, stored logs as fallback); Hunter (sorts hits into success and attempt).
+- **Parts:** Sigma rule (built from the indicators, bad ones skipped); Log search (in Splunk, stored logs as fallback); Hunter (judges outcomes, widens the search, three times at most).
 - **Writes:** hunt_hits (device, time, source address, outcome); Proofs and claims (each hit cites its log line); Rules (Sigma and SPL text, kept as drafts).
-- **Gatekeeper:** Every hit is a claim that cites its log line.
-- **Model use:** None on the core path.
+- **Gatekeeper:** Every hit and every outcome is a claim that cites its log lines.
+- **Model use:** Jev pick for a hit the rules cannot settle, Jev yes or no before a follow-up search. The search and the rule are built by code.
 - **Done when:** Every indicator line is found, no clean line is hit, and the hunt takes under 10 seconds.
-- **Spec:** 008 Hunter. **Priority:** Core.
+- **Spec:** 008 Hunter and 017 decisions D8 to D10. **Priority:** Core.
 - **From the test build:** Skip and name an invalid pattern instead of crashing. Anchor file-name patterns. Report hits on a device graded "not affected" as a contradiction.
 
 ## Step 10: Detection test
@@ -196,19 +199,19 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 - **Spec:** 013 Narrator and approval. **Priority:** Extra.
 - **From the test build:** The approval of a detection rule is built in slice 7. The write-up is taken only if a gate passes early. No line without a claim behind it.
 
-## Step 12: Orchestrator
+## Step 12: Orchestrator and heartbeat
 
-![Step 12](diagrams/step-12-orchestrator.png)
+![Step 12](diagrams/step-12-orchestrator-and-heartbeat.png)
 
-- **What it is:** LangGraph graph, no model of its own.
-- **Purpose:** Runs the steps in a fixed order for one scenario, keeps all state in the database and emits an event for each step.
-- **Reads:** Demo command (demo php2shell); Database state (cards, cases and claims so far).
-- **Parts:** LangGraph orchestrator (fixed graph, one run at a time).
-- **Writes:** runs (status, mode, tokens and cost); run_events (one event per step, saved as it happens); Run finished signal (wakes the scorer).
+- **What it is:** LangGraph graph and a loop, no model of its own.
+- **Purpose:** Wakes every few seconds, looks at what changed, queues the work and runs the steps in order. Nobody presses run.
+- **Reads:** Intel feed and fleet (new CVE, new page, new or changed device); Pending work (decisions left open, contradictions); Database state (cards, cases and claims so far).
+- **Parts:** Heartbeat (a beat row every time, also for nothing new); Work queue (each item names its trigger); LangGraph orchestrator (fixed graph, one run at a time).
+- **Writes:** beats and decisions (what was seen, decided and why); runs and run_events (one event per step, saved as it happens); Run finished signal (wakes the scorer).
 - **Model use:** None itself. It calls the steps, and they call groundzero.llm.
-- **Done when:** One command runs the scenario in under 3 minutes, and a failed run names the step that failed.
-- **Spec:** 007 Demo run and offline mode. **Priority:** Core.
-- **From the test build:** Save after each step so progress shows live, and name the failed step on the run.
+- **Done when:** A published feed entry leads to a scored run with no further command, and a failed run names the step that failed.
+- **Spec:** 007 Demo run and offline mode, 017 heartbeat. **Priority:** Core.
+- **From the test build:** Scans that start themselves were asked for during the test build and never specified. Tomorrow the heartbeat is core. Save after each step so progress shows live, and name the failed step on the run.
 
 ## Step 13: Model gateway
 

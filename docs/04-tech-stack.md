@@ -58,6 +58,9 @@ Every tunable is an environment variable with a safe default. The `.env` file ho
 | Setting | Meaning |
 |---|---|
 | Offline switch | Seeded pages and recorded answers only, no outside calls |
+| Autonomy switch | On. Off means beats are recorded and nothing starts by itself |
+| Beat length | 30 seconds, 10 in the demo |
+| Daily model budget | $0 until Nimi sets one, so answers come from recordings |
 | Splunk switch | On. Without a healthy Splunk the run falls back to the stored logs |
 | Planted claim | On in every run |
 | Judgment thresholds | Yes at 0.7 or more, no at 0.3 or less, stage 2 needs 0.80 |

@@ -68,7 +68,7 @@ If Java4Shell or Splunk is cut, give its time back to PHP2Shell and the score. W
 
 1. Title and team.
 2. The gap: a SOC gets a CVE and a device list, and version matching alone misleads.
-3. The idea: it runs by itself, with proof before claim and rules before models.
+3. The idea: it runs by itself, with proof before claim and rules before models. Use the heartbeat slide (`docs/diagrams/autonomy.png`).
 4. The architecture: the full-flow diagram, then the agents slide (`docs/diagrams/agents-deck.png`).
 5. The trust design: Gatekeeper, read-only agents, isolated scorer.
 6. Live demo: two exploits, PHP2Shell and Java4Shell, then the Splunk dashboard and the rule.

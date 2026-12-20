@@ -20,7 +20,7 @@ The system has seven groups, numbered as on the diagram:
 
 Three parts cut across all groups:
 
-- **LangGraph orchestrator.** Runs the steps in a fixed order, one run at a time, and saves an event per step.
+- **Heartbeat and LangGraph orchestrator.** The heartbeat notices what changed and queues the work. The orchestrator runs the steps in a fixed order, one run at a time, and saves an event per step.
 - **Gatekeeper.** Checks every claim against its proof. Stage 1 is rules. Stage 2 is a typed judgment, used only when stage 1 cannot decide.
 - **groundzero.llm.** The one door for every model call. It records, replays, logs cost and blocks outside calls when offline.
 
@@ -28,21 +28,39 @@ Three parts cut across all groups:
 
 ![The agents](diagrams/agents-deck.png)
 
-Nine agents, in run order. Three use a model, and only where rules cannot decide:
+Nine agents, in run order. Each one owns decisions that rules cannot make, as it will in the real system. The pattern is the same everywhere: a rule decides when it can, a model answers when it cannot, code acts on the answer, and the Gatekeeper checks it before it counts.
 
-| Agent | Model type | Tools | What it is for |
+| Agent | What it decides | Model type | Tools |
 |---|---|---|---|
-| Scout | No model | Seeded source pages, crawl policy | Gathers the source text about one CVE |
-| Librarian | LLM, parser role | `intel_get_sources`, `intel_get_passage`, the model client | Turns pages into facts, each citing its passage |
-| Gatekeeper | Jev, one Choice at stage 2 | `evidence_get_proof`, `intel_get_passage`, Jev | Decides whether a claim is backed by its proof |
-| Compactor | No model | Supported claims, the source order | Builds the intel card |
-| Profiler | No model | `fleet_list_devices`, `fleet_get_device`, `intel_get_card` | Records each device's facts as proofs |
-| Correlator | Jev, yes or no per unverified precondition | `intel_get_card`, `evidence_get_proof`, the rules engine, Jev | Grades all 127 devices |
-| Devil's Advocate, extra | Jev, yes or no | `fleet_get_device`, `evidence_get_proof`, trap rules, Jev | Tries to disprove confirmed and likely grades |
-| Hunter | No model | `intel_get_card`, `logs_search`, pySigma | Finds the indicators in the logs and writes the detection rule |
-| Narrator, extra | LLM, reasoner role | `intel_get_card`, `evidence_get_proof`, the model client | Writes the draft write-up and status |
+| Scout | Does this newly exploited CVE concern our fleet? Which links to open, which pages to keep? | Jev, yes or no, where the product match and the crawl policy cannot decide | Seeded pages and their links, crawl policy, `fleet_list_devices`, Jev |
+| Librarian | Which facts does this prose state, and where exactly? | LLM, parser role, for prose the patterns cannot read | `intel_get_sources`, `intel_get_passage`, the model client |
+| Gatekeeper | Does the passage support the claim, contradict it or say nothing? | Jev, one pick at stage 2, after the stage 1 rules | `evidence_get_proof`, `intel_get_passage`, Jev |
+| Compactor | Do two sources really conflict? Is the card good enough to grade on? | Jev, one pick per conflict, yes or no for a vague field | Supported claims, the source order, Jev |
+| Profiler | Which facts does this card need? What does this raw output say? | Jev pick for a precondition of an unknown kind, LLM parser role for raw output | `fleet_list_devices`, `fleet_get_device`, `intel_get_card`, the model client |
+| Correlator | Does this device meet a precondition the rules cannot verify? | Jev, yes or no per unverified precondition | `intel_get_card`, `evidence_get_proof`, the rules engine, Jev |
+| Devil's Advocate, extra | Is there proof that this grade is wrong? | Jev, yes or no, after the trap rules | `fleet_get_device`, `evidence_get_proof`, trap rules, Jev |
+| Hunter | Did this hit succeed? Is a new address worth a search on all devices? | Jev pick per unsettled hit, yes or no before a follow-up search | `intel_get_card`, `logs_search`, pySigma, Jev |
+| Narrator, extra | How to word what the supported claims say? | LLM, reasoner role, for wording only | `intel_get_card`, `evidence_get_proof`, the model client |
 
-LLM means a text model reached through OpenRouter. Jev means TypeSafe's typed judgment: it answers yes, no or one pick with a probability, and code makes the decision. The tools per agent follow the tool contract in `specs/001-ground-zero-demo/contracts/mcp-tools.md` and each agent's spec.
+LLM means a text model reached through OpenRouter, used to read prose. Jev means TypeSafe's typed judgment: it answers yes, no or one pick with a probability, and code acts on it. The ten decisions, each with its rule, its model question and what follows, are in `specs/017-autonomy/spec.md`. The tools per agent follow the tool contract in `specs/001-ground-zero-demo/contracts/mcp-tools.md` and each agent's spec.
+
+Three things stay with code on purpose: proof rows are written only by code, grades are set only by the rules engine from the answers, and nothing takes effect outside the system without the analyst.
+
+## It runs by itself
+
+![It runs by itself](diagrams/autonomy.png)
+
+Nobody presses run. A heartbeat wakes the system every 30 seconds, 10 in the demo, and each beat looks at five things:
+
+| The beat sees | It decides | What follows |
+|---|---|---|
+| A newly exploited CVE in the intel feed | The Scout: does it concern this fleet? | A run starts by itself, or the entry is recorded as not relevant with the reason |
+| A new source page for a CVE it knows | The Scout: is the page worth keeping? | The page goes through the Librarian and the Gatekeeper, and only the grades it affects change |
+| A device that joined or changed | Which open cards the device needs, by rule | The device is graded within two beats, and no other case changes |
+| A hunt hit that contradicts a grade | Re-check that device, once | The page shows the contradiction until it is settled |
+| A decision a model left open | Try again, three times at most | The rule path is used meanwhile, then the analyst is asked |
+
+Every beat is recorded, also when nothing is new, and every decision is stored with what triggered it, whether a rule or a model made it, and why. The limits: one run at a time, a cap on every loop, and a daily model budget that is 0 until Nimi sets one, so until then answers come from recordings. With the autonomy switch off, beats are still recorded and nothing starts by itself. Spec 017 holds the details.
 
 ## Two exploits, one pipeline
 
@@ -53,7 +71,7 @@ A scenario is one exploited CVE with everything the pipeline needs to work on it
 - **PHP2Shell:** the main scenario. Slices 1 to 5 are built and proven on it. Exposure depends on the installed version, settings, modules and reachability.
 - **Java4Shell:** the second scenario, added in slice 6. Exposure depends on the Java release line, a CPU feature and a workaround flag, so two devices with the same Java version can get different grades.
 
-The demo command takes the scenario's name. Nothing else in the code names a scenario, a CVE or a product, so the second exploit needs data and no new code.
+The demo command takes the scenario's name and only publishes its feed entry. Nothing else in the code names a scenario, a CVE or a product, so the second exploit needs data and no new code.
 
 ## Splunk
 
@@ -71,18 +89,19 @@ Splunk never blocks a run. Without a healthy Splunk the Hunter searches the stor
 
 ![Run order](diagrams/run-order.png)
 
-1. Scout collects the source pages for the CVE.
+0. The heartbeat sees the CVE's entry in the intel feed, and the Scout decides that it concerns this fleet.
+1. Scout chooses which source pages to open and keep.
 2. Librarian proposes facts, each citing a passage.
 3. Gatekeeper checks each fact.
-4. Compactor builds the intel card from the supported facts.
-5. Profiler records the device facts the card needs.
+4. Compactor judges the source conflicts, builds the intel card from the supported facts, and sends the Scout back once if the card has a gap.
+5. Profiler decides which device facts the card needs and records them.
 6. Correlator grades all 127 devices, rules first. One labelled made-up claim is planted here for the Gatekeeper to catch.
-7. Devil's Advocate tries to disprove the confirmed and likely grades (stretch).
-8. Hunter searches the logs for the card's indicators and builds the Sigma rule and its SPL.
-9. Narrator writes the draft write-up and the status per device (stretch).
+7. Devil's Advocate tries to disprove the confirmed and likely grades (extra).
+8. Hunter searches the logs for the card's indicators, judges each hit, widens the search when a new address is worth it, and builds the Sigma rule and its SPL.
+9. Narrator writes the draft write-up and the status per device (extra).
 10. The run finishes. The scorer wakes up, reads the answer key, and stores the score.
 
-The page shows all of it live, from the run's events.
+The page shows all of it live, from the run's events, with the last beat and the list of decisions.
 
 ## Data flow
 

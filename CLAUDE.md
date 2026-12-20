@@ -40,4 +40,4 @@ A one-day rebuild of Ground Zero for a hackathon on Mon Dec 21, 2026, 10:00 AM t
 
 ## Definition of done for the day
 
-The five-minute demo script runs twice in a row from a clean start on this Mac, once with Wi-Fi off, with the same score both times and $0 cost on replay. That is proven on PHP2Shell at the 5:15 PM gate. No step of it is started by hand: each run begins when the heartbeat sees a feed entry. Java4Shell joins the script when its own gate at 6:05 PM is green, and the Splunk dashboard when its gate at 6:50 PM is green.
+The five-minute demo script runs twice in a row from a clean start on this Mac, once with Wi-Fi off, with the same score both times and $0 cost on replay. That is proven on PHP2Shell at the 5:35 PM gate. No step of it is started by hand: each run begins when the heartbeat sees a feed entry. Java4Shell joins the script when its own gate at 6:05 PM is green, and the Splunk dashboard when its gate at 6:50 PM is green.

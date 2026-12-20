@@ -11,13 +11,14 @@ Two kinds of entries: changes of setting (section A) and requirements the test b
 | A1 | Built on Windows, demonstrated on the Mac. Work sessions Dec 17, 18 and 20 | Built and demonstrated on one Apple silicon Mac, Mon Dec 21, 10:00 AM to 8:45 PM. Principle IX reads: everything runs in containers on the Mac; a step is done when its check passes on the Mac |
 | A2 | Slices and windows in `specs/README.md` and the umbrella plan | Replaced by `docs/05-build-plan.md` |
 | A3 | "Dec 17 work counts" and similar notes about existing code | No existing code counts. Everything is written new |
-| A4 | Seed step loads schema, exploit DB and fleet from files | Seed step restores the prepared database dump once, then creates the read-only role and the test database |
+| A4 | Seed step loads schema, exploit DB and fleet from files | Seed step loads the prepared database file `groundzero_seed.sql` once with `psql`, into an empty database whose user is `gz`. The file already creates the read-only role. Then the seed step makes the test database |
 | A5 | Quickstart names an Anthropic key for online calls | The two model keys are the OpenRouter key and the TypeSafe key, plus the gateway key |
 | A6 | Splunk optional | Splunk off. Spec 010 is not built. The Hunter searches stored logs and the page shows the SPL as text |
 | A7 | Live crawling optional | Off. Seeded pages only |
 | A8 | Page base font 18px; opening view not fixed | 18px by default with a compact switch. The page opens on the device queue, built as a console: run bar, key figures, device queue with a side panel, live activity |
 | A9 | Spec 003 FR-004: stage 2 must verify its own quote | Stage 2 is one typed Jev judgment on the claim and its cited text: supports, contradicts or says nothing. 0.80 or more to decide, otherwise pending. No separate quote step |
 | A10 | Cut 5: plain read-only functions instead of the tool server | Not used. Agents read through the tool server from the first task |
+| A12 | Intel reference file used as a Scout source in the test build | The reference is read only by the evaluation that compares the finished card with it. It is never a source and never reaches a model |
 | A11 | Recordings from the test build | Not reused: they are tied to the old prompts. One recording pass happens after tomorrow's prompts are final |
 
 ## B. Requirements the test build missed

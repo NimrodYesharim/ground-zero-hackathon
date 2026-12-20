@@ -4,6 +4,18 @@ Four things to finish today, in this order. The first needs the Windows machine 
 
 ## 1. Export the database from the Windows machine
 
+**Done on Dec 20, 10:54 AM.** The Ground-Zero-General session made the file and tested it:
+
+- **File:** `groundzero_seed.sql`, plain SQL, about 7.7 MB, in the `ground-zero-seed` folder beside the old repo on the Windows D: drive. It is outside any repo, so it cannot land in git.
+- **Holds:** 345 CVEs, 127 devices with their profile tables, 244 links, 843 log lines, the views and triggers, and a header that creates the read-only role. Every table a run fills is empty.
+- **Tested by that session:** restored into a scratch database and into a brand-new Postgres 16 container, same counts both times. It did not run the app or the tests against the restored database.
+- **To restore tomorrow:** the database must be empty and its user must be called `gz`. Copy the file into the database container and load it with `psql`. Do not pipe it through a shell redirect.
+- **Still to do by you:** move the file, the data folders and the answer key folder to the Mac.
+
+One thing that session flagged: the intel reference file is not used by tests only. The old demo also read it to print "card versus reference" and as a Scout source. See decision 12 below.
+
+The steps that were sent, for the record:
+
 Tomorrow's build starts from the database, so it has to leave Windows as one file. Paste this into the Ground-Zero-General Claude Code session on Windows:
 
 ```
@@ -59,6 +71,7 @@ Each has a default. If you change nothing, the builder uses the default tomorrow
 | 9 | Report view | Tied to its own run | The old one showed the newest rule whatever the run |
 | 10 | Live crawling on stage | Off. Seeded pages only | Three public sources were blocked on the test network |
 | 11 | Model budget for the day | Yours to set | The whole test build spent under one cent. A written budget lets the builder record without waiting for you |
+| 12 | The intel reference file | Used only to measure the card after it is built, never as a source and never shown to a model | Spec 004 says the reference is the Librarian's evaluation, so feeding it in as a source would make the score meaningless |
 
 ## 4. Confirm with the organizers
 

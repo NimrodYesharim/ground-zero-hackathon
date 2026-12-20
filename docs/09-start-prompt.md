@@ -27,7 +27,8 @@ Then:
 - Never open the answer key folder. Never spend on a paid model run without my yes.
 - Splunk is off. Seeded pages only. The planted claim is on in every run.
 
-The database dump is at: <path to the dump on this Mac>
+The database file groundzero_seed.sql is at: <path on this Mac>. Load it once with psql into an
+empty database whose user is gz.
 The data files are at: <path>
 The answer key folder is at: <path>. Mount it read-only into the scorer only.
 ```

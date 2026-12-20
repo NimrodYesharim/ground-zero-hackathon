@@ -155,7 +155,7 @@ If gate 5 is not green by 5:35 PM, Java4Shell is cut and the demo shows PHP2Shel
 
 Only PHP2Shell has a recorded log set today. For Java4Shell, S7.5 is skipped and the rule stays an untested draft, unless a set is made as data first, as spec 016 describes.
 
-The headers of specs 010, 015 and 016 name other slices, because they were written before this plan had its Splunk slice. This plan decides the order, as amendment A16 says.
+The task list in `specs/001-ground-zero-demo/tasks.md` follows this plan task by task, with the same S-numbers.
 
 ## If Splunk does not start on the Mac
 

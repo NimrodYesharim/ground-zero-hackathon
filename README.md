@@ -35,6 +35,7 @@ What this package assumes, and what to confirm with the organizers:
 | `specs/` | The feature specs with data model and contracts: 14 copied from the test repo, the Splunk spec rewritten and two new Splunk specs added on Dec 20 |
 | `db/groundzero_seed.sql` | The seeded database, loaded once into an empty database |
 | `data/` | Seeded source pages for both exploits, the detection log set, the crawl policy and the intel reference |
+| `specs/001-ground-zero-demo/tasks.md` | The task list for the whole rebuild, 72 tasks in the plan's slice order, each with its check |
 | `specs/AMENDMENTS.md` | What the test build showed the specs need, as requirements to build in from the start |
 
 ## The demo in one paragraph

@@ -79,10 +79,22 @@ is attached and re-checked, or an analyst overrides (recorded). Agents cannot cl
 `reason`, `created_at`. One row per unsupported claim. View `v_hallucination_rate` groups by
 run, agent, model.
 
-### intel_cards
-`cve_id` + `run_id` PK, `card` jsonb (affected, fixed, preconditions, mitigations, iocs,
-deployment), `field_claims` jsonb (field → claim_id), `created_at`. Only supported fields enter
-`card`. Insert fires NOTIFY `intel_card`.
+### intel_cards (versioned, insert-only; A24)
+`cve_id` + `version` PK (version counts from 1 per CVE), `card` jsonb (affected, fixed,
+preconditions, mitigations, iocs, deployment), `field_claims` jsonb (field → claim_id),
+`source_doc_ids` (the source documents this version rests on), `changed_fields` text[] (the fields
+whose value differs from the previous version; every field on version 1), `created_at`. Only
+supported fields enter `card`. Written only by the Compactor in phase 1, never by a run.
+
+- Insert-only: a trigger refuses UPDATE and DELETE, so an old version is never lost.
+- A BEFORE INSERT trigger sets `version` to the previous version + 1 and computes
+  `changed_fields` against it. An insert whose card equals the previous version's is skipped, so
+  an unchanged revisit makes no new version.
+- An AFTER INSERT trigger fires NOTIFY `intel_card` with `{cve_id, version, changed_fields}`.
+- View `intel_cards_current`: the highest version per CVE. The tools, triage and the page read
+  this view; the scorer and the page's history read the table.
+- Re-grading: the heartbeat takes `changed_fields` from the notice and queues only the devices
+  whose case cites a claim on one of those fields (`cases.field_claims`). Version 1 queues triage.
 
 ### cases (extended)
 Add: `run_id`, `decided_by` (`rule` / `model`), `claim_ids` bigint[], `rule_trace` jsonb (which

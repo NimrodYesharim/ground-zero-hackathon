@@ -34,10 +34,10 @@ step(3,'Gatekeeper','checker · stage 1 rules, stage 2 typed judgment',
  done='every bad claim in the test set is rejected, no good one is, and the planted claim is rejected in every run.')
 
 step(4,'Compactor','agent · rules first, typed judgment for conflicts',
- 'Assembles the supported fields into the intel card, judges whether sources really conflict, decides whether the card is good enough, and writes a new version when a source changes.',
+ 'Builds the card from supported fields, settles real conflicts, and inserts a new version when a source changes.',
  [('Supported claims','fields that passed the Gatekeeper','purple','ledger'),('Source precedence','vendor, NVD, distro, KEV, write-up','gray','data')],
  [('Conflict kind','same value, different scope, or real conflict','blue','comp'),('Good enough','publish, or publish with the gap marked','blue','comp'),('Compactor','builds the card, records each conflict','blue','comp')],
- [('intel_cards','supported fields only, each mapped to its claim','purple','db'),('Decisions','each conflict and how it was settled','purple','ledger'),('Card announcement','database notice that a card is ready','purple','ledger')],
+ [('intel_cards','a new version, insert-only, each field mapped to its claim','purple','db'),('Decisions','each conflict and how it was settled','purple','ledger'),('Card announcement','notice with the version and its changed fields','purple','ledger')],
  'blue', gk='a conflict judgment is a claim that cites both passages.', model='Jev pick for the kind of conflict, Jev yes or no for a field too vague to test. A real conflict is settled by the source order.', done='PHP2Shell\'s two disagreements are classed as one real conflict and one different scope, and every field resolves to a source passage.')
 
 step(5,'Read-only doors','two services · no model',

@@ -12,10 +12,10 @@ BADGE = {  # fill, stroke, text colour
 AGENTS = [
  # name, what it is, pal, icon, badge, description, decides, model line, tools, extra
  ('Scout', '1 · agent, crawl policy first', 'blue', 'scout', 'Jev',
-  'Notices a newly exploited CVE and gathers its source text by itself, starting from the feed entry and following links.',
-  'Does this CVE concern our fleet? Which links to open? Which pages to keep?',
-  'Jev yes or no, only where the product match and the crawl policy cannot decide',
-  'Seeded pages and their links, crawl policy, fleet_list_devices, Jev', False),
+  'Reads the intel feed on its own and gathers each CVE\'s source text by following links. Data flows only from it into the database, never back.',
+  'Which links to open? Which pages to keep?',
+  'Jev yes or no, only where the crawl policy cannot decide',
+  'Seeded feed, pages and links, crawl policy, its own crawl log, Jev', False),
  ('Librarian', '2 · agent, exact rules first', 'blue', 'lib', 'LLM',
   'Turns the pages into small facts about the CVE. Each fact points to the exact passage it came from. It proposes and never decides.',
   'Which facts does this prose state, and where exactly?',
@@ -27,14 +27,14 @@ AGENTS = [
   'Stage 1 is rules. Stage 2 is one Jev pick on the cited text: 0.80 to decide, else pending',
   'evidence_get_proof, intel_get_passage, Jev', False),
  ('Compactor', '4 · agent, rules first', 'blue', 'comp', 'Jev',
-  'Builds one short intel card from the fields that passed the Gatekeeper, and sends the Scout back once if the card has a gap.',
+  'Builds one short intel card from the fields that passed the Gatekeeper, and marks a gap so the devices that depend on it grade unknown.',
   'Do two sources really conflict? Is the card good enough to grade on?',
   'Jev pick: same value, different scope or real conflict. Source order settles a real one',
   'Supported claims from the evidence ledger, the source order, Jev', False),
  ('Profiler', '5 · agent, known kinds by table', 'green', 'prof', 'LLM + Jev',
   'Reads each of the 127 devices and records the facts the card needs: versions, settings, CPU, reachability.',
-  'Which facts does this card need? What does this raw output say?',
-  'Jev pick for a precondition of an unknown kind. Parser role for output no pattern reads',
+  'Does a CVE the Scout stored concern our fleet? Which facts does this card need? What does this raw output say?',
+  'Jev yes or no on the product, a pick for an unknown kind. Parser role for raw output',
   'fleet_list_devices, fleet_get_device, intel_get_card, the model client', False),
  ('Correlator', '6 · agent, rules first', 'green', 'rules', 'Jev',
   'Grades every device for the CVE: confirmed, likely, mitigated, unknown or not affected, each with its rule trace and proof.',
@@ -86,7 +86,7 @@ for i, (name, kind, pal, icon, badge, desc, decides, model, tools, extra) in enu
 
 yb = Y0 + 3 * CH + 2 * GY + 16
 d.bar('gk', 'The Gatekeeper is the trust point', 'a field, a grade, a hit or a model\'s decision counts only after its proof is checked. One labelled made-up claim is planted in every run, and it is rejected in every run', X0, yb, W - 80)
-d.bar('orch', 'It runs by itself', 'a heartbeat starts the work when a new CVE, a new page or a new device appears. Agents read only through the read-only tools, and every model call is recorded, replayed and costed', X0, yb + 58, W - 80)
+d.bar('orch', 'It runs by itself', 'the Scout writes into the database and nothing flows back. A heartbeat watches the database and starts the work when a new CVE, page or device appears. Agents read only through the read-only tools, and every model call is recorded, replayed and costed', X0, yb + 58, W - 80)
 d.note('Model types', 'LLM is a text model reached through OpenRouter, used to read prose. Jev is TypeSafe\'s typed judgment: it answers yes, no or one pick, with a probability, and code acts on it. A dashed card is an extra, built only if a gate passes early.', X0 + 6, yb + 116, W - 92, 30)
 save(d, OUT, 'agents-deck', 2)
 print('done')

@@ -11,11 +11,11 @@ step(0,'Seed and data','one-shot script · no model',
  'gray', model='None. A plain script.', done='starting twice duplicates nothing, and the health check counts 345 or more CVEs and 127 devices.')
 
 step(1,'Scout','agent · crawl policy and rules first, typed judgment for the rest',
- 'Decides whether a newly exploited CVE concerns this fleet, then gathers its source text: it chooses which links to open and which pages to keep.',
+ 'Works on its own from the intel feed and gathers each CVE\'s source text: it chooses which links to open and which pages to keep. Data flows only from the Scout into the database, never back.',
  [('Feed entry','the newly exploited CVE and its start page','gray','data'),('Seeded pages and links','reached only through the manifest','gray','data'),('Crawl policy','allow list and deny list, before any model','gray','data')],
- [('Triage','does this CVE concern this fleet','blue','scout'),('Link choice','which unseen links to open, 12 pages at most','blue','scout'),('Page choice','keep it or turn it down, with the reason','blue','scout')],
+ [('Feed reader','new entries in the intel feed, on its own','blue','scout'),('Link choice','which unseen links to open, 12 pages at most','blue','scout'),('Page choice','keep it or turn it down, with the reason','blue','scout')],
  [('source_docs','text, origin, time, hash, simulated flag','purple','db'),('Decisions','each choice, by rule or by model','purple','ledger'),('Run events','messages the page shows live','purple','ledger')],
- 'blue', gk='a model\'s choice is a claim that cites the page text, checked before the page is kept.', model='Jev yes or no for triage, links and pages, only where the rules cannot decide. Page text is data, never instructions. No exploit code is fetched or stored.', done='the five PHP2Shell pages are kept, at least two of the three others are turned down, and the denied address is never opened.')
+ 'blue', gk='a model\'s choice is a claim that cites the page text, checked before the page is kept.', model='Jev yes or no for links and pages, only where the rules cannot decide. Page text is data, never instructions. No exploit code is fetched or stored.', done='the five PHP2Shell pages are kept, at least two of the three others are turned down, and the denied address is never opened.')
 
 step(2,'Librarian','agent · exact rules first, then a model',
  'Turns the source pages into small facts about the CVE. Each fact points to the exact passage it came from. It proposes; it never decides.',
@@ -36,7 +36,7 @@ step(3,'Gatekeeper','checker · stage 1 rules, stage 2 typed judgment',
 step(4,'Compactor','agent · rules first, typed judgment for conflicts',
  'Assembles the supported fields into one short intel card, judges whether sources really conflict, and decides whether the card is good enough.',
  [('Supported claims','fields that passed the Gatekeeper','purple','ledger'),('Source precedence','vendor, NVD, distro, KEV, write-up','gray','data')],
- [('Conflict kind','same value, different scope, or real conflict','blue','comp'),('Good enough','publish, or one more Scout pass','blue','comp'),('Compactor','builds the card, records each conflict','blue','comp')],
+ [('Conflict kind','same value, different scope, or real conflict','blue','comp'),('Good enough','publish, or publish with the gap marked','blue','comp'),('Compactor','builds the card, records each conflict','blue','comp')],
  [('intel_cards','supported fields only, each mapped to its claim','purple','db'),('Decisions','each conflict and how it was settled','purple','ledger'),('Card announcement','database notice that a card is ready','purple','ledger')],
  'blue', gk='a conflict judgment is a claim that cites both passages.', model='Jev pick for the kind of conflict, Jev yes or no for a field too vague to test. A real conflict is settled by the source order.', done='PHP2Shell\'s two disagreements are classed as one real conflict and one different scope, and every field resolves to a source passage.')
 
@@ -49,11 +49,11 @@ step(5,'Read-only doors','two services · no model',
  lanes=('Reads','The step','Serves'), arrows=('read-only role',''))
 
 step(6,'Profiler','agent · known kinds by table, a model for the rest',
- 'Decides which device facts the intel card needs, reads them through the read-only tools, and reads raw output that no pattern can.',
+ 'Decides whether a CVE the Scout stored concerns this fleet and which device facts the intel card needs, reads them through the read-only tools, and reads raw output that no pattern can.',
  [('Intel card','which product and preconditions matter','purple','db'),('Device profile','through gz-tools and the CyFleet API','purple','cyf')],
- [('Collection plan','which facts this card needs','green','prof'),('Profiler','device facts as proofs','green','prof'),('Raw output','read by pattern, else by the parser','green','prof')],
+ [('Triage','does the stored CVE concern this fleet','green','prof'),('Collection plan','which facts this card needs, as proofs','green','prof'),('Raw output','read by pattern, else by the parser','green','prof')],
  [('Proofs','versions, settings, CPU, reachability, outputs','purple','ledger'),('Fact claims','a model-read value cites its excerpt','purple','ledger'),('Collection requests','what could not be read, said plainly','purple','ledger')],
- 'green', gk='a value the model read counts only after its claim passes against the excerpt.', model='Jev pick for a precondition of an unknown kind, parser role for raw output. Proof rows are written by code only.', done='every device has proof rows for the card\'s facts, or a collection request.')
+ 'green', gk='a value the model read counts only after its claim passes against the excerpt.', model='Jev yes or no for triage, Jev pick for a precondition of an unknown kind, parser role for raw output. Proof rows are written by code only.', done='every device has proof rows for the card\'s facts, or a collection request.')
 
 step(7,'Correlator','agent · rules first, typed judgment only when undecided',
  'Grades all 127 devices for the CVE: confirmed, likely, mitigated, unknown or not affected, each with a rule trace and proof.',
@@ -96,8 +96,8 @@ step(11,'Narrator','agent · extra',
  model='reasoner role, only if used for wording. Counts come from the database.', done='every statement line in the write-up cites supported claims.')
 
 step(12,'Orchestrator and heartbeat','LangGraph graph and a loop · no model of its own',
- 'Wakes every few seconds, looks at what changed, queues the work and runs the steps in order. Nobody presses run.',
- [('Intel feed and fleet','new CVE, new page, new or changed device','gray','data'),('Pending work','decisions left open, contradictions','purple','ledger'),('Database state','cards, cases and claims so far','purple','db')],
+ 'Wakes every few seconds, looks at what changed in the database, never at the Scout, queues the work and runs the steps in order. Nobody presses run.',
+ [('Stored entries and fleet','new CVE or page the Scout stored, new or changed device','purple','db'),('Pending work','decisions left open, contradictions','purple','ledger'),('Database state','cards, cases and claims so far','purple','db')],
  [('Heartbeat','a beat row every time, also for nothing new','blue','rec'),('Work queue','each item names its trigger','blue','ledger'),('LangGraph orchestrator','fixed graph, one run at a time','blue','rules')],
  [('beats and decisions','what was seen, decided and why','purple','ledger'),('runs and run_events','one event per step, saved as it happens','purple','db'),('Run finished signal','wakes the scorer','purple','ledger')],
  'blue', model='None itself. It calls the steps, and they call groundzero.llm.',

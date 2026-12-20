@@ -25,19 +25,23 @@ What this package assumes, and what to confirm with the organizers:
 | `docs/02-architecture.md` | The architecture and the data flow, with diagrams |
 | `docs/03-steps.md` | Each step: what it is (agent, script or service), its exact purpose, what it reads and writes |
 | `docs/04-tech-stack.md` | The tech stack with versions, and why each piece is there |
-| `docs/05-build-plan.md` | Build order in six slices, every task with a "done when" check, and the cut list |
+| `docs/05-build-plan.md` | Build order in seven slices, every task with a "done when" check, and the cut list |
 | `docs/06-time-plan.md` | Hour by hour, 10:00 AM to 8:45 PM |
 | `docs/07-team-tasks.md` | Who does what, for a team of three with one build machine |
 | `docs/08-prep-today.md` | What to do on Sunday: export the database, check the Mac, settle the open decisions |
 | `docs/09-start-prompt.md` | The first message to paste into Claude Code tomorrow |
 | `docs/constitution.md` | The nine project principles, as ratified Dec 17 |
-| `docs/diagrams/` | 26 diagrams in one style, each as an image and an editable draw.io file: architecture, data flow, run order, life of a claim, trust design, what we bring, time plan, team tasks and one per step |
+| `docs/diagrams/` | 27 diagrams in one style, each as an image and an editable draw.io file: architecture, data flow, run order, life of a claim, trust design, the two demo exploits, what we bring, time plan, team tasks and one per step |
 | `specs/` | The 14 feature specs with data model and contracts, copied unchanged from the test repo |
 | `specs/AMENDMENTS.md` | What the test build showed the specs need, as requirements to build in from the start |
 
 ## The demo in one paragraph
 
 One command starts the system. One command runs the PHP2Shell scenario: the Scout collects source pages, the Librarian extracts the exploit conditions with a cited passage for each, the Gatekeeper checks every claim against its proof, the Correlator grades all 127 devices by rules first, the Hunter searches 843 log lines for the indicators, and an isolated scorer compares the grades with a hidden answer key. The analyst page shows it live. In the test build this run scored 98% agreement with no device wrongly confirmed, at $0 on replay.
+
+Then the same command runs a second exploit, Java4Shell, on the same code. There the answer depends on the CPU as well as the Java version, so two devices with the same version get different grades. In the test build it also scored 98% with no device wrongly confirmed.
+
+![The two demo exploits](docs/diagrams/demo-scenarios.png)
 
 ## Order of reading for tomorrow
 

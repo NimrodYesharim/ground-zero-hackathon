@@ -15,6 +15,7 @@ A one-day rebuild of Ground Zero for a hackathon on Mon Dec 21, 2026, 10:00 AM t
 5. At every slice gate, check the slice against its spec and `specs/AMENDMENTS.md`, requirement by requirement. Passing tests does not mean the spec is met.
 6. When a question comes up, check `docs/08-prep-today.md` for a decision already made. If it is not there, ask once, in one line, with your recommended default. If no answer comes in five minutes, take the default, write it in `STATUS.md` under "Defaults taken" and keep going.
 7. If a slice runs past its time box, stop and propose a cut from the cut list. Never cut silently.
+8. The demo plays two exploits: PHP2Shell first, then Java4Shell in slice 6 on the same code. A scenario is data. The demo command takes its name, and nothing else in the code names a scenario, a CVE or a product. If Java4Shell needs code that names it, the design is wrong: fix the design.
 
 ## Hard rules
 
@@ -35,4 +36,4 @@ A one-day rebuild of Ground Zero for a hackathon on Mon Dec 21, 2026, 10:00 AM t
 
 ## Definition of done for the day
 
-The five-minute demo script runs twice in a row from a clean start on this Mac, once with Wi-Fi off, with the same score both times and $0 cost on replay.
+The five-minute demo script runs twice in a row from a clean start on this Mac, once with Wi-Fi off, with the same score both times and $0 cost on replay. That is proven on PHP2Shell at the 5:15 PM gate. Java4Shell joins the script when its own gate at 6:00 PM is green.

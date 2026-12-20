@@ -20,6 +20,8 @@ Two kinds of entries: changes of setting (section A) and requirements the test b
 | A10 | Cut 5: plain read-only functions instead of the tool server | Not used. Agents read through the tool server from the first task |
 | A12 | Intel reference file used as a Scout source in the test build | The reference is read only by the evaluation that compares the finished card with it. It is never a source and never reaches a model |
 | A11 | Recordings from the test build | Not reused: they are tied to the old prompts. One recording pass happens after tomorrow's prompts are final |
+| A13 | Spec 001 story 9 and spec 014: Java4Shell is a P3 stretch item, built after the core passes | Java4Shell is the second exploit of the demo (Nimi, Dec 20). It is built in slice 6, right after PHP2Shell's offline gate and before every stretch item. Its requirements in spec 014 stand as written |
+| A14 | The specs name PHP2Shell in tests and commands | A scenario is data. The demo command takes the scenario's name, every run row carries it, and nothing else in the code names a scenario, a CVE or a product. Seeded pages, exact rule facts, recordings and log sets are data per scenario. The page shows the run's scenario and switches between the latest run of each. The hardware rule of spec 014 FR-002 is written in slice 3 as a general rule |
 
 ## B. Requirements the test build missed
 

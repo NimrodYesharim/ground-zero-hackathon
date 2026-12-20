@@ -1,6 +1,6 @@
 # Diagrams
 
-All 26 diagrams use the style of the full-flow diagram: the same boxes, lanes, icons, colours and font. Each has a PNG to look at and a draw.io file to edit.
+All 27 diagrams use the style of the full-flow diagram: the same boxes, lanes, icons, colours and font. Each has a PNG to look at and a draw.io file to edit.
 
 | Diagram | Shows | Used in |
 |---|---|---|
@@ -9,6 +9,7 @@ All 26 diagrams use the style of the full-flow diagram: the same boxes, lanes, i
 | `run-order` | The ten steps of one run, in order | `docs/02-architecture.md` |
 | `claim-lifecycle` | How the Gatekeeper decides one claim | `docs/02-architecture.md` |
 | `trust-design` | Who may read and who may write | `docs/02-architecture.md` |
+| `demo-scenarios` | The two exploits of the demo, PHP2Shell and Java4Shell, and what decides exposure in each | `README.md`, `docs/02-architecture.md` |
 | `what-we-bring` | What comes to the hackathon and what is built there | `README.md` |
 | `time-plan` | Mon Dec 21 from 10:00 AM to 8:45 PM, slices and gates | `docs/06-time-plan.md` |
 | `team-tasks` | Three roles and their tasks by time | `docs/07-team-tasks.md` |

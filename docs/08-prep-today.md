@@ -72,6 +72,7 @@ Each has a default. If you change nothing, the builder uses the default tomorrow
 | 10 | Live crawling on stage | Off. Seeded pages only | Three public sources were blocked on the test network |
 | 11 | Model budget for the day | Yours to set | The whole test build spent under one cent. A written budget lets the builder record without waiting for you |
 | 12 | The intel reference file | Used only to measure the card after it is built, never as a source and never shown to a model | Spec 004 says the reference is the Librarian's evaluation, so feeding it in as a source would make the score meaningless |
+| 13 | Exploits in the demo | Two: PHP2Shell, then Java4Shell in slice 6 on the same code | Your decision today. Both have seeded pages, fleet facts and answer-key entries already. A third would need all three made new on the Windows machine today |
 
 ## 4. Confirm with the organizers
 

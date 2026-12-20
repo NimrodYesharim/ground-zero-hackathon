@@ -35,7 +35,7 @@ The test build got a working demo: 98% agreement with the answer key, no device 
 | 10 | The test suite ran on the demo database and replaced the demo's results, so cost per device showed as zero | Tests get their own database in slice 1 |
 | 11 | The planted test claim was counted twice in the hallucination rate | Planted claims are reported apart from real agents from the start |
 | 12 | Re-runs duplicated hallucination rows and reset analyst approvals, and deleted approved rules | Every write is safe to repeat. A re-run keeps a decision when the grade did not change. A test proves it |
-| 13 | The second scenario's seeded pages were written from the reference answer and its card reached only 80% | Say so openly in the demo. Java4Shell is a stretch item |
+| 13 | The second scenario's seeded pages were written from the reference answer and its card reached only 80% | Say so openly in the demo. Java4Shell is the second exploit of the demo, built in slice 6 on the same code |
 
 ### Runtime faults
 

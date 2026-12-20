@@ -26,6 +26,8 @@ Then:
   your recommended default. If I do not answer in five minutes, take the default and log it.
 - Never open the answer key folder. Never spend on a paid model run without my yes.
 - Splunk is off. Seeded pages only. The planted claim is on in every run.
+- The demo plays two exploits: PHP2Shell first, Java4Shell in slice 6 on the same code. Keep
+  everything that belongs to one scenario in data. Only the demo command takes a scenario name.
 
 The database file groundzero_seed.sql is at: <path on this Mac>. Load it once with psql into an
 empty database whose user is gz.

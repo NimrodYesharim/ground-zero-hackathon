@@ -24,6 +24,17 @@ Three parts cut across all groups:
 - **Gatekeeper.** Checks every claim against its proof. Stage 1 is rules. Stage 2 is a typed judgment, used only when stage 1 cannot decide.
 - **groundzero.llm.** The one door for every model call. It records, replays, logs cost and blocks outside calls when offline.
 
+## Two exploits, one pipeline
+
+![The two demo exploits](diagrams/demo-scenarios.png)
+
+A scenario is one exploited CVE with everything the pipeline needs to work on it: seeded source pages, exact rule facts, recordings and a log set. The demo plays two.
+
+- **PHP2Shell:** the main scenario. Slices 1 to 5 are built and proven on it. Exposure depends on the installed version, settings, modules and reachability.
+- **Java4Shell:** the second scenario, added in slice 6. Exposure depends on the Java release line, a CPU feature and a workaround flag, so two devices with the same Java version can get different grades.
+
+The demo command takes the scenario's name. Nothing else in the code names a scenario, a CVE or a product, so the second exploit needs data and no new code.
+
 ## The order of one run
 
 ![Run order](diagrams/run-order.png)

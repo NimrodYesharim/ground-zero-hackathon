@@ -2,7 +2,7 @@
 
 Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw.io file, in the same style as the full-flow diagram.
 
-| # | Step | What it is | Core or stretch | Uses a model |
+| # | Step | What it is | Core or extra | Uses a model |
 |---|---|---|---|---|
 | 0 | Seed and data | one-shot script, no model | Core | No |
 | 1 | Scout | collector script, no model | Core | No |
@@ -12,15 +12,15 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 | 5 | Read-only doors | two services, no model | Core | No |
 | 6 | Profiler | script, no model | Core | No |
 | 7 | Correlator | agent, rules first, typed judgment only when undecided | Core | Yes |
-| 8 | Devil's Advocate | agent, stretch | Stretch | Yes |
+| 8 | Devil's Advocate | agent, extra | Extra | Yes |
 | 9 | Hunter and Sigma to SPL | agent with a deterministic search | Core | No |
-| 10 | Detection test | script, stretch | Stretch | No |
-| 11 | Narrator | agent, stretch | Stretch | Yes |
+| 10 | Detection test | script, slice 7 | Core, slice 7 | No |
+| 11 | Narrator | agent, extra | Extra | Yes |
 | 12 | Orchestrator | LangGraph graph, no model of its own | Core | No |
 | 13 | Model gateway | client module and gateway service | Core | Yes |
 | 14 | Analyst page | web page, no model | Core | No |
 | 15 | Scorer | isolated service, no model | Core | No |
-| 16 | Splunk | optional service, off for the demo | Off | No |
+| 16 | Splunk | service, the SOC's own tool | Core, slices 1, 4 and 7 | No |
 | 17 | Health check and demo command | two commands, kept working from the first slice | Core | No |
 
 ## Step 0: Seed and data
@@ -141,7 +141,7 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 
 ![Step 8](diagrams/step-08-devil-s-advocate.png)
 
-- **What it is:** agent, stretch.
+- **What it is:** agent, extra.
 - **Purpose:** Tries to disprove each confirmed or likely grade before it is final, using the known traps.
 - **Reads:** Cases (devices graded confirmed or likely); Device proofs (changelog, settings, CPU and runtime facts).
 - **Parts:** Trap rules (backported fix, blocking setting, hardware); Jev judgment (only what the rules cannot decide).
@@ -149,7 +149,7 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 - **Gatekeeper:** Every outcome is a claim and passes here, including "no disproof found".
 - **Model use:** Jev Noul judgment, recorded and replayed.
 - **Done when:** No trap device ends confirmed, and agreement with the answer key does not drop.
-- **Spec:** 011 Devil's Advocate. **Priority:** Stretch.
+- **Spec:** 011 Devil's Advocate. **Priority:** Extra.
 - **From the test build:** Every outcome goes through the Gatekeeper, including the ones with no value attached.
 
 ## Step 9: Hunter and Sigma to SPL
@@ -159,7 +159,7 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 - **What it is:** agent with a deterministic search.
 - **Purpose:** Searches the web logs for the card's indicators and records each hit, split into successful requests and failed attempts.
 - **Reads:** Indicators (user agent, file name pattern, addresses); Web logs (843 lines, through the logs_search tool); Cases (grades, to flag hits on unaffected devices).
-- **Parts:** Sigma rule (built from the indicators, bad ones skipped); Log search (stored logs by default, Splunk if on); Hunter (sorts hits into success and attempt).
+- **Parts:** Sigma rule (built from the indicators, bad ones skipped); Log search (in Splunk, stored logs as fallback); Hunter (sorts hits into success and attempt).
 - **Writes:** hunt_hits (device, time, source address, outcome); Proofs and claims (each hit cites its log line); Rules (Sigma and SPL text, kept as drafts).
 - **Gatekeeper:** Every hit is a claim that cites its log line.
 - **Model use:** None on the core path.
@@ -171,21 +171,21 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 
 ![Step 10](diagrams/step-10-detection-test.png)
 
-- **What it is:** script, stretch.
+- **What it is:** script, slice 7.
 - **Purpose:** Replays recorded attack and clean logs against the Sigma rule, so the rule is measured before anyone trusts it.
 - **Reads:** Sigma rule (the draft from the Hunter step); Recorded logs (labelled attack and clean lines).
 - **Parts:** Detection test (replays recorded logs only).
 - **Writes:** Test result (hits, misses and false positives); Rule stays a draft (until an analyst approves it).
 - **Model use:** None. No exploit traffic is ever generated.
 - **Done when:** Every recorded attack line fires and no clean line does.
-- **Spec:** 012 Detection engineering. **Priority:** Stretch.
-- **From the test build:** This test found a real false positive in the test build. It is cheap and worth keeping if time allows.
+- **Spec:** 012 Detection engineering and 016 Splunk rules. **Priority:** Core, slice 7.
+- **From the test build:** This test found a real false positive in the test build. In slice 7 the rule is tested on the recorded logs, on the stored logs and in Splunk.
 
 ## Step 11: Narrator
 
 ![Step 11](diagrams/step-11-narrator.png)
 
-- **What it is:** agent, stretch.
+- **What it is:** agent, extra.
 - **Purpose:** Writes the short case write-up and an exploitability status for each device, using supported claims only.
 - **Reads:** Supported claims (with their proof links); Cases and hunt hits (grades and signs of exploitation); Intel card (fixes and mitigations).
 - **Parts:** Narrator (every line cites a supported claim).
@@ -193,8 +193,8 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 - **Gatekeeper:** A line whose claims are not all supported is left out of the write-up.
 - **Model use:** Reasoner role, only if used for wording. Counts come from the database.
 - **Done when:** Every statement line in the write-up cites supported claims.
-- **Spec:** 013 Narrator and approval. **Priority:** Stretch.
-- **From the test build:** First item on the cut list. No line without a claim behind it.
+- **Spec:** 013 Narrator and approval. **Priority:** Extra.
+- **From the test build:** The approval of a detection rule is built in slice 7. The write-up is taken only if a gate passes early. No line without a claim behind it.
 
 ## Step 12: Orchestrator
 
@@ -256,15 +256,15 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 
 ![Step 16](diagrams/step-16-splunk.png)
 
-- **What it is:** optional service, off for the demo.
-- **Purpose:** Shows the hunt in the SOC's own tool. Off tomorrow: the Hunter searches stored logs and the page shows the SPL as text.
-- **Reads:** Web logs (843 simulated lines); SPL text (from the Sigma rule).
-- **Parts:** Splunk loader (loads each line once); Splunk 10.2 (Intel image, emulated on the Mac).
-- **Writes:** Same hits (as the stored-log search).
+- **What it is:** service, the SOC's own tool.
+- **Purpose:** Shows the hunt, one dashboard and the approved detection rule in the SOC's own tool. A run never depends on it.
+- **Reads:** Web logs (843 simulated lines); Run rows (grades, cases, hits, decisions, score); SPL text (from the Sigma rule).
+- **Parts:** Splunk loader (loads each line and row once); Splunk 10.2 (Intel image, emulated on the Mac); Dashboard and saved search (made from definition files).
+- **Writes:** Same hits (as the stored-log search); Dashboard (exposure, hunt hits, Gatekeeper, score); Saved search (switched on only after approval).
 - **Model use:** None.
-- **Done when:** Only if time is left: Splunk and the stored logs return the same hits.
-- **Spec:** 010 Splunk. **Priority:** Off.
-- **From the test build:** Off for the demo by your decision. Its image is Intel only and its terms were not accepted.
+- **Done when:** Splunk returns the same hits as the stored logs, the dashboard shows both exploits, and an approved rule is switched on.
+- **Spec:** 010 Splunk, 015 dashboard, 016 rules. **Priority:** Core, slices 1, 4 and 7.
+- **From the test build:** Never run in the test build. Start it in slice 1 so a failure on the Mac shows early, make every load skip what is already there, and leave its terms to Nimi.
 
 ## Step 17: Health check and demo command
 

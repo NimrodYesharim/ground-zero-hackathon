@@ -13,7 +13,7 @@ The Dec 17 to 19 build on Windows was a test run. Tomorrow the code is written a
 What this package assumes, and what to confirm with the organizers:
 
 - **Allowed to bring:** specs, plans, diagrams, instructions, the database and its data files.
-- **Not brought:** any code file from the test repo. No Python, no Compose file, no Dockerfile, no page files, no tests.
+- **Not brought:** any code file from the test repo. No Python, no Compose file, no Dockerfile, no page files, no tests. The answer key also stays outside this repo.
 - **To confirm:** whether the recorded model answers, the seeded source pages and the answer key count as "the DB". This package assumes yes for data and treats anything that runs as code.
 
 ## What is in here
@@ -31,8 +31,10 @@ What this package assumes, and what to confirm with the organizers:
 | `docs/08-prep-today.md` | What to do on Sunday: export the database, check the Mac, settle the open decisions |
 | `docs/09-start-prompt.md` | The first message to paste into Claude Code tomorrow |
 | `docs/constitution.md` | The nine project principles, as ratified Dec 17 |
-| `docs/diagrams/` | 27 diagrams in one style, each as an image and an editable draw.io file: architecture, data flow, run order, life of a claim, trust design, the two demo exploits, what we bring, time plan, team tasks and one per step |
-| `specs/` | The 14 feature specs with data model and contracts, copied unchanged from the test repo |
+| `docs/diagrams/` | 28 diagrams in one style, each as an image and an editable draw.io file: architecture, data flow, run order, life of a claim, trust design, the two demo exploits, Splunk in the demo, what we bring, time plan, team tasks and one per step |
+| `specs/` | The feature specs with data model and contracts: 14 copied from the test repo, the Splunk spec rewritten and two new Splunk specs added on Dec 20 |
+| `db/groundzero_seed.sql` | The seeded database, loaded once into an empty database |
+| `data/` | Seeded source pages for both exploits, the detection log set, the crawl policy and the intel reference |
 | `specs/AMENDMENTS.md` | What the test build showed the specs need, as requirements to build in from the start |
 
 ## The demo in one paragraph
@@ -42,6 +44,10 @@ One command starts the system. One command runs the PHP2Shell scenario: the Scou
 Then the same command runs a second exploit, Java4Shell, on the same code. There the answer depends on the CPU as well as the Java version, so two devices with the same version get different grades. In the test build it also scored 98% with no device wrongly confirmed.
 
 ![The two demo exploits](docs/diagrams/demo-scenarios.png)
+
+The demo ends in Splunk: the hunt's search runs there, one dashboard shows both exploits, and the detection rule that the analyst approves on the page is switched on there.
+
+![Splunk in the demo](docs/diagrams/splunk.png)
 
 ## Order of reading for tomorrow
 

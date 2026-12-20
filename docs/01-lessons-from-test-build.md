@@ -48,7 +48,7 @@ The test build got a working demo: 98% agreement with the answer key, no device 
 | 18 | A failed run did not say which step failed, and the demo did not print the score by itself | Each step saves its work and names itself on failure. The demo command waits for the scorer |
 | 19 | When the model service dropped mid-run, the run still said "online" | The run switches to offline, says so, and leaves open items pending |
 | 20 | The write-up contained a line with no claim behind it | The Narrator writes only lines that cite supported claims |
-| 21 | Loading the logs into Splunk twice doubled them | Splunk is off tomorrow |
+| 21 | Loading the logs into Splunk twice doubled them | Every load into Splunk skips what is already there: log lines in slice 4, run rows in slice 7 |
 | 22 | Recorded model answers are tied to the exact prompt text | Tomorrow's prompts will differ, so the old recordings will not replay. Plan one recording pass after the prompts are final |
 
 ### The analyst page
@@ -64,7 +64,7 @@ The test build got a working demo: 98% agreement with the answer key, no device 
 | # | What happened | What to do tomorrow |
 |---|---|---|
 | 26 | The Mac checks never ran. Only an emulated check on Windows showed the images build for Apple silicon | Check Docker on the Mac today. Tomorrow every gate runs on the Mac, because the Mac is the build machine |
-| 27 | Splunk's image is Intel only and its terms were never accepted | Off, by your decision on Dec 20 |
+| 27 | Splunk's image is Intel only and its terms were never accepted, so Splunk never ran | Splunk is in the demo, by your decision on Dec 20. It starts in slice 1 so a failure on the Mac shows at 11:30 AM, the run falls back to stored logs without it, and the terms are yours to accept |
 | 28 | Three public sources were blocked from the build machine's network | The demo uses seeded pages. Check the venue network once in the morning if a live run is wanted |
 | 29 | Pinning images and packages to exact versions was done late, as its own task | Pin in the first commit |
 | 30 | On Windows the builder hit shell quirks: Docker not on the path, "localhost" not resolving as expected, blocked multi-line commands | Not expected on the Mac. Use 127.0.0.1 in every address anyway |

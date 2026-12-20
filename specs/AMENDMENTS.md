@@ -13,7 +13,7 @@ Two kinds of entries: changes of setting (section A) and requirements the test b
 | A3 | "Dec 17 work counts" and similar notes about existing code | No existing code counts. Everything is written new |
 | A4 | Seed step loads schema, exploit DB and fleet from files | Seed step loads the prepared database file `groundzero_seed.sql` once with `psql`, into an empty database whose user is `gz`. The file already creates the read-only role. Then the seed step makes the test database |
 | A5 | Quickstart names an Anthropic key for online calls | The two model keys are the OpenRouter key and the TypeSafe key, plus the gateway key |
-| A6 | Splunk optional | Splunk off. Spec 010 is not built. The Hunter searches stored logs and the page shows the SPL as text |
+| A6 | Splunk optional, and off in this file's first version | Splunk is in the demo (Nimi, Dec 20). The container starts in slice 1, the logs load and the Hunter searches there in slice 4, and the dashboard and rule creation come in slice 7. Specs 010, 015 and 016 as rewritten on Dec 20 are the requirements. When Splunk is not healthy, the Hunter searches the stored logs, the page shows the SPL as text, and the run says so. The acceptance settings stay empty by default and only Nimi fills them |
 | A7 | Live crawling optional | Off. Seeded pages only |
 | A8 | Page base font 18px; opening view not fixed | 18px by default with a compact switch. The page opens on the device queue, built as a console: run bar, key figures, device queue with a side panel, live activity |
 | A9 | Spec 003 FR-004: stage 2 must verify its own quote | Stage 2 is one typed Jev judgment on the claim and its cited text: supports, contradicts or says nothing. 0.80 or more to decide, otherwise pending. No separate quote step |
@@ -21,6 +21,7 @@ Two kinds of entries: changes of setting (section A) and requirements the test b
 | A12 | Intel reference file used as a Scout source in the test build | The reference is read only by the evaluation that compares the finished card with it. It is never a source and never reaches a model |
 | A11 | Recordings from the test build | Not reused: they are tied to the old prompts. One recording pass happens after tomorrow's prompts are final |
 | A13 | Spec 001 story 9 and spec 014: Java4Shell is a P3 stretch item, built after the core passes | Java4Shell is the second exploit of the demo (Nimi, Dec 20). It is built in slice 6, right after PHP2Shell's offline gate and before every stretch item. Its requirements in spec 014 stand as written |
+| A15 | Spec 013: analyst approval is a stretch item | The approval of a detection rule is built in slice 7, because it switches the saved search on in Splunk (spec 016). The approval of a write-up stays an extra |
 | A14 | The specs name PHP2Shell in tests and commands | A scenario is data. The demo command takes the scenario's name, every run row carries it, and nothing else in the code names a scenario, a CVE or a product. Seeded pages, exact rule facts, recordings and log sets are data per scenario. The page shows the run's scenario and switches between the latest run of each. The hardware rule of spec 014 FR-002 is written in slice 3 as a general rule |
 
 ## B. Requirements the test build missed
@@ -85,7 +86,7 @@ Two kinds of entries: changes of setting (section A) and requirements the test b
 
 | From | Decision |
 |---|---|
-| T076, T099 | Splunk items. Not built, see A6 |
+| T076, T099 | Splunk items, now built: the health check says plainly when the acceptance settings are empty, and cases and hunt hits are sent to Splunk for the dashboard. See A6 and specs 010 and 015 |
 | T100 | The planted claim is on in every demo run. A switch may exist for checks only |
 | T101 | The report shown for a run belongs to that run. A Report view is allowed beside the five views in the UI spec. No empty settings file is tracked |
 

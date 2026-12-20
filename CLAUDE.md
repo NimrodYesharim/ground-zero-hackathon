@@ -32,8 +32,10 @@ A one-day rebuild of Ground Zero for a hackathon on Mon Dec 21, 2026, 10:00 AM t
 - Tests use their own database, never the demo's.
 - Every re-run must be safe: no duplicate rows, no lost analyst decisions.
 - Everything on the demo path runs in containers started by one Compose command. No host scripts.
-- Splunk stays off. The page shows the SPL as text.
+- Splunk is part of the demo. It never blocks a run: when Splunk is not healthy, the Hunter searches the stored logs, the page shows the SPL as text, and the run says so.
+- Never set, guess or print Splunk's acceptance settings, password or token. Nimi fills them into `.env` after reading Splunk's terms. If they are empty, say so and go on without Splunk.
+- `data/intel/golden_record.json` is read only by the evaluation that compares a finished card with it. It is never a source and never goes into a prompt.
 
 ## Definition of done for the day
 
-The five-minute demo script runs twice in a row from a clean start on this Mac, once with Wi-Fi off, with the same score both times and $0 cost on replay. That is proven on PHP2Shell at the 5:15 PM gate. Java4Shell joins the script when its own gate at 6:00 PM is green.
+The five-minute demo script runs twice in a row from a clean start on this Mac, once with Wi-Fi off, with the same score both times and $0 cost on replay. That is proven on PHP2Shell at the 5:15 PM gate. Java4Shell joins the script when its own gate at 5:50 PM is green, and the Splunk dashboard when its gate at 6:50 PM is green.

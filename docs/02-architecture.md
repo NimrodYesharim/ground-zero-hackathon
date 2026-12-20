@@ -15,7 +15,7 @@ The system has seven groups, numbered as on the diagram:
 | 2 | Proof store | Postgres, evidence ledger, hallucination log, read-only role, mock CyFleet API, gz-tools | Hold everything, and give agents read-only doors |
 | 3 | Match devices | Profiler, rules engine, Jev judgments, Devil's Advocate | Grade each of 127 devices for the CVE, with proof |
 | 4 | Hunt and act | Hunter, Sigma to SPL, detection test, Narrator | Look for signs of exploitation and draft a detection and a write-up |
-| 5 | Analyst view | Analyst page, approval, Splunk (off) | Show the run live and let the analyst approve drafts |
+| 5 | Analyst view | Analyst page, approval, Splunk | Show the run live, let the analyst approve drafts, and show the hunt, a dashboard and the approved rule in Splunk |
 | 6 | Score, isolated | Answer key, scorer, scores | Score the run against a key no agent can see |
 
 Three parts cut across all groups:
@@ -34,6 +34,18 @@ A scenario is one exploited CVE with everything the pipeline needs to work on it
 - **Java4Shell:** the second scenario, added in slice 6. Exposure depends on the Java release line, a CPU feature and a workaround flag, so two devices with the same Java version can get different grades.
 
 The demo command takes the scenario's name. Nothing else in the code names a scenario, a CVE or a product, so the second exploit needs data and no new code.
+
+## Splunk
+
+![Splunk in the demo](diagrams/splunk.png)
+
+Splunk is the SOC's own tool, so the demo ends there. Three things happen in it:
+
+1. **The hunt.** The 843 log lines are loaded once. The Hunter's search runs in Splunk and returns the same hits as the stored logs.
+2. **The dashboard.** Each finished run sends its grades, cases, hunt hits, Gatekeeper decisions and score. One dashboard, made from a definition file, shows them for both exploits.
+3. **The rule.** The detection rule made from the card's indicators is created as a saved search, switched off. The analyst's approval on the page switches it on.
+
+Splunk never blocks a run. Without a healthy Splunk the Hunter searches the stored logs, the page shows the SPL as text, and the run says so. Specs 010, 015 and 016 hold the details.
 
 ## The order of one run
 

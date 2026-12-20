@@ -10,7 +10,7 @@ Four things to finish today, in this order. The first needs the Windows machine 
 - **Holds:** 345 CVEs, 127 devices with their profile tables, 244 links, 843 log lines, the views and triggers, and a header that creates the read-only role. Every table a run fills is empty.
 - **Tested by that session:** restored into a scratch database and into a brand-new Postgres 16 container, same counts both times. It did not run the app or the tests against the restored database.
 - **To restore tomorrow:** the database must be empty and its user must be called `gz`. Copy the file into the database container and load it with `psql`. Do not pipe it through a shell redirect.
-- **Still to do by you:** move the file, the data folders and the answer key folder to the Mac.
+- **Moved for you on Dec 20:** the file is in this repo as `db/groundzero_seed.sql`, pushed by the Ground-Zero-General session, byte for byte the same as the original, after it found no answer-key field and no secret in it. The data folders are in `data/`. The answer key is not in this repo: the start prompt fetches its folder from the old private repo to a place outside this one, without opening it. A pull on the Mac brings the rest.
 
 One thing that session flagged: the intel reference file is not used by tests only. The old demo also read it to print "card versus reference" and as a Scout source. See decision 12 below.
 
@@ -46,7 +46,7 @@ A dump made this way holds the run tables too. That is fine if the first task to
 
 ## 2. Check the Mac
 
-The Mac has not run this stack yet. Today's check is about the machine, not the code:
+The start prompt now runs this check by itself as its first step on Monday, so nothing here has to be done today. Doing it today only moves a surprise from 10:00 AM on Monday to today. The Mac has not run this stack yet, and it has never run Splunk:
 
 1. Docker Desktop for Mac starts and `docker run --rm hello-world` works.
 2. Run the old stack once with the Mac run list from this morning. It proves Docker, the Apple silicon images and the first-build time on your Mac. The code is not reused tomorrow, the experience is.
@@ -60,7 +60,7 @@ Each has a default. If you change nothing, the builder uses the default tomorrow
 
 | # | Decision | Default | Why |
 |---|---|---|---|
-| 1 | Splunk | Off | Your decision today. The page shows the SPL as text |
+| 1 | Splunk | In the demo, with a dashboard and rule creation | Your decision today, after first saying off. Without a healthy Splunk the run uses the stored logs. Its terms are yours to accept |
 | 2 | How agents read data | Only through the read-only tools, from the first task | In the test build they read the database directly, which bent your own rule |
 | 3 | Gatekeeper stage 2 | The typed Jev judgment is the check; no separate quote step | Jev returns a choice, not a quote. The spec line that asks for a quote is amended |
 | 4 | CVEs that have no intel card | Rules only | $0, every device still gets a grade, and both demo scenarios have full cards |
@@ -83,4 +83,4 @@ Each has a default. If you change nothing, the builder uses the default tomorrow
 
 ## 5. Put this package in the repo
 
-Copy the package's contents into the root of `ground-zero-hackathon` and commit it before 10:00 AM, if the rules allow a prepared repo. The database dump and the answer key stay out of git: add them to the ignore file and carry them on the Mac.
+Done on Dec 20. The package, the database file and the data folders are in the private `ground-zero-hackathon` repo. Only the answer key stays out of it.

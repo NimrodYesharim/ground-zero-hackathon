@@ -25,13 +25,13 @@ Versions are the ones the test build ran on. Pin them exactly in the first commi
 | Model gateway | LiteLLM proxy, its own container | 1.108.32 | One file maps role names to models |
 | Text models | OpenRouter | DeepSeek V4 Flash as "parser", DeepSeek V4 Pro as "reasoner" and "judge" | Cheap extraction, stronger reasoning only where needed |
 | Typed judgments | TypeSafe Jev | 1.16 | Yes or no and pick-one answers with a probability. Code makes the decision |
-| Detection rules | pySigma with the Splunk backend | 2.5 and 3.3 | A vendor-neutral rule turned into SPL text |
+| Detection rules | pySigma with the Splunk backend | 2.5 and 3.3 | A vendor-neutral rule turned into SPL, then created in Splunk as a saved search |
 | HTTP client | requests | 2.31 or newer | |
 | Tests | pytest | 8 or newer | Offline by default, with their own database |
 | Analyst page | Plain HTML, CSS and JavaScript | | No outside fonts, scripts or images, so it works offline |
 | Live updates | Server-sent events fed by Postgres notices | | The page updates within a second |
 | Status format | OpenVEX | | The exploitability status per device |
-| Splunk | Splunk Enterprise in a container | 10.2, Intel only | Off tomorrow |
+| Splunk | Splunk Enterprise in a container | 10.2, Intel only, emulated on the Mac | The hunt's search, one dashboard and the saved searches. Trial licence, terms accepted by Nimi |
 
 ## Services in the Compose stack
 
@@ -58,7 +58,7 @@ Every tunable is an environment variable with a safe default. The `.env` file ho
 | Setting | Meaning |
 |---|---|
 | Offline switch | Seeded pages and recorded answers only, no outside calls |
-| Splunk switch | Off |
+| Splunk switch | On. Without a healthy Splunk the run falls back to the stored logs |
 | Planted claim | On in every run |
 | Judgment thresholds | Yes at 0.7 or more, no at 0.3 or less, stage 2 needs 0.80 |
 | Source precedence | Vendor, NVD, distro, KEV, write-up |

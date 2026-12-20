@@ -49,11 +49,11 @@ Nine agents, in run order. Each one owns decisions that rules cannot make, as it
 | Agent | What it decides | Model type | Tools |
 |---|---|---|---|
 | Scout | Which new CVEs deserve a deep look? Which CVE is a page about? Which links to open, which pages to keep, when to look again? It scrapes the live web on its own and reads nothing back from the database | Jev, yes or no or one pick, where the crawl policy and its thresholds cannot decide | Live KEV, NVD, CVE.org, OSV, GitHub advisories, the listed feeds, crawl policy, its own crawl log and revisit list, Jev. Seeded copies offline |
-| Librarian | Which facts does this prose state, and where exactly? | LLM, parser role, for prose the patterns cannot read | `intel_get_sources`, `intel_get_passage`, the model client |
+| Librarian | Which facts does this page state, and which exact words say so? It reads any page, live or seeded | LLM, parser role, on every page; record rules (NVD, KEV) alongside | `intel_get_sources`, `intel_get_passage`, the model client |
 | Gatekeeper | Does the passage support the claim, contradict it or say nothing? | Jev, one pick at stage 2, after the stage 1 rules | `evidence_get_proof`, `intel_get_passage`, Jev |
-| Compactor | Do two sources really conflict? Is the card good enough to grade on? | Jev, one pick per conflict, yes or no for a vague field | Supported claims, the source order, Jev |
+| Compactor | Do two sources really conflict? Is the card good enough to grade on? When a source changes, what is the new card version? | Jev, one pick per conflict, yes or no for a vague field | Supported claims, the source order, Jev |
 | Profiler | Does a CVE the Scout stored concern our fleet? Which facts does this card need? What does this raw output say? | Jev pick for a precondition of an unknown kind, LLM parser role for raw output | `fleet_list_devices`, `fleet_get_device`, `intel_get_card`, the model client |
-| Correlator | Does this device meet a precondition the rules cannot verify? | Jev, yes or no per unverified precondition | `intel_get_card`, `evidence_get_proof`, the rules engine, Jev |
+| Correlator | Does this device meet a precondition the rules cannot verify, including a kind no rule knows? | Jev, yes or no per unverified precondition | `intel_get_card`, `evidence_get_proof`, the rules engine, Jev |
 | Devil's Advocate, extra | Is there proof that this grade is wrong? | Jev, yes or no, after the trap rules | `fleet_get_device`, `evidence_get_proof`, trap rules, Jev |
 | Hunter | Did this hit succeed? Is a new address worth a search on all devices? | Jev pick per unsettled hit, yes or no before a follow-up search | `intel_get_card`, `logs_search`, pySigma, Jev |
 | Narrator, extra | How to word what the supported claims say? | LLM, reasoner role, for wording only | `intel_get_card`, `evidence_get_proof`, the model client |

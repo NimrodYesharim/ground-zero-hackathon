@@ -13,7 +13,7 @@
         <mxCell id="c3" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMzZDRmNjMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iMTIiIHJ4PSIyIi8+PHBhdGggZD0iTTIgMjBoMjAiLz48L3N2Zz4=;" parent="1" vertex="1">
           <mxGeometry x="38" y="90" width="22" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="c4" value="&lt;b&gt;Purpose&lt;/b&gt;   &lt;font color=&quot;#6b7785&quot;&gt;Assembles the supported fields into one short intel card, judges whether sources really conflict, and decides whether the card is good enough.&lt;/font&gt;" style="text;html=1;fontSize=15;align=left;verticalAlign=middle;fontColor=#1f2b38;" parent="1" vertex="1">
+        <mxCell id="c4" value="&lt;b&gt;Purpose&lt;/b&gt;   &lt;font color=&quot;#6b7785&quot;&gt;Assembles the supported fields into the intel card, judges whether sources really conflict, decides whether the card is good enough, and writes a new version when a source changes.&lt;/font&gt;" style="text;html=1;fontSize=15;align=left;verticalAlign=middle;fontColor=#1f2b38;" parent="1" vertex="1">
           <mxGeometry x="68" y="87" width="1300" height="28" as="geometry" />
         </mxCell>
         <mxCell id="c5" value="Reads" style="swimlane;startSize=32;rounded=1;arcSize=3;html=1;fontStyle=1;fontSize=13;fontColor=#33404d;fillColor=#eef1f4;swimlaneFillColor=#ffffff;strokeColor=#c3ccd5;align=left;spacingLeft=12;" parent="1" vertex="1">

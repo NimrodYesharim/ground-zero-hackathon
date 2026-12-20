@@ -6,7 +6,7 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 |---|---|---|---|---|
 | 0 | Seed and data | one-shot script, no model | Core | No |
 | 1 | Scout | agent, crawl policy and rules first, typed judgment for the rest | Core | Yes |
-| 2 | Librarian | agent, exact rules first, then a model | Core | Yes |
+| 2 | Librarian | agent, AI on every page, record rules alongside | Core | Yes |
 | 3 | Gatekeeper | checker, stage 1 rules, stage 2 typed judgment | Core | Yes |
 | 4 | Compactor | agent, rules first, typed judgment for conflicts | Core | Yes |
 | 5 | Read-only doors | two services, no model | Core | No |
@@ -56,14 +56,14 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 
 ![Step 2](diagrams/step-02-librarian.png)
 
-- **What it is:** agent, exact rules first, then a model.
-- **Purpose:** Turns the source pages into small facts about the CVE. Each fact points to the exact passage it came from. It proposes; it never decides.
+- **What it is:** agent, AI on every page, record rules alongside.
+- **Purpose:** Reads every page the Scout kept, live or seeded, whatever its layout, into the fixed card schema. Each fact quotes its page. It proposes; it never decides.
 - **Reads:** Source passages (numbered lines of each page, through gz-tools); Golden record (never shown to it: the test reference only).
-- **Parts:** Rule facts (exact patterns: version ranges, flags, CPU needs); Model extraction (parser role: field, value, cited passages).
+- **Parts:** Model extraction (any page: field, value, verbatim quote); Record rules (NVD configurations, KEV fields, as claims).
 - **Writes:** Proofs (one row per cited passage); Claims (one per proposed field, waiting for a verdict).
 - **Gatekeeper:** Checks every proposed field against its cited passage. A field that cites a missing passage is rejected and logged.
 - **Model use:** Parser role through groundzero.llm, recorded and replayed. A refusal leaves the field pending.
-- **Done when:** Every proposed field cites a passage, and fields without one are rejected where you can see them.
+- **Done when:** On a page layout it has never seen, every accepted field quotes the page, and a wrong quote is rejected where you can see it.
 - **Spec:** 004 Intel card. **Priority:** Core.
 - **From the test build:** The reference answer for the card must never reach the model. Compare against it only in a test.
 
@@ -86,7 +86,7 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 ![Step 4](diagrams/step-04-compactor.png)
 
 - **What it is:** agent, rules first, typed judgment for conflicts.
-- **Purpose:** Assembles the supported fields into one short intel card, judges whether sources really conflict, and decides whether the card is good enough.
+- **Purpose:** Assembles the supported fields into the intel card, judges whether sources really conflict, decides whether the card is good enough, and writes a new version when a source changes.
 - **Reads:** Supported claims (fields that passed the Gatekeeper); Source precedence (vendor, NVD, distro, KEV, write-up).
 - **Parts:** Conflict kind (same value, different scope, or real conflict); Good enough (publish, or publish with the gap marked); Compactor (builds the card, records each conflict).
 - **Writes:** intel_cards (supported fields only, each mapped to its claim); Decisions (each conflict and how it was settled); Card announcement (database notice that a card is ready).
@@ -130,7 +130,7 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 ![Step 7](diagrams/step-07-correlator.png)
 
 - **What it is:** agent, rules first, typed judgment only when undecided.
-- **Purpose:** Grades all 127 devices for the CVE: confirmed, likely, mitigated, unknown or not affected, each with a rule trace and proof.
+- **Purpose:** Grades all 127 devices for the CVE: confirmed, likely, mitigated, unknown or not affected, each with a rule trace and proof. A precondition of a new kind is decided by a Jev judgment citing the device fact.
 - **Reads:** Intel card (affected and fixed versions, preconditions); Device proofs (the facts the Profiler recorded).
 - **Parts:** Rules engine (version, backport, setting, module, reachability); Jev judgments (yes or no for each unverified precondition).
 - **Writes:** Cases (one grade per device, with its rule trace); Claims (every grade but "not affected" cites proof); Grade events (progress the page shows live).

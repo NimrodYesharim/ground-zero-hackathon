@@ -1,7 +1,7 @@
 # Feature Specification: Splunk demo dashboard
 
 **Feature Branch**: `main` · **Created**: 2026-12-20 · **Status**: Draft (core)
-**Parent**: [001 umbrella](../001-ground-zero-demo/spec.md) · **Slice**: 4 · **Depends on**: [010](../010-splunk/spec.md), 005, 006, 008
+**Parent**: [001 umbrella](../001-ground-zero-demo/spec.md) · **Slice**: 7 (S7.1, S7.2, S7.6) · **Depends on**: [010](../010-splunk/spec.md), 005, 006, 008
 
 ## User Scenarios & Testing *(mandatory)*
 

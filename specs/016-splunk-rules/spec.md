@@ -1,7 +1,7 @@
 # Feature Specification: Detection rules as Splunk saved searches
 
 **Feature Branch**: `main` · **Created**: 2026-12-20 · **Status**: Draft (core)
-**Parent**: [001 umbrella](../001-ground-zero-demo/spec.md) · **Slices**: 4 (PHP2Shell), 6 (Java4Shell)
+**Parent**: [001 umbrella](../001-ground-zero-demo/spec.md) · **Slice**: 7 (S7.3, S7.4, S7.5), for both scenarios
 **Depends on**: [010](../010-splunk/spec.md), [012](../012-detection-engineering/spec.md), [013](../013-narrator-approval/spec.md) (approval and decision log)
 
 ## User Scenarios & Testing *(mandatory)*
@@ -44,8 +44,10 @@ Repeat with `demo java4shell`.
 - Someone enables or disables the saved search by hand in Splunk: the next sync puts it back to
   what the decision log says, and logs that it did.
 - No indicators on the card: no rule, no saved search, a run event says why.
-- Java4Shell has no recorded detection set yet (amendment T083): the set is made as data in slice 6,
-  labelled by hand from the card's published indicators, before its rule is tested.
+- Java4Shell has no recorded detection set yet (amendment T083). If one is made first, as labelled
+  data from the card's published indicators and checked by a person, its rule is tested like
+  PHP2Shell's. If not, its test is skipped, the page says so, and its rule stays a draft that cannot
+  be approved (build plan S7.5).
 
 ## Requirements *(mandatory)*
 
@@ -81,8 +83,8 @@ Repeat with `demo java4shell`.
 
 ## Success Criteria *(mandatory)*
 
-- **SC-001**: For both scenarios, the rule fires on every recorded attack line and on no clean line,
-  in Splunk and on stored logs.
+- **SC-001**: For every scenario with a recorded detection set, the rule fires on every recorded
+  attack line and on no clean line, in Splunk and on stored logs. PHP2Shell has one today.
 - **SC-002**: After approve, undo and approve again, Splunk shows the saved search enabled, and the
   decision log has three entries.
 - **SC-003**: Two runs of the same scenario leave one saved search per CVE, and an approved one
@@ -92,8 +94,8 @@ Repeat with `demo java4shell`.
 
 ## Assumptions
 
-- The approval buttons and decision log of spec 013 are built for rules in slice 4, even if the
-  write-up part of 013 is cut.
+- The approval buttons and decision log of spec 013 are built for rules in slice 7 (amendment A15),
+  even if the write-up part of 013 is cut.
 - The `groundzero` app namespace is created at start by configuration, like the indexes.
 - Scheduling is shown, not relied on: the stored lines are in the past, so the demo shows hits
   through the one-off run on approval.

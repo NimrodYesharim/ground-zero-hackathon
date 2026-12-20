@@ -1,11 +1,11 @@
 # Feature Specification: Splunk as the hunt backend
 
 **Feature Branch**: `main` · **Created**: 2026-12-17 · **Rewritten**: 2026-12-20 · **Status**: Draft (core)
-**Parent**: [001 umbrella](../001-ground-zero-demo/spec.md) · **Slices**: 1 (service, load, health line), 4 (Hunter search)
+**Parent**: [001 umbrella](../001-ground-zero-demo/spec.md) · **Slices**: 1 (service, health line, S1.9), 4 (log load and Hunter search, S4.4 and S4.5)
 **Related**: [notes from the test build](notes-from-test-build.md) · [015 dashboard](../015-splunk-dashboard/spec.md) · [016 rules](../016-splunk-rules/spec.md)
 
-Plan change, Dec 20: Splunk is in the demo. This spec replaces the optional Splunk spec and amendment
-A6's "Splunk off" for this feature. Until `specs/AMENDMENTS.md` says so, raise the conflict at slice 1.
+Plan change, Dec 20: Splunk is in the demo (amendment A6 as revised). This spec replaces the optional
+Splunk spec.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -83,8 +83,9 @@ the same indicators, and the run says which backend it used.
 - **FR-010**: Proofs MUST stay in the evidence ledger and point at the stored log line. The proof also
   records the backend, the search text and Splunk's search id.
 - **FR-011**: The run MUST record which backend it used and why. The page and the demo command show it.
-- **FR-012**: The health check MUST print one Splunk line: lines indexed versus stored, per device;
-  or the empty variables; or why Splunk is not ready. It never names a scenario.
+- **FR-012**: The health check MUST print one Splunk line: from slice 1, ready or the empty variables
+  or why it is not ready; from slice 4, also lines indexed versus stored, per device. It never names
+  a scenario.
 - **FR-013**: All searches MUST set an explicit all-time range, because the stored lines are dated in
   the past.
 - **FR-014**: Searches are read-only. Only the steps of specs 015 and 016 write to Splunk.

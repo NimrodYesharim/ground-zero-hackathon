@@ -31,25 +31,25 @@
         <mxCell id="c9" value="&lt;b&gt;Jev&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#ffffff;fillColor=#5b57c9;strokeColor=#4541a8;" parent="1" vertex="1">
           <mxGeometry x="554" y="152" width="64" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="c10" value="Notices a newly exploited CVE and gathers its source text by itself, starting from the feed entry and following links." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+        <mxCell id="c10" value="Reads the intel feed on its own and gathers each CVE's source text by following links. Data flows only from it into the database, never back." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
           <mxGeometry x="56" y="202" width="564" height="58" as="geometry" />
         </mxCell>
         <mxCell id="c11" value="&lt;b&gt;Decides&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
           <mxGeometry x="56" y="264" width="60" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="c12" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Does this CVE concern our fleet? Which links to open? Which pages to keep?&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+        <mxCell id="c12" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Which links to open? Which pages to keep?&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
           <mxGeometry x="116" y="264" width="504" height="34" as="geometry" />
         </mxCell>
         <mxCell id="c13" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
           <mxGeometry x="56" y="298" width="60" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="c14" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Jev yes or no, only where the product match and the crawl policy cannot decide&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+        <mxCell id="c14" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Jev yes or no, only where the crawl policy cannot decide&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
           <mxGeometry x="116" y="298" width="504" height="34" as="geometry" />
         </mxCell>
         <mxCell id="c15" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
           <mxGeometry x="56" y="332" width="60" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="c16" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Seeded pages and their links, crawl policy, fleet_list_devices, Jev&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+        <mxCell id="c16" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Seeded feed, pages and links, crawl policy, its own crawl log, Jev&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
           <mxGeometry x="116" y="332" width="504" height="34" as="geometry" />
         </mxCell>
         <mxCell id="c17" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#eaf3fc;strokeColor=#a9c8e8;" parent="1" vertex="1">
@@ -139,7 +139,7 @@
         <mxCell id="c45" value="&lt;b&gt;Jev&lt;/b&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;fontSize=13;fontColor=#ffffff;fillColor=#5b57c9;strokeColor=#4541a8;" parent="1" vertex="1">
           <mxGeometry x="554" y="406" width="64" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="c46" value="Builds one short intel card from the fields that passed the Gatekeeper, and sends the Scout back once if the card has a gap." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
+        <mxCell id="c46" value="Builds one short intel card from the fields that passed the Gatekeeper, and marks a gap so the devices that depend on it grade unknown." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=14;" parent="1" vertex="1">
           <mxGeometry x="56" y="456" width="564" height="58" as="geometry" />
         </mxCell>
         <mxCell id="c47" value="&lt;b&gt;Decides&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
@@ -181,13 +181,13 @@
         <mxCell id="c59" value="&lt;b&gt;Decides&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
           <mxGeometry x="678" y="518" width="60" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="c60" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Which facts does this card need? What does this raw output say?&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+        <mxCell id="c60" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Does a CVE the Scout stored concern our fleet? Which facts does this card need? What does this raw output say?&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
           <mxGeometry x="738" y="518" width="504" height="34" as="geometry" />
         </mxCell>
         <mxCell id="c61" value="&lt;b&gt;Model&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
           <mxGeometry x="678" y="552" width="60" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="c62" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Jev pick for a precondition of an unknown kind. Parser role for output no pattern reads&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
+        <mxCell id="c62" value="&lt;font color=&quot;#4d5b6a&quot;&gt;Jev yes or no on the product, a pick for an unknown kind. Parser role for raw output&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontColor=#33404d;fontSize=12;" parent="1" vertex="1">
           <mxGeometry x="738" y="552" width="504" height="34" as="geometry" />
         </mxCell>
         <mxCell id="c63" value="&lt;b&gt;Tools&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33404d;" parent="1" vertex="1">
@@ -346,7 +346,7 @@
         <mxCell id="c114" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNhODY1MGYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMjJzOC00IDgtMTBWNWwtOC0zLTggM3Y3YzAgNiA4IDEwIDggMTB6Ii8+PHBhdGggZD0ibTkgMTIgMiAyIDQtNCIvPjwvc3ZnPg==;" parent="1" vertex="1">
           <mxGeometry x="56" y="908" width="24" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="c115" value="&lt;b&gt;It runs by itself&lt;/b&gt;   &lt;font color=&quot;#d6e6f7&quot;&gt;a heartbeat starts the work when a new CVE, a new page or a new device appears. Agents read only through the read-only tools, and every model call is recorded, replayed and costed&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=52;fontSize=13;arcSize=20;fontColor=#ffffff;fillColor=#2b6cb8;strokeColor=#1f5596;" parent="1" vertex="1">
+        <mxCell id="c115" value="&lt;b&gt;It runs by itself&lt;/b&gt;   &lt;font color=&quot;#d6e6f7&quot;&gt;the Scout writes into the database and nothing flows back. A heartbeat watches the database and starts the work when a new CVE, page or device appears. Agents read only through the read-only tools, and every model call is recorded, replayed and costed&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=52;fontSize=13;arcSize=20;fontColor=#ffffff;fillColor=#2b6cb8;strokeColor=#1f5596;" parent="1" vertex="1">
           <mxGeometry x="40" y="954" width="1840" height="48" as="geometry" />
         </mxCell>
         <mxCell id="c116" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjE4IiByPSIzIi8+PGNpcmNsZSBjeD0iNiIgY3k9IjYiIHI9IjMiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjYiIHI9IjMiLz48cGF0aCBkPSJNMTggOXYyYzAgLjYtLjQgMS0xIDFIN2MtLjYgMC0xLS40LTEtMVY5Ii8+PHBhdGggZD0iTTEyIDEydjMiLz48L3N2Zz4=;" parent="1" vertex="1">

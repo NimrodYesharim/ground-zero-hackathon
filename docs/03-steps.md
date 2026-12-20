@@ -44,7 +44,7 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 - **What it is:** agent, crawl policy and rules first, typed judgment for the rest.
 - **Purpose:** Works on its own from the intel feed and gathers each CVE's source text: it chooses which links to open and which pages to keep. Data flows only from the Scout into the database, never back.
 - **Reads:** Feed entry (the newly exploited CVE and its start page); Seeded pages and links (reached only through the manifest); Crawl policy (allow list and deny list, before any model).
-- **Parts:** Link choice (which unseen links to open, 12 pages at most); Page choice (keep it or turn it down, with the reason).
+- **Parts:** Feed reader (new entries in the intel feed, on its own); Link choice (which unseen links to open, 12 pages at most); Page choice (keep it or turn it down, with the reason).
 - **Writes:** source_docs (text, origin, time, hash, simulated flag); Decisions (each choice, by rule or by model); Run events (messages the page shows live).
 - **Gatekeeper:** A model's choice is a claim that cites the page text, checked before the page is kept.
 - **Model use:** Jev yes or no for links and pages, only where the rules cannot decide. Page text is data, never instructions. No exploit code is fetched or stored.
@@ -115,12 +115,12 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 ![Step 6](diagrams/step-06-profiler.png)
 
 - **What it is:** agent, known kinds by table, a model for the rest.
-- **Purpose:** Decides which device facts the intel card needs, reads them through the read-only tools, and reads raw output that no pattern can.
+- **Purpose:** Decides whether a CVE the Scout stored concerns this fleet and which device facts the intel card needs, reads them through the read-only tools, and reads raw output that no pattern can.
 - **Reads:** Intel card (which product and preconditions matter); Device profile (through gz-tools and the CyFleet API).
-- **Parts:** Collection plan (which facts this card needs); Profiler (device facts as proofs); Raw output (read by pattern, else by the parser).
+- **Parts:** Triage (does the stored CVE concern this fleet); Collection plan (which facts this card needs, as proofs); Raw output (read by pattern, else by the parser).
 - **Writes:** Proofs (versions, settings, CPU, reachability, outputs); Fact claims (a model-read value cites its excerpt); Collection requests (what could not be read, said plainly).
 - **Gatekeeper:** A value the model read counts only after its claim passes against the excerpt.
-- **Model use:** Jev pick for a precondition of an unknown kind, parser role for raw output. Proof rows are written by code only.
+- **Model use:** Jev yes or no for triage, Jev pick for a precondition of an unknown kind, parser role for raw output. Proof rows are written by code only.
 - **Done when:** Every device has proof rows for the card's facts, or a collection request.
 - **Spec:** 005 Exposure correlation and 017 decisions D6 and D7. **Priority:** Core.
 - **From the test build:** A fact that could not be read is recorded as "not collected". It later becomes an "unknown" grade with a collection request.
@@ -204,8 +204,8 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 ![Step 12](diagrams/step-12-orchestrator-and-heartbeat.png)
 
 - **What it is:** LangGraph graph and a loop, no model of its own.
-- **Purpose:** Wakes every few seconds, looks at what changed, queues the work and runs the steps in order. Nobody presses run.
-- **Reads:** Intel feed and fleet (new CVE, new page, new or changed device); Pending work (decisions left open, contradictions); Database state (cards, cases and claims so far).
+- **Purpose:** Wakes every few seconds, looks at what changed in the database, never at the Scout, queues the work and runs the steps in order. Nobody presses run.
+- **Reads:** Stored entries and fleet (new CVE or page the Scout stored, new or changed device); Pending work (decisions left open, contradictions); Database state (cards, cases and claims so far).
 - **Parts:** Heartbeat (a beat row every time, also for nothing new); Work queue (each item names its trigger); LangGraph orchestrator (fixed graph, one run at a time).
 - **Writes:** beats and decisions (what was seen, decided and why); runs and run_events (one event per step, saved as it happens); Run finished signal (wakes the scorer).
 - **Model use:** None itself. It calls the steps, and they call groundzero.llm.

@@ -1,6 +1,6 @@
 # Tasks: Ground Zero hackathon rebuild
 
-**Input**: `docs/05-build-plan.md` (slice order and S-numbers), the specs 002 to 016, `specs/AMENDMENTS.md`
+**Input**: `docs/05-build-plan.md` (slice order and S-numbers), the specs 002 to 017, `specs/AMENDMENTS.md`
 (where it differs from a spec, it wins), `docs/constitution.md`.
 **Written**: 2026-12-20, new for the rebuild. The test build's task list is not reused.
 **Day**: Mon 2026-12-21, 10:00 AM to 8:45 PM, one Apple silicon Mac.
@@ -12,6 +12,7 @@
 - **[P]**: can run alongside the task before it (different files, no dependency).
 - **[S-number]**: the task in `docs/05-build-plan.md`. `Gate n` is a slice's gate, `Extra n` an item
   under "If a gate passes early", `Freeze` the last block of the day.
+- T073 to T080 were added later on Dec 20 for spec 017. They sit in their slices, out of number order.
 - Amendment items are written `B-T061` and so on, so they are never mixed up with this list's ids.
 - A task is ticked only when its done-when check has run on the Mac and its output has been shown.
   At every gate, run the health check and the demo commands, update `STATUS.md`, commit and push.
@@ -44,18 +45,20 @@
 - [ ] T015 [S1.9] Splunk line in the health check: ready; or the names of the empty settings (never their values); or why it is not ready · 010 FR-012; B-T076 · **Done when:** with the settings empty the line fails and names them, and every other line is unchanged
 - [ ] T016 [Gate 1] Run the health check and both demo commands on the Mac and show the output. If only the Splunk line fails, follow "If Splunk does not start on the Mac" in the plan and go on · 002 SC-001, SC-002 · **Done when:** all PASS, or all PASS but Splunk with the plan's step taken; `STATUS.md` updated; pushed
 
-## Slice 2: Intel card (11:30 AM to 1:00 PM) · specs 003, 004
+## Slice 2: Intel card (11:30 AM to 1:10 PM) · specs 003, 004, 017
 
 - [ ] T017 [S2.1] Evidence ledger `src/groundzero/evidence/ledger.py`: proofs and claims, safe to repeat; storing a proof again never overwrites its excerpt; command-output proofs stored in full · 003 FR-001, FR-002; B-T089, B-T088 · **Done when:** a test stores the same proof twice and finds one row with the first excerpt
 - [ ] T018 [S2.2] Gatekeeper stage 1 `src/groundzero/evidence/gatekeeper.py`: proof exists, same subject, value present, versions compared as versions; a rejected claim's flag stays until new proof arrives · 003 FR-003, FR-006; B-T092 · **Done when:** the test set's bad claims are all rejected and no good one is; a test shows the flag staying
-- [ ] T019 [S2.3] Scout `src/groundzero/intel/scout/` on the seeded pages of the scenario it is given, using `data/intel/crawl_policy.json`; no live crawling; safe to repeat · 004 FR-001, FR-002; A7 · **Done when:** 5 to 8 PHP2Shell documents stored; a second run adds none
+- [ ] T019 [S2.3] Scout `src/groundzero/intel/scout/` on the seeded pages of the scenario it is given, reached only through the manifest and its links, using `data/intel/crawl_policy.json`; no live crawling; safe to repeat · 004 FR-001, FR-002; A7, A19; 017 FR-016 · **Done when:** the feed entry's start page is fetched; a second run adds nothing
 - [ ] T020 [S2.4] Librarian `src/groundzero/intel/librarian/`: exact rule facts first, then model extraction with cited passages; the prompt says passage text is data and its instructions are ignored; the intel reference is never a source or in a prompt · 004 FR-003; B-T095; A12 · **Done when:** every proposed field cites a passage; the recorded prompt contains the data-not-instructions line and no reference content
 - [ ] T021 [S2.5] Hallucination log with agent, model, reason and the prompt; its "missing" field holds the missing or contradicting proof · 003 FR-005; B-T090 · **Done when:** a rejected field appears there with its prompt and the proof it lacked
 - [ ] T022 [S2.6] Compactor `src/groundzero/intel/compactor.py`: card from supported fields, each conflict citing its claims, card announced on the event stream; re-running the same CVE adds no duplicate card or hallucination row · 004 FR-004, FR-006; B-T096, B-T080 · **Done when:** the card is stored within 60 seconds; a test runs twice and the totals are unchanged
 - [ ] T023 [S2.7] Evaluation of the finished card against `data/intel/golden_record.json`, never shown to a model · 004 FR-005; A12 · **Done when:** agreement 90% or more on versions, preconditions and indicators
-- [ ] T024 [Gate 2] One PHP2Shell card with a source passage behind every field; health check and both demo commands still pass · 004 SC-001, SC-002 · **Done when:** output shown; `STATUS.md` updated; pushed
+- [ ] T073 [S2.8] Scout decisions D1 to D3 in `src/groundzero/intel/scout/decide.py`: does the CVE concern this fleet, is a page worth keeping, which links to open; crawl policy before any model; each decision in the decision log and, when a model made it, a claim through the Gatekeeper; scored against `data/intel/scout_reference.json` in a test only · 017 FR-009 to FR-016, FR-021, SC-003; A17, A19 · **Done when:** the five PHP2Shell pages are kept, at least two of the three others are turned down with a reason, and the denied address is never opened
+- [ ] T074 [S2.9] Compactor decisions D4 and D5 in `src/groundzero/intel/compactor.py`: class each disagreement between sources, and decide whether the card is good enough or needs one more Scout pass · 017 FR-009 to FR-012, FR-018, SC-004 · **Done when:** PHP2Shell's two disagreements are classed as one real conflict and one different scope; a test with an emptied group sees exactly one more Scout pass
+- [ ] T024 [Gate 2] One PHP2Shell card with a source passage behind every field, built from pages the Scout chose; health check and both demo commands still pass · 004 SC-001, SC-002 · **Done when:** output shown; `STATUS.md` updated; pushed
 
-## Slice 3: Grades and score (1:00 to 2:45 PM) · specs 005, 006, 007
+## Slice 3: Grades, score and heartbeat (1:10 to 3:05 PM) · specs 005, 006, 007, 017
 
 - [ ] T025 [S3.1] Profiler `src/groundzero/fleet/profiler.py` through the tools: device facts as proofs, facts that were not collected marked so · 005 FR-001 · **Done when:** every one of the 127 devices has its facts as proofs
 - [ ] T026 [S3.2] Correlator rules `src/groundzero/correlation/correlator.py`: version in range, fixed release, backported build, blocking setting, missing module, unreachable, hidden version; rule trace stored; grades kept per device, CVE and run, never overwritten by the next run; the share of model-decided grades reported · 005 FR-002, FR-003, FR-004, FR-006; B-T081, B-T097 · **Done when:** 80% or more of devices graded by rules alone; after a second run, the first run's grades are still there
@@ -64,12 +67,14 @@
 - [ ] T029 [S3.5] Planted claim `src/groundzero/evidence/planted.py`: labelled, one per run, on in every demo run (switch for checks only), counted once and apart from real agents in every rate · 003 FR-008; B-T100, B-T079 · **Done when:** rejected in every run, and the per-agent rates leave it out
 - [ ] T030 [S3.6] Orchestrator graph `src/groundzero/orchestrator.py`: a saved event per step, each step's work committed as it goes, grade events emitted as they happen; a failed run records the step that failed; one run at a time · 007 FR-001, FR-002; B-T070, B-T072 · **Done when:** a second run while one is running is refused; a forced failure names its step on the run
 - [ ] T031 [S3.7] Scorer service `src/groundzero/scoring/score.py`: the only container that mounts the key, read-only; waits for the database; listens for finished runs; precision and recall per grade; hallucination rates per agent and model with the planted claim apart; a score event · 006 FR-001 to FR-003; B-T091, B-T070 · **Done when:** the score is stored within 10 seconds of the run's end; no other container mounts the key (`docker compose config` shows it)
-- [ ] T032 [S3.8] Demo command prints agent messages while the run goes, starts or waits for the scorer, then prints the score block and the cost · 006 FR-004, 007 FR-003; B-T071, B-T073 · **Done when:** one command prints messages live and ends with the score block
+- [ ] T032 [S3.8] Demo command publishes the scenario's feed entry and then only watches: it prints the beat's decision, agent messages while the run goes, then the score block and the cost. It calls no pipeline step · 006 FR-004, 007 FR-003; 017 FR-006; A18; B-T071, B-T073 · **Done when:** one command prints messages live and ends with the score block, and the run row's trigger is the feed entry
 - [ ] T033 [S3.9] Re-run safety: no duplicate rows; analyst decisions kept on cases whose grade did not change · 001; B-T068 · **Done when:** a test on the test database runs twice and keeps a decision on an unchanged grade
 - [ ] T034 [S3.10] Hardware precondition rule from the device's CPU facts, written as a general rule: feature present, absent, flags not collected · 014 FR-002; A14 · **Done when:** absent gives not affected citing the CPU fact; not collected gives unknown with a collection request
-- [ ] T035 [Gate 3] `demo php2shell` prints a score; health check and both demo commands pass · 005 SC-001, SC-002; 006 SC-001 · **Done when:** agreement 90% or more and 0 wrongly confirmed shown; `STATUS.md` updated; pushed
+- [ ] T075 [S3.11] Profiler decisions D6 and D7 in `src/groundzero/fleet/profiler.py`: choose the facts the card's preconditions need, and read raw output with the parser role when no pattern does, citing the excerpt · 017 FR-009 to FR-014 · **Done when:** a precondition with no collectable fact becomes a collection request; a model-read value cites its excerpt and is supported
+- [ ] T076 [S3.12] Heartbeat in `src/groundzero/beat.py`, run by the orchestrator service: a beat row every time, the watches, the work queue with its triggers, the decision log, `GZ_AUTONOMY`, `GZ_BEAT_SECONDS`, `GZ_DAILY_BUDGET_USD` (0 by default), the two unrelated feed entries chosen from the database, and a heartbeat line in the health check · 017 FR-001 to FR-008, FR-010, FR-017, FR-018, FR-023, SC-001, SC-002; A18, A21 · **Done when:** with nothing new, beats say so; after the feed entry is published the run starts within one beat; the two unrelated entries are turned down with a reason; with the switch off nothing starts
+- [ ] T035 [Gate 3] `demo php2shell` publishes the feed entry, the run starts by itself and prints a score; health check and both demo commands pass · 005 SC-001, SC-002; 006 SC-001 · **Done when:** agreement 90% or more and 0 wrongly confirmed shown; `STATUS.md` updated; pushed
 
-## Slice 4: Hunt, Splunk search and page (2:45 to 4:30 PM) · specs 008, 009, 010
+## Slice 4: Hunt, Splunk search and page (3:05 to 4:55 PM) · specs 008, 009, 010, 017
 
 - [ ] T036 [S4.1] Log search tool on stored logs in `src/groundzero/hunt/search.py`: invalid patterns and addresses skipped and named in the run, patterns anchored to the whole file name, a search cap reported when it cuts results · 008 FR-001, FR-004; B-T069, B-T084 · **Done when:** a bad pattern does not crash a run and is named in it
 - [ ] T037 [S4.2] Sigma rule from the card's indicators and its SPL text through pySigma, pinned, in `src/groundzero/hunt/sigma.py`; field names mapped to the stored column names; stored as a draft · 008 FR-003; 012 FR-001; notes 30, 31, 35 · **Done when:** the SPL text is stored as a draft and is the same on a re-run
@@ -79,27 +84,31 @@
 - [ ] T041 [S4.5] Health check's Splunk line also compares lines indexed with lines stored, per device · 010 FR-012 · **Done when:** PASS with "843 of 843"; a deleted Splunk event turns it to FAIL naming the device
 - [ ] T042 [S4.6] Analyst page `src/groundzero/web/`, built as a console: run bar with scenario and search backend, key figures, device queue with side panel, intel card, Gatekeeper, hunt with the SPL text, score; live stream with replay from the start; switch between the latest run of each scenario; 18px by default with a compact switch; opens on the device queue; rows keep their order during a live run, and at the end it says the grades are final and offers a sort by grade · 009 FR-001 to FR-003, FR-006; A8; B-T077 · **Done when:** any proof is reached in two clicks or fewer
 - [ ] T043 [S4.7] Page loads nothing from outside the machine; readable at projector size; the layout holds at 200% zoom; top exposed devices link to their proof · 009 FR-005, SC-002; B-T098 · **Done when:** the browser's network panel shows no outside request
-- [ ] T044 [Gate 4] Five-minute script end to end on the page; the hunt's search gives the same hits in Splunk · 008 SC-001; 010 SC-001 · **Done when:** output shown; `STATUS.md` updated; pushed
+- [ ] T077 [S4.8] Hunter decisions D8 to D10 in `src/groundzero/hunt/hunter.py`: the outcome of a hit from its line and the neighbouring lines, whether a new address or file name is worth a search on all devices (three at most), and a re-check when a successful hit contradicts a grade · 017 FR-009 to FR-012, FR-018; B-T086, B-T085 · **Done when:** each outcome is a claim that cites its lines; a fourth follow-up search is refused and recorded; a contradiction causes exactly one re-check
+- [ ] T078 [S4.6] Page: the last beat on the run bar and a decisions panel that fills live, each row with agent, question, answer, rule or model, action and a link to the proof · 017 FR-020 · **Done when:** during a run the panel fills without a reload, and any decision's proof opens in one click
+- [ ] T044 [Gate 4] Five-minute script end to end on the page, with the decisions shown live; the hunt's search gives the same hits in Splunk · 008 SC-001; 010 SC-001 · **Done when:** output shown; `STATUS.md` updated; pushed
 - [ ] T045 [Checkpoint] Audit slices 1 to 4 against specs 002 to 010 and the amendments, requirement by requirement; fix gaps before anything new · C4 · **Done when:** a list of each requirement with met or fixed is in `STATUS.md`
 
-## Slice 5: Offline and recordings (4:40 to 5:15 PM) · spec 007
+## Slice 5: Offline and recordings (5:05 to 5:35 PM) · spec 007
 
 - [ ] T046 [S5.1] Freeze the prompts. One recording pass for PHP2Shell, with Nimi's yes and a cost estimate unless a budget is written in `docs/08-prep-today.md` · 007 FR-005; constitution VI · **Done when:** recordings under `data/recordings/php2shell/` are committed with the prompt versions that made them
 - [ ] T047 [S5.2] Offline mode blocks every outside call, in the model client and in the Scout; Splunk is local and stays on · 007 FR-004; constitution VII · **Done when:** a run with Wi-Fi off finishes
 - [ ] T048 [S5.3] Two offline runs from a clean start. Tests for identical scores and zero offline misses fail, they never skip · 007 SC-002, SC-003; B-T074 · **Done when:** same score twice, $0, zero offline misses
 - [ ] T049 [S5.4] If the model service drops mid-run, the run continues on recordings or leaves items pending, and the run and the page say so; the mode is not fixed at the start · 001; B-T078 · **Done when:** the test passes
+- [ ] T079 [S5.3] The decisions replay: two offline runs make the same decisions, read from the decision log. A decision with no recording fails the test, it never skips · 017 FR-013, SC-006 · **Done when:** the two runs' decision logs are equal row for row
 - [ ] T050 [Gate 5] The definition of done for the day is met on PHP2Shell · CLAUDE.md · **Done when:** output shown; `STATUS.md` updated; pushed; commit tagged
 
-## Slice 6: Second exploit, Java4Shell (5:15 to 5:50 PM) · spec 014
+## Slice 6: Second exploit, Java4Shell (5:35 to 6:05 PM) · specs 014, 017
 
-- [ ] T051 [S6.1] Run `demo java4shell` online on its seeded pages. Its hunt runs in Splunk like PHP2Shell's · 014 FR-001; 010 SC-001 · **Done when:** card stored with a passage behind every field, the planted claim rejected, and the run's cross-check event shows equal hit sets
+- [ ] T051 [S6.1] Publish Java4Shell's feed entry with `demo java4shell`: the run starts by itself, online, on its seeded pages. Its hunt runs in Splunk like PHP2Shell's · 014 FR-001; 010 SC-001 · **Done when:** card stored with a passage behind every field, the planted claim rejected, and the run's cross-check event shows equal hit sets
 - [ ] T052 [S6.2] Check the three hardware cases on real devices from the run · 014 FR-002 · **Done when:** present gives confirmed or likely with the CPU fact as proof; absent or another architecture gives not affected citing the CPU fact; not collected gives unknown
 - [ ] T053 [S6.3] Fix what the run shows, in data and rules only. A code change must leave PHP2Shell's result unchanged · A14 · **Done when:** both demo commands pass and PHP2Shell's score is unchanged
 - [ ] T054 [S6.4] One recording pass for Java4Shell, with Nimi's yes and a cost estimate, then an offline run · 007 FR-005 · **Done when:** the same score offline, $0
 - [ ] T055 [S6.5] The page switches between the two runs · 009; A14 · **Done when:** both runs open, each with its own card, grades and score
+- [ ] T080 [S6.6] A device that the mock CyFleet API held back joins the fleet, released as data; the next beats profile and grade it against every open card · 017 user story 4, SC-005 · **Done when:** it is graded within two beats and no other device's case changes
 - [ ] T056 [Gate 6] `demo java4shell` and `demo php2shell` both print their scores · 014 SC-001 · **Done when:** Java4Shell agreement 90% or more with 0 wrongly confirmed, PHP2Shell unchanged; `STATUS.md` updated; pushed; commit tagged
 
-## Slice 7: Splunk dashboard and rule creation (5:50 to 6:50 PM) · specs 015, 016
+## Slice 7: Splunk dashboard and rule creation (6:05 to 6:50 PM) · specs 015, 016
 
 - [ ] T057 [S7.1] Sender `src/groundzero/splunk/publish.py`, a one-shot that reads through the read-only role and writes to `gz_runs` through the event collector: the rows `gz:run`, `gz:case`, `gz:hit`, `gz:verdict`, `gz:score`, `gz:rule` with run, scenario and CVE, each with `event_key` and `rev`; runs after the score is stored and after each decision; never blocks a run; sends no answer-key value · 015 FR-003 to FR-009; B-T099 · **Done when:** for the latest run, the counts in Splunk equal the database's; sending twice adds nothing
 - [ ] T058 [S7.1] The health check's "answer key hidden" line also searches `gz_runs` for answer-key field names · 015 FR-006 · **Done when:** the line passes and lists `gz_runs` among what it searched
@@ -131,6 +140,7 @@
 - Slice order is fixed: 0, 1, 2, 3, 4, checkpoint, 5, 6, 7, extras, freeze. A slice starts after its gate's predecessor is green, except that a failing Splunk line never blocks: follow "If Splunk does not start on the Mac" in the plan.
 - T039 to T041 need T014. T057 to T065 need T039 and T040. T061 needs T042's page.
 - T054 needs T046's frozen prompts. T062 needs T037's rule.
+- T076 (heartbeat) needs T030 (orchestrator) and T012 (runs). T073 needs T019. T074 needs T022. T075 needs T025. T077 needs T038. T078 needs T042 and T076. T079 needs T046. T080 needs T076.
 - Cuts follow the plan's cut list, each Nimi's call. Never cut: proof behind every claim, the planted claim's rejection, the isolated scorer, the offline run.
 
 ## Parallel work

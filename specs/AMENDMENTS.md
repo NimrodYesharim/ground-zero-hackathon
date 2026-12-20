@@ -21,6 +21,11 @@ Two kinds of entries: changes of setting (section A) and requirements the test b
 | A12 | Intel reference file used as a Scout source in the test build | The reference is read only by the evaluation that compares the finished card with it. It is never a source and never reaches a model |
 | A11 | Recordings from the test build | Not reused: they are tied to the old prompts. One recording pass happens after tomorrow's prompts are final |
 | A13 | Spec 001 story 9 and spec 014: Java4Shell is a P3 stretch item, built after the core passes | Java4Shell is the second exploit of the demo (Nimi, Dec 20). It is built in slice 6, right after PHP2Shell's offline gate and before every stretch item. Its requirements in spec 014 stand as written |
+| A17 | Constitution II, "rules before any model", read as: an agent is plain code wherever a rule can decide | Rules still run first. Each agent also owns the decisions that no rule can make, and a model makes those as typed answers that code acts on (Nimi, Dec 20). Spec 017 lists them, D1 to D10. The Scout, the Compactor, the Profiler and the Hunter are agents with decisions of their own, no longer plain code |
+| A18 | Spec 007 and the quickstart: one command runs a scenario | The system starts by itself. A heartbeat watches the intel feed, the fleet and pending work (spec 017). The demo command publishes a scenario's feed entry and watches. It never calls a pipeline step |
+| A19 | Spec 004 FR-001 and its test: 5 to 8 seeded PHP2Shell documents | Each scenario's manifest now holds the links between its pages, three pages that carry nothing for the card, and one address on the deny list. The Scout starts from the feed entry and chooses. Its choices are scored against `data/intel/scout_reference.json`, which no agent and no prompt sees |
+| A20 | Data model: proof rows are written only by code, never by a model | Unchanged, and it holds for decisions too: a model's decision is a claim that cites a proof written by code |
+| A21 | "No paid model run without Nimi's yes" and a system that calls models by itself | The daily model budget is 0 by default, so answers come from recordings. Live calls happen only up to a budget that Nimi sets |
 | A16 | The order of the Splunk parts | `docs/05-build-plan.md` decides it, and the headers of specs 010, 015 and 016 and the task list say the same. Splunk service and its health line: slice 1 (S1.9). Log load and the Hunter's search: slice 4 (S4.4, S4.5). Run rows, dashboard, saved search, approval and the rule test: slice 7 (S7.1 to S7.6). Until S4.4 is done, the health check's Splunk line passes when Splunk is healthy and reports the load as not done yet. A Java4Shell detection set is data and optional: without one its rule stays an untested draft |
 | A15 | Spec 013: analyst approval is a stretch item | The approval of a detection rule is built in slice 7, because it switches the saved search on in Splunk (spec 016). The approval of a write-up stays an extra |
 | A14 | The specs name PHP2Shell in tests and commands | A scenario is data. The demo command takes the scenario's name, every run row carries it, and nothing else in the code names a scenario, a CVE or a product. Seeded pages, exact rule facts, recordings and log sets are data per scenario. The page shows the run's scenario and switches between the latest run of each. The hardware rule of spec 014 FR-002 is written in slice 3 as a general rule |
@@ -97,3 +102,14 @@ Two kinds of entries: changes of setting (section A) and requirements the test b
 2. Every service waits for a healthy database and retries its connection, so a Docker restart heals by itself.
 3. The answer key folder is never opened by the builder, and no document describes the answers.
 4. Each slice is audited against its spec at its gate, not at the end of the day.
+
+## D. Specs added or rewritten on Dec 20
+
+`specs/README.md` is copied from the test repo and lists specs 001 to 014 only. These came after it:
+
+| Spec | What | Slices |
+|---|---|---|
+| 010, rewritten | Splunk as the hunt's search, core | 1, 4 |
+| 015 | Splunk demo dashboard | 7 |
+| 016 | Detection rules as Splunk saved searches | 7 |
+| 017 | Autonomous operation and agent decisions | 2, 3, 4, 6 |

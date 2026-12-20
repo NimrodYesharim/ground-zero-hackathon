@@ -64,13 +64,13 @@ Each has a default. If you change nothing, the builder uses the default tomorrow
 | 2 | How agents read data | Only through the read-only tools, from the first task | In the test build they read the database directly, which bent your own rule |
 | 3 | Gatekeeper stage 2 | The typed Jev judgment is the check; no separate quote step | Jev returns a choice, not a quote. The spec line that asks for a quote is amended |
 | 4 | CVEs that have no intel card | Rules only | $0, every device still gets a grade, and both demo scenarios have full cards |
-| 5 | Scans that start themselves on new intel or a new device | Not tomorrow | It has no spec yet. Mention it as "next" in the talk |
+| 5 | Scans that start themselves on new intel or a new device | Core, as spec 017 | Your decision today: the whole process runs by itself, and each agent makes real decisions. The heartbeat and the main decisions are on the never-cut list |
 | 6 | Default text size on the page | 18px, with a compact switch | It is shown on a projector |
 | 7 | Opening view of the page | The device queue | It is the view that looks like a real product. The spec is amended |
 | 8 | Switch that turns the planted claim off | Kept for checks only, on in every demo run | Spec 003 asks for a switch, the umbrella spec asks for the claim in every run |
 | 9 | Report view | Tied to its own run | The old one showed the newest rule whatever the run |
 | 10 | Live crawling on stage | Off. Seeded pages only | Three public sources were blocked on the test network |
-| 11 | Model budget for the day | Yours to set | The whole test build spent under one cent. A written budget lets the builder record without waiting for you |
+| 11 | Model budget for the day, and the system's own daily budget | Yours to set. The system's own is 0 until you set it | The whole test build spent under one cent. A written budget lets the builder record without waiting for you |
 | 12 | The intel reference file | Used only to measure the card after it is built, never as a source and never shown to a model | Spec 004 says the reference is the Librarian's evaluation, so feeding it in as a source would make the score meaningless |
 | 13 | Exploits in the demo | Two: PHP2Shell, then Java4Shell in slice 6 on the same code | Your decision today. Both have seeded pages, fleet facts and answer-key entries already. A third would need all three made new on the Windows machine today |
 

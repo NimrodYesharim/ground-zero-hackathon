@@ -1,11 +1,76 @@
 {
+  "_doc": "docs: every page the Scout can reach for this scenario, as a seeded copy. links: the addresses a page points to; an address with no doc here cannot be fetched. feed_entry: what the intel feed announces for this CVE, with the page to start from. Nothing here says which pages are worth keeping: that is the Scout's decision.",
   "scenario": "java4shell",
   "cve_id": "CVE-2026-114938",
   "simulated": true,
+  "feed_entry": {
+    "cve_id": "CVE-2026-114938",
+    "name": "Java4Shell",
+    "vendor": "Oracle",
+    "product": "Java SE and OpenJDK",
+    "date_added": "2026-11-17",
+    "start": [
+      "https://www.oracle.com/security-alerts/cspunov2026.html"
+    ]
+  },
   "docs": [
-    {"file": "vendor_advisory.txt", "source": "vendor", "url": "https://www.oracle.com/security-alerts/cspunov2026.html"},
-    {"file": "nvd.txt", "source": "nvd", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114938"},
-    {"file": "distro_note.txt", "source": "distro", "url": "https://access.redhat.com/security/cve/CVE-2026-114938"},
-    {"file": "researcher_writeup.txt", "source": "writeup", "url": "https://example.org/java4shell-avx512"}
+    {
+      "file": "vendor_advisory.txt",
+      "source": "vendor",
+      "url": "https://www.oracle.com/security-alerts/cspunov2026.html",
+      "links": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-114938",
+        "https://www.oracle.com/java/technologies/javase/21-relnotes.html"
+      ]
+    },
+    {
+      "file": "nvd.txt",
+      "source": "nvd",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114938",
+      "links": [
+        "https://www.oracle.com/security-alerts/cspunov2026.html",
+        "https://access.redhat.com/security/cve/CVE-2026-114938",
+        "https://example.org/java4shell-avx512",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-990522"
+      ]
+    },
+    {
+      "file": "distro_note.txt",
+      "source": "distro",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-114938",
+      "links": [
+        "https://www.oracle.com/security-alerts/cspunov2026.html"
+      ]
+    },
+    {
+      "file": "researcher_writeup.txt",
+      "source": "writeup",
+      "url": "https://example.org/java4shell-avx512",
+      "links": [
+        "https://www.oracle.com/security-alerts/cspunov2026.html",
+        "https://example.org/weekly-security-digest-47",
+        "https://www.exploit-db.com/exploits/990002"
+      ]
+    },
+    {
+      "file": "release_notes.txt",
+      "source": "vendor",
+      "url": "https://www.oracle.com/java/technologies/javase/21-relnotes.html",
+      "links": []
+    },
+    {
+      "file": "other_cve.txt",
+      "source": "nvd",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-990522",
+      "links": []
+    },
+    {
+      "file": "weekly_digest.txt",
+      "source": "writeup",
+      "url": "https://example.org/weekly-security-digest-47",
+      "links": [
+        "https://www.oracle.com/security-alerts/cspunov2026.html"
+      ]
+    }
   ]
 }

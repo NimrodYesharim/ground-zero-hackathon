@@ -1,0 +1,11 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the page is fictional.
+
+JDK 21 feature overview
+JDK 21 is a long-term support release. It brings virtual threads, record patterns, pattern
+matching for switch and sequenced collections.
+
+Upgrading
+Read the migration guide before moving from JDK 17. Removed and deprecated options are listed
+there.
+
+Downloads and checksums are on the downloads page.

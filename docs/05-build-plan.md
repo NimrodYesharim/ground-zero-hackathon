@@ -1,6 +1,6 @@
 # Build plan: seven slices, each with a gate
 
-Total build time: 10:00 AM to 8:45 PM, 10 hours 45 minutes. The core is slices 1 to 5, built and proven on PHP2Shell, with Splunk started in slice 1 and searched in slice 4. Slice 6 adds the second exploit, Java4Shell, on the same code. Slice 7 adds the Splunk dashboard and rule creation. There is no stretch slot left: the extra items are taken only when a gate passes early. Every task has a "done when" check, and a slice is done only when its gate has been run on the Mac and its output shown.
+Total build time: 10:00 AM to 8:45 PM, 10 hours 45 minutes. The core is slices 1 to 5, built and proven on PHP2Shell, with Splunk started in slice 1 and searched in slice 4. The agents' own decisions and the heartbeat that starts the work are part of that core, in slices 2, 3 and 4. Slice 6 adds the second exploit, Java4Shell, on the same code. Slice 7 adds the Splunk dashboard and rule creation. There is no stretch slot left: the extra items are taken only when a gate passes early. Every task has a "done when" check, and a slice is done only when its gate has been run on the Mac and its output shown.
 
 Two commands must work from slice 1 on and are run at every gate:
 
@@ -14,6 +14,14 @@ From slice 6 on, a third one joins them:
 ```
 docker compose run --rm demo java4shell
 ```
+
+## It runs by itself
+
+Nobody presses run. A heartbeat wakes the system every few seconds, looks at what changed, decides what to do and does it. Spec 017 has the details. Three things follow for the build:
+
+- **The demo command only publishes and watches.** `demo php2shell` puts that exploit's entry into the seeded intel feed. The next beat sees it, the Scout decides whether it concerns this fleet, and the run starts by itself. The command prints what happens and the score. It never calls a pipeline step.
+- **Every agent makes the decisions its work needs.** Rules run first. Where no rule can decide, a model answers a closed question and code acts on the answer. The Scout decides which pages to open and keep, the Compactor whether two sources really conflict and whether the card is good enough, the Profiler what to collect and what a raw output says, the Hunter whether a hit succeeded and whether to widen the search. Each decision is recorded, and a model's decision passes the Gatekeeper before anything is done on it.
+- **It stays inside limits.** The model budget is 0 by default, so answers come from recordings until Nimi sets a budget. Every loop has a cap. Nothing an agent decides takes effect outside the system without the analyst's approval.
 
 ## Two exploits, one pipeline
 
@@ -64,21 +72,23 @@ Two rules keep Splunk from sinking the day:
 
 **Gate 1, 11:30 AM:** health check prints all PASS on the Mac. If only the Splunk line fails, go on with slice 2 and follow "If Splunk does not start on the Mac" below.
 
-## Slice 2. Intel card (11:30 AM to 1:00 PM) · specs 003 and 004
+## Slice 2. Intel card (11:30 AM to 1:10 PM) · specs 003, 004 and 017
 
 | Task | Done when |
 |---|---|
 | S2.1 Evidence ledger: proofs and claims, safe to repeat | Same proof stored twice gives one row |
 | S2.2 Gatekeeper stage 1: proof exists, same subject, value present, versions compared as versions | Test set: all bad claims rejected, no good one rejected |
-| S2.3 Scout on the seeded pages of the scenario it is given, safe to repeat | 5 to 8 PHP2Shell documents, second run adds none |
+| S2.3 Scout on the seeded pages of the scenario it is given, reached only through the manifest and its links, safe to repeat | The feed entry's start page is fetched, a second run adds nothing |
 | S2.4 Librarian: exact rule facts first, then model extraction with cited passages | Every proposed field cites a passage |
 | S2.5 Hallucination log with agent, model, reason and the prompt | A rejected field appears there |
 | S2.6 Compactor: card from supported fields, conflicts recorded, card announced | Card stored within 60 seconds |
 | S2.7 Test: card compared with the reference, never shown to the model | Agreement 90% or more on versions, preconditions, indicators |
+| S2.8 Scout decisions D1 to D3: does the CVE concern this fleet, is a page worth keeping, which links to open. Crawl policy before any model | The five PHP2Shell pages are kept, at least two of the three others are turned down with a reason, the denied address is never opened |
+| S2.9 Compactor decisions D4 and D5: is a disagreement a real conflict, is the card good enough | PHP2Shell's two disagreements are classed as one real conflict and one different scope. A card with an empty group causes exactly one more Scout pass |
 
-**Gate 2, 1:00 PM:** one PHP2Shell card with a source passage behind every field.
+**Gate 2, 1:10 PM:** one PHP2Shell card with a source passage behind every field, built from pages the Scout chose by itself.
 
-## Slice 3. Grades and score (1:00 to 2:45 PM) · specs 005, 006, 007
+## Slice 3. Grades, score and heartbeat (1:10 to 3:05 PM) · specs 005, 006, 007 and 017
 
 | Task | Done when |
 |---|---|
@@ -89,13 +99,15 @@ Two rules keep Splunk from sinking the day:
 | S3.5 Planted claim, labelled, one per run, counted apart | Rejected in every run |
 | S3.6 Orchestrator graph with a saved event per step; a failed run names its step; one run at a time | Second run while one is running is refused |
 | S3.7 Scorer service: waits for the database, listens for finished runs, the only mount of the key | Score within 10 seconds of the run's end |
-| S3.8 Demo command streams messages, waits for the scorer, prints score and cost | Score block prints by itself |
+| S3.8 Demo command publishes the scenario's feed entry, then only watches: it prints the beat's decision, the run's messages, the score and the cost | Score block prints by itself, and the command called no pipeline step |
 | S3.9 Re-run safety: no duplicate rows, analyst decisions kept when the grade is unchanged | Test passes |
 | S3.10 Hardware precondition rule from the device's CPU facts: feature present, feature absent, flags not collected | Absent gives not affected and cites the CPU fact. Not collected gives unknown with a collection request |
+| S3.11 Profiler decisions D6 and D7: which facts the card needs, and what a raw output says when no pattern reads it | A precondition with no collectable fact becomes a collection request. A value read by the model cites its excerpt and is supported |
+| S3.12 Heartbeat: one loop, a beat row every time, the work queue with its triggers, the decision log, the autonomy switch and the budget of 0 by default. A heartbeat line in the health check | With nothing new, beats say so. After the feed entry is published the run starts within one beat. The two unrelated entries are turned down |
 
-**Gate 3, 2:45 PM:** `demo php2shell` prints a score with agreement 90% or more and 0 wrongly confirmed.
+**Gate 3, 3:05 PM:** `demo php2shell` publishes the feed entry, the run starts by itself, and the score prints with agreement 90% or more and 0 wrongly confirmed.
 
-## Slice 4. Hunt, Splunk search and page (2:45 to 4:30 PM) · specs 008, 009 and 010
+## Slice 4. Hunt, Splunk search and page (3:05 to 4:55 PM) · specs 008, 009, 010 and 017
 
 | Task | Done when |
 |---|---|
@@ -104,43 +116,45 @@ Two rules keep Splunk from sinking the day:
 | S4.3 Hunter: hits as proofs and claims, split into success and attempt, hit events | Every indicator line found, no clean line hit, under 10 seconds |
 | S4.4 Load the 843 log lines into Splunk once, with the same field names and line ids as the stored logs | A second load adds nothing. Splunk holds 843 lines |
 | S4.5 The Hunter's search runs in Splunk when Splunk is healthy and on the stored logs when it is not, and the run says which | Same set of hits from both |
-| S4.6 Analyst page as a console: run bar with the scenario's name, key figures, device queue with side panel, intel card, Gatekeeper, hunt, score; live stream with replay from the start; a switch between the latest run of each scenario | Any proof within two clicks |
+| S4.6 Analyst page as a console: run bar with the scenario's name and the last beat, a decisions panel that fills live, key figures, device queue with side panel, intel card, Gatekeeper, hunt, score; live stream with replay from the start; a switch between the latest run of each scenario | Any proof within two clicks |
 | S4.7 Page loads nothing from outside the machine; readable at projector size | No outside request in the browser's network panel |
+| S4.8 Hunter decisions D8 to D10: did a hit succeed, is a new address worth a search on all devices, does a hit contradict a grade | Each outcome is a claim that cites its lines. At most three follow-up searches. A contradiction causes one re-check |
 
-**Gate 4, 4:30 PM:** the five-minute script runs end to end on the page, and the hunt's search returns the same hits in Splunk.
+**Gate 4, 4:55 PM:** the five-minute script runs end to end on the page with the decisions shown live, and the hunt's search returns the same hits in Splunk.
 
-**Checkpoint, 4:30 to 4:40 PM:** audit slices 1 to 4 against the specs and the amendments. Fix gaps before anything new.
+**Checkpoint, 4:55 to 5:05 PM:** audit slices 1 to 4 against the specs and the amendments. Fix gaps before anything new.
 
-## Slice 5. Offline and recordings (4:40 to 5:15 PM) · spec 007
+## Slice 5. Offline and recordings (5:05 to 5:35 PM) · spec 007
 
 | Task | Done when |
 |---|---|
 | S5.1 Freeze the prompts. One recording pass, with Nimi's yes and a cost estimate | Recordings committed |
 | S5.2 Offline mode blocks every outside call, in the model client and in the Scout. Splunk runs on the Mac, so it stays on | Run with Wi-Fi off finishes |
-| S5.3 Two offline runs from a clean start | Same score twice, $0, zero offline misses |
+| S5.3 Two offline runs from a clean start | Same decisions and same score twice, $0, zero offline misses |
 | S5.4 If the model service drops mid-run, the run switches to offline and says so | Test passes |
 
-**Gate 5, 5:15 PM:** the definition of done for the day is met on PHP2Shell. Tag the commit.
+**Gate 5, 5:35 PM:** the definition of done for the day is met on PHP2Shell. Tag the commit.
 
-## Slice 6. Second exploit: Java4Shell (5:15 to 5:50 PM) · spec 014
+## Slice 6. Second exploit: Java4Shell (5:35 to 6:05 PM) · specs 014 and 017
 
 Exposure to Java4Shell depends on the Java release line, on a CPU feature and on whether a workaround flag is set. Two devices with the same Java version can get different grades.
 
 | Task | Done when |
 |---|---|
-| S6.1 Run `demo java4shell` online on its seeded pages | Card stored, a passage behind every field, the planted claim rejected |
+| S6.1 Publish Java4Shell's feed entry with `demo java4shell`: the run starts by itself, online, on its seeded pages | Card stored, a passage behind every field, the planted claim rejected |
 | S6.2 Check the three hardware cases on real devices from the run | Feature present: confirmed or likely with the CPU fact as proof. Feature absent or another architecture: not affected, citing the CPU fact. Flags not collected: unknown |
 | S6.3 Fix what the run shows, in data and rules. Any code change must leave PHP2Shell's result unchanged | Both demo commands pass |
 | S6.4 One recording pass for Java4Shell, with Nimi's yes and a cost estimate, then an offline run | Same score offline, $0 |
 | S6.5 The page switches between the two runs | Both runs open, each with its own card, grades and score |
+| S6.6 A device that was held back joins the fleet | Within two beats it is profiled and graded, and no other device's case changes |
 
-**Gate 6, 5:50 PM:** `demo java4shell` prints agreement of 90% or more with 0 wrongly confirmed, and `demo php2shell` still prints its score. Tag the commit.
+**Gate 6, 6:05 PM:** `demo java4shell` prints agreement of 90% or more with 0 wrongly confirmed, and `demo php2shell` still prints its score. Tag the commit.
 
 Known from the test build: Java4Shell's card matched its reference on 80%, because its seeded pages leave out one disputed detail of the fix. The pages go in as they are. Say it in the demo instead of hiding it.
 
-If gate 5 is not green by 5:35 PM, Java4Shell is cut and the demo shows PHP2Shell alone. Nimi's call.
+If gate 5 is not green by 5:50 PM, Java4Shell is cut and the demo shows PHP2Shell alone. Nimi's call.
 
-## Slice 7. Splunk dashboard and rule creation (5:50 to 6:50 PM) · specs 015 and 016
+## Slice 7. Splunk dashboard and rule creation (6:05 to 6:50 PM) · specs 015 and 016
 
 | Task | Done when |
 |---|---|
@@ -164,8 +178,8 @@ Splunk does not support Apple silicon, and its Intel image may fail under emulat
 | When | Do |
 |---|---|
 | 11:30 AM, the Splunk line is FAIL | In Docker Desktop's settings, choose the Apple Virtualization framework and switch on Rosetta for Intel images. Give Docker 8 GB of memory or more. Restart Docker and start the stack again. That setting is Nimi's to change |
-| 1:00 PM, still FAIL | Stop trying on the Mac. The Hunter stays on the stored logs. Decide whether a second machine with an Intel chip will run Splunk for the demo |
-| 4:30 PM, still no Splunk | Slice 7 is cut. The demo shows the hunt on the stored logs and the SPL as text, and the slides say Splunk ran in the plan but not on this Mac |
+| 1:10 PM, still FAIL | Stop trying on the Mac. The Hunter stays on the stored logs. Decide whether a second machine with an Intel chip will run Splunk for the demo |
+| 4:55 PM, still no Splunk | Slice 7 is cut. The demo shows the hunt on the stored logs and the SPL as text, and the slides say Splunk ran in the plan but not on this Mac |
 
 ## If a gate passes early
 
@@ -191,12 +205,14 @@ Take one of these, in this order, only while every gate so far is green:
 
 1. Rule approval in Splunk: the saved search stays a switched-off draft.
 2. Dashboard down to two panels: exposure by grade and hunt hits by device.
-3. Java4Shell: the demo shows PHP2Shell alone, and the slides say the second exploit ran in the test build.
-4. The whole of slice 7: the hunt still runs in Splunk, and the dashboard is shown as a plan.
-5. Splunk altogether: stored logs, the SPL as text.
-6. Page polish: keep the device queue, card, Gatekeeper panel and score, drop the rest.
+3. The Hunter's follow-up searches (D9) and the Profiler's choice of facts by model (D6): rules only there.
+4. The reactions after a run: a device that joins later (S6.6), a new page for a known CVE.
+5. Java4Shell: the demo shows PHP2Shell alone, and the slides say the second exploit ran in the test build.
+6. The whole of slice 7: the hunt still runs in Splunk, and the dashboard is shown as a plan.
+7. Splunk altogether: stored logs, the SPL as text.
+8. Page polish: keep the device queue, card, Gatekeeper panel, decisions panel and score, drop the rest.
 
-Never cut: proof behind every claim, the planted claim's rejection, the isolated scorer, the offline run.
+Never cut: proof behind every claim, the planted claim's rejection, the isolated scorer, the offline run, the heartbeat that starts the run by itself, the decision log, and the decisions of the Scout, the Compactor and the Hunter's outcome (D1 to D5, D7, D8).
 
 ## If a gate is missed
 

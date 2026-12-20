@@ -1,0 +1,7 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the page is fictional.
+
+Weekly security digest, week 43
+- PHP2Shell (CVE-2026-109618) dominated the week. See the PHP advisory for the details.
+- A reminder to rotate API keys after staff changes.
+- Conference season: three talks worth watching.
+- Monthly patch recap: nothing unusual.

@@ -1,0 +1,12 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the page is fictional.
+
+CVE-2026-990417 Detail
+Published: 2026-10-20
+Description: The Lanternfish Gallery plugin before 3.4.2, an add-on for PHP-based content
+management systems, does not check the type of uploaded files, which lets an authenticated editor
+upload a script. Fixed in 3.4.2.
+CVSS 3.1 base score: 6.5 Medium
+Weakness: CWE-434 Unrestricted Upload of File with Dangerous Type
+
+Known affected software configurations
+cpe:2.3:a:lanternfish:gallery:*:*:*:*:*:*:*:*  up to 3.4.2 (excluding)

@@ -52,6 +52,9 @@ Then:
 - Seeded pages only. The planted claim is on in every run.
 - The demo plays two exploits: PHP2Shell first, Java4Shell in slice 6 on the same code. Keep
   everything that belongs to one scenario in data. Only the demo command takes a scenario name.
+- The system runs by itself (specs/017-autonomy/spec.md). Build the heartbeat, the queue and the
+  decision log in slice 3, and each agent's decisions in its own slice. The demo command only
+  publishes a feed entry and watches. The model budget is 0 unless I set one.
 - Splunk is in the demo: started in slice 1, searched in slice 4, dashboard and rule creation in
   slice 7. A run never depends on it: without a healthy Splunk it uses the stored logs and says so.
 

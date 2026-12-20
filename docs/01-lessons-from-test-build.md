@@ -24,7 +24,7 @@ The test build got a working demo: 98% agreement with the answer key, no device 
 | 4 | Two rules of the project's own constitution were bent without a decision: agents read the database directly with the full-rights role, and the Gatekeeper's second stage did not check a quote | Build reads through the read-only tools from the first task. Settle the stage 2 wording today |
 | 5 | Paid model runs needed a yes each time, and the yes came late | Set a budget for the day in advance. The whole test build spent under one cent on models |
 | 6 | Files changed outside the builder (a schema line, editor settings, diagrams) sat uncommitted for two days | Start from a clean repo. One person edits at a time |
-| 7 | A new feature (scans that start themselves when intel or a device changes) was asked for mid-build and never specified | Out of scope for tomorrow unless the core is green by 5:15 PM |
+| 7 | A new feature (scans that start themselves when intel or a device changes) was asked for mid-build and never specified. Tomorrow it is spec 017 and part of the core | Out of scope for tomorrow unless the core is green by 5:15 PM |
 
 ### Data and honesty
 

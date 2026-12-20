@@ -1,0 +1,7 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the page is fictional.
+
+Weekly security digest, week 47
+- Java4Shell (CVE-2026-114938) is the story of the week. See the vendor advisory for the details.
+- Phishing kits now copy single sign-on pages more closely.
+- Two browser updates fix bugs that were found by fuzzing.
+- A reminder to test restores, not only backups.

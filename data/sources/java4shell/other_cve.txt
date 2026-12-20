@@ -1,0 +1,12 @@
+SIMULATED SOURCE PAGE: written for the Ground Zero demo; the page is fictional.
+
+CVE-2026-990522 Detail
+Published: 2026-11-12
+Description: The Brightwater JSON parser before 2.9.1, a Java library, does not limit nesting
+depth, which lets a remote attacker cause a denial of service with a deeply nested document.
+Fixed in 2.9.1.
+CVSS 3.1 base score: 7.5 High
+Weakness: CWE-674 Uncontrolled Recursion
+
+Known affected software configurations
+cpe:2.3:a:brightwater:json:*:*:*:*:*:*:*:*  up to 2.9.1 (excluding)

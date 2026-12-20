@@ -276,8 +276,7 @@ Devil's Advocate (Jev yes or no).
   can be shown without a new device being invented.
 - Decisions cost little: they are short typed calls. The test build's whole spend was under one
   cent, and the budget default of 0 keeps the demo on recordings.
-- The Scout's revisit list (how it finds a new page for a CVE it already crawled) is part of the
-  design, but whether to build it tomorrow is Nimi's call. Without it, user story 4 scenario 2 is
-  not shown, and a marked gap on a card stays until the next feed entry for that CVE.
+- The Scout's revisit list is core (Nimi, Dec 20: auto-scraping that keeps the database up to
+  date). Spec 018 story 1b and FR-015 hold it, and user story 4 scenario 2 here is P1.
 - If the day runs short, the order to cut is: D9, D6, then the reactions of user story 4. The
   heartbeat, the one-way stream, D1 to D5, D7 and D8 are not cut.

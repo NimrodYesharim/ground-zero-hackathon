@@ -15,6 +15,15 @@ From slice 6 on, a third one joins them:
 docker compose run --rm demo java4shell
 ```
 
+## The headline: autonomous OSINT
+
+Plan change, Dec 20 evening (Nimi). The main idea is auto-scraping that keeps the intel database up to date, from the internet to intel with no human hand. Online, the Scout reads live CISA KEV, recent NVD records and the listed advisory feeds by itself, decides what deserves a deep look, digs into a whitelist of sites for the pages, and goes back to them on a schedule. The Librarian reads any page with AI, every fact quoting its page, and the Gatekeeper checks each quote. Cards are versioned as sources change, and only the affected devices are graded again. Spec 018 holds the details, amendment A23 the change.
+
+- **Live is the way intel is made; seeded pages are the safety net.** PHP2Shell and Java4Shell are fictional CVEs, so they stay as the two scored scenarios on seeded pages. The live part runs on real CVEs, with no answer key: it shows the Gatekeeper's counts instead of a score.
+- **The analyst controls the scraper.** Publish window, workers, feeds, intervals, thresholds, caps and the model per role are settings, shown and changed on the page.
+- **A live budget is needed.** Live model calls need `GZ_DAILY_BUDGET_USD` above 0. Nimi sets it before rehearsal 1.
+- **Time.** S2.10 to S2.13, S4.9 to S4.11 and S5.5 add about 2 hours. The proposal is in the cut list below: Java4Shell and slice 7's rule approval move up to pay for it. Nimi's call, before 10:00.
+
 ## It runs by itself
 
 Nobody presses run. A heartbeat wakes the system every few seconds, looks at what changed, decides what to do and does it. Spec 017 has the details. Four things follow for the build:
@@ -85,6 +94,10 @@ Two rules keep Splunk from sinking the day:
 | S2.6 Compactor: card from supported fields, conflicts recorded, card announced | Card stored within 60 seconds |
 | S2.7 Test: card compared with the reference, never shown to the model | Agreement 90% or more on versions, preconditions, indicators |
 | S2.8 Scout decisions D2 and D3: is a page worth keeping, which links to open. Crawl policy before any model. The Scout reads nothing back from the database and nothing calls it | The five PHP2Shell pages are kept, at least two of the three others are turned down with a reason, the denied address is never opened, the one-way test passes |
+| S2.10 Live Scout: live KEV with a 14-day backfill, recent NVD records and the listed feeds, on its own schedule. D11 deep look or record only, D12 which CVE a page is about. Official records' references as candidates. Fetch rules: http or https, no private address, deny list, allow list or one hop from an official record, caps. Code dropped from pages | Online, for one real KEV CVE at least three pages from two kinds of source are kept that were nowhere in the repo. A private address, a denied host and a non-http address are never fetched |
+| S2.11 Librarian reads any page with AI into the fixed card schema, each fact with a verbatim quote. Structured-record rules give claims in the same form | On an unseen article every accepted field quotes the page, and a planted wrong quote is rejected and logged |
+| S2.12 Revisits: the Scout fetches feeds, records and kept pages again on the crawl policy's schedule. A changed page becomes a new source document, the card gets a new version, only dependent devices are graded again | An edited seeded page reaches the card within one revisit, the old version is kept |
+| S2.13 Scraper settings in `data/intel/scout_settings.json`: publish window, workers, host delay, feeds, intervals, deep-look thresholds, caps, models per role, mode. Validated, read each cycle, changes logged. The demo crawls the whitelist only | Publish window set to 3 days gives only those entries next cycle; an out-of-range value is refused |
 | S2.9 Compactor decisions D4 and D5: is a disagreement a real conflict, is the card good enough | PHP2Shell's two disagreements are classed as one real conflict and one different scope. A card with an empty group is published with the gap marked, and nothing asks the Scout |
 
 **Gate 2, 1:10 PM:** one PHP2Shell card with a source passage behind every field, built from pages the Scout chose by itself.
@@ -120,6 +133,9 @@ Two rules keep Splunk from sinking the day:
 | S4.6 Analyst page as a console: run bar with the scenario's name and the last beat, a decisions panel that fills live, key figures, device queue with side panel, intel card, Gatekeeper, hunt, score; live stream with replay from the start; a switch between the latest run of each scenario | Any proof within two clicks |
 | S4.7 Page loads nothing from outside the machine; readable at projector size | No outside request in the browser's network panel |
 | S4.8 Hunter decisions D8 to D10: did a hit succeed, is a new address worth a search on all devices, does a hit contradict a grade | Each outcome is a claim that cites its lines. At most three follow-up searches. A contradiction causes one re-check |
+| S4.9 Live intel view: each CVE the Scout took and why, pages kept and turned down, facts with quotes and verdicts, the card and its versions, triage, any grades. Freshness strip: CVEs, pages, cards, changes in the last hour, last fetch, last change | Online, with nobody touching anything, a real CVE goes from feed entry to card on the page |
+| S4.10 Unknown precondition kinds: D6 picks the device fact, the Correlator decides with a Jev judgment citing it | A card with an unknown kind grades every device with a cited reason or unknown |
+| S4.11 Settings panel: every scraper setting editable, sent to the Scout's own settings endpoint, never through the database; whitelist and budget read-only | A change on the panel shows in the next cycle and in the change log |
 
 **Gate 4, 4:55 PM:** the five-minute script runs end to end on the page with the decisions shown live, and the hunt's search returns the same hits in Splunk.
 
@@ -133,6 +149,7 @@ Two rules keep Splunk from sinking the day:
 | S5.2 Offline mode blocks every outside call, in the model client and in the Scout. Splunk runs on the Mac, so it stays on | Run with Wi-Fi off finishes |
 | S5.3 Two offline runs from a clean start | Same decisions and same score twice, $0, zero offline misses |
 | S5.4 If the model service drops mid-run, the run switches to offline and says so | Test passes |
+| S5.5 Live by default, offline as the net: the rehearsal's live session is recorded and replays with Wi-Fi off, saying "replay". A spent budget stops live calls and says so | With Wi-Fi off the live view replays, and both scored scenarios still score |
 
 **Gate 5, 5:35 PM:** the definition of done for the day is met on PHP2Shell. Tag the commit.
 
@@ -198,11 +215,13 @@ Take one of these, in this order, only while every gate so far is green:
 |---|---|
 | 6:50 to 7:15 PM | Second audit against the specs. Fix gaps. Page polish at projector size |
 | 7:15 PM | Feature freeze. Fixes only from here |
-| 7:15 to 8:00 PM | Rehearsal 1 online from a clean start, rehearsal 2 with Wi-Fi off. Record the backup video |
+| 7:15 to 8:00 PM | Rehearsal 1 online from a clean start with an empty intel store: three real CVEs get cards with no human action, a person spot-checks 20 facts, and the live session is recorded. Then rehearsal 2 with Wi-Fi off. Record the backup video |
 | 8:00 to 8:30 PM | Final clean start, health check, demo. Update `STATUS.md`. Push and tag |
 | 8:30 to 8:45 PM | Buffer. Hands off the keyboard |
 
 ## Cut list, in order, each one Nimi's call
+
+Proposed for the live intel time (Nimi's call before 10:00): take items 5 and 1 first, before anything in the live work. Inside the live work, cut in the order of spec 018's assumptions: the paste box, then OSV and GitHub lookups, then the advisory feeds.
 
 1. Rule approval in Splunk: the saved search stays a switched-off draft.
 2. Dashboard down to two panels: exposure by grade and hunt hits by device.
@@ -213,7 +232,7 @@ Take one of these, in this order, only while every gate so far is green:
 7. Splunk altogether: stored logs, the SPL as text.
 8. Page polish: keep the device queue, card, Gatekeeper panel, decisions panel and score, drop the rest.
 
-Never cut: proof behind every claim, the planted claim's rejection, the isolated scorer, the offline run, the heartbeat that starts the run by itself, the decision log, the one-way stream from the Scout into the database, triage (D1), the decisions of the Scout and the Compactor (D2 to D5), the Profiler's reading of raw output (D7) and the Hunter's outcome (D8).
+Never cut: the autonomous OSINT loop (live feeds to cards with no human hand), the revisits that keep the database up to date, the AI-first Librarian with its quote check, the fetch safety rules, proof behind every claim, the planted claim's rejection, the isolated scorer, the offline run, the heartbeat that starts the run by itself, the decision log, the one-way stream from the Scout into the database, triage (D1), the decisions of the Scout and the Compactor (D2 to D5), the Profiler's reading of raw output (D7) and the Hunter's outcome (D8).
 
 ## If a gate is missed
 

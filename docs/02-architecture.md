@@ -4,7 +4,7 @@
 
 ![Full flow](diagrams/full-flow.png)
 
-One Docker Compose stack on one Apple silicon Mac. Everything listens on 127.0.0.1 only. The only things outside the Mac are the public sources (optional) and the two model services (not needed when replaying).
+One Docker Compose stack on one Apple silicon Mac. Everything listens on 127.0.0.1 only. The only things outside the Mac are the live web, which the Scout reads by itself (seeded copies when offline), and the two model services (not needed when replaying).
 
 The system has seven groups, numbered as on the diagram:
 
@@ -32,7 +32,7 @@ Nine agents, in run order. Each one owns decisions that rules cannot make, as it
 
 | Agent | What it decides | Model type | Tools |
 |---|---|---|---|
-| Scout | Which links to open, which pages to keep? It works on its own from the intel feed and reads nothing back from the database | Jev, yes or no, where the crawl policy cannot decide | The seeded feed, seeded pages and their links, crawl policy, its own crawl log, Jev |
+| Scout | Which new CVEs deserve a deep look? Which CVE is a page about? Which links to open, which pages to keep, when to look again? It scrapes the live web on its own and reads nothing back from the database | Jev, yes or no or one pick, where the crawl policy and its thresholds cannot decide | Live KEV, NVD, CVE.org, OSV, GitHub advisories, the listed feeds, crawl policy, its own crawl log and revisit list, Jev. Seeded copies offline |
 | Librarian | Which facts does this prose state, and where exactly? | LLM, parser role, for prose the patterns cannot read | `intel_get_sources`, `intel_get_passage`, the model client |
 | Gatekeeper | Does the passage support the claim, contradict it or say nothing? | Jev, one pick at stage 2, after the stage 1 rules | `evidence_get_proof`, `intel_get_passage`, Jev |
 | Compactor | Do two sources really conflict? Is the card good enough to grade on? | Jev, one pick per conflict, yes or no for a vague field | Supported claims, the source order, Jev |
@@ -45,6 +45,12 @@ Nine agents, in run order. Each one owns decisions that rules cannot make, as it
 LLM means a text model reached through OpenRouter, used to read prose. Jev means TypeSafe's typed judgment: it answers yes, no or one pick with a probability, and code acts on it. The ten decisions, each with its rule, its model question and what follows, are in `specs/017-autonomy/spec.md`. The tools per agent follow the tool contract in `specs/001-ground-zero-demo/contracts/mcp-tools.md` and each agent's spec.
 
 Three things stay with code on purpose: proof rows are written only by code, grades are set only by the rules engine from the answers, and nothing takes effect outside the system without the analyst.
+
+## Autonomous OSINT
+
+From the internet to intel with no human hand (spec 018). The Scout reads live CISA KEV, recent NVD records and the advisory feeds in `data/intel/feeds.json` on its own schedule. For each new CVE a rule, then Jev, decides whether it deserves a deep look (D11). The Scout then looks up the CVE's official records and digs into the whitelist of sites in the crawl policy, following references and links within those sites, under the fetch rules: http or https, no private address, the deny list, the whitelist, and caps. Every knob (publish window, workers, feeds, intervals, thresholds, caps, the model per role) is a setting in `data/intel/scout_settings.json`, changed on the page's settings panel and logged. It keeps a revisit list and fetches feeds, records and pages again on a schedule, so the intel database keeps itself up to date. A changed page becomes a new source document, the card gets a new version, and only the devices that depend on the changed field are graded again.
+
+The Librarian reads every page with AI into a fixed card schema, and every fact quotes its page. Stage 1 of the Gatekeeper rejects any quote that is not on the page. Live CVEs have no answer key, so a live run shows the Gatekeeper's counts instead of a score. PHP2Shell and Java4Shell are fictional, so they stay as the two scored scenarios on seeded pages, and the rehearsal's live session is recorded so it replays offline.
 
 ## It runs by itself
 

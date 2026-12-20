@@ -55,20 +55,21 @@ The build runs on Nimi's Mac. Two teammates have no build to do, so they own eve
 
 | Minute | What the audience sees | The point |
 |---|---|---|
-| 0:00 to 0:45 | The problem: a new exploited CVE, 127 devices, version matching is wrong in both directions | Why this is hard |
-| 0:45 to 2:15 | Exploit 1, PHP2Shell. Nobody presses run: a new entry lands in the intel feed, the Scout stores it with its pages, the next heartbeat sees it, and the system decides it concerns this fleet and starts. Agents talk live and their decisions appear as they make them: the Scout turns down three pages, the Compactor settles a conflict between sources. The intel card appears with a source behind each field. The device queue fills with grades. Open one confirmed device and show its proof. Show the hunt hits | It works alone, and every answer can be traced |
-| 2:15 to 2:50 | The Gatekeeper rejects the planted made-up claim, live, with its reason | The system catches its own models |
-| 2:50 to 3:35 | Exploit 2, Java4Shell. Its feed entry arrives and the system starts again by itself, from recordings. An unrelated CVE arrives too, and the system turns it down with its reason. Open two devices with the same Java version: one is exposed, one is not, and the proof is the CPU | Same pipeline, new exploit, no new code |
-| 3:35 to 4:25 | Splunk. The dashboard shows both exploits: exposure by grade, hunt hits, the rejected claim. Approve the detection rule on the page and show it switched on in Splunk | It lands in the SOC's own tool, and a person decides |
-| 4:25 to 5:00 | Both scores against a hidden answer key, the cost of each run, the hallucination rate per agent | Measured honesty |
+| 0:00 to 0:30 | The problem: a new exploited CVE every day, an analyst reading advisories by hand, 127 devices, version matching wrong in both directions | Why this is hard |
+| 0:30 to 1:45 | Autonomous OSINT, live. The stack has been running since before the talk and nobody touched it. The freshness strip shows the intel database filling itself from the live web. Open one real CVE from the last days: why the Scout took it, the pages it found by itself, each fact with its quote, the card, triage's answer | From the internet to intel with no human hand |
+| 1:45 to 2:45 | Exploit 1, PHP2Shell, scored. Its entry lands in the feed and the run starts by itself. The intel card, the device queue filling with grades, one confirmed device with its proof, the hunt hits | Every answer can be traced |
+| 2:45 to 3:15 | The Gatekeeper rejects the planted made-up claim, live, with its reason | The system catches its own models |
+| 3:15 to 3:45 | Exploit 2, Java4Shell: same code, the CPU decides; two devices with one Java version get different grades | A scenario is data |
+| 3:45 to 4:25 | Splunk: the dashboard for both exploits, and the detection rule switched on by the analyst's approval | It lands in the SOC's own tool |
+| 4:25 to 5:00 | Both scores against a hidden answer key, the live session's Gatekeeper counts, the cost, the hallucination rate per agent | Measured honesty |
 
-If Java4Shell or Splunk is cut, give its time back to PHP2Shell and the score. With both cut, the split is: PHP2Shell from minute 1 to 3, the Gatekeeper from 3 to 4, the score from 4 to 5.
+If Java4Shell or Splunk is cut, give its time to the live OSINT part and the score. Offline, the live part replays the rehearsal's recorded session and the page says "replay": say it out loud. With both cut, the split is: PHP2Shell from minute 1 to 3, the Gatekeeper from 3 to 4, the score from 4 to 5.
 
 ## Slide outline
 
 1. Title and team.
 2. The gap: a SOC gets a CVE and a device list, and version matching alone misleads.
-3. The idea: it runs by itself, with proof before claim and rules before models. Use the heartbeat slide (`docs/diagrams/autonomy.png`).
+3. The idea: autonomous OSINT, from the internet to intel with no human hand, with a database that keeps itself up to date, proof before claim and rules before models. Use the heartbeat slide (`docs/diagrams/autonomy.png`).
 4. The architecture: the full-flow diagram, then the agents slide (`docs/diagrams/agents-deck.png`).
 5. The trust design: Gatekeeper, read-only agents, isolated scorer.
 6. Live demo: two exploits, PHP2Shell and Java4Shell, then the Splunk dashboard and the rule.

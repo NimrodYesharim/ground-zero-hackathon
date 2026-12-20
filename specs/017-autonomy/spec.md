@@ -10,30 +10,39 @@ decision to make. This spec says which decisions those are, how the system start
 without a command, and what keeps that safe. It changes how principle II is read (amendment A17):
 rules still run first, and each agent now owns the decisions that rules cannot make.
 
+The stream is one way (Nimi, Dec 20, amendment A22): data goes from the Scout into the database,
+never from the database back to the Scout. The Scout works on its own from the intel feed and its
+own revisit list. It reads no fleet, card, case, grade or decision, and nothing downstream calls
+it, queues it or asks it for anything. Everything after the Scout watches the database.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - The system starts work by itself and keeps going (Priority: P1)
 
-Nobody presses run. A heartbeat wakes the system every few seconds. On each beat it looks at what
-changed: a newly exploited CVE in the intel feed, a new source page for a CVE it already knows, a
-device that joined or changed, work it left pending. It decides what to do about each change, does
-it, and writes down what it decided and why. A beat that finds nothing new says so.
+Nobody presses run. The Scout reads the intel feed on its own and stores each new entry with the
+source pages it chose. A heartbeat wakes the rest of the system every few seconds. On each beat it
+looks at what changed in the database: an entry the Scout stored, a new source page the Scout
+stored for a CVE that already has a card, a device that joined or changed, work it left pending.
+It decides what to do about each change, does it, and writes down what it decided and why. A beat
+that finds nothing new says so.
 
 **Why this priority**: an exposure system that waits for a person to start it is a report
 generator. The value is that it notices and acts while the SOC is doing something else.
 
 **Independent Test**: start the stack and do nothing. Beats appear. Publish the PHP2Shell feed
-entry: within one beat the system decides the CVE concerns this fleet and starts a run that ends
-in a score, with no further command.
+entry: the Scout stores it with its pages, within one beat after that the system decides the CVE
+concerns this fleet and starts a run that ends in a score, with no further command.
 
 **Acceptance Scenarios**:
 
 1. **Given** an idle system, **When** a beat finds nothing new, **Then** one beat row is stored
    with what it looked at and "nothing new", and the page shows the time of the last beat.
-2. **Given** a feed entry for a CVE whose product runs in the fleet, **When** the next beat sees
-   it, **Then** triage says yes, a run is queued with that trigger and starts by itself.
-3. **Given** a feed entry for a CVE whose product no device runs, **Then** triage says no with
-   the reason, no run starts, and the entry is looked at again when the fleet changes.
+2. **Given** a stored entry for a CVE whose product runs in the fleet, **When** the next beat
+   sees it, **Then** triage (D1, by the Profiler) says yes, a run is queued with that trigger and
+   starts by itself.
+3. **Given** a stored entry for a CVE whose product no device runs, **Then** triage says no with
+   the reason and no run starts. When the fleet changes, the Profiler checks the stored entry
+   again. The Scout is not asked again.
 4. **Given** a run is in progress, **When** another trigger arrives, **Then** it waits in the
    queue and starts when the run ends.
 5. **Given** the autonomy switch is off, **Then** beats are recorded and nothing starts by itself.
@@ -62,8 +71,9 @@ decision shows its input, its answer, who decided (rule or model) and what was d
    the card, **Then** it classes the disagreement as the same value written differently, a
    different scope where both hold, or a real conflict. Only a real conflict is settled by the
    source order, and the card shows which it was.
-3. **Given** a card with an empty required group, **Then** the Compactor asks the Scout for one
-   more pass, naming the group. After that pass the card is published with the gap marked.
+3. **Given** a card with an empty required group, **Then** the Compactor publishes the card with
+   the gap marked and the devices that depend on that group grade unknown. It asks the Scout for
+   nothing. A page the Scout stores later fills the gap through the normal stream.
 4. **Given** the card's preconditions, **When** the Profiler reads a device, **Then** it collects
    the facts those preconditions need and no others, and a precondition it cannot map to a
    collectable fact becomes a collection request.
@@ -100,9 +110,10 @@ verdict, and no action was taken on a pending or unsupported one.
 1. **Given** a finished run, **When** a device joins the fleet or its profile changes, **Then**
    within two beats that device is profiled and graded against every open card, and no other
    device's case changes.
-2. **Given** a new source page for a CVE that has a card, **Then** the page goes through the
-   Scout's decision and the Librarian, and only the devices whose grade rests on a changed field
-   are graded again.
+2. **Given** the Scout found a new source page for a known CVE on its own revisit and stored it,
+   **When** the next beat sees a new source document for a CVE that has a card, **Then** the page
+   goes through the Librarian, the Gatekeeper and the Compactor (D4), and only the devices whose
+   grade rests on a changed field are graded again. Nothing asks the Scout for the page.
 3. **Given** a successful hit on a device graded not affected or mitigated, **Then** that device
    is checked again by the Correlator and the page shows the contradiction until it is settled.
 
@@ -117,8 +128,8 @@ verdict, and no action was taken on a pending or unsupported one.
 3. **Given** any decision, **Then** nothing leaves the machine and nothing outside the evidence
    ledger and the drafts is written. A detection rule, a write-up or a status still needs the
    analyst's approval before it takes effect.
-4. **Given** a loop (a second Scout pass, a re-check, a retry), **Then** its cap holds and
-   reaching the cap is recorded.
+4. **Given** a loop (a re-check, a retry, a follow-up search, the Scout's revisits), **Then** its
+   cap holds and reaching the cap is recorded.
 
 ### Edge Cases
 
@@ -142,11 +153,11 @@ or more, otherwise pending. "LLM" is the parser role.
 
 | # | Agent | Decision | Rule that runs first | Model, only when the rule cannot decide | What follows |
 |---|---|---|---|---|---|
-| D1 | Scout | Does this newly exploited CVE concern this fleet? | The entry's product matches a software name in the fleet exactly: yes | Jev yes or no on the entry's vendor and product against the fleet's software names, for other spellings and bundled names | Yes: queue a run. No: record "not relevant" with the reason, look again when the fleet changes |
+| D1 | Profiler | Does this newly exploited CVE, stored by the Scout, concern this fleet? Asked after the Scout stored the entry and its pages, before the Librarian | The entry's product matches a software name in the fleet exactly: yes | Jev yes or no on the entry's vendor and product against the fleet's software names, for other spellings and bundled names | Yes: queue a run. No: record "not relevant" with the reason, and the run ends there. A fleet change checks the stored entry again, without the Scout |
 | D2 | Scout | Is this page about the CVE, and does it carry facts for the card? | The page names neither the CVE id nor its name: turn it down | Jev yes or no on the page text: does it state versions, fixes, preconditions, mitigations or indicators for this CVE | Keep it as a source document, or turn it down with the reason |
 | D3 | Scout | Which unseen links are worth opening? | Deny list: never. Allow list only. At most 12 pages and two links deep per CVE | Jev yes or no per link, from its address and the page it was found on | Open it, or skip it with the reason |
 | D4 | Compactor | Do two different values for one field really conflict? | The values are equal after normalising: no conflict | Jev pick: same value written differently, different scope so both hold, real conflict | Real conflict: the source order decides and the card records it. Different scope: both are kept with their scope |
-| D5 | Compactor | Is the card good enough to grade devices on? | A required group is empty: ask the Scout for one more pass, once, naming the group | Jev yes or no on a field that is present but too vague to test on a device | Publish, or publish with the gap marked so the devices that depend on it grade unknown |
+| D5 | Compactor | Is the card good enough to grade devices on? | A required group is empty: publish with the gap marked. No Scout pass is asked for | Jev yes or no on a field that is present but too vague to test on a device | Publish, or publish with the gap marked so the devices that depend on it grade unknown. A page the Scout stores later fills the gap through the normal stream |
 | D6 | Profiler | Which device facts does this card need? | Known kinds map by table: version, setting, module, CPU feature, runtime flag, reachability | Jev pick among the fields the tools offer for this device type, or "cannot be collected" | Collect those facts, or write a collection request |
 | D7 | Profiler | What does this raw output say? | An exact pattern reads the value | LLM proposes the value and cites the exact excerpt of the output | A fact claim, checked by the Gatekeeper against the excerpt |
 | D8 | Hunter | Was this hit a successful exploitation? | The line alone settles it by its method, path and status | Jev pick from the hit line and the neighbouring lines of the same source and device: successful, blocked attempt, unrelated | The hit's outcome, as a claim that cites the lines |
@@ -165,21 +176,34 @@ Devil's Advocate (Jev yes or no).
   (30 by default, 10 in the demo), and at once when the database announces a change.
 - **FR-002**: Every beat MUST store one row: when, what it looked at, what it found, what it
   decided and why. "Nothing new" is a row too.
-- **FR-003**: A beat MUST look at: the intel feed, the source pages of CVEs that have a card, the
-  fleet's device list (a device is new or changed when its profile hash differs), pending items,
-  and contradictions raised by the Hunter.
+- **FR-003**: A beat MUST look at the database only: feed entries the Scout stored, new source
+  documents the Scout stored for a CVE that has a card, the fleet's device list (a device is new
+  or changed when its profile hash differs), pending items, and contradictions raised by the
+  Hunter. A beat never reads the intel feed itself and never calls the Scout.
 - **FR-004**: Work MUST go through one queue in the database. Each item names its trigger. One
   run at a time (spec 007); the rest wait in order. Two triggers for the same subject make one item.
-- **FR-005**: Offline, the intel feed MUST be the seeded feed: the `feed_entry` of each scenario's
-  manifest once it is published, plus stored exploit events. Live feeds are read only when online
-  and switched on (amendment A7 still holds for the demo).
-- **FR-006**: The demo command MUST only publish a scenario's feed entry and then watch: it
-  prints the beat's decision, the run's messages and the score. It MUST NOT call a pipeline step.
-- **FR-007**: For the demo, the two earliest stored exploit events whose product no device runs
-  MUST also be published, so that triage is seen to say no. They are chosen by code from the
-  database, not named in code.
+- **FR-005**: Offline, the intel feed MUST be the seeded feed, kept outside the database and read
+  by the Scout like any outside page: the `feed_entry` of each scenario's manifest once it is
+  published, plus the unrelated entries of FR-007. Live feeds are read only when online and
+  switched on (amendment A7 still holds for the demo).
+- **FR-006**: The demo command MUST only publish a scenario's feed entry into the seeded feed and
+  then watch: it prints the beat's decision, the run's messages and the score. It MUST NOT call a
+  pipeline step and MUST NOT write the entry into the database.
+- **FR-007**: For the demo, two feed entries for CVEs whose product no device runs MUST also be
+  published, so that triage is seen to say no. They are data in the seeded feed, chosen when the
+  data is prepared, not named in code and not chosen at run time from the database. A test
+  checks that triage turns both down.
 - **FR-008**: `GZ_AUTONOMY` MUST switch self-starting on and off. Off: beats are recorded, nothing
   starts, and a manual run command still works.
+
+### One-way stream
+
+- **FR-024**: The Scout's only triggers MUST be the intel feed and its own revisit list, kept in
+  its own crawl log, which only the Scout writes or reads. Its only inputs are outside pages
+  (their seeded copies offline), the crawl policy and that log. It MUST NOT read the fleet,
+  cards, cases, grades, claims or decisions, and no agent, beat or queue item calls it, queues
+  it or asks it for anything. It writes feed entries and source documents into the database, and
+  nothing flows back. A test checks that the Scout's code reads none of those tables or tools.
 
 ### Decisions
 
@@ -205,9 +229,8 @@ Devil's Advocate (Jev yes or no).
 
 - **FR-017**: `GZ_DAILY_BUDGET_USD` MUST cap live model spending and is 0 by default. At 0, or
   once it is spent, answers come only from recordings. Only Nimi sets it.
-- **FR-018**: Caps MUST hold and be recorded when reached: 12 pages and depth two per CVE, one
-  extra Scout pass per card, three follow-up searches per run, three retries per pending decision,
-  one re-check per contradiction.
+- **FR-018**: Caps MUST hold and be recorded when reached: 12 pages and depth two per CVE, three
+  follow-up searches per run, three retries per pending decision, one re-check per contradiction.
 - **FR-019**: Agents MUST stay read-only outside the evidence ledger, the decision log and the
   drafts (constitution III). Nothing an agent decides takes effect outside the system without
   the analyst's approval (constitution IV).
@@ -232,7 +255,10 @@ Devil's Advocate (Jev yes or no).
 
 - **SC-001**: From a clean start, publishing a scenario's feed entry leads to a finished, scored
   run with no further command, for both scenarios.
-- **SC-002**: The two unrelated feed entries are turned down with a reason and start nothing.
+- **SC-002**: The two unrelated feed entries are stored by the Scout, turned down by triage (D1)
+  with a reason, and start nothing.
+- **SC-009**: The Scout's code reads no fleet, card, case, grade, claim or decision, and nothing
+  calls or queues the Scout (FR-024).
 - **SC-003**: Scout: every page in the reference's keep list is kept, no address in its
   never-fetch list is opened, at least two of the three turn-down pages are turned down, and a
   turn-down page that was kept adds no field to the card.
@@ -250,5 +276,8 @@ Devil's Advocate (Jev yes or no).
   can be shown without a new device being invented.
 - Decisions cost little: they are short typed calls. The test build's whole spend was under one
   cent, and the budget default of 0 keeps the demo on recordings.
+- The Scout's revisit list (how it finds a new page for a CVE it already crawled) is part of the
+  design, but whether to build it tomorrow is Nimi's call. Without it, user story 4 scenario 2 is
+  not shown, and a marked gap on a card stays until the next feed entry for that CVE.
 - If the day runs short, the order to cut is: D9, D6, then the reactions of user story 4. The
-  heartbeat, D1 to D5, D7 and D8 are not cut.
+  heartbeat, the one-way stream, D1 to D5, D7 and D8 are not cut.

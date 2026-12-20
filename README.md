@@ -41,7 +41,7 @@ What this package assumes, and what to confirm with the organizers:
 
 ## The demo in one paragraph
 
-One command starts the system, and from then on nobody presses run. A heartbeat watches the intel feed and the fleet. When PHP2Shell's entry lands in the feed, the system decides that it concerns this fleet and starts by itself: the Scout chooses which source pages to open and keep, the Librarian extracts the exploit conditions with a cited passage for each, the Gatekeeper checks every claim against its proof, the Correlator grades all 127 devices by rules first, the Hunter searches 843 log lines for the indicators, and an isolated scorer compares the grades with a hidden answer key. The analyst page shows it live. In the test build this run scored 98% agreement with no device wrongly confirmed, at $0 on replay.
+One command starts the system, and from then on nobody presses run. A heartbeat watches the intel feed and the fleet. When PHP2Shell's entry lands in the feed, the Scout picks it up and stores it with the source pages it chose to open and keep, and data only ever flows on from there. The system decides that the CVE concerns this fleet and starts by itself: the Librarian extracts the exploit conditions with a cited passage for each, the Gatekeeper checks every claim against its proof, the Correlator grades all 127 devices by rules first, the Hunter searches 843 log lines for the indicators, and an isolated scorer compares the grades with a hidden answer key. The analyst page shows it live. In the test build this run scored 98% agreement with no device wrongly confirmed, at $0 on replay.
 
 ![It runs by itself](docs/diagrams/autonomy.png)
 

@@ -32,11 +32,11 @@ Nine agents, in run order. Each one owns decisions that rules cannot make, as it
 
 | Agent | What it decides | Model type | Tools |
 |---|---|---|---|
-| Scout | Does this newly exploited CVE concern our fleet? Which links to open, which pages to keep? | Jev, yes or no, where the product match and the crawl policy cannot decide | Seeded pages and their links, crawl policy, `fleet_list_devices`, Jev |
+| Scout | Which links to open, which pages to keep? It works on its own from the intel feed and reads nothing back from the database | Jev, yes or no, where the crawl policy cannot decide | The seeded feed, seeded pages and their links, crawl policy, its own crawl log, Jev |
 | Librarian | Which facts does this prose state, and where exactly? | LLM, parser role, for prose the patterns cannot read | `intel_get_sources`, `intel_get_passage`, the model client |
 | Gatekeeper | Does the passage support the claim, contradict it or say nothing? | Jev, one pick at stage 2, after the stage 1 rules | `evidence_get_proof`, `intel_get_passage`, Jev |
 | Compactor | Do two sources really conflict? Is the card good enough to grade on? | Jev, one pick per conflict, yes or no for a vague field | Supported claims, the source order, Jev |
-| Profiler | Which facts does this card need? What does this raw output say? | Jev pick for a precondition of an unknown kind, LLM parser role for raw output | `fleet_list_devices`, `fleet_get_device`, `intel_get_card`, the model client |
+| Profiler | Does a CVE the Scout stored concern our fleet? Which facts does this card need? What does this raw output say? | Jev pick for a precondition of an unknown kind, LLM parser role for raw output | `fleet_list_devices`, `fleet_get_device`, `intel_get_card`, the model client |
 | Correlator | Does this device meet a precondition the rules cannot verify? | Jev, yes or no per unverified precondition | `intel_get_card`, `evidence_get_proof`, the rules engine, Jev |
 | Devil's Advocate, extra | Is there proof that this grade is wrong? | Jev, yes or no, after the trap rules | `fleet_get_device`, `evidence_get_proof`, trap rules, Jev |
 | Hunter | Did this hit succeed? Is a new address worth a search on all devices? | Jev pick per unsettled hit, yes or no before a follow-up search | `intel_get_card`, `logs_search`, pySigma, Jev |
@@ -50,12 +50,12 @@ Three things stay with code on purpose: proof rows are written only by code, gra
 
 ![It runs by itself](diagrams/autonomy.png)
 
-Nobody presses run. A heartbeat wakes the system every 30 seconds, 10 in the demo, and each beat looks at five things:
+Nobody presses run. The stream is one way: the Scout reads the intel feed on its own and stores entries and pages in the database, and nothing flows back to it. A heartbeat wakes the rest of the system every 30 seconds, 10 in the demo, and each beat looks at five things in the database:
 
 | The beat sees | It decides | What follows |
 |---|---|---|
-| A newly exploited CVE in the intel feed | The Scout: does it concern this fleet? | A run starts by itself, or the entry is recorded as not relevant with the reason |
-| A new source page for a CVE it knows | The Scout: is the page worth keeping? | The page goes through the Librarian and the Gatekeeper, and only the grades it affects change |
+| A newly exploited CVE the Scout stored | The Profiler: does it concern this fleet? | A run starts by itself, or the entry is recorded as not relevant with the reason. A fleet change checks it again, without the Scout |
+| A new source page the Scout stored, on its own revisit, for a CVE with a card | Which card fields the page touches | The page goes through the Librarian, the Gatekeeper and the Compactor, and only the grades it affects change |
 | A device that joined or changed | Which open cards the device needs, by rule | The device is graded within two beats, and no other case changes |
 | A hunt hit that contradicts a grade | Re-check that device, once | The page shows the contradiction until it is settled |
 | A decision a model left open | Try again, three times at most | The rule path is used meanwhile, then the analyst is asked |
@@ -89,11 +89,11 @@ Splunk never blocks a run. Without a healthy Splunk the Hunter searches the stor
 
 ![Run order](diagrams/run-order.png)
 
-0. The heartbeat sees the CVE's entry in the intel feed, and the Scout decides that it concerns this fleet.
-1. Scout chooses which source pages to open and keep.
+0. The Scout, on its own, sees the CVE's entry in the intel feed, chooses which source pages to open and keep, and stores them. It reads nothing back.
+1. The heartbeat sees the stored entry, the Profiler decides that it concerns this fleet, and the run starts.
 2. Librarian proposes facts, each citing a passage.
 3. Gatekeeper checks each fact.
-4. Compactor judges the source conflicts, builds the intel card from the supported facts, and sends the Scout back once if the card has a gap.
+4. Compactor judges the source conflicts, builds the intel card from the supported facts, and marks any gap so the devices that depend on it grade unknown.
 5. Profiler decides which device facts the card needs and records them.
 6. Correlator grades all 127 devices, rules first. One labelled made-up claim is planted here for the Gatekeeper to catch.
 7. Devil's Advocate tries to disprove the confirmed and likely grades (extra).

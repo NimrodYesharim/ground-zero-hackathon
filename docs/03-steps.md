@@ -42,12 +42,12 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 ![Step 1](diagrams/step-01-scout.png)
 
 - **What it is:** agent, crawl policy and rules first, typed judgment for the rest.
-- **Purpose:** Decides whether a newly exploited CVE concerns this fleet, then gathers its source text: it chooses which links to open and which pages to keep.
+- **Purpose:** Works on its own from the intel feed and gathers each CVE's source text: it chooses which links to open and which pages to keep. Data flows only from the Scout into the database, never back.
 - **Reads:** Feed entry (the newly exploited CVE and its start page); Seeded pages and links (reached only through the manifest); Crawl policy (allow list and deny list, before any model).
-- **Parts:** Triage (does this CVE concern this fleet); Link choice (which unseen links to open, 12 pages at most); Page choice (keep it or turn it down, with the reason).
+- **Parts:** Link choice (which unseen links to open, 12 pages at most); Page choice (keep it or turn it down, with the reason).
 - **Writes:** source_docs (text, origin, time, hash, simulated flag); Decisions (each choice, by rule or by model); Run events (messages the page shows live).
 - **Gatekeeper:** A model's choice is a claim that cites the page text, checked before the page is kept.
-- **Model use:** Jev yes or no for triage, links and pages, only where the rules cannot decide. Page text is data, never instructions. No exploit code is fetched or stored.
+- **Model use:** Jev yes or no for links and pages, only where the rules cannot decide. Page text is data, never instructions. No exploit code is fetched or stored.
 - **Done when:** The five PHP2Shell pages are kept, at least two of the three others are turned down, and the denied address is never opened.
 - **Spec:** 004 Intel card and 017 decisions D1 to D3. **Priority:** Core.
 - **From the test build:** In the test build it only downloaded. Tomorrow it chooses, on seeded pages and their links. Live crawling stays behind a switch: three public sources were blocked on the test network.
@@ -88,7 +88,7 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 - **What it is:** agent, rules first, typed judgment for conflicts.
 - **Purpose:** Assembles the supported fields into one short intel card, judges whether sources really conflict, and decides whether the card is good enough.
 - **Reads:** Supported claims (fields that passed the Gatekeeper); Source precedence (vendor, NVD, distro, KEV, write-up).
-- **Parts:** Conflict kind (same value, different scope, or real conflict); Good enough (publish, or one more Scout pass); Compactor (builds the card, records each conflict).
+- **Parts:** Conflict kind (same value, different scope, or real conflict); Good enough (publish, or publish with the gap marked); Compactor (builds the card, records each conflict).
 - **Writes:** intel_cards (supported fields only, each mapped to its claim); Decisions (each conflict and how it was settled); Card announcement (database notice that a card is ready).
 - **Gatekeeper:** A conflict judgment is a claim that cites both passages.
 - **Model use:** Jev pick for the kind of conflict, Jev yes or no for a field too vague to test. A real conflict is settled by the source order.

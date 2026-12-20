@@ -17,10 +17,11 @@ docker compose run --rm demo java4shell
 
 ## It runs by itself
 
-Nobody presses run. A heartbeat wakes the system every few seconds, looks at what changed, decides what to do and does it. Spec 017 has the details. Three things follow for the build:
+Nobody presses run. A heartbeat wakes the system every few seconds, looks at what changed, decides what to do and does it. Spec 017 has the details. Four things follow for the build:
 
-- **The demo command only publishes and watches.** `demo php2shell` puts that exploit's entry into the seeded intel feed. The next beat sees it, the Scout decides whether it concerns this fleet, and the run starts by itself. The command prints what happens and the score. It never calls a pipeline step.
-- **Every agent makes the decisions its work needs.** Rules run first. Where no rule can decide, a model answers a closed question and code acts on the answer. The Scout decides which pages to open and keep, the Compactor whether two sources really conflict and whether the card is good enough, the Profiler what to collect and what a raw output says, the Hunter whether a hit succeeded and whether to widen the search. Each decision is recorded, and a model's decision passes the Gatekeeper before anything is done on it.
+- **The stream is one way.** Data goes from the Scout into the database, never back. The Scout works on its own from the intel feed and its own revisit list. It reads no fleet, card, case or grade, and nothing calls it or asks it for anything. Everything after the Scout watches the database.
+- **The demo command only publishes and watches.** `demo php2shell` puts that exploit's entry into the seeded intel feed, which sits outside the database. The Scout picks it up and stores it with its pages. The next beat sees the stored entry, the Profiler decides whether it concerns this fleet, and the run starts by itself. The command prints what happens and the score. It never calls a pipeline step.
+- **Every agent makes the decisions its work needs.** Rules run first. Where no rule can decide, a model answers a closed question and code acts on the answer. The Scout decides which pages to open and keep, the Compactor whether two sources really conflict and whether the card is good enough (a gap is published marked, never sent back to the Scout), the Profiler whether a CVE concerns this fleet, what to collect and what a raw output says, the Hunter whether a hit succeeded and whether to widen the search. Each decision is recorded, and a model's decision passes the Gatekeeper before anything is done on it.
 - **It stays inside limits.** The model budget is 0 by default, so answers come from recordings until Nimi sets a budget. Every loop has a cap. Nothing an agent decides takes effect outside the system without the analyst's approval.
 
 ## Two exploits, one pipeline
@@ -83,8 +84,8 @@ Two rules keep Splunk from sinking the day:
 | S2.5 Hallucination log with agent, model, reason and the prompt | A rejected field appears there |
 | S2.6 Compactor: card from supported fields, conflicts recorded, card announced | Card stored within 60 seconds |
 | S2.7 Test: card compared with the reference, never shown to the model | Agreement 90% or more on versions, preconditions, indicators |
-| S2.8 Scout decisions D1 to D3: does the CVE concern this fleet, is a page worth keeping, which links to open. Crawl policy before any model | The five PHP2Shell pages are kept, at least two of the three others are turned down with a reason, the denied address is never opened |
-| S2.9 Compactor decisions D4 and D5: is a disagreement a real conflict, is the card good enough | PHP2Shell's two disagreements are classed as one real conflict and one different scope. A card with an empty group causes exactly one more Scout pass |
+| S2.8 Scout decisions D2 and D3: is a page worth keeping, which links to open. Crawl policy before any model. The Scout reads nothing back from the database and nothing calls it | The five PHP2Shell pages are kept, at least two of the three others are turned down with a reason, the denied address is never opened, the one-way test passes |
+| S2.9 Compactor decisions D4 and D5: is a disagreement a real conflict, is the card good enough | PHP2Shell's two disagreements are classed as one real conflict and one different scope. A card with an empty group is published with the gap marked, and nothing asks the Scout |
 
 **Gate 2, 1:10 PM:** one PHP2Shell card with a source passage behind every field, built from pages the Scout chose by itself.
 
@@ -102,8 +103,8 @@ Two rules keep Splunk from sinking the day:
 | S3.8 Demo command publishes the scenario's feed entry, then only watches: it prints the beat's decision, the run's messages, the score and the cost | Score block prints by itself, and the command called no pipeline step |
 | S3.9 Re-run safety: no duplicate rows, analyst decisions kept when the grade is unchanged | Test passes |
 | S3.10 Hardware precondition rule from the device's CPU facts: feature present, feature absent, flags not collected | Absent gives not affected and cites the CPU fact. Not collected gives unknown with a collection request |
-| S3.11 Profiler decisions D6 and D7: which facts the card needs, and what a raw output says when no pattern reads it | A precondition with no collectable fact becomes a collection request. A value read by the model cites its excerpt and is supported |
-| S3.12 Heartbeat: one loop, a beat row every time, the work queue with its triggers, the decision log, the autonomy switch and the budget of 0 by default. A heartbeat line in the health check | With nothing new, beats say so. After the feed entry is published the run starts within one beat. The two unrelated entries are turned down |
+| S3.11 Profiler decisions D1, D6 and D7: does a CVE the Scout stored concern this fleet (after the Scout, before the Librarian), which facts the card needs, and what a raw output says when no pattern reads it | The PHP2Shell entry is relevant and the two unrelated entries are not, each with a reason. A precondition with no collectable fact becomes a collection request. A value read by the model cites its excerpt and is supported |
+| S3.12 Heartbeat: one loop that watches the database only, a beat row every time, the work queue with its triggers, the decision log, the autonomy switch and the budget of 0 by default. A heartbeat line in the health check. A beat never calls the Scout | With nothing new, beats say so. After the feed entry is published and the Scout stored it, the run starts within one beat. The two unrelated entries are turned down by triage |
 
 **Gate 3, 3:05 PM:** `demo php2shell` publishes the feed entry, the run starts by itself, and the score prints with agreement 90% or more and 0 wrongly confirmed.
 
@@ -212,7 +213,7 @@ Take one of these, in this order, only while every gate so far is green:
 7. Splunk altogether: stored logs, the SPL as text.
 8. Page polish: keep the device queue, card, Gatekeeper panel, decisions panel and score, drop the rest.
 
-Never cut: proof behind every claim, the planted claim's rejection, the isolated scorer, the offline run, the heartbeat that starts the run by itself, the decision log, and the decisions of the Scout, the Compactor and the Hunter's outcome (D1 to D5, D7, D8).
+Never cut: proof behind every claim, the planted claim's rejection, the isolated scorer, the offline run, the heartbeat that starts the run by itself, the decision log, the one-way stream from the Scout into the database, triage (D1), the decisions of the Scout and the Compactor (D2 to D5), the Profiler's reading of raw output (D7) and the Hunter's outcome (D8).
 
 ## If a gate is missed
 

@@ -30,7 +30,7 @@ Built this way, slice 6 is a run and a few fixes, not a second build. In the tes
 
 Splunk is part of the demo: the hunt runs in it, a dashboard shows the run, and the detection rule is created in it. Three specs cover it: 010 (Splunk itself), 015 (dashboard) and 016 (rule creation). It is spread over the day so that a problem shows early:
 
-- **Slice 1:** the Splunk container starts with the stack and has a health check line. Its image is Intel only, so on the Mac it runs under emulation. This has never been run on the Mac.
+- **Slice 1:** the Splunk container starts with the stack and has a health check line. Its image is Intel only, so on the Mac it runs under emulation. This has never been run on the Mac. The image takes about 8 GB, so it has to be on the Mac before the venue.
 - **Slice 4:** the 843 log lines are loaded into Splunk once, and the Hunter's search runs there and returns the same hits as the stored logs.
 - **Slice 7:** each run's rows go to Splunk, the dashboard is created from a definition file, and the detection rule becomes a saved search that the analyst's approval switches on.
 
@@ -145,7 +145,7 @@ If gate 5 is not green by 5:35 PM, Java4Shell is cut and the demo shows PHP2Shel
 | Task | Done when |
 |---|---|
 | S7.1 Send each finished run's rows to Splunk: grades, cases, hunt hits, Gatekeeper decisions and the score, each with its run and scenario | The counts in Splunk equal the database's for that run. Sending twice adds nothing |
-| S7.2 Create the dashboard from a definition file when the stack starts, never by hand | It opens with four panels filled: exposure by grade, hunt hits by device, Gatekeeper decisions with the planted claim's rejection, and the score |
+| S7.2 Create the dashboard of spec 015 from its definition file when the stack starts, never by hand. Every panel searches all time, because the log lines are dated in the past | It opens with at least these four panels filled: exposure by grade, hunt hits by device, Gatekeeper decisions with the planted claim's rejection, and the score |
 | S7.3 Create the run's detection rule in Splunk as a saved search, switched off while it is a draft | The saved search is in Splunk, switched off |
 | S7.4 Approve on the page switches the saved search on. Reject or undo switches it off. Each decision is logged | Splunk's state follows the page within seconds |
 | S7.5 Test the rule on the recorded log set, on the stored logs and in Splunk | It fires on every recorded attack line and on no clean line, in both |
@@ -153,7 +153,9 @@ If gate 5 is not green by 5:35 PM, Java4Shell is cut and the demo shows PHP2Shel
 
 **Gate 7, 6:50 PM:** the dashboard shows the latest run of both exploits, an approved rule is switched on in Splunk, and the three commands print what they printed before.
 
-Only PHP2Shell has a recorded log set today. For Java4Shell, S7.5 is skipped and the rule stays a draft, unless a set is made first.
+Only PHP2Shell has a recorded log set today. For Java4Shell, S7.5 is skipped and the rule stays an untested draft, unless a set is made as data first, as spec 016 describes.
+
+The headers of specs 010, 015 and 016 name other slices, because they were written before this plan had its Splunk slice. This plan decides the order, as amendment A16 says.
 
 ## If Splunk does not start on the Mac
 
@@ -161,7 +163,7 @@ Splunk does not support Apple silicon, and its Intel image may fail under emulat
 
 | When | Do |
 |---|---|
-| 11:30 AM, the Splunk line is FAIL | In Docker Desktop's settings, choose the Apple Virtualization framework and switch on Rosetta for Intel images. Give Docker 6 GB of memory or more. Restart Docker and start the stack again. That setting is Nimi's to change |
+| 11:30 AM, the Splunk line is FAIL | In Docker Desktop's settings, choose the Apple Virtualization framework and switch on Rosetta for Intel images. Give Docker 8 GB of memory or more. Restart Docker and start the stack again. That setting is Nimi's to change |
 | 1:00 PM, still FAIL | Stop trying on the Mac. The Hunter stays on the stored logs. Decide whether a second machine with an Intel chip will run Splunk for the demo |
 | 4:30 PM, still no Splunk | Slice 7 is cut. The demo shows the hunt on the stored logs and the SPL as text, and the slides say Splunk ran in the plan but not on this Mac |
 

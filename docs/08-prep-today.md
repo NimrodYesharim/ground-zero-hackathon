@@ -46,7 +46,7 @@ A dump made this way holds the run tables too. That is fine if the first task to
 
 ## 2. Check the Mac
 
-The start prompt now runs this check by itself as its first step on Monday, so nothing here has to be done today. Doing it today only moves a surprise from 10:00 AM on Monday to today. The Mac has not run this stack yet, and it has never run Splunk:
+The start prompt now runs this check by itself as its first step on Monday, so nothing here has to be done today. Doing it today only moves a surprise from 10:00 AM on Monday to today. The Mac has not run this stack yet, and it has never run Splunk. The one step that is better done at home than at the venue is pulling the Splunk image, about 8 GB: the command is in `docs/09-start-prompt.md`.
 
 1. Docker Desktop for Mac starts and `docker run --rm hello-world` works.
 2. Run the old stack once with the Mac run list from this morning. It proves Docker, the Apple silicon images and the first-build time on your Mac. The code is not reused tomorrow, the experience is.

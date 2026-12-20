@@ -9,7 +9,7 @@ The code is new. The database and data files are given. Never copy code from any
 First, check this Mac and tell me the result as one PASS or FAIL line each. Install nothing and
 change no setting: if something is missing, tell me the exact command or setting and wait.
 1. Docker Desktop is running: `docker run --rm hello-world` works.
-2. Docker has 6 GB of memory or more, and Rosetta for Intel images is switched on.
+2. Docker has 8 GB of memory or more, and Rosetta for Intel images is switched on.
 3. `git pull` is clean, and db/groundzero_seed.sql and the data/ folders are present.
 4. Spec Kit is installed: `specify version`.
 5. A file .env exists, made from the example, with the two model keys and the gateway key set.
@@ -17,6 +17,8 @@ change no setting: if something is missing, tell me the exact command or setting
 6. Splunk's two acceptance settings, its password and its log-input token are set in .env.
    Check only that each is non-empty. If one is empty, tell me. They are mine to fill in after
    reading Splunk's terms. Never set them yourself.
+7. The Splunk image named in specs/010-splunk/notes-from-test-build.md is already on this Mac.
+   It is about 8 GB. If it is missing, tell me, then pull it in the background and go on.
 
 Second, fetch the answer key folder to ../ground-zero-key, outside this repo, without opening
 or listing any file in it:
@@ -64,6 +66,14 @@ Three things in that prompt are yours and nobody else's:
 1. **Splunk's terms.** Read them, then put the two acceptance settings, a password of 8 characters or more and a token into `.env`. The names are in the example file the builder makes.
 2. **The model keys** in `.env`.
 3. **Docker's settings**, if the check asks for Rosetta or more memory.
+
+One thing saves time if it happens before the venue: the Splunk image is about 8 GB, and the venue's Wi-Fi may be slow. On the Mac, at home:
+
+```
+docker pull --platform linux/amd64 splunk/splunk:10.2
+```
+
+Pulling the image accepts nothing. Splunk's terms are accepted only when it is started with the two settings filled in.
 
 ## Start of each later slice
 

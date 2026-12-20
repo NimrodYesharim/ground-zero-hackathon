@@ -20,6 +20,8 @@ Offline, phase 1 reads the seeded pages and the models replay recordings, so the
 
 ![Full flow](diagrams/full-flow.png)
 
+![Tech stack](diagrams/tech-stack.png)
+
 One Docker Compose stack on one Apple silicon Mac. Everything listens on 127.0.0.1 only. The only things outside the Mac are the live web, which the Scout reads by itself (seeded copies when offline), and the two model services (not needed when replaying).
 
 The system has seven groups, numbered as on the diagram:

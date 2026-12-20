@@ -164,7 +164,15 @@ hallucination with its prompt.
 2. **Given** Wi-Fi is off or the model service fails, **Then** the two scored scenarios run from
    seeded pages and recordings (constitution VII), and the live part replays the rehearsal's
    recorded live session, with "replay" on the page.
-3. **Given** the daily model budget is spent or 0, **Then** live model calls stop, pages are still
+3. **Given** the presenter chooses a recorded example (setting `mode: replay`, with the session's
+   name), **Then** the page plays that recorded live session from its start, at its real pace or
+   faster, every fetch, fact, verdict and card as it happened, with "recorded example" and the
+   recording's date on the run bar. It works online and offline, costs $0, and is a way to present,
+   not only a fallback.
+4. **Given** a recording is made, **Then** it is saved as a named session with the CVEs it covers,
+   and the first one is made as soon as the live loop works (gate 4), so a presentable example
+   exists hours before the rehearsals.
+5. **Given** the daily model budget is spent or 0, **Then** live model calls stop, pages are still
    fetched and stored, and the page says the Librarian is waiting for budget.
 
 ### User Story 5 - A judge names a page (Priority: P3, extra)
@@ -276,6 +284,8 @@ downstream.
 - **SC-005**: The two scored scenarios still reach 90% agreement or more with 0 wrongly confirmed,
   online and offline.
 - **SC-006**: With Wi-Fi off, the live part replays the rehearsal's session and says "replay".
+- **SC-010**: A named recorded example plays end to end from the page, online or offline, at $0,
+  labelled as recorded with its date.
 - **SC-009**: A setting changed on the panel takes effect at the Scout's next cycle and is logged;
   an out-of-range value is refused.
 - **SC-007**: A private address, a denied host and a non-http address are never fetched.
@@ -293,4 +303,4 @@ downstream.
 - Cut order if the day runs short: User Story 5, then editing settings on the panel (the file
   stays the control, the panel shows it read-only), then OSV and GitHub advisory lookups, then the
   advisory feeds (KEV and NVD stay), then other languages. Never cut: the no-human loop, the
-  revisits that keep the database up to date, the AI-first Librarian, the quote check, the fetch safety rules of FR-003, the offline replay.
+  revisits that keep the database up to date, the AI-first Librarian, the quote check, the fetch safety rules of FR-003, the offline replay, the recorded example.

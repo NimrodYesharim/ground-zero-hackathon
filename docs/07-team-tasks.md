@@ -63,7 +63,7 @@ The build runs on Nimi's Mac. Two teammates have no build to do, so they own eve
 | 3:45 to 4:25 | Splunk: the dashboard for both exploits, and the detection rule switched on by the analyst's approval | It lands in the SOC's own tool |
 | 4:25 to 5:00 | Both scores against a hidden answer key, the live session's Gatekeeper counts, the cost, the hallucination rate per agent | Measured honesty |
 
-If Java4Shell or Splunk is cut, give its time to the live OSINT part and the score. Offline, the live part replays the rehearsal's recorded session and the page says "replay": say it out loud. With both cut, the split is: PHP2Shell from minute 1 to 3, the Gatekeeper from 3 to 4, the score from 4 to 5.
+If Java4Shell or Splunk is cut, give its time to the live OSINT part and the score. Offline, or if the live feeds have nothing worth showing, play the recorded example from the page instead: it is labelled "recorded example" with its date, so say that out loud. With both cut, the split is: PHP2Shell from minute 1 to 3, the Gatekeeper from 3 to 4, the score from 4 to 5.
 
 ## Slide outline
 

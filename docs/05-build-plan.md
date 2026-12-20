@@ -21,6 +21,7 @@ Plan change, Dec 20 evening (Nimi). The main idea is auto-scraping that keeps th
 
 - **Live is the way intel is made; seeded pages are the safety net.** PHP2Shell and Java4Shell are fictional CVEs, so they stay as the two scored scenarios on seeded pages. The live part runs on real CVEs, with no answer key: it shows the Gatekeeper's counts instead of a score.
 - **The analyst controls the scraper.** Publish window, workers, feeds, intervals, thresholds, caps and the model per role are settings, shown and changed on the page.
+- **A recorded example is always ready.** The first live session is recorded as soon as the live loop works, and the presenter can play a recorded example from the page at any time, online or offline, at $0.
 - **A live budget is needed.** Live model calls need `GZ_DAILY_BUDGET_USD` above 0. Nimi sets it before rehearsal 1.
 - **Time.** S2.10 to S2.13, S4.9 to S4.11 and S5.5 add about 2 hours. The proposal is in the cut list below: Java4Shell and slice 7's rule approval move up to pay for it. Nimi's call, before 10:00.
 
@@ -149,7 +150,7 @@ Two rules keep Splunk from sinking the day:
 | S5.2 Offline mode blocks every outside call, in the model client and in the Scout. Splunk runs on the Mac, so it stays on | Run with Wi-Fi off finishes |
 | S5.3 Two offline runs from a clean start | Same decisions and same score twice, $0, zero offline misses |
 | S5.4 If the model service drops mid-run, the run switches to offline and says so | Test passes |
-| S5.5 Live by default, offline as the net: the rehearsal's live session is recorded and replays with Wi-Fi off, saying "replay". A spent budget stops live calls and says so | With Wi-Fi off the live view replays, and both scored scenarios still score |
+| S5.5 Live by default, offline as the net: live sessions are recorded as named examples (the first at gate 4) and replay with Wi-Fi off, saying "replay". The presenter can start a recorded example from the page, labelled with its date. A spent budget stops live calls and says so | With Wi-Fi off the live view replays, and both scored scenarios still score |
 
 **Gate 5, 5:35 PM:** the definition of done for the day is met on PHP2Shell. Tag the commit.
 

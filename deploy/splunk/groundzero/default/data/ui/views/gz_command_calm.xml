@@ -1,0 +1,11 @@
+<dashboard version="1.1" script="gz_calm_v1.js" stylesheet="gz_calm_v1.css" hideEdit="true" hideTitle="true" hideFilters="true">
+  <label>Ground Zero command (calm)</label>
+  <description>Which devices are exposed to an exploited CVE right now, and are we seeing attacks on them? A redesign of Ground Zero command: KPI strip, CVE by device-type matrix, needs attention, fleet, agents, intel and alerts. Every value comes from the gz_runs and gz_web indexes.</description>
+  <row>
+    <panel>
+      <html>
+        <div id="gz-calm"><div class="gzc-empty">Loading Ground Zero…</div></div>
+      </html>
+    </panel>
+  </row>
+</dashboard>

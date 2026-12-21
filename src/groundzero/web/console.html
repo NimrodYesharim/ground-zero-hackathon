@@ -314,6 +314,17 @@ async function renderTab() {
       if ((b.skipped || []).length) x += `<div class="small" style="color:var(--warn)">skipped: ${b.skipped.map(s => esc(s.indicator + " (" + s.reason + ")")).join("; ")}</div>`;
       x += `<div class="small dim">SPL${b.backend === "splunk" ? "" : " (shown as text; Splunk did not run it)"}:</div><pre>${esc(b.spl || (rule && rule.body.spl) || "")}</pre>`;
     } else x += '<div class="dim">The hunt has not run, or the card has no indicators.</div>';
+    for (const r of (h.rules || []).slice(0, 1)) {
+      const t = r.test_result || {};
+      const state = r.approved === true ? "enabled" : r.approved === false ? "rejected" : "draft";
+      x += `<h3 style="margin-top:14px">Detection rule ${r.rule_id} · <span class="g ${state === "enabled" ? "confirmed" : state === "rejected" ? "not_affected" : "unknown"}">${state}</span></h3>`;
+      x += t.recorded_set ? `<div class="small">Detection test on the recorded set: fired on <b>${t.tp} of ${t.attack_lines}</b> attack lines and <b>${t.fp} of ${t.clean_lines}</b> clean lines · Splunk ${t.splunk ? t.splunk.tp + "/" + t.splunk.fp : "-"}, stored ${t.stored ? t.stored.tp + "/" + t.stored.fp : "-"} · ${t.splunk_equals_stored ? '<b class="v-supported">same</b>' : '<b class="v-unsupported">differ</b>'} · saved search <span class="mono">${esc(t.saved_search || "")}</span></div>`
+        : `<div class="small" style="color:var(--warn)">${esc(t.note || "no recorded set: the rule cannot be approved")}</div>`;
+      const dis = t.recorded_set ? "" : "disabled";
+      x += `<div style="margin:8px 0"><button ${dis} onclick="ruleDecide(${r.rule_id}, 'approve')">Approve</button> <button onclick="ruleDecide(${r.rule_id}, 'reject')">Reject</button> <button onclick="ruleDecide(${r.rule_id}, 'undo')">Undo</button> <span id="rule-state" class="small dim"></span></div>`;
+      x += `<table><thead><tr><th>When</th><th>Who</th><th>Decision</th><th>Splunk's answer</th></tr></thead><tbody>` + (h.rule_log || []).map(d =>
+        `<tr><td class="small">${esc(String(d.at).slice(11, 19))}</td><td class="small">${esc(d.analyst)}</td><td><b>${esc(d.decision)}</b></td><td class="small mono">${esc(d.note)}</td></tr>`).join("") + `</tbody></table>`;
+    }
     x += `<table><thead><tr><th>Device</th><th>Outcome</th><th>Line (the proof)</th></tr></thead><tbody>` + h.hits.map(r =>
       `<tr><td><a onclick="pick('${esc(r.device_id)}')">${esc(r.device_id)}</a></td><td>${r.outcome === "success" ? '<b style="color:var(--bad)">success</b>' : "attempt"}<div class="dim small">${esc(r.indicator)}</div></td><td><pre>${esc(r.excerpt)}</pre></td></tr>`).join("") + `</tbody></table>`;
     el.innerHTML = x;
@@ -361,6 +372,16 @@ async function renderSettings(el) {
 
 // ---------- live stream ----------
 let refreshTimer = null;
+async function ruleDecide(id, action) {
+  const st = document.getElementById("rule-state");
+  if (st) st.textContent = "saving…";
+  try {
+    const r = await fetch(`/api/rule/${id}/${action}`, {method: "POST"});
+    const j = await r.json();
+    if (!r.ok || !j.ok) { if (st) st.innerHTML = `<span style="color:var(--bad)">${esc(j.error || "failed")}</span> <a onclick="ruleDecide(${id}, '${action}')">retry</a>`; return; }
+  } catch (e) { if (st) st.innerHTML = `<span style="color:var(--bad)">no answer</span> <a onclick="ruleDecide(${id}, '${action}')">retry</a>`; return; }
+  renderTab();
+}
 function softRefresh() { clearTimeout(refreshTimer); refreshTimer = setTimeout(async () => { await refreshRun(); if (["score", "hunt", "gatekeeper"].includes(S.tab)) renderTab(); }, 400); }
 
 function startStream() {

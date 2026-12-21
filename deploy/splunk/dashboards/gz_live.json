@@ -1,0 +1,1460 @@
+{
+ "title": "Ground Zero live",
+ "description": "How open the organization is to exploited CVEs, and whether we can see the attack. Latest run of every scenario; every number comes from the Ground Zero database.",
+ "inputs": {
+  "in_scen": {
+   "type": "input.dropdown",
+   "title": "Scenario",
+   "options": {
+    "token": "scenario",
+    "items": ">frame(label, value) | prepend(formattedStatics) | objects()",
+    "defaultValue": "*"
+   },
+   "context": {
+    "formattedConfig": {
+     "number": {
+      "prefix": ""
+     }
+    },
+    "label": "> primary | seriesByName(\"label\") | renameSeries(\"label\") | formatByType(formattedConfig)",
+    "value": "> primary | seriesByName(\"value\") | renameSeries(\"value\") | formatByType(formattedConfig)",
+    "formattedStatics": ">statics | formatByType(formattedConfig)",
+    "statics": [
+     [
+      "All"
+     ],
+     [
+      "*"
+     ]
+    ]
+   },
+   "dataSources": {
+    "primary": "ds_scen"
+   }
+  }
+ },
+ "visualizations": {
+  "t_title": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "## Ground Zero \u00b7 how open are we to exploited CVEs",
+    "fontColor": "#EDEEF0",
+    "fontSize": "custom",
+    "customFontSize": 22
+   }
+  },
+  "a_exposed": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#E5484D",
+    "underLabel": "confirmed or likely"
+   },
+   "title": "Devices exposed",
+   "dataSources": {
+    "primary": "ds_a_exposed"
+   }
+  },
+  "a_share": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#EDEEF0",
+    "underLabel": "exposed \u00f7 devices graded"
+   },
+   "title": "Share of the fleet",
+   "dataSources": {
+    "primary": "ds_a_share"
+   }
+  },
+  "a_inet": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#F5A623",
+    "underLabel": "exposed and facing the internet"
+   },
+   "title": "Internet-facing exposed",
+   "dataSources": {
+    "primary": "ds_a_inet"
+   }
+  },
+  "a_unknown": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#8B8D98",
+    "underLabel": "a fact to collect"
+   },
+   "title": "Unknown",
+   "dataSources": {
+    "primary": "ds_a_unknown"
+   }
+  },
+  "a_cves": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#EDEEF0",
+    "underLabel": "with an exposed device"
+   },
+   "title": "Exploited CVEs hitting us",
+   "dataSources": {
+    "primary": "ds_a_cves"
+   }
+  },
+  "a_cover": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#EDEEF0",
+    "underLabel": "exposed CVEs with an enabled rule"
+   },
+   "title": "Rule coverage",
+   "dataSources": {
+    "primary": "ds_a_cover"
+   }
+  },
+  "a_seen": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#E5484D",
+    "underLabel": "log lines the hunt found"
+   },
+   "title": "Attacks seen",
+   "dataSources": {
+    "primary": "ds_a_seen"
+   }
+  },
+  "a_cost": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#EDEEF0",
+    "underLabel": "replayed calls cost $0"
+   },
+   "title": "Model cost",
+   "dataSources": {
+    "primary": "ds_a_cost"
+   }
+  },
+  "p1": {
+   "type": "splunk.table",
+   "options": {
+    "count": 10,
+    "backgroundColor": "#16171B"
+   },
+   "title": "Exposure by CVE \u00b7 the risk register (click a CVE for its full view)",
+   "dataSources": {
+    "primary": "ds_p1"
+   },
+   "eventHandlers": [
+    {
+     "type": "drilldown.linkToDashboard",
+     "options": {
+      "app": "groundzero",
+      "dashboard": "gz_vulnerability",
+      "tokens": [
+       {
+        "token": "cve",
+        "value": "row.CVE.value"
+       }
+      ],
+      "newTab": false
+     }
+    }
+   ]
+  },
+  "p2": {
+   "type": "splunk.line",
+   "options": {
+    "backgroundColor": "#16171B",
+    "seriesColors": [
+     "#E5484D",
+     "#F5A623"
+    ],
+    "nullValueDisplay": "connect"
+   },
+   "title": "Exposure over time",
+   "dataSources": {
+    "primary": "ds_p2"
+   }
+  },
+  "b1": {
+   "type": "splunk.table",
+   "options": {
+    "count": 8,
+    "backgroundColor": "#16171B"
+   },
+   "title": "New intel \u00b7 the Scout's deep looks, newest first",
+   "dataSources": {
+    "primary": "ds_b1"
+   },
+   "eventHandlers": [
+    {
+     "type": "drilldown.linkToDashboard",
+     "options": {
+      "app": "groundzero",
+      "dashboard": "gz_vulnerability",
+      "tokens": [
+       {
+        "token": "cve",
+        "value": "row.CVE.value"
+       }
+      ],
+      "newTab": false
+     }
+    }
+   ]
+  },
+  "t_flow": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "**Agent flow** \u00b7 grey idle \u00b7 blue working \u00b7 green done \u00b7 red rejected",
+    "fontColor": "#EDEEF0",
+    "fontSize": "custom",
+    "customFontSize": 14
+   }
+  },
+  "flow_scout": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "> majorValue | matchValue(stateColors)",
+    "majorColor": "#EDEEF0",
+    "underLabel": "\u2192"
+   },
+   "title": "Scout",
+   "dataSources": {
+    "primary": "ds_flow_scout"
+   },
+   "context": {
+    "stateColors": [
+     {
+      "match": "working",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "done",
+      "value": "#30A46C"
+     },
+     {
+      "match": "rejected",
+      "value": "#E5484D"
+     },
+     {
+      "match": "idle",
+      "value": "#3A3B42"
+     }
+    ]
+   }
+  },
+  "flow_librarian": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "> majorValue | matchValue(stateColors)",
+    "majorColor": "#EDEEF0",
+    "underLabel": "\u2192"
+   },
+   "title": "Librarian",
+   "dataSources": {
+    "primary": "ds_flow_librarian"
+   },
+   "context": {
+    "stateColors": [
+     {
+      "match": "working",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "done",
+      "value": "#30A46C"
+     },
+     {
+      "match": "rejected",
+      "value": "#E5484D"
+     },
+     {
+      "match": "idle",
+      "value": "#3A3B42"
+     }
+    ]
+   }
+  },
+  "flow_gatekeeper": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "> majorValue | matchValue(stateColors)",
+    "majorColor": "#EDEEF0",
+    "underLabel": "\u2192"
+   },
+   "title": "Gatekeeper",
+   "dataSources": {
+    "primary": "ds_flow_gatekeeper"
+   },
+   "context": {
+    "stateColors": [
+     {
+      "match": "working",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "done",
+      "value": "#30A46C"
+     },
+     {
+      "match": "rejected",
+      "value": "#E5484D"
+     },
+     {
+      "match": "idle",
+      "value": "#3A3B42"
+     }
+    ]
+   }
+  },
+  "flow_compactor": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "> majorValue | matchValue(stateColors)",
+    "majorColor": "#EDEEF0",
+    "underLabel": "\u2192"
+   },
+   "title": "Compactor",
+   "dataSources": {
+    "primary": "ds_flow_compactor"
+   },
+   "context": {
+    "stateColors": [
+     {
+      "match": "working",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "done",
+      "value": "#30A46C"
+     },
+     {
+      "match": "rejected",
+      "value": "#E5484D"
+     },
+     {
+      "match": "idle",
+      "value": "#3A3B42"
+     }
+    ]
+   }
+  },
+  "flow_profiler": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "> majorValue | matchValue(stateColors)",
+    "majorColor": "#EDEEF0",
+    "underLabel": "\u2192"
+   },
+   "title": "Profiler",
+   "dataSources": {
+    "primary": "ds_flow_profiler"
+   },
+   "context": {
+    "stateColors": [
+     {
+      "match": "working",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "done",
+      "value": "#30A46C"
+     },
+     {
+      "match": "rejected",
+      "value": "#E5484D"
+     },
+     {
+      "match": "idle",
+      "value": "#3A3B42"
+     }
+    ]
+   }
+  },
+  "flow_correlator": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "> majorValue | matchValue(stateColors)",
+    "majorColor": "#EDEEF0",
+    "underLabel": "\u2192"
+   },
+   "title": "Correlator",
+   "dataSources": {
+    "primary": "ds_flow_correlator"
+   },
+   "context": {
+    "stateColors": [
+     {
+      "match": "working",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "done",
+      "value": "#30A46C"
+     },
+     {
+      "match": "rejected",
+      "value": "#E5484D"
+     },
+     {
+      "match": "idle",
+      "value": "#3A3B42"
+     }
+    ]
+   }
+  },
+  "flow_hunter": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "> majorValue | matchValue(stateColors)",
+    "majorColor": "#EDEEF0",
+    "underLabel": "\u2192"
+   },
+   "title": "Hunter",
+   "dataSources": {
+    "primary": "ds_flow_hunter"
+   },
+   "context": {
+    "stateColors": [
+     {
+      "match": "working",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "done",
+      "value": "#30A46C"
+     },
+     {
+      "match": "rejected",
+      "value": "#E5484D"
+     },
+     {
+      "match": "idle",
+      "value": "#3A3B42"
+     }
+    ]
+   }
+  },
+  "flow_scorer": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "> majorValue | matchValue(stateColors)",
+    "majorColor": "#EDEEF0",
+    "underLabel": ""
+   },
+   "title": "Scorer",
+   "dataSources": {
+    "primary": "ds_flow_scorer"
+   },
+   "context": {
+    "stateColors": [
+     {
+      "match": "working",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "done",
+      "value": "#30A46C"
+     },
+     {
+      "match": "rejected",
+      "value": "#E5484D"
+     },
+     {
+      "match": "idle",
+      "value": "#3A3B42"
+     }
+    ]
+   }
+  },
+  "b3": {
+   "type": "splunk.table",
+   "options": {
+    "count": 10,
+    "backgroundColor": "#16171B"
+   },
+   "title": "Now",
+   "dataSources": {
+    "primary": "ds_b3"
+   }
+  },
+  "c1": {
+   "type": "splunk.bar",
+   "options": {
+    "stackMode": "stacked",
+    "backgroundColor": "#16171B",
+    "seriesColorsByField": {
+     "confirmed": "#E5484D",
+     "likely": "#F5A623",
+     "unknown": "#8B8D98",
+     "mitigated": "#3E8EF7",
+     "not_affected": "#30A46C"
+    },
+    "legendDisplay": "bottom"
+   },
+   "title": "Exposure by grade",
+   "dataSources": {
+    "primary": "ds_c1"
+   }
+  },
+  "c2": {
+   "type": "splunk.table",
+   "options": {
+    "count": 10,
+    "backgroundColor": "#16171B",
+    "columnFormat": {
+     "what": {
+      "rowBackgroundColors": "> table | seriesByName(\"what\") | matchValue(gradeColors)"
+     }
+    }
+   },
+   "title": "Alerts \u00b7 newest first (click a row for the device)",
+   "dataSources": {
+    "primary": "ds_c2"
+   },
+   "context": {
+    "gradeColors": [
+     {
+      "match": "confirmed",
+      "value": "#E5484D"
+     },
+     {
+      "match": "likely",
+      "value": "#F5A623"
+     },
+     {
+      "match": "unknown",
+      "value": "#8B8D98"
+     },
+     {
+      "match": "mitigated",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "not_affected",
+      "value": "#30A46C"
+     },
+     {
+      "match": "hit: success",
+      "value": "#B42318"
+     },
+     {
+      "match": "hit: attempt",
+      "value": "#7A5AF8"
+     }
+    ]
+   },
+   "eventHandlers": [
+    {
+     "type": "drilldown.setToken",
+     "options": {
+      "tokens": [
+       {
+        "token": "device",
+        "key": "row.device.value"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c3": {
+   "type": "splunk.bar",
+   "options": {
+    "backgroundColor": "#16171B",
+    "legendDisplay": "bottom",
+    "seriesColors": [
+     "#5B5BD6",
+     "#3E8EF7",
+     "#7A5AF8",
+     "#F5A623",
+     "#E5484D"
+    ]
+   },
+   "title": "Funnel per scenario",
+   "dataSources": {
+    "primary": "ds_c3"
+   }
+  },
+  "t_dev": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "**Device detail** \u00b7 $device$ (click a device in Alerts)",
+    "fontColor": "#EDEEF0",
+    "fontSize": "custom",
+    "customFontSize": 15
+   }
+  },
+  "d1": {
+   "type": "splunk.table",
+   "options": {
+    "count": 12,
+    "backgroundColor": "#16171B"
+   },
+   "title": "Device and grade",
+   "dataSources": {
+    "primary": "ds_d1"
+   }
+  },
+  "d2": {
+   "type": "splunk.table",
+   "options": {
+    "count": 10,
+    "backgroundColor": "#16171B"
+   },
+   "title": "Facts with their proof excerpts",
+   "dataSources": {
+    "primary": "ds_d2"
+   }
+  },
+  "d3": {
+   "type": "splunk.table",
+   "options": {
+    "count": 8,
+    "backgroundColor": "#16171B"
+   },
+   "title": "Gatekeeper verdicts and hunt hits",
+   "dataSources": {
+    "primary": "ds_d3"
+   }
+  },
+  "d4": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#30A46C",
+    "underLabel": ""
+   },
+   "title": "Cost of this grade",
+   "dataSources": {
+    "primary": "ds_d4"
+   }
+  },
+  "t_e": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "**How we got there** \u00b7 cost, agents, steps",
+    "fontColor": "#EDEEF0",
+    "fontSize": "custom",
+    "customFontSize": 15
+   }
+  },
+  "e1": {
+   "type": "splunk.line",
+   "options": {
+    "backgroundColor": "#16171B",
+    "seriesColors": [
+     "#30A46C",
+     "#8B8D98"
+    ],
+    "nullValueDisplay": "connect"
+   },
+   "title": "Model cost over time (cumulative, USD)",
+   "dataSources": {
+    "primary": "ds_e1"
+   }
+  },
+  "e2": {
+   "type": "splunk.column",
+   "options": {
+    "backgroundColor": "#16171B",
+    "overlayFields": "calls",
+    "seriesColors": [
+     "#7A5AF8",
+     "#F5A623"
+    ]
+   },
+   "title": "Model calls and cost per agent",
+   "dataSources": {
+    "primary": "ds_e2"
+   }
+  },
+  "e3": {
+   "type": "splunk.bar",
+   "options": {
+    "backgroundColor": "#16171B",
+    "stackMode": "stacked",
+    "legendDisplay": "bottom"
+   },
+   "title": "Step durations per run (s)",
+   "dataSources": {
+    "primary": "ds_e3"
+   }
+  },
+  "f1": {
+   "type": "splunk.bar",
+   "options": {
+    "backgroundColor": "#16171B",
+    "stackMode": "stacked",
+    "legendDisplay": "bottom",
+    "seriesColorsByField": {
+     "supported": "#30A46C",
+     "unsupported": "#E5484D",
+     "pending": "#8B8D98"
+    }
+   },
+   "title": "Gatekeeper verdicts per agent",
+   "dataSources": {
+    "primary": "ds_f1"
+   }
+  },
+  "f2": {
+   "type": "splunk.table",
+   "options": {
+    "count": 4,
+    "backgroundColor": "#16171B"
+   },
+   "title": "The planted claim: a labelled made-up claim the Gatekeeper must reject",
+   "dataSources": {
+    "primary": "ds_f2"
+   }
+  },
+  "f3": {
+   "type": "splunk.table",
+   "options": {
+    "count": 10,
+    "backgroundColor": "#16171B"
+   },
+   "title": "Agent decisions (D1 to D12): rule first, a model only where no rule can decide",
+   "dataSources": {
+    "primary": "ds_f3"
+   }
+  }
+ },
+ "dataSources": {
+  "ds_scen": {
+   "type": "ds.search",
+   "name": "ds_scen",
+   "options": {
+    "query": "index=gz_runs sourcetype=\"gz:run\" | stats count by scenario | eval label=scenario, value=scenario | table label value",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "60s",
+    "refreshType": "delay"
+   }
+  },
+  "ds_b": {
+   "type": "ds.search",
+   "name": "ds_b",
+   "options": {
+    "query": "index=gz_runs sourcetype!=\"gz:llm\" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, \"live\") | eventstats max(eval(if(sourcetype=\"gz:run\", run_id, null()))) AS latest_run by scenario | where isnull(run_id) OR run_id=latest_run | search scenario=\"$scenario$\" | fields - _raw",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "5s",
+    "refreshType": "delay"
+   }
+  },
+  "ds_llm": {
+   "type": "ds.search",
+   "name": "ds_llm",
+   "options": {
+    "query": "index=gz_runs sourcetype=\"gz:llm\" | dedup event_key | eval scenario=coalesce(scenario, \"intel\") | search scenario=\"$scenario$\" | fields - _raw",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "30s",
+    "refreshType": "delay"
+   }
+  },
+  "ds_a_exposed": {
+   "type": "ds.chain",
+   "name": "ds_a_exposed",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" exposed=\"true\" | stats dc(device) AS exposed"
+   }
+  },
+  "ds_a_share": {
+   "type": "ds.chain",
+   "name": "ds_a_share",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" | stats dc(device) AS fleet dc(eval(if(exposed=\"true\", device, null()))) AS ex | eval share=round(100*ex/fleet, 0).\"%\" | fields share"
+   }
+  },
+  "ds_a_inet": {
+   "type": "ds.chain",
+   "name": "ds_a_inet",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" exposed=\"true\" internet_facing=\"true\" | stats dc(device) AS n"
+   }
+  },
+  "ds_a_unknown": {
+   "type": "ds.chain",
+   "name": "ds_a_unknown",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" grade=\"unknown\" | stats dc(device) AS n"
+   }
+  },
+  "ds_a_cves": {
+   "type": "ds.chain",
+   "name": "ds_a_cves",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" exposed=\"true\" | stats dc(cve_id) AS n"
+   }
+  },
+  "ds_a_cover": {
+   "type": "ds.chain",
+   "name": "ds_a_cover",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" OR sourcetype=\"gz:rule\" | eval ex=if(sourcetype=\"gz:case\" AND exposed=\"true\", 1, 0), on=if(sourcetype=\"gz:rule\" AND state=\"enabled\", 1, 0) | stats max(ex) AS ex max(on) AS on by cve_id | where ex=1 | stats sum(on) AS covered count AS n | eval coverage=covered.\" of \".n | fields coverage"
+   }
+  },
+  "ds_a_seen": {
+   "type": "ds.chain",
+   "name": "ds_a_seen",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:hit\" | stats count AS hits sum(eval(if(outcome=\"success\", 1, 0))) AS ok | eval seen=hits.\" (\".ok.\" success)\" | fields seen"
+   }
+  },
+  "ds_a_cost": {
+   "type": "ds.chain",
+   "name": "ds_a_cost",
+   "options": {
+    "extend": "ds_llm",
+    "query": "| stats sum(cost_usd) AS paid sum(live_price_usd) AS live | eval cost=\"USD \".tostring(round(paid, 4)).\" paid \u00b7 USD \".tostring(round(live, 4)).\" live price\" | fields cost"
+   }
+  },
+  "ds_p1": {
+   "type": "ds.chain",
+   "name": "ds_p1",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" OR sourcetype=\"gz:rule\" OR sourcetype=\"gz:hit\" OR (sourcetype=\"gz:intel\" kind=\"card\") | eval c=if(sourcetype=\"gz:case\" AND grade=\"confirmed\", 1, 0), l=if(sourcetype=\"gz:case\" AND grade=\"likely\", 1, 0), u=if(sourcetype=\"gz:case\" AND grade=\"unknown\", 1, 0), ife=if(sourcetype=\"gz:case\" AND exposed=\"true\" AND internet_facing=\"true\", 1, 0), h=if(sourcetype=\"gz:hit\", 1, 0), rs=if(sourcetype=\"gz:rule\", state, null()), cv=if(sourcetype=\"gz:intel\", card_version, null()), pr=if(sourcetype=\"gz:intel\", product, null()) | stats sum(c) AS confirmed sum(l) AS likely sum(u) AS unknown sum(ife) AS \"internet-facing exposed\" values(rs) AS rule sum(h) AS \"attacks seen\" max(cv) AS card first(pr) AS product by cve_id | where confirmed + likely + unknown > 0 | eval rule=coalesce(rule, \"none\") | sort - confirmed - likely | rename cve_id AS CVE"
+   }
+  },
+  "ds_p2": {
+   "type": "ds.search",
+   "name": "ds_p2",
+   "options": {
+    "query": "index=gz_runs sourcetype=\"gz:case\" | dedup event_key | eval scenario=coalesce(scenario, \"live\") | search scenario=\"$scenario$\" exposed=\"true\" | timechart span=1m dc(device) AS exposed dc(eval(if(internet_facing=\"true\", device, null()))) AS \"internet-facing\"",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "30s",
+    "refreshType": "delay"
+   }
+  },
+  "ds_b1": {
+   "type": "ds.chain",
+   "name": "ds_b1",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:intel\" kind=\"entry\" deep_look=\"true\" | sort - _time | head 8 | eval arrived=strftime(_time, \"%H:%M:%S\"), new=if(now() - _time < 60, \"new\", \"\") | table arrived new cve_id name product why pages facts | rename cve_id AS CVE"
+   }
+  },
+  "ds_flow_scout": {
+   "type": "ds.chain",
+   "name": "ds_flow_scout",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:agent\" agent=\"scout\" | sort - _time | head 1 | eval state=coalesce(state, \"idle\") | append [| makeresults | eval state=\"idle\"] | head 1 | fields state"
+   }
+  },
+  "ds_flow_librarian": {
+   "type": "ds.chain",
+   "name": "ds_flow_librarian",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:agent\" agent=\"librarian\" | sort - _time | head 1 | eval state=coalesce(state, \"idle\") | append [| makeresults | eval state=\"idle\"] | head 1 | fields state"
+   }
+  },
+  "ds_flow_gatekeeper": {
+   "type": "ds.chain",
+   "name": "ds_flow_gatekeeper",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:agent\" agent=\"gatekeeper\" | sort - _time | head 1 | eval state=coalesce(state, \"idle\") | append [| makeresults | eval state=\"idle\"] | head 1 | fields state"
+   }
+  },
+  "ds_flow_compactor": {
+   "type": "ds.chain",
+   "name": "ds_flow_compactor",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:agent\" agent=\"compactor\" | sort - _time | head 1 | eval state=coalesce(state, \"idle\") | append [| makeresults | eval state=\"idle\"] | head 1 | fields state"
+   }
+  },
+  "ds_flow_profiler": {
+   "type": "ds.chain",
+   "name": "ds_flow_profiler",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:agent\" agent=\"profiler\" | sort - _time | head 1 | eval state=coalesce(state, \"idle\") | append [| makeresults | eval state=\"idle\"] | head 1 | fields state"
+   }
+  },
+  "ds_flow_correlator": {
+   "type": "ds.chain",
+   "name": "ds_flow_correlator",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:agent\" agent=\"correlator\" | sort - _time | head 1 | eval state=coalesce(state, \"idle\") | append [| makeresults | eval state=\"idle\"] | head 1 | fields state"
+   }
+  },
+  "ds_flow_hunter": {
+   "type": "ds.chain",
+   "name": "ds_flow_hunter",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:agent\" agent=\"hunter\" | sort - _time | head 1 | eval state=coalesce(state, \"idle\") | append [| makeresults | eval state=\"idle\"] | head 1 | fields state"
+   }
+  },
+  "ds_flow_scorer": {
+   "type": "ds.chain",
+   "name": "ds_flow_scorer",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:agent\" agent=\"scorer\" | sort - _time | head 1 | eval state=coalesce(state, \"idle\") | append [| makeresults | eval state=\"idle\"] | head 1 | fields state"
+   }
+  },
+  "ds_b3": {
+   "type": "ds.chain",
+   "name": "ds_b3",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:run\" | eval now=if(status=\"running\", \"working \u00b7 \".step, status.\" \u00b7 \".mode.\" \u00b7 search \".coalesce(search_backend, \"none: no indicators\")) | sort scenario | table scenario now run_id"
+   }
+  },
+  "ds_c1": {
+   "type": "ds.chain",
+   "name": "ds_c1",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" | chart count over scenario by grade | fields scenario confirmed likely unknown mitigated not_affected"
+   }
+  },
+  "ds_c2": {
+   "type": "ds.chain",
+   "name": "ds_c2",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search (sourcetype=\"gz:case\" exposed=\"true\") OR sourcetype=\"gz:hit\" | eval what=if(sourcetype=\"gz:hit\", \"hit: \".outcome, grade), reason=if(sourcetype=\"gz:hit\", indicator.\" on \".path, reason), time=strftime(_time, \"%H:%M:%S\") | sort - _time | table time cve_id hostname device what reason decided_by | rename cve_id AS CVE"
+   }
+  },
+  "ds_c3": {
+   "type": "ds.chain",
+   "name": "ds_c3",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" | stats count AS \"devices graded\" sum(eval(if(reason!=\"the product is not installed\", 1, 0))) AS \"run the product\" sum(eval(if(like(rule_trace, \"%in an affected range%\"), 1, 0))) AS \"in an affected range\" sum(eval(if(decided_by!=\"rule\", 1, 0))) AS \"judged by the model\" sum(eval(if(exposed=\"true\", 1, 0))) AS \"confirmed or likely\" by scenario"
+   }
+  },
+  "ds_d1": {
+   "type": "ds.chain",
+   "name": "ds_d1",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" device=\"$device$\" | table hostname device device_type os exposure internet_facing grade reason collect cve_id | transpose 0 column_name=\"field\" header_field=cve_id"
+   }
+  },
+  "ds_d2": {
+   "type": "ds.chain",
+   "name": "ds_d2",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" device=\"$device$\" | eval fact=split(facts, \" | \") | mvexpand fact | table fact"
+   }
+  },
+  "ds_d3": {
+   "type": "ds.chain",
+   "name": "ds_d3",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search (sourcetype=\"gz:verdict\" device=\"$device$\") OR (sourcetype=\"gz:hit\" device=\"$device$\") | eval what=if(sourcetype=\"gz:hit\", \"hit: \".outcome.\" \u00b7 \".indicator, agent.\" claim: \".verdict), detail=coalesce(reason, path) | table what statement detail"
+   }
+  },
+  "ds_d4": {
+   "type": "ds.chain",
+   "name": "ds_d4",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:case\" device=\"$device$\" | eval cost=if(decided_by=\"rule\", \"USD 0 \u00b7 decided by rule\", \"one model call for its variant, shared\") | stats values(cost) AS cost | fields cost"
+   }
+  },
+  "ds_e1": {
+   "type": "ds.chain",
+   "name": "ds_e1",
+   "options": {
+    "extend": "ds_llm",
+    "query": "| sort 0 _time | streamstats sum(cost_usd) AS paid sum(live_price_usd) AS live | timechart span=1m max(paid) AS \"paid\" max(live) AS \"live price\""
+   }
+  },
+  "ds_e2": {
+   "type": "ds.chain",
+   "name": "ds_e2",
+   "options": {
+    "extend": "ds_llm",
+    "query": "| stats sum(live_price_usd) AS \"cost at live price (USD)\" count AS calls by agent"
+   }
+  },
+  "ds_e3": {
+   "type": "ds.chain",
+   "name": "ds_e3",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:agent\" run_id=* | eval run=scenario.\" run \".run_id | chart sum(seconds) over run by agent"
+   }
+  },
+  "ds_f1": {
+   "type": "ds.chain",
+   "name": "ds_f1",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:verdict\" | chart count over agent by verdict"
+   }
+  },
+  "ds_f2": {
+   "type": "ds.chain",
+   "name": "ds_f2",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:verdict\" planted=\"true\" | table scenario statement verdict stage reason"
+   }
+  },
+  "ds_f3": {
+   "type": "ds.chain",
+   "name": "ds_f3",
+   "options": {
+    "extend": "ds_b",
+    "query": "| search sourcetype=\"gz:decision\" | eval at=strftime(_time, \"%H:%M:%S\") | sort - _time | head 40 | table at agent kind question decided_by action reason"
+   }
+  }
+ },
+ "defaults": {
+  "dataSources": {
+   "ds.search": {
+    "options": {
+     "queryParameters": {
+      "earliest": "0",
+      "latest": "now"
+     }
+    }
+   }
+  },
+  "tokens": {
+   "default": {
+    "device": {
+     "value": "none"
+    }
+   }
+  }
+ },
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1920,
+   "height": 2700,
+   "backgroundColor": "#0B0C0E",
+   "display": "auto-scale"
+  },
+  "structure": [
+   {
+    "item": "t_title",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 8,
+     "w": 1300,
+     "h": 50
+    }
+   },
+   {
+    "item": "a_exposed",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 60,
+     "w": 225,
+     "h": 130
+    }
+   },
+   {
+    "item": "a_share",
+    "type": "block",
+    "position": {
+     "x": 255,
+     "y": 60,
+     "w": 225,
+     "h": 130
+    }
+   },
+   {
+    "item": "a_inet",
+    "type": "block",
+    "position": {
+     "x": 490,
+     "y": 60,
+     "w": 225,
+     "h": 130
+    }
+   },
+   {
+    "item": "a_unknown",
+    "type": "block",
+    "position": {
+     "x": 725,
+     "y": 60,
+     "w": 225,
+     "h": 130
+    }
+   },
+   {
+    "item": "a_cves",
+    "type": "block",
+    "position": {
+     "x": 960,
+     "y": 60,
+     "w": 225,
+     "h": 130
+    }
+   },
+   {
+    "item": "a_cover",
+    "type": "block",
+    "position": {
+     "x": 1195,
+     "y": 60,
+     "w": 225,
+     "h": 130
+    }
+   },
+   {
+    "item": "a_seen",
+    "type": "block",
+    "position": {
+     "x": 1430,
+     "y": 60,
+     "w": 225,
+     "h": 130
+    }
+   },
+   {
+    "item": "a_cost",
+    "type": "block",
+    "position": {
+     "x": 1665,
+     "y": 60,
+     "w": 225,
+     "h": 130
+    }
+   },
+   {
+    "item": "p1",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 205,
+     "w": 1180,
+     "h": 260
+    }
+   },
+   {
+    "item": "p2",
+    "type": "block",
+    "position": {
+     "x": 1210,
+     "y": 205,
+     "w": 690,
+     "h": 260
+    }
+   },
+   {
+    "item": "b1",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 480,
+     "w": 900,
+     "h": 330
+    }
+   },
+   {
+    "item": "t_flow",
+    "type": "block",
+    "position": {
+     "x": 930,
+     "y": 480,
+     "w": 970,
+     "h": 30
+    }
+   },
+   {
+    "item": "flow_scout",
+    "type": "block",
+    "position": {
+     "x": 930,
+     "y": 520,
+     "w": 109,
+     "h": 110
+    }
+   },
+   {
+    "item": "flow_librarian",
+    "type": "block",
+    "position": {
+     "x": 1051,
+     "y": 520,
+     "w": 109,
+     "h": 110
+    }
+   },
+   {
+    "item": "flow_gatekeeper",
+    "type": "block",
+    "position": {
+     "x": 1172,
+     "y": 520,
+     "w": 109,
+     "h": 110
+    }
+   },
+   {
+    "item": "flow_compactor",
+    "type": "block",
+    "position": {
+     "x": 1293,
+     "y": 520,
+     "w": 109,
+     "h": 110
+    }
+   },
+   {
+    "item": "flow_profiler",
+    "type": "block",
+    "position": {
+     "x": 1414,
+     "y": 520,
+     "w": 109,
+     "h": 110
+    }
+   },
+   {
+    "item": "flow_correlator",
+    "type": "block",
+    "position": {
+     "x": 1535,
+     "y": 520,
+     "w": 109,
+     "h": 110
+    }
+   },
+   {
+    "item": "flow_hunter",
+    "type": "block",
+    "position": {
+     "x": 1656,
+     "y": 520,
+     "w": 109,
+     "h": 110
+    }
+   },
+   {
+    "item": "flow_scorer",
+    "type": "block",
+    "position": {
+     "x": 1777,
+     "y": 520,
+     "w": 109,
+     "h": 110
+    }
+   },
+   {
+    "item": "b3",
+    "type": "block",
+    "position": {
+     "x": 930,
+     "y": 645,
+     "w": 970,
+     "h": 165
+    }
+   },
+   {
+    "item": "c1",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 825,
+     "w": 520,
+     "h": 380
+    }
+   },
+   {
+    "item": "c2",
+    "type": "block",
+    "position": {
+     "x": 550,
+     "y": 825,
+     "w": 840,
+     "h": 380
+    }
+   },
+   {
+    "item": "c3",
+    "type": "block",
+    "position": {
+     "x": 1400,
+     "y": 825,
+     "w": 500,
+     "h": 380
+    }
+   },
+   {
+    "item": "t_dev",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 1220,
+     "w": 1880,
+     "h": 30
+    }
+   },
+   {
+    "item": "d1",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 1255,
+     "w": 560,
+     "h": 330
+    }
+   },
+   {
+    "item": "d2",
+    "type": "block",
+    "position": {
+     "x": 590,
+     "y": 1255,
+     "w": 640,
+     "h": 330
+    }
+   },
+   {
+    "item": "d3",
+    "type": "block",
+    "position": {
+     "x": 1240,
+     "y": 1255,
+     "w": 440,
+     "h": 330
+    }
+   },
+   {
+    "item": "d4",
+    "type": "block",
+    "position": {
+     "x": 1690,
+     "y": 1255,
+     "w": 210,
+     "h": 330
+    }
+   },
+   {
+    "item": "t_e",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 1600,
+     "w": 1880,
+     "h": 30
+    }
+   },
+   {
+    "item": "e1",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 1635,
+     "w": 620,
+     "h": 300
+    }
+   },
+   {
+    "item": "e2",
+    "type": "block",
+    "position": {
+     "x": 650,
+     "y": 1635,
+     "w": 620,
+     "h": 300
+    }
+   },
+   {
+    "item": "e3",
+    "type": "block",
+    "position": {
+     "x": 1280,
+     "y": 1635,
+     "w": 620,
+     "h": 300
+    }
+   },
+   {
+    "item": "f1",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 1960,
+     "w": 940,
+     "h": 330
+    }
+   },
+   {
+    "item": "f2",
+    "type": "block",
+    "position": {
+     "x": 970,
+     "y": 1960,
+     "w": 930,
+     "h": 330
+    }
+   },
+   {
+    "item": "f3",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 2305,
+     "w": 1880,
+     "h": 330
+    }
+   }
+  ],
+  "globalInputs": [
+   "in_scen"
+  ]
+ }
+}

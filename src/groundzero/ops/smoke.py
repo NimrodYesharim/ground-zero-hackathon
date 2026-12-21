@@ -97,6 +97,21 @@ def run_all() -> int:
         if str(config.KEY_DIR) in mounts.split() or Path(config.KEY_DIR).exists():
             problems.append(f"key path {config.KEY_DIR} is present in this container")
         searched.append("mounts")
+        # the run results in Splunk (spec 015 FR-006): no answer-key field name in index gz_runs
+        try:
+            from groundzero.splunk import client as sc
+            ok, why = sc.health()
+            if ok:
+                names = {r.get("field", "").lower() for r in sc.oneshot(
+                    "search index=gz_runs | fieldsummary | fields field", timeout=120)}
+                bad = names & KEY_FIELDS
+                if bad:
+                    problems.append(f"Splunk gz_runs has {sorted(bad)}")
+                searched.append(f"Splunk gz_runs ({len(names)} field names)")
+            else:
+                searched.append(f"Splunk gz_runs not searched: {why}")
+        except Exception as exc:
+            searched.append(f"Splunk gz_runs not searched: {type(exc).__name__}")
         if problems:
             return False, "found: " + "; ".join(problems[:5])
         return True, "searched " + ", ".join(searched)

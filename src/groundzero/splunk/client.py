@@ -54,6 +54,7 @@ def health(timeout: float = 5) -> tuple[bool, str]:
 
 def oneshot(spl: str, timeout: float = 30, count: int = 0) -> list[dict[str, Any]]:
     """Run a search over all time and return its result rows."""
+    spl = spl if spl.lstrip().startswith(("search ", "|")) else "search " + spl
     r = requests.post(mgmt("/services/search/v2/jobs/export"), auth=_auth(), verify=config.SPLUNK_VERIFY,
                       timeout=timeout, data={"search": spl, "output_mode": "json", "earliest_time": "0",
                                              "latest_time": "now", "count": count})

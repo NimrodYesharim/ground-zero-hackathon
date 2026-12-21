@@ -142,7 +142,28 @@ def hunt(run_id: int) -> dict[str, Any]:
                "ORDER BY event_id", (run_id,))
     hits = q("SELECT h.device_id, h.log_id, h.indicator, h.outcome, h.proof_id, p.excerpt FROM hunt_hits h "
              "JOIN proofs p USING (proof_id) WHERE h.run_id = %s ORDER BY h.device_id, h.log_id", (run_id,))
-    return {"events": search, "hits": hits}
+    run = one("SELECT cve_ids FROM runs WHERE run_id = %s", (run_id,)) or {"cve_ids": []}
+    rules = q("SELECT rule_id, cve_id, status, approved, decided_by_analyst, decided_at, test_result FROM rules "
+              "WHERE format = 'sigma' AND cve_id = ANY(%s) ORDER BY rule_id DESC", (run["cve_ids"],))
+    log = q("SELECT decision_id, decision, analyst, note, at, ref->>'rule_id' AS rule_id FROM decision_log WHERE kind = 'rule' "
+            "AND ref->>'cve_id' = ANY(%s) ORDER BY decision_id DESC", (run["cve_ids"],))
+    return {"events": search, "hits": hits, "rules": rules, "rule_log": log}
+
+
+SYNC = os.environ.get("GZ_SPLUNK_SYNC_URL", "http://splunk-sync:8400")
+
+
+@app.post("/api/rule/{rule_id}/{action}")
+def rule_decision(rule_id: int, action: str) -> JSONResponse:
+    """Approve, reject or undo a detection rule. The decision is written and Splunk synced by splunk-sync."""
+    if action not in ("approve", "reject", "undo"):
+        raise HTTPException(400, "approve, reject or undo")
+    try:
+        r = requests.post(f"{SYNC}/rule/{rule_id}/{action}", params={"who": "analyst page"}, timeout=90)
+        return JSONResponse(r.json(), status_code=r.status_code)
+    except requests.RequestException as exc:
+        return JSONResponse({"ok": False, "error": f"the rule service did not answer ({type(exc).__name__}); retry"},
+                            status_code=503)
 
 
 @app.get("/api/run/{run_id}/decisions")

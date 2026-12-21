@@ -19,6 +19,8 @@ body, .dashboard-body, .main-section-body, .dashboard-row, .dashboard-cell, .das
 #gz-command .gzc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 #gz-command .gzc-mark { font-size: 24px; font-weight: 800; letter-spacing: .18em;
   background: linear-gradient(90deg, #fff, #F5A623 60%, #E5484D); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#gz-command .gzc-brand { display: flex; align-items: center; }
+#gz-command .gzc-logo { height: 34px; width: auto; display: block; }
 #gz-command .gzc-sub { margin-left: 14px; color: var(--muted); font-size: 15px; }
 #gz-command .gzc-right { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
 #gz-command .gzc-live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); animation: gzc-live 1.6s infinite; }

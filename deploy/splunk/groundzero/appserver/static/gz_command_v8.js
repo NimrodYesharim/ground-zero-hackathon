@@ -134,7 +134,7 @@ require([
     function skeleton() {
         root.empty();
         var head = el('div', 'gzc-head');
-        head.append(el('div', 'gzc-brand').append(el('span', 'gzc-mark', 'GROUND ZERO'),
+        head.append(el('div', 'gzc-brand').append($('<img class="gzc-logo" alt="Ground Zero">').attr('src', '/static/app/groundzero/gz_logo_dark.png'),
             el('span', 'gzc-sub', 'How open are we to exploited CVEs')));
         S.clock = el('span', 'gzc-clock');
         head.append(el('div', 'gzc-right').append(el('span', 'gzc-live-dot'), el('span', 'gzc-live', 'LIVE'), S.clock,

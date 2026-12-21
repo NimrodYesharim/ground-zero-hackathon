@@ -314,7 +314,8 @@ def agents(conn, runs: list[dict[str, Any]], scen: dict[int, str]) -> list[tuple
         if x["state"] == "waiting" and x["next_feed"]:
             doing += " at " + x["next_feed"].strftime("%H:%M:%S") + " UTC"
         rows.append(("gz:agent", "agent:intel:scout", now, {"agent": "scout", "state": state, "scenario": "live",
-                                                             "doing": doing, "cve_id": x["cve_id"], "url": x["url"],
+                                                             "doing": doing, "cve_id": x["cve_id"],
+                                                             "url": x["url"] if "poc" not in (x["url"] or "").lower() else None,
                                                              "activity": x["state"]}))
     # the other intel agents: working when they wrote something in the last two minutes
     for agent, sql in (("scout", "SELECT max(first_seen) FROM feed_entries"), ("librarian", "SELECT max(created_at) FROM claims WHERE agent = 'librarian'"),

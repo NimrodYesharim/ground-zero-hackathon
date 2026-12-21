@@ -20,7 +20,7 @@ def test_rows_carry_no_answer_key_field_and_have_stable_revs():
         b = publish.build_rows(conn)
     for st, key, _, fields in a:
         assert not (_keys(publish._plain(fields)) & KEY_FIELDS), (st, key)
-        assert "url" not in fields or st in ("gz:decision", "gz:source")
+        assert "url" not in fields or st in ("gz:decision", "gz:source", "gz:agent")
         assert "poc" not in str(fields.get("url") or "").lower()
     revs = lambda rows: {k: publish._rev({x: y for x, y in publish._plain(f).items() if y not in (None, "")})
                          for st, k, _, f in rows if st not in ("gz:agent", "gz:next")}

@@ -16,6 +16,26 @@ require([
     var PIPELINE = ['scout', 'librarian', 'gatekeeper', 'compactor', 'profiler', 'correlator', 'hunter', 'scorer'];
     var ROLE = {scout: 'finds', librarian: 'reads', gatekeeper: 'checks', compactor: 'builds the card',
                 profiler: 'profiles', correlator: 'grades', hunter: 'hunts', scorer: 'scores'};
+    // fixed icons per device type (no row data in them)
+    var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
+    var ICON = {
+        linux_server: SVG + '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>',
+        windows_server: SVG + '<rect x="4" y="3" width="16" height="6" rx="1.5"/><rect x="4" y="10" width="16" height="6" rx="1.5"/><path d="M7 6h.01M7 13h.01M8 20h8M12 16v4"/></svg>',
+        hypervisor: SVG + '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg>',
+        firewall: SVG + '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 4v5.3M6 9.3v5.4M12 9.3v5.4M18 9.3v5.4M9 14.7V20M15 14.7V20"/></svg>',
+        router: SVG + '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10M10 9l2-2 2 2M10 15l2 2 2-2M9 10l-2 2 2 2M15 10l2 2-2 2"/></svg>',
+        switch: SVG + '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h9l-2-2M18 14H9l2 2"/></svg>',
+        vpn_gateway: SVG + '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></svg>',
+        load_balancer: SVG + '<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v9.6M11 7l-5 10M13 7l5 10"/></svg>',
+        windows_workstation: SVG + '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+        other: SVG + '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>'
+    };
+    var TYPE_LABEL = {linux_server: 'Linux server', windows_server: 'Windows server', hypervisor: 'Hypervisor',
+                      firewall: 'Firewall', router: 'Router', switch: 'Switch', vpn_gateway: 'VPN gateway',
+                      load_balancer: 'Load balancer', windows_workstation: 'Workstation', other: 'Other'};
+    function typeOf(t) { return ICON[t] ? t : 'other'; }
+    function icon(t) { return $(ICON[typeOf(t)]); }
+
     var LATEST = ' | sort 0 - sent_at | dedup event_key | eventstats max(run_id) AS lr by cve_id ' +
                  '| where isnull(run_id) OR run_id=lr ';
 
@@ -68,7 +88,8 @@ require([
     }
 
     search('cases', 'sourcetype="gz:case"' + LATEST + '| table _time cve_id device hostname device_type grade ' +
-           'decided_by reason os criticality rule_trace facts collect');
+           'decided_by reason os criticality rule_trace facts collect run_id variant cost_grade cost_grade_live cost_checks ' +
+           'cost_checks_live cost_hunt cost_hunt_live cost_intel cost_intel_live cost_total cost_total_live');
     search('hits', 'sourcetype="gz:hit"' + LATEST + '| table _time cve_id device hostname outcome indicator src_ip log_id');
     search('rules', 'sourcetype="gz:rule"' + LATEST + '| table cve_id state spl saved_search tp fp');
     search('intel', 'sourcetype="gz:intel" kind="entry" deep_look="true" | sort 0 - sent_at | dedup event_key ' +
@@ -79,7 +100,20 @@ require([
     search('agents', 'sourcetype="gz:agent" | sort 0 - sent_at | dedup event_key | sort 0 - _time | dedup agent ' +
            '| table agent state');
     search('llm', 'sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key ' +
-           '| stats sum(live_price_usd) AS live sum(cost_usd) AS paid count AS calls');
+           '| fillnull value="none" agent model cve_id phase replayed | stats count AS calls sum(tokens_in) AS tin ' +
+           'sum(tokens_out) AS tout sum(cost_usd) AS paid sum(live_price_usd) AS live avg(latency_ms) AS ms ' +
+           'by agent model cve_id phase replayed');
+    search('scores', 'sourcetype="gz:score" | sort 0 - sent_at | dedup event_key | sort 0 run_id | table _time run_id ' +
+           'scenario cve_id agreement precision recall false_confirmed keyed_devices planted_caught devices variants ' +
+           'model_variants cost_usd tokens_in tokens_out');
+    search('verdicts', 'sourcetype="gz:verdict" | sort 0 - sent_at | dedup event_key | fillnull value="none" agent ' +
+           '| stats count by agent verdict planted');
+    search('decisions', 'sourcetype="gz:decision" | sort 0 - sent_at | dedup event_key | fillnull value="none" agent ' +
+           'decided_by | stats count by agent decided_by');
+    search('timeline', 'sourcetype="gz:timeline" | sort 0 - sent_at | dedup event_key | sort 0 date ' +
+           '| table cve_id stage date origin note ours');
+    search('runs', 'sourcetype="gz:run" | sort 0 - sent_at | dedup event_key | sort 0 - run_id ' +
+           '| table run_id scenario status step mode search_backend started finished');
 
     setInterval(function () {
         Object.keys(managers).forEach(function (k) { managers[k].startSearch(); });
@@ -94,7 +128,7 @@ require([
             el('span', 'gzc-sub', 'How open are we to exploited CVEs')));
         S.clock = el('span', 'gzc-clock');
         head.append(el('div', 'gzc-right').append(el('span', 'gzc-live-dot'), el('span', 'gzc-live', 'LIVE'), S.clock,
-            ));
+            opener(el('a', 'gzc-nav', 'Statistics'), 'stats', null), opener(el('a', 'gzc-nav', 'Costs'), 'kpi', 'cost')));
         S.kpis = el('div', 'gzc-kpis');
         S.pipe = el('div', 'gzc-pipe gzc-panel');
         S.intel = el('div', 'gzc-col gzc-panel').append(el('h3', null, 'New intel'), el('div', 'gzc-body'));
@@ -118,7 +152,7 @@ require([
         defs.forEach(function (d) {
             var v = el('div', 'gzc-kv', '–'), u = el('div', 'gzc-ku', d[2]);
             S.kpi[d[0]] = {v: v, u: u};
-            S.kpis.append(el('div', 'gzc-kpi gzc-panel ' + d[3]).append(el('div', 'gzc-kt', d[1]), v, u));
+            S.kpis.append(opener(el('a', 'gzc-kpi gzc-panel ' + d[3]), 'kpi', d[0]).append(el('div', 'gzc-kt', d[1]), v, u));
         });
     }
     function body(sec) { return sec.find('.gzc-body'); }
@@ -134,7 +168,7 @@ require([
         var dev = {};
         (data.cases || []).forEach(function (c) {
             var d = dev[c.device] || (dev[c.device] = {device: c.device, hostname: c.hostname, grade: 'not_affected',
-                                                       cves: []});
+                                                       type: c.device_type, cves: []});
             if ((RANK[c.grade] || 0) > (RANK[d.grade] || 0)) { d.grade = c.grade; }
             if (exposedGrade(c.grade)) { d.cves.push(c.cve_id); }
         });
@@ -190,8 +224,8 @@ require([
             setKpi('seen', data.hits.length, true, ok + ' succeeded · ' + (data.hits.length - ok) + ' attempts');
         }
         if (data.llm) {
-            var l = data.llm[0] || {};
-            setKpi('cost', money(l.live), false, 'paid ' + money(l.paid) + ' · ' + (l.calls || 0) + ' model calls');
+            var l = llmTotals(data.llm);
+            setKpi('cost', money(l.live), false, 'paid ' + money(l.paid) + ' · ' + l.calls + ' model calls');
         }
     }
 
@@ -202,7 +236,7 @@ require([
         PIPELINE.forEach(function (a, i) {
             var s = state[a] || 'idle';
             if (i) { S.pipe.append(el('div', 'gzc-arrow' + (s === 'working' ? ' gzc-arrow-on' : ''))); }
-            S.pipe.append(el('div', 'gzc-node gzc-' + s).append(
+            S.pipe.append(opener(el('a', 'gzc-node gzc-' + s), 'agent', a).append(
                 el('div', 'gzc-node-name', a.charAt(0).toUpperCase() + a.slice(1)),
                 el('div', 'gzc-node-role', s === 'working' ? 'working…' : ROLE[a])));
         });
@@ -238,7 +272,7 @@ require([
             now[d.device] = d.grade;
             counts[d.grade] = (counts[d.grade] || 0) + 1;
             var sq = devLink('gzc-sq gzc-bg-' + d.grade, null, d.device)
-                .attr('title', d.hostname + ' · ' + LABEL[d.grade]);
+                .attr('title', d.hostname + ' · ' + TYPE_LABEL[typeOf(d.type)] + ' · ' + LABEL[d.grade]).append(icon(d.type));
             if (!first && old[d.device] !== d.grade) { sq.addClass('gzc-pulse'); }
             grid.append(sq);
         });
@@ -247,7 +281,13 @@ require([
             legend.append(el('span', 'gzc-key').append(el('span', 'gzc-dot gzc-bg-' + g),
                                                      el('span', null, LABEL[g] + ' ' + (counts[g] || 0))));
         });
-        body(S.fleet).empty().append(legend, grid);
+        var types = {};
+        list.forEach(function (d) { types[typeOf(d.type)] = (types[typeOf(d.type)] || 0) + 1; });
+        var tl = el('div', 'gzc-legend gzc-types');
+        Object.keys(TYPE_LABEL).forEach(function (t) {
+            if (types[t]) { tl.append(el('span', 'gzc-key').append(el('span', 'gzc-ticon').append(icon(t)), el('span', null, TYPE_LABEL[t] + ' ' + types[t]))); }
+        });
+        body(S.fleet).empty().append(legend, grid, tl);
         prev.fleet = now;
     }
 
@@ -348,7 +388,7 @@ require([
         if (!drawerView || !S.drawer) { return; }
         var top = S.drawer.scrollTop();
         S.drawer.empty().append(el('button', 'gzc-close', '×').attr('title', 'Close (Esc)').on('click', closeDrawer));
-        if (drawerView.kind === 'device') { drawDevice(drawerView.id); } else { drawCve(drawerView.id); }
+        ({device: drawDevice, cve: drawCve, kpi: drawKpi, agent: drawAgent, stats: drawStats})[drawerView.kind](drawerView.id);
         S.drawer.scrollTop(top);
     }
 
@@ -359,7 +399,8 @@ require([
         var d = rows[0] || {};
         var worst = d.grade || 'not_affected';
         S.drawer.append(el('div', 'gzc-dkind', 'Device'),
-                        el('div', 'gzc-dtitle').append(el('span', null, d.hostname || id), ' ', gradeChip(worst)),
+                        el('div', 'gzc-dtitle').append(el('span', 'gzc-dicon gzc-bg-' + worst).append(icon(d.device_type)),
+                                                       el('span', null, d.hostname || id), ' ', gradeChip(worst)),
                         el('div', 'gzc-dsub', [String(d.device_type || '').replace(/_/g, ' '), d.os,
                             d.criticality ? 'criticality ' + d.criticality : null]
                             .filter(Boolean).join(' · ')),
@@ -398,6 +439,18 @@ require([
                 el('span', 'gzc-time', hhmmss(h._time))));
         });
         S.drawer.append(hs);
+        var cs = section('Cost of this device\'s view');
+        var parts = [['Its grades', 'cost_grade'], ['Checks on its claims', 'cost_checks'], ['Its share of the hunt', 'cost_hunt'],
+                     ['Its share of the intel (shared)', 'cost_intel']];
+        var rowsC = parts.map(function (p) {
+            var paid = sum(rows, p[1]), live = sum(rows, p[1] + '_live');
+            return [p[0], money(live), money(paid)];
+        });
+        rowsC.push(['Total', money(sum(rows, 'cost_total_live')), money(sum(rows, 'cost_total'))]);
+        var byRule = rows.filter(function (r) { return r.decided_by === 'rule'; }).length;
+        cs.append(table(['Part', 'Live price', 'Paid'], rowsC),
+                  el('div', 'gzc-dsub', byRule + ' of ' + rows.length + ' grades decided by a rule, at $0'));
+        S.drawer.append(cs);
     }
 
     function cardOf(cve) {
@@ -450,6 +503,161 @@ require([
                       el('pre', 'gzc-spl', rule.spl || ''));
         }
         S.drawer.append(rs);
+        var calls = (data.llm || []).filter(function (m) { return m.cve_id === cve; });
+        var t = llmTotals(calls);
+        var cs = section('Cost of this CVE · ' + money(t.live) + ' live, ' + money(t.paid) + ' paid');
+        cs.append(table(['Phase', 'Calls', 'Tokens', 'Live price', 'Paid'], groupLlm(calls, 'phase')),
+                  table(['Agent', 'Calls', 'Tokens', 'Live price', 'Paid'], groupLlm(calls, 'agent')));
+        var nd = rows.length || 1;
+        cs.append(el('div', 'gzc-dsub', 'Per device checked: ' + money(t.live / nd) + ' live · ' +
+                     rows.filter(function (r) { return r.decided_by === 'rule'; }).length + ' of ' + rows.length + ' grades decided by a rule'));
+        S.drawer.append(cs);
+        var sc = (data.scores || []).filter(function (x) { return x.cve_id === cve; });
+        if (sc.length) {
+            S.drawer.append(section('Accuracy of its runs').append(scoreTable(sc)));
+        }
+        var tl = (data.timeline || []).filter(function (x) { return x.cve_id === cve; });
+        var ts = section('Timeline · the world\'s events and ours');
+        if (!tl.length) { ts.append(el('div', 'gzc-empty', 'No events recorded.')); }
+        tl.forEach(function (x) {
+            ts.append(el('div', 'gzc-tl' + (String(x.ours) === 'true' ? ' gzc-tl-ours' : '')).append(
+                el('span', 'gzc-time', String(x.date || '').slice(0, 16).replace('T', ' ')),
+                el('span', 'gzc-step', x.stage), el('span', 'gzc-dsub', [x.origin, x.note].filter(Boolean).join(' · '))));
+        });
+        S.drawer.append(ts);
+    }
+
+    // ------------------------------------------------------------------ tables, totals, the other panels
+    function sum(rows, f) { return rows.reduce(function (a, r) { return a + (Number(r[f]) || 0); }, 0); }
+    function table(head, rows) {
+        var t = el('table', 'gzc-table'), tr = el('tr');
+        head.forEach(function (h) { tr.append(el('th', null, h)); });
+        t.append(el('thead').append(tr));
+        var tb = el('tbody');
+        rows.forEach(function (r) {
+            var row = el('tr');
+            r.forEach(function (c) { row.append(c instanceof $ ? el('td').append(c) : el('td', null, c)); });
+            tb.append(row);
+        });
+        if (!rows.length) { tb.append(el('tr').append(el('td', 'gzc-empty', 'Nothing yet.').attr('colspan', head.length))); }
+        return t.append(tb);
+    }
+    function llmTotals(rows) {
+        return {calls: sum(rows || [], 'calls'), live: sum(rows || [], 'live'), paid: sum(rows || [], 'paid'),
+                tokens: sum(rows || [], 'tin') + sum(rows || [], 'tout')};
+    }
+    function groupLlm(rows, field) {
+        var g = {};
+        rows.forEach(function (m) { (g[m[field]] = g[m[field]] || []).push(m); });
+        return Object.keys(g).map(function (k) { var t = llmTotals(g[k]); return [k, t, g[k]]; })
+            .sort(function (a, b) { return b[1].live - a[1].live; })
+            .map(function (x) { return [x[0], String(x[1].calls), String(x[1].tokens), money(x[1].live), money(x[1].paid)]; });
+    }
+    function pct(v) { return v === undefined || v === null || v === '' ? '–' : Math.round(Number(v) * (Number(v) <= 1 ? 100 : 1)) + '%'; }
+    function scoreTable(sc) {
+        return table(['Run', 'CVE', 'Agreement', 'Precision', 'Recall', 'False confirmed', 'Planted claim caught'],
+            sc.map(function (x) {
+                return [String(x.run_id), x.cve_id || '', pct(x.agreement), pct(x.precision), pct(x.recall),
+                        String(x.false_confirmed || 0), String(x.planted_caught === undefined ? '–' : x.planted_caught)];
+            }));
+    }
+    function deviceList(devs) {
+        return table(['Device', 'Grade', 'CVEs'], devs.map(function (d) {
+            return [devLink('gzc-host', d.hostname || d.device, d.device), gradeChip(d.grade),
+                    el('span').append(d.cves.slice(0, 4).map(function (c) { return cveLink('gzc-cve-sm', c); }))];
+        }));
+    }
+
+    function drawKpi(k) {
+        var dev = worstByDevice(), list = Object.keys(dev).map(function (i) { return dev[i]; });
+        var titles = {exposed: 'Devices exposed', cves: 'Exploited CVEs hitting us', unknown: 'Unknown devices',
+                      cover: 'Rule coverage', seen: 'Attacks seen', cost: 'Model cost'};
+        S.drawer.append(el('div', 'gzc-dkind', 'Headline number'), el('div', 'gzc-dtitle', titles[k]));
+        if (k === 'exposed') {
+            S.drawer.append(section('Confirmed or likely on at least one exploited CVE').append(
+                deviceList(list.filter(function (d) { return exposedGrade(d.grade); }))));
+        } else if (k === 'unknown') {
+            var rows = (data.cases || []).filter(function (c) { return c.grade === 'unknown'; });
+            S.drawer.append(section('A fact is missing; collect it and the device is graded again').append(
+                table(['Device', 'CVE', 'Collect'], rows.map(function (c) {
+                    return [devLink('gzc-host', c.hostname || c.device, c.device), cveLink('gzc-cve-sm', c.cve_id), c.collect || c.reason || ''];
+                }))));
+        } else if (k === 'cves' || k === 'cover') {
+            var by = {}, rule = {};
+            (data.rules || []).forEach(function (x) { rule[x.cve_id] = x; });
+            (data.cases || []).forEach(function (c) {
+                var v = by[c.cve_id] || (by[c.cve_id] = {confirmed: 0, likely: 0, unknown: 0});
+                if (v[c.grade] !== undefined) { v[c.grade] += 1; }
+            });
+            var cves = Object.keys(by).filter(function (c) { return by[c].confirmed + by[c].likely > 0; });
+            S.drawer.append(section(cves.length + ' exploited CVEs reach the fleet').append(
+                table(['CVE', 'Confirmed', 'Likely', 'Unknown', 'Rule', 'True / false positives'], cves.map(function (c) {
+                    var r = rule[c];
+                    return [cveLink('gzc-cve-sm', c), String(by[c].confirmed), String(by[c].likely), String(by[c].unknown),
+                            r ? r.state : 'none', r ? (r.tp || 0) + ' / ' + (r.fp || 0) : '–'];
+                }))));
+        } else if (k === 'seen') {
+            S.drawer.append(section('Every exploit attempt the hunt found in the logs').append(
+                table(['Time', 'Outcome', 'Device', 'CVE', 'Indicator', 'From'], (data.hits || []).map(function (h) {
+                    return [hhmmss(h._time), gradeChip('hit-' + h.outcome).text(h.outcome), devLink('gzc-host', h.hostname || h.device, h.device),
+                            cveLink('gzc-cve-sm', h.cve_id), h.indicator || '', h.src_ip || ''];
+                }))));
+        } else if (k === 'cost') {
+            var t = llmTotals(data.llm), rep = (data.llm || []).filter(function (m) { return String(m.replayed) === 'true'; });
+            var cases = data.cases || [], nc = Object.keys((data.llm || []).reduce(function (a, m) { if (m.cve_id !== 'none') { a[m.cve_id] = 1; } return a; }, {})).length;
+            S.drawer.append(el('div', 'gzc-dfacts').append(
+                kv('At live price', money(t.live)), kv('Paid', money(t.paid) + ' (replays are free)'),
+                kv('Saving', money(t.live - t.paid)), kv('Model calls', t.calls + ' · ' + sum(rep, 'calls') + ' replayed from recordings'),
+                kv('Tokens', String(t.tokens)), kv('Per exploited CVE', money(t.live / Math.max(nc, 1)) + ' live'),
+                kv('Per device graded', money(t.live / Math.max(cases.length, 1)) + ' live'),
+                kv('Grades decided by rules', cases.filter(function (c) { return c.decided_by === 'rule'; }).length + ' of ' + cases.length + ' ($0)')));
+            S.drawer.append(section('By phase').append(table(['Phase', 'Calls', 'Tokens', 'Live price', 'Paid'], groupLlm(data.llm || [], 'phase'))),
+                            section('By agent').append(table(['Agent', 'Calls', 'Tokens', 'Live price', 'Paid'], groupLlm(data.llm || [], 'agent'))),
+                            section('By model').append(table(['Model', 'Calls', 'Tokens', 'Live price', 'Paid'], groupLlm(data.llm || [], 'model'))),
+                            section('By CVE (click for its view)').append(table(['CVE', 'Calls', 'Tokens', 'Live price', 'Paid'],
+                                groupLlm(data.llm || [], 'cve_id').map(function (r) { if (r[0] !== 'none') { r[0] = cveLink('gzc-cve-sm', r[0]); } return r; }))));
+        }
+    }
+
+    function drawAgent(a) {
+        var calls = (data.llm || []).filter(function (m) { return m.agent === a; }), t = llmTotals(calls);
+        var ver = (data.verdicts || []).filter(function (v) { return v.agent === a; });
+        var dec = (data.decisions || []).filter(function (d) { return d.agent === a; });
+        var st = ((data.agents || []).filter(function (x) { return x.agent === a; })[0] || {}).state || 'idle';
+        S.drawer.append(el('div', 'gzc-dkind', 'Agent'), el('div', 'gzc-dtitle', a.charAt(0).toUpperCase() + a.slice(1)),
+                        el('div', 'gzc-dsub', ROLE[a] + ' · now ' + st),
+                        el('div', 'gzc-dfacts').append(kv('Model calls', String(t.calls)), kv('Tokens', String(t.tokens)),
+                                                       kv('Cost', money(t.live) + ' live · ' + money(t.paid) + ' paid')));
+        S.drawer.append(section('Decisions').append(table(['Decided by', 'Count'], dec.map(function (d) { return [d.decided_by, String(d.count)]; }))));
+        S.drawer.append(section('Its claims, checked by the Gatekeeper').append(table(['Verdict', 'Planted test claim', 'Count'],
+            ver.map(function (v) { return [v.verdict, String(v.planted) === 'true' ? 'yes' : 'no', String(v.count)]; }))));
+        S.drawer.append(section('Its calls by model').append(table(['Model', 'Calls', 'Tokens', 'Live price', 'Paid'], groupLlm(calls, 'model'))));
+    }
+
+    function drawStats() {
+        var cases = data.cases || [], sc = data.scores || [], t = llmTotals(data.llm);
+        var rule = cases.filter(function (c) { return c.decided_by === 'rule'; }).length;
+        var ver = data.verdicts || [], vc = {};
+        ver.forEach(function (v) { vc[v.verdict] = (vc[v.verdict] || 0) + Number(v.count); });
+        var planted = ver.filter(function (v) { return String(v.planted) === 'true'; });
+        var caught = sum(planted.filter(function (v) { return v.verdict === 'unsupported'; }), 'count');
+        S.drawer.append(el('div', 'gzc-dkind', 'The whole process so far'), el('div', 'gzc-dtitle', 'Statistics'),
+            el('div', 'gzc-dfacts').append(
+                kv('Runs', String((data.runs || []).length)),
+                kv('Grades', cases.length + ' · ' + Math.round(100 * rule / Math.max(cases.length, 1)) + '% decided by rules, no model'),
+                kv('Gatekeeper', (vc.supported || 0) + ' supported · ' + (vc.unsupported || 0) + ' rejected · ' + (vc.pending || 0) + ' pending'),
+                kv('Planted test claim', 'caught ' + caught + ' of ' + sum(planted, 'count')),
+                kv('Model cost', money(t.live) + ' live · ' + money(t.paid) + ' paid · ' + t.calls + ' calls')));
+        S.drawer.append(section('Accuracy per run (from the scorer, aggregates only)').append(scoreTable(sc)));
+        S.drawer.append(section('Efficiency per run').append(table(['Run', 'CVE', 'Devices', 'Variants', 'Sent to the model', 'Cost', 'Tokens'],
+            sc.map(function (x) {
+                return [String(x.run_id), x.cve_id || '', String(x.devices || ''), String(x.variants || ''), String(x.model_variants || ''),
+                        money(x.cost_usd), String((Number(x.tokens_in) || 0) + (Number(x.tokens_out) || 0))];
+            }))));
+        S.drawer.append(section('Runs').append(table(['Run', 'Scenario', 'Status', 'Mode', 'Log search', 'Started'],
+            (data.runs || []).map(function (r) {
+                return [String(r.run_id), r.scenario || '', r.status || '', r.mode || '', r.search_backend || '', String(r.started || '').slice(0, 19).replace('T', ' ')];
+            }))));
     }
 
     // ------------------------------------------------------------------ render

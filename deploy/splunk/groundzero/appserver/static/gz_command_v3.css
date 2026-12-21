@@ -158,3 +158,25 @@ body, .dashboard-body, .main-section-body, .dashboard-row, .dashboard-cell, .das
 #gz-command .gzc-next li { margin-bottom: 8px; }
 #gz-command .gzc-spl { margin-top: 10px; padding: 12px; background: #070A10; border: 1px solid var(--line); border-radius: 8px; color: #9EC5FF;
   white-space: pre-wrap; word-break: break-word; font-size: 12px; max-height: 260px; overflow: auto; }
+
+/* clickable tiles and nodes, tables in the details panel */
+#gz-command a.gzc-kpi, #gz-command a.gzc-node { display: block; color: var(--text); }
+#gz-command a.gzc-kpi:hover, #gz-command a.gzc-node:hover { border-color: #3E8EF7; }
+#gz-command .gzc-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+#gz-command .gzc-table th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase;
+  letter-spacing: .05em; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+#gz-command .gzc-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+#gz-command .gzc-table .gzc-badge { width: auto; padding: 3px 8px; }
+#gz-command .gzc-tl { display: flex; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
+#gz-command .gzc-tl-ours .gzc-step { background: rgba(62,142,247,.2); }
+
+/* device type icons */
+#gz-command .gzc-grid { grid-template-columns: repeat(auto-fill, 34px); gap: 6px; }
+#gz-command .gzc-sq { width: 34px; height: 34px; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #fff; }
+#gz-command .gzc-sq svg { width: 20px; height: 20px; }
+#gz-command .gzc-bg-not_affected.gzc-sq { background: rgba(48,164,108,.55); }
+#gz-command .gzc-types { margin-top: 12px; margin-bottom: 0; }
+#gz-command .gzc-ticon { display: inline-flex; color: var(--text); }
+#gz-command .gzc-ticon svg { width: 16px; height: 16px; }
+#gz-command .gzc-dicon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9px; color: #fff; }
+#gz-command .gzc-dicon svg { width: 24px; height: 24px; }

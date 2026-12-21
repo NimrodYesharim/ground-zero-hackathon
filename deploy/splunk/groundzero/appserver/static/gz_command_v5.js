@@ -19,7 +19,11 @@ require([
     // fixed icons per device type (no row data in them)
     var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
     var ICON = {
-        linux_server: SVG + '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>',
+        linux_server: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="13.2" rx="6.8" ry="8.8" fill="#111"/>' +
+            '<ellipse cx="12" cy="15.4" rx="4.4" ry="5.8" fill="#fff"/><circle cx="10.1" cy="8" r="1.6" fill="#fff"/>' +
+            '<circle cx="13.9" cy="8" r="1.6" fill="#fff"/><circle cx="10.4" cy="8.2" r=".75" fill="#111"/>' +
+            '<circle cx="13.6" cy="8.2" r=".75" fill="#111"/><path d="M9.9 10.2h4.2L12 12.1z" fill="#F5B301"/>' +
+            '<ellipse cx="8.4" cy="21.7" rx="2.7" ry="1.2" fill="#F5B301"/><ellipse cx="15.6" cy="21.7" rx="2.7" ry="1.2" fill="#F5B301"/></svg>',
         windows_server: SVG + '<rect x="4" y="3" width="16" height="6" rx="1.5"/><rect x="4" y="10" width="16" height="6" rx="1.5"/><path d="M7 6h.01M7 13h.01M8 20h8M12 16v4"/></svg>',
         hypervisor: SVG + '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg>',
         firewall: SVG + '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 4v5.3M6 9.3v5.4M12 9.3v5.4M18 9.3v5.4M9 14.7V20M15 14.7V20"/></svg>',
@@ -100,7 +104,8 @@ require([
     search('agents', 'sourcetype="gz:agent" | sort 0 - sent_at | dedup event_key | sort 0 - _time | dedup agent ' +
            '| table agent state');
     search('llm', 'sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key ' +
-           '| fillnull value="none" agent model cve_id phase replayed | stats count AS calls sum(tokens_in) AS tin ' +
+           '| eval model=coalesce(model_name, model) | fillnull value="none" agent model cve_id phase replayed ' +
+           '| stats count AS calls sum(tokens_in) AS tin ' +
            'sum(tokens_out) AS tout sum(cost_usd) AS paid sum(live_price_usd) AS live avg(latency_ms) AS ms ' +
            'by agent model cve_id phase replayed');
     search('scores', 'sourcetype="gz:score" | sort 0 - sent_at | dedup event_key | sort 0 run_id | table _time run_id ' +
@@ -298,14 +303,21 @@ require([
         prev.intel = now;
     }
 
+    var zoom = 34;
+    function setZoom(z) {
+        zoom = Math.max(18, Math.min(72, z));
+        S.fleet.find('.gzc-grid').css('--z', zoom + 'px');
+        S.fleet.find('.gzc-zoom-val').text(Math.round(100 * zoom / 34) + '%');
+    }
     function renderFleet() {
         if (waitOrFail(S.fleet, 'cases', 'Waiting for the first grades…')) { return; }
+        var vpOld = S.fleet.find('.gzc-vp'), top = vpOld.scrollTop() || 0, left = vpOld.scrollLeft() || 0;
         var dev = worstByDevice(), first = prev.fleet === null, old = prev.fleet || {}, now = {};
         var list = Object.keys(dev).map(function (k) { return dev[k]; }).sort(function (a, b) {
             return (RANK[b.grade] - RANK[a.grade]) || String(a.hostname).localeCompare(String(b.hostname));
         });
         var counts = {};
-        var grid = el('div', 'gzc-grid');
+        var grid = el('div', 'gzc-grid').css('--z', zoom + 'px');
         list.forEach(function (d) {
             now[d.device] = d.grade;
             counts[d.grade] = (counts[d.grade] || 0) + 1;
@@ -325,7 +337,17 @@ require([
         Object.keys(TYPE_LABEL).forEach(function (t) {
             if (types[t]) { tl.append(el('span', 'gzc-key').append(el('span', 'gzc-ticon').append(icon(t)), el('span', null, TYPE_LABEL[t] + ' ' + types[t]))); }
         });
-        body(S.fleet).empty().append(legend, grid, tl);
+        var tools = el('div', 'gzc-zoom').append(
+            el('button', 'gzc-zbtn', '−').attr('title', 'Zoom out').on('click', function () { setZoom(zoom - 8); }),
+            el('span', 'gzc-zoom-val', Math.round(100 * zoom / 34) + '%'),
+            el('button', 'gzc-zbtn', '+').attr('title', 'Zoom in').on('click', function () { setZoom(zoom + 8); }),
+            el('button', 'gzc-zbtn gzc-zfit', 'Fit').attr('title', 'Back to the whole fleet').on('click', function () { setZoom(34); }));
+        var vp = el('div', 'gzc-vp').append(grid).on('wheel', function (ev) {
+            var e = ev.originalEvent;
+            if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom(zoom + (e.deltaY < 0 ? 4 : -4)); }
+        });
+        body(S.fleet).empty().append(el('div', 'gzc-fleet-top').append(legend, tools), vp, tl);
+        vp.scrollTop(top); vp.scrollLeft(left);
         prev.fleet = now;
     }
 

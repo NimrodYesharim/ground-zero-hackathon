@@ -11,18 +11,39 @@ exploit events, links to public exploit code. No scenario, CVE or product is nam
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import os
 import time
 from datetime import date, datetime
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 import requests
+import yaml
 
 from groundzero import config, db
 from groundzero.splunk import client
+
+_LITELLM = Path(__file__).parents[3] / "deploy/litellm.yaml"
+
+
+@functools.lru_cache(maxsize=1)
+def _aliases() -> dict[str, str]:
+    """The proxy's own config: model alias (parser, reasoner, judge) -> the real model, without the router prefix."""
+    try:
+        conf = yaml.safe_load(_LITELLM.read_text()) or {}
+    except OSError:
+        return {}
+    return {m["model_name"]: str(m["litellm_params"]["model"]).removeprefix("openrouter/")
+            for m in conf.get("model_list", []) if m.get("model_name") and m.get("litellm_params", {}).get("model")}
+
+
+def model_name(model: str | None) -> str | None:
+    """The real model behind an alias; a name that is not an alias (jev-1.16.0) is already real."""
+    return _aliases().get(model, model) if model else model
 
 HEC = os.environ.get("GZ_SPLUNK_HEC", "https://splunk:8088/services/collector/event")
 INDEX = "gz_runs"
@@ -196,7 +217,7 @@ def build_rows(conn) -> list[tuple[str, str, float, dict[str, Any]]]:
             "run_id": m["run_id"], "scenario": scen.get(m["run_id"]),
             "cve_id": run_cve.get(m["run_id"]) or m["claim_cve"] or m["request_cve"], "phase": phase,
             "agent": agent, "role": m["role"],
-            "model": m["model"], "kind": m["kind"], "replayed": bool(m["replayed"]), "stop": m["stop_reason"],
+            "model": m["model"], "model_name": model_name(m["model"]), "kind": m["kind"], "replayed": bool(m["replayed"]), "stop": m["stop_reason"],
             "tokens_in": m["tokens_in"], "tokens_out": m["tokens_out"], "cost_usd": m["cost_usd"],
             "live_price_usd": live_price(m), "latency_ms": m["latency_ms"]}))
     out += next_steps(conn, scen)

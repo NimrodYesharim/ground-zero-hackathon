@@ -48,3 +48,14 @@ def test_rule_matches_in_code_like_the_sigma_detection():
     assert not setup.matches(rule, {"upload_filename": "xMARK_ab12.txt.php"})
     assert setup.matches(rule, {"src_ip": "203.0.113.9"})
     assert not setup.matches(rule, {"src_ip": "203.0.113.90", "user_agent": "curl/8"})
+
+
+def test_model_name_is_the_real_model_behind_the_alias():
+    import yaml
+    from pathlib import Path
+    conf = yaml.safe_load((Path(__file__).parents[1] / "deploy/litellm.yaml").read_text())
+    real = {m["model_name"]: m["litellm_params"]["model"] for m in conf["model_list"]}
+    for alias, model in real.items():
+        assert publish.model_name(alias) == model.removeprefix("openrouter/")
+    assert publish.model_name("jev-1.16.0") == "jev-1.16.0"
+    assert publish.model_name(None) is None

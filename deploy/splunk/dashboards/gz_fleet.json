@@ -76,7 +76,6 @@
    "type": "splunk.markdown",
    "options": {
     "markdown": "## Ground Zero \u00b7 fleet",
-    "fontColor": "#EDEEF0",
     "fontSize": "custom",
     "customFontSize": 22
    }
@@ -85,9 +84,8 @@
    "type": "splunk.singlevalue",
    "options": {
     "majorFontSize": 44,
-    "backgroundColor": "#16171B",
-    "majorColor": "#E5484D",
-    "underLabel": "devices (worst grade)"
+    "underLabel": "devices (worst grade)",
+    "majorColor": "#E5484D"
    },
    "title": "Confirmed",
    "dataSources": {
@@ -98,9 +96,8 @@
    "type": "splunk.singlevalue",
    "options": {
     "majorFontSize": 44,
-    "backgroundColor": "#16171B",
-    "majorColor": "#F5A623",
-    "underLabel": "devices (worst grade)"
+    "underLabel": "devices (worst grade)",
+    "majorColor": "#F5A623"
    },
    "title": "Likely",
    "dataSources": {
@@ -111,9 +108,8 @@
    "type": "splunk.singlevalue",
    "options": {
     "majorFontSize": 44,
-    "backgroundColor": "#16171B",
-    "majorColor": "#8B8D98",
-    "underLabel": "devices (worst grade)"
+    "underLabel": "devices (worst grade)",
+    "majorColor": "#8B8D98"
    },
    "title": "Unknown",
    "dataSources": {
@@ -124,9 +120,8 @@
    "type": "splunk.singlevalue",
    "options": {
     "majorFontSize": 44,
-    "backgroundColor": "#16171B",
-    "majorColor": "#3E8EF7",
-    "underLabel": "devices (worst grade)"
+    "underLabel": "devices (worst grade)",
+    "majorColor": "#3E8EF7"
    },
    "title": "Mitigated",
    "dataSources": {
@@ -137,9 +132,8 @@
    "type": "splunk.singlevalue",
    "options": {
     "majorFontSize": 44,
-    "backgroundColor": "#16171B",
-    "majorColor": "#30A46C",
-    "underLabel": "devices (worst grade)"
+    "underLabel": "devices (worst grade)",
+    "majorColor": "#30A46C"
    },
    "title": "Not affected",
    "dataSources": {
@@ -150,7 +144,6 @@
    "type": "splunk.table",
    "options": {
     "count": 14,
-    "backgroundColor": "#16171B",
     "columnFormat": {
      "grade": {
       "rowBackgroundColors": "> table | seriesByName(\"grade\") | matchValue(gradeColors)"
@@ -211,7 +204,6 @@
    "type": "splunk.table",
    "options": {
     "count": 4,
-    "backgroundColor": "#16171B",
     "columnFormat": {
      "grade": {
       "rowBackgroundColors": "> table | seriesByName(\"grade\") | matchValue(gradeColors)"
@@ -274,8 +266,7 @@
   "facts": {
    "type": "splunk.table",
    "options": {
-    "count": 4,
-    "backgroundColor": "#16171B"
+    "count": 4
    },
    "title": "What the device's own record shows (the proofs)",
    "dataSources": {
@@ -286,7 +277,6 @@
    "type": "splunk.table",
    "options": {
     "count": 24,
-    "backgroundColor": "#16171B",
     "columnFormat": {
      "what": {
       "rowBackgroundColors": "> table | seriesByName(\"what\") | matchValue(gradeColors)"
@@ -473,7 +463,6 @@
   "options": {
    "width": 1920,
    "height": 1080,
-   "backgroundColor": "#0B0C0E",
    "display": "auto-scale"
   },
   "structure": [

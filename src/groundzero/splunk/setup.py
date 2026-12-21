@@ -45,7 +45,7 @@ def _rest(method: str, path: str, data: dict[str, Any] | None = None, ok404: boo
 # --------------------------------------------------------------------------------------------- dashboards
 def _view_xml(defn: dict[str, Any]) -> str:
     label = defn.get("title", "Ground Zero")
-    return (f'<dashboard version="2" theme="dark">\n<label>{label}</label>\n<description>{defn.get("description", "")}'
+    return (f'<dashboard version="2">\n<label>{label}</label>\n<description>{defn.get("description", "")}'
             f'</description>\n<definition><![CDATA[\n{json.dumps(defn, indent=1)}\n]]></definition>\n'
             '<meta type="hiddenElements"><![CDATA[{"hideEdit":false,"hideOpenInSearch":false,"hideExport":false}]]>'
             '</meta>\n</dashboard>')

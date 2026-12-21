@@ -24,15 +24,13 @@ FIELDS = ("_time event_key rev sent_at sourcetype scenario run_id latest_run cve
           "action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded "
           "role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms")
 TABLE = " | table " + FIELDS
-BG = "#0B0C0E"
 
 
 class Dash:
     def __init__(self, title: str, description: str, height: int):
         self.d = {"title": title, "description": description, "inputs": {}, "visualizations": {}, "dataSources": {},
                   "defaults": {"dataSources": {"ds.search": {"options": {"queryParameters": ALL_TIME}}}},
-                  "layout": {"type": "absolute", "options": {"width": 1920, "height": height, "backgroundColor": BG,
-                                                             "display": "auto-scale"},
+                  "layout": {"type": "absolute", "options": {"width": 1920, "height": height, "display": "auto-scale"},
                              "structure": [], "globalInputs": []}}
 
     def base(self, key: str, query: str, refresh: str = "5s") -> None:
@@ -80,14 +78,14 @@ class Dash:
         self.d["layout"]["globalInputs"].append(key)
 
     def text(self, key: str, md: str, pos: tuple[int, int, int, int], size: int = 14) -> None:
-        self.viz(key, "splunk.markdown", pos, options={"markdown": md, "fontColor": "#EDEEF0", "fontSize": "custom",
-                                                       "customFontSize": size})
+        self.viz(key, "splunk.markdown", pos, options={"markdown": md, "fontSize": "custom", "customFontSize": size})
 
 
 def single(d: Dash, key: str, ds: str, title: str, pos, under: str = "", color: str | None = None,
            ctx_colors: list | None = None) -> None:
-    opts: dict = {"majorFontSize": 44, "backgroundColor": "#16171B", "majorColor": color or "#EDEEF0",
-                  "underLabel": under}
+    opts: dict = {"majorFontSize": 44, "underLabel": under}
+    if color:
+        opts["majorColor"] = color
     ctx = None
     if ctx_colors:
         opts["backgroundColor"] = "> majorValue | matchValue(stateColors)"
@@ -97,7 +95,7 @@ def single(d: Dash, key: str, ds: str, title: str, pos, under: str = "", color: 
 
 def table(d: Dash, key: str, ds: str, title: str, pos, handlers=None, grade_col: str | None = None, rows: int = 10,
           description: str = "") -> None:
-    opts: dict = {"count": rows, "backgroundColor": "#16171B"}
+    opts: dict = {"count": rows}
     ctx: dict = {}
     if grade_col:
         opts["columnFormat"] = {grade_col: {"rowBackgroundColors": f'> table | seriesByName("{grade_col}") | matchValue(gradeColors)'}}
@@ -163,7 +161,7 @@ def live() -> dict:
     d.base("ds_p2", 'index=gz_runs sourcetype="gz:case" | dedup event_key | eval scenario=coalesce(scenario, "live") '
                     '| search scenario="$scenario$" exposed="true" | timechart span=1m dc(device) AS exposed', "30s")
     d.viz("p2", "splunk.line", (1210, y, 690, 260), "ds_p2", "Exposure over time",
-          {"backgroundColor": "#16171B", "seriesColors": ["#E5484D"], "nullValueDisplay": "connect"})
+          {"seriesColors": ["#E5484D"], "nullValueDisplay": "connect"})
     # ---- row B: new intel, agent flow, now
     y = 480
     d.chain("ds_b1", "ds_b", '| search sourcetype="gz:intel" kind="entry" deep_look="true" | sort - _time | head 8 '
@@ -187,7 +185,7 @@ def live() -> dict:
     y = 825
     d.chain("ds_c1", "ds_b", f'{case} | chart count over scenario by grade | fields scenario confirmed likely unknown mitigated not_affected')
     d.viz("c1", "splunk.bar", (20, y, 520, 380), "ds_c1", "Exposure by grade",
-          {"stackMode": "stacked", "backgroundColor": "#16171B", "seriesColorsByField": GRADE_COLORS,
+          {"stackMode": "stacked", "seriesColorsByField": GRADE_COLORS,
            "legendDisplay": "bottom"})
     d.chain("ds_c2", "ds_b", '| search (sourcetype="gz:case" exposed="true") OR sourcetype="gz:hit" '
                              '| eval what=if(sourcetype="gz:hit", "hit: ".outcome, grade), reason=if(sourcetype="gz:hit", indicator." on ".path, reason), '
@@ -202,7 +200,7 @@ def live() -> dict:
                              'sum(eval(if(decided_by!="rule", 1, 0))) AS "judged by the model" '
                              'sum(eval(if(exposed="true", 1, 0))) AS "confirmed or likely" by scenario')
     d.viz("c3", "splunk.bar", (1400, y, 500, 380), "ds_c3", "Funnel per scenario",
-          {"backgroundColor": "#16171B", "legendDisplay": "bottom",
+          {"legendDisplay": "bottom",
            "seriesColors": ["#5B5BD6", "#3E8EF7", "#7A5AF8", "#F5A623", "#E5484D"]})
     # ---- row D: device detail
     y = 1220
@@ -226,18 +224,18 @@ def live() -> dict:
     d.chain("ds_e1", "ds_llm", '| sort 0 _time | streamstats sum(cost_usd) AS paid sum(live_price_usd) AS live '
                                '| timechart span=1m max(paid) AS "paid" max(live) AS "live price"')
     d.viz("e1", "splunk.line", (20, y + 35, 620, 300), "ds_e1", "Model cost over time (cumulative, USD)",
-          {"backgroundColor": "#16171B", "seriesColors": ["#30A46C", "#8B8D98"], "nullValueDisplay": "connect"})
+          {"seriesColors": ["#30A46C", "#8B8D98"], "nullValueDisplay": "connect"})
     d.chain("ds_e2", "ds_llm", '| stats sum(live_price_usd) AS "cost at live price (USD)" count AS calls by agent')
     d.viz("e2", "splunk.column", (650, y + 35, 620, 300), "ds_e2", "Model calls and cost per agent",
-          {"backgroundColor": "#16171B", "overlayFields": "calls", "seriesColors": ["#7A5AF8", "#F5A623"]})
+          {"overlayFields": "calls", "seriesColors": ["#7A5AF8", "#F5A623"]})
     d.chain("ds_e3", "ds_b", '| search sourcetype="gz:agent" run_id=* | eval run=scenario." run ".run_id | chart sum(seconds) over run by agent')
     d.viz("e3", "splunk.bar", (1280, y + 35, 620, 300), "ds_e3", "Step durations per run (s)",
-          {"backgroundColor": "#16171B", "stackMode": "stacked", "legendDisplay": "bottom"})
+          {"stackMode": "stacked", "legendDisplay": "bottom"})
     # ---- row F: the Gatekeeper
     y = 1960
     d.chain("ds_f1", "ds_b", '| search sourcetype="gz:verdict" | chart count over agent by verdict')
     d.viz("f1", "splunk.bar", (20, y, 940, 330), "ds_f1", "Gatekeeper verdicts per agent",
-          {"backgroundColor": "#16171B", "stackMode": "stacked", "legendDisplay": "bottom",
+          {"stackMode": "stacked", "legendDisplay": "bottom",
            "seriesColorsByField": {"supported": "#30A46C", "unsupported": "#E5484D", "pending": "#8B8D98"}})
     d.chain("ds_f2", "ds_b", '| search sourcetype="gz:verdict" planted="true" | table scenario statement verdict stage reason')
     table(d, "f2", "ds_f2", "The planted claim: a labelled made-up claim the Gatekeeper must reject", (970, y, 930, 330),
@@ -289,7 +287,7 @@ def vulnerability() -> dict:
     table(d, "v4", "ds_v4", "Exploited in the wild", (20, y, 620, 330), rows=8)
     d.chain("ds_v5", "ds_v", '| search sourcetype="gz:hit" | timechart span=1m count by outcome')
     d.viz("v5", "splunk.column", (650, y, 620, 160), "ds_v5", "Exploited here: hits on our devices",
-          {"backgroundColor": "#16171B", "stackMode": "stacked", "seriesColorsByField": {"success": "#E5484D", "attempt": "#7A5AF8"}})
+          {"stackMode": "stacked", "seriesColorsByField": {"success": "#E5484D", "attempt": "#7A5AF8"}})
     d.chain("ds_v5t", "ds_v", '| search sourcetype="gz:hit" | stats count AS lines values(outcome) AS outcome values(src_ip) AS source by hostname')
     table(d, "v5t", "ds_v5t", "", (650, y + 165, 620, 165), rows=4)
     for i, (k, q, t) in enumerate([

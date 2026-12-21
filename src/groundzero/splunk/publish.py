@@ -180,7 +180,9 @@ def build_rows(conn) -> list[tuple[str, str, float, dict[str, Any]]]:
             "name": ent.get("name"), "vendor": ent.get("vendor"), "product": ent.get("product"),
             "deep_look": bool(e["deep_look"]), "why": e["reason"], "pages": e["pages"], "facts": e["facts"],
             "in_kev": ent.get("in_kev"), "cvss": ent.get("cvss"), "date_added": ent.get("date_added"),
-            "card_action": action, "whats_new": new[:300], "times_seen": seen}))
+            "card_action": action, "whats_new": new[:300], "times_seen": seen,
+            "description": (ent.get("description") or "")[:1200], "link": (ent.get("start") or [None])[0],
+            "status": ent.get("status")}))
     for c in q(conn, "SELECT cve_id, version, changed_fields, created_at, card FROM intel_cards"):
         card = c["card"] or {}
         prod = ", ".join(sorted({p.get("product") for p in card.get("products", []) if p.get("product")}))
@@ -246,14 +248,16 @@ def build_rows(conn) -> list[tuple[str, str, float, dict[str, Any]]]:
         out.append(("gz:timeline", f"ours:rule:{d['decision_id']}", _ts(d["at"]), {
             "cve_id": d["cve_id"], "scenario": cve_scen.get(d["cve_id"]), "stage": f"rule {d['decision']}",
             "date": d["at"], "origin": "analyst", "note": f"detection rule {d['decision']}", "ours": True}))
-    # sources: pages kept (stored) and turned down (the Scout's decisions)
-    for d in q(conn, "SELECT doc_id, cve_id, source, kind, fetched_at, simulated, "
+    # sources: pages kept (stored) and turned down (the Scout's decisions); never a link to public exploit code
+    poc = {r["url"] for r in q(conn, "SELECT url FROM exploit_events WHERE url IS NOT NULL AND source = 'poc_github'")}
+    for d in q(conn, "SELECT doc_id, cve_id, source, kind, fetched_at, simulated, url, "
                      "(SELECT count(*) FROM claims c WHERE c.agent = 'librarian' AND c.verdict = 'supported' AND "
                      " c.subject->>'cve_id' = s.cve_id AND c.subject->>'doc_id' = s.doc_id::text) AS facts, "
                      "substring(url from '://([^/]+)') AS domain FROM source_docs s"):
         out.append(("gz:source", f"doc:{d['doc_id']}", _ts(d["fetched_at"]), {
             "cve_id": d["cve_id"], "scenario": cve_scen.get(d["cve_id"]), "domain": d["domain"] or d["source"],
             "kind": d["kind"], "kept": True, "seeded": bool(d["simulated"]), "facts": d["facts"],
+            "url": d["url"] if not d["simulated"] and d["url"] not in poc and "/poc" not in (d["url"] or "").lower() else None,
             "reason": "kept"}))
     return out
 

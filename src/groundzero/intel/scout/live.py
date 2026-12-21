@@ -43,10 +43,18 @@ def _get_json(fetcher: fetch.LiveFetcher, url: str) -> Any | None:
         return None
 
 
+# records the recent-records pass already read: the record page needs no second call (NVD rate-limits keyless use)
+_RECORDS: dict[str, dict[str, Any]] = {}
+
+
 def nvd_record(fetcher: fetch.LiveFetcher, cve_id: str) -> dict[str, Any] | None:
+    if cve_id in _RECORDS:
+        return _RECORDS[cve_id]
     base = _feeds()["nvd"]["url"]
     data = _get_json(fetcher, f"{base}?cveId={cve_id}")
     vulns = (data or {}).get("vulnerabilities") or []
+    if vulns:
+        _RECORDS[cve_id] = vulns[0]["cve"]
     return vulns[0]["cve"] if vulns else None
 
 
@@ -123,6 +131,7 @@ def read_feeds(settings: dict[str, Any], state) -> list[dict[str, Any]]:
         state.log_fetch(url, None, "ok" if data else "failed", "NVD recent records")
         for item in (data or {}).get("vulnerabilities", []):
             cve = item["cve"]
+            _RECORDS[cve["id"]] = cve
             if cve["id"] in kev_ids:
                 continue
             _, _, facts = render_nvd(cve)

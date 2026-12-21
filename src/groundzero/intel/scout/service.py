@@ -112,6 +112,9 @@ class Scout:
             opened.add(url)
             got = self.get_page(url, seeded, settings)
             if got is None:
+                if depth == 0:   # a start page that failed (rate limit, outage): the revisit list tries it again
+                    self.state.add_revisit(url, cve_id, fetch.classify(policy, url), "", seeded,
+                                           time.time() + revisit_s, entry_id)
                 counts["skipped"] += 1
                 continue
             text, links = got

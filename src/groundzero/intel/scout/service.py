@@ -156,6 +156,15 @@ class Scout:
                                          key=f"D3:{cve_id}:{link}")
         return counts
 
+    def _recorded_copy(self, url: str, why: str) -> tuple[str, list[str]] | None:
+        """A live fetch failed (rate limit, outage): use this page as the live session recorded it earlier, if it did."""
+        rec = session.load_page(url)
+        if rec is None:
+            self.state.log_fetch(url, None, "failed", why)
+            return None
+        self.state.log_fetch(url, None, "ok", f"live fetch failed ({why[:60]}); copy recorded earlier in session {session.name()}")
+        return rec
+
     def get_page(self, url: str, seeded: bool, settings: dict[str, Any]) -> tuple[str, list[str]] | None:
         if seeded:
             page = self.web.get(url)
@@ -177,16 +186,14 @@ class Scout:
         if rec_cve:  # an official record: read it through the record API, references become links
             cve = live.nvd_record(self.live_fetcher, rec_cve)
             if not cve:
-                self.state.log_fetch(url, None, "failed", "NVD record not available")
-                return None
+                return self._recorded_copy(url, "NVD record not available")
             text, refs, _ = live.render_nvd(cve)
             self.state.log_fetch(url, None, "ok", "live record")
             session.save_page(url, text, refs)
             return text, refs
         status, body, ctype = self.live_fetcher.get(url)
         if status != 200 or not body:
-            self.state.log_fetch(url, None, "failed", f"{status} {ctype}"[:200])
-            return None
+            return self._recorded_copy(url, f"{status} {ctype}"[:200])
         if "html" in ctype or body.lstrip().startswith("<"):
             links = fetch.links_in(body, url)
             text = fetch.html_to_text(body)

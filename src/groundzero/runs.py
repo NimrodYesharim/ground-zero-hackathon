@@ -12,13 +12,14 @@ class RunBusy(RuntimeError):
     pass
 
 
-def start_run(scenario: str, cve_ids: list[str], trigger: dict[str, Any] | None = None) -> int:
+def start_run(scenario: str, cve_ids: list[str], trigger: dict[str, Any] | None = None,
+              beat_id: int | None = None) -> int:
     mode = "offline" if config.OFFLINE else "online"
     try:
         with db.connect() as conn:
             row = conn.execute(
-                "INSERT INTO runs (scenario, cve_ids, mode, status, trigger) VALUES (%s, %s, %s, 'running', %s) "
-                "RETURNING run_id", (scenario, cve_ids, mode, db.jsonb(trigger or {}))).fetchone()
+                "INSERT INTO runs (scenario, cve_ids, mode, status, trigger, beat_id) VALUES (%s, %s, %s, 'running', %s, %s) "
+                "RETURNING run_id", (scenario, cve_ids, mode, db.jsonb(trigger or {}), beat_id)).fetchone()
             return int(row["run_id"])
     except psycopg.errors.UniqueViolation as exc:
         raise RunBusy("another run is still running; one run at a time") from exc

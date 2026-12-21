@@ -44,6 +44,37 @@ def fleet_get_device(device_id: str) -> dict[str, Any]:
 
 
 @server.tool()
+def fleet_get_devices() -> list[dict[str, Any]]:
+    """Full profiles of every device in the fleet, in one call (A25: code fetches all devices)."""
+    r = requests.get(f"{config.CYFLEET_URL}/devices", timeout=20)
+    r.raise_for_status()
+    out = []
+    with requests.Session() as s:
+        for d in r.json():
+            x = s.get(f"{config.CYFLEET_URL}/devices/{d['device_id']}", timeout=20)
+            x.raise_for_status()
+            out.append(x.json())
+    return out
+
+
+@server.tool()
+def fleet_software_names() -> list[dict[str, Any]]:
+    """The distinct software names and vendors in the fleet, with how many devices run each."""
+    r = requests.get(f"{config.CYFLEET_URL}/devices", timeout=20)
+    r.raise_for_status()
+    names: dict[tuple[str, str], int] = {}
+    with requests.Session() as s:
+        for d in r.json():
+            x = s.get(f"{config.CYFLEET_URL}/devices/{d['device_id']}", timeout=20).json()
+            for sw in x.get("software", []):
+                k = (sw.get("product") or "", sw.get("vendor") or "")
+                names[k] = names.get(k, 0) + 1
+            k = (x.get("os") or "", x.get("vendor") or "")
+            names[k] = names.get(k, 0) + 1
+    return [{"product": p, "vendor": v, "devices": n} for (p, v), n in sorted(names.items())]
+
+
+@server.tool()
 def fleet_links() -> list[dict[str, Any]]:
     """Network links between devices."""
     r = requests.get(f"{config.CYFLEET_URL}/links", timeout=20)

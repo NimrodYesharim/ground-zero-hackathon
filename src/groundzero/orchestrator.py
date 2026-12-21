@@ -64,9 +64,9 @@ def build(steps: list[tuple[str, Step]] | None = None):
 
 
 def run(scenario: str, cve_ids: list[str], trigger: dict[str, Any] | None = None,
-        steps: list[tuple[str, Step]] | None = None) -> int:
+        steps: list[tuple[str, Step]] | None = None, beat_id: int | None = None) -> int:
     """Start a run, execute the graph, finish or fail the run. Returns the run id."""
-    run_id = runs.start_run(scenario, cve_ids, trigger)
+    run_id = runs.start_run(scenario, cve_ids, trigger, beat_id=beat_id)
     runs.message(run_id, "orchestrator", f"run {run_id} started for {scenario}", trigger=trigger or {})
     try:
         build(steps).invoke({"run_id": run_id, "scenario": scenario, "cve_ids": cve_ids,

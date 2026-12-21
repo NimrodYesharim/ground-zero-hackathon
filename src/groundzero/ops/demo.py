@@ -13,7 +13,7 @@ from pathlib import Path
 
 from groundzero import config, db
 
-WATCH_SECONDS = 240
+WATCH_SECONDS = 300
 
 
 def scenarios() -> list[str]:
@@ -93,6 +93,67 @@ def print_card(card: dict) -> None:
     print("  librarian claims: " + ", ".join(f"{x['verdict']} {x['n']}" for x in r))
 
 
+def watch_run(cve_id: str, since: float) -> dict | None:
+    """Wait for the beat to start a run on this CVE, stream its messages, return it when scored."""
+    deadline = time.time() + WATCH_SECONDS
+    run, last_event, said = None, 0, set()
+    while time.time() < deadline:
+        with db.connect(reader=True) as conn:
+            for b in conn.execute("SELECT beat_id, note FROM beats WHERE at >= to_timestamp(%s) AND note LIKE %s "
+                                  "ORDER BY beat_id", (since, f"%{cve_id}%")).fetchall():
+                if b["beat_id"] not in said:
+                    said.add(b["beat_id"])
+                    part = next((x for x in b["note"].split("; ") if cve_id in x), b["note"])
+                    print(f"  [beat {b['beat_id']}] {part[:200]}", flush=True)
+            if run is None:
+                run = conn.execute("SELECT * FROM runs WHERE %s = ANY(cve_ids) AND started_at >= to_timestamp(%s) "
+                                   "ORDER BY run_id DESC LIMIT 1", (cve_id, since)).fetchone()
+                if run:
+                    print(f"\nrun {run['run_id']} started by beat {run['beat_id']} "
+                          f"(trigger: feed entry {run['trigger'].get('feed_entry', {}).get('cve_id')}, "
+                          f"card v{run['trigger'].get('card_version')})", flush=True)
+            if run:
+                for e in conn.execute("SELECT event_id, agent, kind, body FROM run_events WHERE run_id = %s AND event_id > %s "
+                                      "AND kind IN ('message','grade','error') ORDER BY event_id",
+                                      (run["run_id"], last_event)).fetchall():
+                    last_event = e["event_id"]
+                    b = e["body"]
+                    if e["kind"] == "grade":
+                        print(f"  [correlator] {b['grade']:<12} {len(b['devices']):>3} device(s) "
+                              f"({b['decided_by']}): {b['reason'][:110]}", flush=True)
+                    else:
+                        print(f"  [{e['agent']}] {b.get('text') or b.get('error') or ''}"[:220], flush=True)
+                cur = conn.execute("SELECT * FROM runs WHERE run_id = %s", (run["run_id"],)).fetchone()
+                sc = conn.execute("SELECT * FROM scores WHERE run_id = %s", (run["run_id"],)).fetchone()
+                if cur["status"] == "failed":
+                    print(f"run {cur['run_id']} failed at step {cur['failed_step']}: {(cur['error'] or '')[:300]}")
+                    return dict(cur)
+                if cur["status"] == "finished" and sc:
+                    return dict(cur) | {"score": dict(sc)}
+        time.sleep(1)
+    return dict(run) if run else None
+
+
+def print_score(run: dict) -> None:
+    sc = run.get("score") or {}
+    pct = lambda x: "n/a" if x is None else f"{float(x):.0%}"  # noqa: E731
+    print("\n=== score ===")
+    print(f"run {run['run_id']} · {run['scenario']} · {', '.join(run['cve_ids'])} · mode {run['mode']}")
+    print(f"devices {run.get('device_count')} in {run.get('variant_count')} variants; "
+          f"{run.get('model_variants')} variant(s) sent to the model")
+    if sc.get("agreement") is None:
+        print("agreement: no key entries for this CVE (scored for hallucinations only)")
+    else:
+        print(f"agreement {pct(sc['agreement'])} · precision {pct(sc['precision'])} · recall {pct(sc['recall'])} "
+              f"· wrongly confirmed {sc['false_confirmed']}")
+    h = sc.get("hallucination") or {}
+    for name, x in sorted((h.get("agents") or {}).items()):
+        print(f"  {name:<12} claims {x['claims']:>4}  rejected {x['rejected']:>3}  rate {x['rate']:.1%}")
+    p = h.get("planted") or {}
+    print(f"  planted      claims {p.get('claims', 0):>4}  rejected {p.get('rejected', 0):>3}  (counted apart)")
+    print(f"cost ${float(run['cost_usd']):.4f} · tokens in {run['tokens_in']} out {run['tokens_out']}")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="demo")
     ap.add_argument("scenario")
@@ -111,6 +172,13 @@ def main(argv: list[str] | None = None) -> int:
         print("no intel card within the watch time")
         return 1
     print_card(card)
+    run = watch_run(entry["cve_id"], t0)
+    if not run:
+        print("no run started within the watch time")
+        return 1
+    if run.get("status") != "finished":
+        return 1
+    print_score(run)
     return 0
 
 

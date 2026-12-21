@@ -153,6 +153,22 @@ def run_all() -> int:
             row = conn.execute("SELECT count(*) AS n FROM pg_stat_activity WHERE application_name = 'gz-scorer'").fetchone()
         return row["n"] > 0, "scorer is listening for finished runs" if row["n"] else "scorer is not connected"
 
+    @check("heartbeat")
+    def _beat():
+        with db.connect(retries=3) as conn:
+            live = conn.execute("SELECT count(*) AS n FROM pg_stat_activity WHERE application_name = 'gz-beat'").fetchone()["n"]
+            has = conn.execute("SELECT to_regclass('public.beats') IS NOT NULL AS ok").fetchone()["ok"]
+            last = conn.execute("SELECT beat_id, extract(epoch FROM now() - at) AS age, note FROM beats "
+                                "ORDER BY beat_id DESC LIMIT 1").fetchone() if has else None
+        sw = "on" if config.AUTONOMY else "OFF (nothing starts by itself)"
+        if not live:
+            return False, "the orchestrator's heartbeat is not connected"
+        if not last:
+            return True, f"connected, no beat yet; autonomy {sw}; every {config.BEAT_SECONDS}s"
+        fresh = last["age"] <= config.BEAT_SECONDS * 3 + 120
+        return fresh, (f"last beat {last['beat_id']} {int(last['age'])}s ago ({last['note'][:60]}); autonomy {sw}; "
+                       f"every {config.BEAT_SECONDS}s" + ("" if fresh else "; beats have stopped"))
+
     @check("splunk")
     def _splunk():
         if not config.SPLUNK_ON:

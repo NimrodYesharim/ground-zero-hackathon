@@ -136,3 +136,23 @@ def follow_up_worth(indicator: str, context: dict) -> tuple[dict, dict]:
                    "criteria": {"true": "An attacker address or a dropped file name.",
                                 "false": "A common address or file name that ordinary traffic also uses."}}}
     return state, q
+
+
+def variant_exposure(vulnerability: dict, device: dict) -> tuple[dict, dict]:
+    """Correlator, once per undecided variant (A25). Two judgments; code maps them to a grade."""
+    state = {"note": DATA_NOTE, "vulnerability": vulnerability, "device": device}
+    q = {
+        "blocked": {
+            "type": "noul",
+            "instructions": "Do the values in `device.settings` or `device.mitigations_in_place` switch off something that "
+                            "every exploit path described in `vulnerability` needs?",
+            "criteria": {"true": "A setting or mitigation on the device removes something all described exploit paths require.",
+                         "false": "At least one described exploit path still finds everything it needs on this device."}},
+        "high_risk": {
+            "type": "noul",
+            "instructions": "Does `device` match the deployment and application conditions under which "
+                            "`vulnerability.deployment_risk` says the risk is high or highest?",
+            "criteria": {"true": "The device's deployment mode and application fit a high-risk condition of the vulnerability.",
+                         "false": "The device's deployment mode or application fits no high-risk condition, or none is described."}},
+    }
+    return state, q

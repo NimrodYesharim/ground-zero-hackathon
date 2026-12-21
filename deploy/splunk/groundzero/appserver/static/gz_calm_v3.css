@@ -266,3 +266,31 @@
 #gz-calm .gzc-page { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 #gz-calm .gzc-page-url { color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #gz-calm .gzc-page-off .gzc-page-url { color: var(--muted); }
+
+/* fleet: Map | Donut switch (segmented control) */
+#gz-calm .gzk-seg { margin-left: auto; display: inline-flex; padding: 2px; border-radius: 9px; background: var(--soft); }
+#gz-calm .gzk-seg-b { height: 26px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--ink-2);
+  font-size: 13px; cursor: pointer; transition: background .12s ease-out; }
+#gz-calm .gzk-seg-b:hover { color: var(--ink); }
+#gz-calm .gzk-seg-on { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .08); font-weight: 500; }
+#gz-calm .gzk-dwrap { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; min-height: 262px; }
+#gz-calm .gzk-donut { width: 220px; height: 220px; }
+#gz-calm .gzk-dtrack { fill: none; stroke: var(--soft); stroke-width: 22; }
+#gz-calm .gzk-dseg { fill: none; stroke-width: 22; cursor: pointer; transition: stroke-width .12s ease-out, opacity .12s ease-out; }
+#gz-calm .gzk-donut:hover .gzk-dseg { opacity: .55; }
+#gz-calm .gzk-donut .gzk-dseg:hover { opacity: 1; stroke-width: 26; }
+#gz-calm .gzk-ds-confirmed { stroke: var(--g-confirmed); } #gz-calm .gzk-ds-likely { stroke: var(--g-likely); }
+#gz-calm .gzk-ds-unknown { stroke: var(--muted); } #gz-calm .gzk-ds-mitigated { stroke: var(--accent); }
+#gz-calm .gzk-ds-not_affected { stroke: var(--g-not_affected); }
+#gz-calm .gzk-dbig { font-size: 34px; font-weight: 600; fill: var(--ink); letter-spacing: -.03em; }
+#gz-calm .gzk-dsmall { font-size: 12px; fill: var(--muted); }
+#gz-calm .gzk-dlist { display: flex; flex-direction: column; }
+#gz-calm .gzk-drow { display: grid; grid-template-columns: 14px 1fr 48px 44px; align-items: center; gap: 10px; padding: 8px 4px 9px;
+  position: relative; border-bottom: 1px solid var(--line); }
+#gz-calm .gzk-drow:hover { background: var(--soft); border-radius: 8px; }
+#gz-calm .gzk-drow-zero { color: var(--muted); }
+#gz-calm .gzk-dn { text-align: right; font-weight: 600; }
+#gz-calm .gzk-dpct { text-align: right; color: var(--muted); font-size: 12px; }
+#gz-calm .gzk-dbar { position: absolute; left: 28px; right: 4px; bottom: 2px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+#gz-calm .gzk-dbar > span { display: block; height: 100%; border-radius: 3px; }
+#gz-calm .gzk-dbar .gzk-g-unknown { border: 0; background: var(--muted); }

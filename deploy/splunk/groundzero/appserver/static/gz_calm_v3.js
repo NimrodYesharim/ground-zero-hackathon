@@ -364,14 +364,68 @@ require([
     }
 
     // ------------------------------------------------------------------ fleet (zoom and scroll)
-    var zoom = 30;
+    var zoom = 30, fleetView = 'map';
+    function fleetSwitch() {
+        var seg = el('div', 'gzk-seg').attr('role', 'tablist');
+        [['map', 'Map'], ['donut', 'Donut']].forEach(function (v) {
+            seg.append(el('button', 'gzk-seg-b' + (fleetView === v[0] ? ' gzk-seg-on' : ''), v[1])
+                .attr({'aria-pressed': fleetView === v[0], type: 'button'})
+                .on('click', function () { if (fleetView !== v[0]) { fleetView = v[0]; sigs.fleet = null; renderFleet(); } }));
+        });
+        S.fleet.find('.gzk-card-h .gzk-seg').remove();
+        S.fleet.find('.gzk-card-h').append(seg);
+    }
+    // a donut of devices by worst grade; slices and legend rows open the grade's device list
+    var NS = 'http://www.w3.org/2000/svg';
+    function svgEl(tag, attrs) {
+        var e = document.createElementNS(NS, tag);
+        Object.keys(attrs).forEach(function (k) { e.setAttribute(k, String(attrs[k])); });
+        return e;
+    }
+    function renderDonut(dev) {
+        var counts = {}, total = 0;
+        Object.keys(dev).forEach(function (i) { counts[dev[i].grade] = (counts[dev[i].grade] || 0) + 1; total += 1; });
+        var R = 64, C = 2 * Math.PI * R, gap = total > 1 ? 2 : 0, at = 0;
+        var svg = svgEl('svg', {viewBox: '0 0 180 180', 'class': 'gzk-donut', role: 'img'});
+        svg.appendChild(svgEl('circle', {cx: 90, cy: 90, r: R, 'class': 'gzk-dtrack'}));
+        GRADES.forEach(function (g) {
+            var n = counts[g] || 0;
+            if (!n) { return; }
+            var len = Math.max(C * n / total - gap, 1.5);
+            var c = svgEl('circle', {cx: 90, cy: 90, r: R, 'class': 'gzk-dseg gzk-ds-' + g,
+                                     'stroke-dasharray': len + ' ' + (C - len), 'stroke-dashoffset': -at, transform: 'rotate(-90 90 90)'});
+            var t = svgEl('title', {});
+            t.textContent = LABEL[g] + ': ' + n + ' of ' + total;
+            c.appendChild(t);
+            $(c).on('click', function () { openDrawer('grade', g); });
+            svg.appendChild(c);
+            at += C * n / total;
+        });
+        var ex = (counts.confirmed || 0) + (counts.likely || 0);
+        var big = svgEl('text', {x: 90, y: 88, 'class': 'gzk-dbig', 'text-anchor': 'middle'});
+        big.textContent = String(ex);
+        var small = svgEl('text', {x: 90, y: 108, 'class': 'gzk-dsmall', 'text-anchor': 'middle'});
+        small.textContent = 'exposed of ' + total;
+        svg.appendChild(big); svg.appendChild(small);
+        var list = el('div', 'gzk-dlist');
+        GRADES.forEach(function (g) {
+            var n = counts[g] || 0;
+            list.append(opener(el('a', 'gzk-drow' + (n ? '' : ' gzk-drow-zero')), 'grade', g).append(
+                el('i', 'gzk-sw gzk-g-' + g), el('span', 'gzk-dname', LABEL[g]),
+                el('span', 'gzk-dn', String(n)), el('span', 'gzk-dpct', total ? Math.round(100 * n / total) + '%' : '—'),
+                el('span', 'gzk-dbar').append(el('span', 'gzk-g-' + g).css('width', (total ? 100 * n / total : 0) + '%'))));
+        });
+        body(S.fleet).empty().append(el('div', 'gzk-dwrap').append($(svg), list));
+    }
     function setZoom(z) {
         zoom = Math.max(18, Math.min(64, z));
         S.fleet.find('.gzc-grid').css('--z', zoom + 'px');
         S.fleet.find('.gzc-zoom-val').text(Math.round(100 * zoom / 30) + '%');
     }
     function renderFleet() {
+        fleetSwitch();
         if (waitOrFail(S.fleet, 'cases', 'No device graded yet')) { return; }
+        if (fleetView === 'donut') { renderDonut(worstByDevice()); prev.fleet = null; return; }
         var vpOld = S.fleet.find('.gzc-vp'), top = vpOld.scrollTop() || 0, left = vpOld.scrollLeft() || 0;
         var dev = worstByDevice(), first = prev.fleet === null, old = prev.fleet || {}, now = {};
         var list = Object.keys(dev).map(function (k) { return dev[k]; }).sort(function (a, b) {

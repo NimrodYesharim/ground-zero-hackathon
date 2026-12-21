@@ -11,6 +11,14 @@
     "customFontSize": 22
    }
   },
+  "t_links": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "[Tiles](/app/groundzero/gz_tiles) \u00b7 [Fleet](/app/groundzero/gz_fleet) \u00b7 [Live](/app/groundzero/gz_live) \u00b7 [Vulnerability](/app/groundzero/gz_vulnerability)",
+    "fontSize": "custom",
+    "customFontSize": 16
+   }
+  },
   "o_exposed": {
    "type": "splunk.singlevalue",
    "options": {
@@ -398,8 +406,18 @@
     "position": {
      "x": 20,
      "y": 4,
-     "w": 900,
+     "w": 700,
      "h": 46
+    }
+   },
+   {
+    "item": "t_links",
+    "type": "block",
+    "position": {
+     "x": 1100,
+     "y": 14,
+     "w": 800,
+     "h": 36
     }
    },
    {

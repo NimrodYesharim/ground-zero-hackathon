@@ -416,7 +416,9 @@ def overview() -> dict:
     d = Dash("Ground Zero overview", "For a manager: exposure, rule coverage, exploited CVEs, alerts, new intel and cost.", 1080)
     d.base("ds_o", LATEST + TABLE)
     d.base("ds_ollm", 'index=gz_runs sourcetype="gz:llm" | dedup event_key' + TABLE, "30s")
-    d.text("t_title", "## Ground Zero · overview", (20, 4, 900, 46), 22)
+    d.text("t_title", "## Ground Zero · overview", (20, 4, 700, 46), 22)
+    d.text("t_links", "[Tiles](/app/groundzero/gz_tiles) · [Fleet](/app/groundzero/gz_fleet) · [Live](/app/groundzero/gz_live) · "
+           "[Vulnerability](/app/groundzero/gz_vulnerability)", (1100, 14, 800, 36), 16)
     case = '| search sourcetype="gz:case"'
     for i, (k, q, t, u, c) in enumerate([
         ("o_exposed", f'{case} exposed="true" | stats dc(device) AS n', "Devices exposed", "confirmed or likely, across every exploited CVE", "#E5484D"),
@@ -474,7 +476,7 @@ def device() -> dict:
                          '| eval label=device." · ".h, value=device | table label value', "60s")
     d.dropdown("in_dev", "device", "Device", "ds_devlist", None, None)
     d.base("ds_d", LATEST + ' | search device="$device$"' + TABLE)
-    d.text("t_back", "[← Overview](/app/groundzero/gz_overview) · [Fleet](/app/groundzero/gz_fleet) · **$device$**", (20, 6, 1200, 40), 20)
+    d.text("t_back", "[← Overview](/app/groundzero/gz_overview) · [Fleet](/app/groundzero/gz_fleet) · [Tiles](/app/groundzero/gz_tiles) · **$device$**", (20, 6, 1200, 40), 20)
     case = '| search sourcetype="gz:case"'
     for i, (k, q, t) in enumerate([
         ("h_host", f'{case} | head 1 | eval v=hostname | fields v', "Hostname"),

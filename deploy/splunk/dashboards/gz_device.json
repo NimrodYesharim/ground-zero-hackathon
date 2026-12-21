@@ -28,7 +28,7 @@
   "t_back": {
    "type": "splunk.markdown",
    "options": {
-    "markdown": "[\u2190 Overview](/app/groundzero/gz_overview) \u00b7 [Fleet](/app/groundzero/gz_fleet) \u00b7 **$device$**",
+    "markdown": "[\u2190 Overview](/app/groundzero/gz_overview) \u00b7 [Fleet](/app/groundzero/gz_fleet) \u00b7 [Tiles](/app/groundzero/gz_tiles) \u00b7 **$device$**",
     "fontSize": "custom",
     "customFontSize": 20
    }

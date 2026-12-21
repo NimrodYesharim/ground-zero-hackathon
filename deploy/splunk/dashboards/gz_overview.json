@@ -1,12 +1,19 @@
 {
- "title": "Ground Zero overview",
+ "title": "Overview",
  "description": "For a manager: exposure, rule coverage, exploited CVEs, alerts, new intel and cost.",
  "inputs": {},
  "visualizations": {
+  "t_logo": {
+   "type": "splunk.image",
+   "options": {
+    "src": "/en-US/static/app/groundzero/gz_logo_light.png",
+    "preserveAspectRatio": true
+   }
+  },
   "t_title": {
    "type": "splunk.markdown",
    "options": {
-    "markdown": "## Ground Zero \u00b7 overview",
+    "markdown": "## Overview",
     "fontSize": "custom",
     "customFontSize": 22
    }
@@ -401,12 +408,22 @@
   },
   "structure": [
    {
-    "item": "t_title",
+    "item": "t_logo",
     "type": "block",
     "position": {
      "x": 20,
+     "y": 8,
+     "w": 200,
+     "h": 37
+    }
+   },
+   {
+    "item": "t_title",
+    "type": "block",
+    "position": {
+     "x": 240,
      "y": 4,
-     "w": 700,
+     "w": 480,
      "h": 46
     }
    },

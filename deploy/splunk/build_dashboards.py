@@ -15,6 +15,7 @@ GRADE_COLORS = {"confirmed": "#E5484D", "likely": "#F5A623", "unknown": "#8B8D98
 STATE_COLORS = [{"match": "working", "value": "#3E8EF7"}, {"match": "done", "value": "#30A46C"},
                 {"match": "rejected", "value": "#E5484D"}, {"match": "idle", "value": "#3A3B42"}]
 ALL_TIME = {"earliest": "0", "latest": "now"}
+LOGO = "/en-US/static/app/groundzero/gz_logo_light.png"
 # Splunk Web extracts only the fields a base search names, so every base search ends with this explicit table
 FIELDS = ("_time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure "
           "grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator "
@@ -78,6 +79,10 @@ class Dash:
                                  "dataSources": {"primary": ds}}
         self.d["layout"]["globalInputs"].append(key)
 
+    def logo(self, key: str = "t_logo", pos: tuple[int, int, int, int] = (20, 8, 200, 37)) -> None:
+        """The Ground Zero logo in place of the name: the orange and grey version reads on light and dark."""
+        self.viz(key, "splunk.image", pos, options={"src": LOGO, "preserveAspectRatio": True})
+
     def text(self, key: str, md: str, pos: tuple[int, int, int, int], size: int = 14) -> None:
         self.viz(key, "splunk.markdown", pos, options={"markdown": md, "fontSize": "custom", "customFontSize": size})
 
@@ -107,8 +112,8 @@ def table(d: Dash, key: str, ds: str, title: str, pos, handlers=None, grade_col:
 
 # ============================================================================================ dashboard 1
 def live() -> dict:
-    d = Dash("Ground Zero live", "How open the organization is to exploited CVEs, and whether we can see the attack. "
-             "Latest run of every scenario; every number comes from the Ground Zero database.", 2910)
+    d = Dash("Live", "How open the organization is to exploited CVEs, and whether we can see the attack. "
+             "Latest run of every scenario; every number comes from our database.", 2910)
     d.base("ds_scen", 'index=gz_runs sourcetype="gz:run" | stats count by scenario | eval label=scenario, value=scenario '
            '| table label value', "60s")
     d.dropdown("in_scen", "scenario", "Scenario", "ds_scen", "*", [["All"], ["*"]])
@@ -122,7 +127,8 @@ def live() -> dict:
     case = '| search sourcetype="gz:case"'
     # ---- row A: how open are we
     y = 60
-    d.text("t_title", "## Ground Zero · how open are we to exploited CVEs", (20, 8, 1300, 50), 22)
+    d.logo(pos=(20, 10, 200, 37))
+    d.text("t_title", "## How open are we to exploited CVEs", (240, 8, 1080, 50), 22)
     tiles = [
         ("a_exposed", f'{case} exposed="true" | stats dc(device) AS exposed', "Devices exposed", "confirmed or likely", "#E5484D"),
         ("a_share", f'{case} | stats dc(device) AS fleet dc(eval(if(exposed="true", device, null()))) AS ex | eval share=round(100*ex/fleet, 0)."%" | fields share',
@@ -258,7 +264,7 @@ def live() -> dict:
 
 # ============================================================================================ dashboard 2
 def vulnerability() -> dict:
-    d = Dash("Ground Zero vulnerability", "Everything about one exploited CVE: exposure, next steps, the detection rule, "
+    d = Dash("Vulnerability", "Everything about one exploited CVE: exposure, next steps, the detection rule, "
              "the attack in our logs and its history.", 1900)
     d.base("ds_cves", 'index=gz_runs sourcetype="gz:intel" kind="card" | stats max(_time) AS t by cve_id '
                       '| join type=left cve_id [search index=gz_runs sourcetype="gz:case" exposed="true" | stats dc(device) AS ex by cve_id] '
@@ -267,7 +273,8 @@ def vulnerability() -> dict:
     d.base("ds_v", 'index=gz_runs cve_id="$cve$" | sort 0 - sent_at | dedup event_key '
                    '| eventstats max(eval(if(sourcetype="gz:run", run_id, null()))) AS latest_run '
                    '| where isnull(run_id) OR run_id=latest_run OR sourcetype="gz:llm"' + TABLE, "10s")
-    d.text("t_back", "[← Ground Zero live](/app/groundzero/gz_live) · **$cve$**", (20, 8, 1200, 40), 20)
+    d.logo(pos=(20, 8, 200, 37))
+    d.text("t_back", "[← Live](/app/groundzero/gz_live) · **$cve$**", (240, 8, 980, 40), 20)
     y = 55
     d.chain("ds_v1", "ds_v", '| search sourcetype="gz:intel" | eval name=coalesce(name, product) | stats latest(name) AS name '
                              'latest(product) AS product max(card_version) AS card latest(date_added) AS kev latest(cvss) AS cvss '
@@ -334,7 +341,7 @@ def vulnerability() -> dict:
 def fleet() -> dict:
     """One screen: the whole fleet, filtered by grade and by vulnerability; a device click shows its data, a CVE
     click opens the vulnerability view (drill-down, detection rule, full info); live alerts in a box."""
-    d = Dash("Ground Zero fleet", "The whole fleet against every exploited CVE: filter by grade and vulnerability, "
+    d = Dash("Fleet", "The whole fleet against every exploited CVE: filter by grade and vulnerability, "
              "click a device for its data and a CVE for its full view.", 1080)
     d.d["defaults"]["tokens"] = {"default": {"device": {"value": "none"}}}
     d.base("ds_cvelist", 'index=gz_runs sourcetype="gz:case" | stats count by cve_id scenario '
@@ -354,7 +361,8 @@ def fleet() -> dict:
                    ' | table _time device hostname device_type os exposure cve_id scenario grade exposed '
                    'reason collect decided_by facts rule_trace')
     rank = ('| eval rank=case(grade="confirmed", 5, grade="likely", 4, grade="unknown", 3, grade="mitigated", 2, true(), 1) ')
-    d.text("t_title", "## Ground Zero · fleet", (20, 4, 600, 46), 22)
+    d.logo(pos=(20, 8, 200, 37))
+    d.text("t_title", "## Fleet", (240, 4, 380, 46), 22)
     # grade tiles
     for i, (g, label) in enumerate([("confirmed", "Confirmed"), ("likely", "Likely"), ("unknown", "Unknown"),
                                     ("mitigated", "Mitigated"), ("not_affected", "Not affected")]):
@@ -413,10 +421,11 @@ WORST = ('| eval rank=case(grade="confirmed", 5, grade="likely", 4, grade="unkno
 # ============================================================================================ overview
 def overview() -> dict:
     """The manager's one screen: how exposed we are, the alerts, new intel, exposure, cost."""
-    d = Dash("Ground Zero overview", "For a manager: exposure, rule coverage, exploited CVEs, alerts, new intel and cost.", 1080)
+    d = Dash("Overview", "For a manager: exposure, rule coverage, exploited CVEs, alerts, new intel and cost.", 1080)
     d.base("ds_o", LATEST + TABLE)
     d.base("ds_ollm", 'index=gz_runs sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key' + TABLE, "5s")
-    d.text("t_title", "## Ground Zero · overview", (20, 4, 700, 46), 22)
+    d.logo(pos=(20, 8, 200, 37))
+    d.text("t_title", "## Overview", (240, 4, 480, 46), 22)
     d.text("t_links", "[Tiles](/app/groundzero/gz_tiles) · [Fleet](/app/groundzero/gz_fleet) · [Live](/app/groundzero/gz_live) · "
            "[Vulnerability](/app/groundzero/gz_vulnerability)", (1100, 14, 800, 36), 16)
     case = '| search sourcetype="gz:case"'
@@ -472,12 +481,13 @@ def overview() -> dict:
 # ============================================================================================ device
 def device() -> dict:
     """Device intel: everything about one device, opened from an alert or the fleet."""
-    d = Dash("Ground Zero device", "One device: its exploited CVEs, the facts and proofs behind each grade, checks, hits and cost.", 1080)
+    d = Dash("Device", "One device: its exploited CVEs, the facts and proofs behind each grade, checks, hits and cost.", 1080)
     d.base("ds_devlist", 'index=gz_runs sourcetype="gz:case" | stats first(hostname) AS h by device '
                          '| eval label=device." · ".h, value=device | table label value', "60s")
     d.dropdown("in_dev", "device", "Device", "ds_devlist", None, None)
     d.base("ds_d", LATEST + ' | search device="$device$"' + TABLE)
-    d.text("t_back", "[← Overview](/app/groundzero/gz_overview) · [Fleet](/app/groundzero/gz_fleet) · [Tiles](/app/groundzero/gz_tiles) · **$device$**", (20, 6, 1200, 40), 20)
+    d.logo(pos=(20, 8, 200, 37))
+    d.text("t_back", "[← Overview](/app/groundzero/gz_overview) · [Fleet](/app/groundzero/gz_fleet) · [Tiles](/app/groundzero/gz_tiles) · **$device$**", (240, 6, 980, 40), 20)
     case = '| search sourcetype="gz:case"'
     for i, (k, q, t) in enumerate([
         ("h_host", f'{case} | head 1 | eval v=hostname | fields v', "Hostname"),

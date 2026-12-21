@@ -312,3 +312,10 @@ body.gzc-resizing .gzc-drawer { transition: none !important; }
 #gz-calm .gzk-qv { font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin: 1px 0; white-space: nowrap; }
 #gz-calm .gzk-qtile .gzk-ku { font-size: 12px; }
 #gz-calm .gzk-qtile.gzk-bad .gzk-qv { color: var(--down); }
+
+/* tables in the side panel: names and labels stay on one line, only the last column (the why) wraps */
+#gz-calm .gzc-table td { word-break: normal; overflow-wrap: break-word; }
+#gz-calm .gzc-table td:not(:last-child) { white-space: nowrap; }
+#gz-calm .gzc-table a.gzc-badge, #gz-calm .gzc-table .gzc-badge { white-space: nowrap; width: auto; }
+#gz-calm .gzc-table td:last-child a.gzc-badge { white-space: normal; }
+#gz-calm .gzc-badge::before { flex: none; }

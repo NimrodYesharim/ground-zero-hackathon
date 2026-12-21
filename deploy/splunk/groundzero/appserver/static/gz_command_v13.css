@@ -261,3 +261,10 @@ body, .dashboard-body, .main-section-body, .dashboard-row, .dashboard-cell, .das
 #gz-command .gzc-grip:focus-visible { outline: none; }
 body.gzc-resizing, body.gzc-resizing * { cursor: ew-resize !important; user-select: none !important; }
 body.gzc-resizing .gzc-drawer { transition: none !important; }
+
+/* tables in the side panel: names and labels stay on one line, only the last column (the why) wraps */
+#gz-command .gzc-table td { word-break: normal; overflow-wrap: break-word; }
+#gz-command .gzc-table td:not(:last-child) { white-space: nowrap; }
+#gz-command .gzc-table a.gzc-badge, #gz-command .gzc-table .gzc-badge { white-space: nowrap; width: auto; }
+#gz-command .gzc-table td:last-child a.gzc-badge { white-space: normal; }
+#gz-command .gzc-badge::before { flex: none; }

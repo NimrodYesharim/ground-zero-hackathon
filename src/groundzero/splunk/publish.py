@@ -304,12 +304,26 @@ def agents(conn, runs: list[dict[str, Any]], scen: dict[int, str]) -> list[tuple
         rows.append(("gz:agent", f"agent:{r['run_id']}:{r['agent']}", _ts(r["t0"]), {
             "run_id": r["run_id"], "scenario": scen.get(r["run_id"]), "agent": r["agent"], "state": state,
             "started": r["t0"], "seconds": round((r["t1"] - r["t0"]).total_seconds(), 1)}))
-    # the intel agents: working when they wrote something in the last two minutes
+    # the Scout says what it is doing (scout_status, written by the Scout)
+    st = q(conn, "SELECT state, doing, cve_id, url, next_feed, updated_at FROM scout_status WHERE id = 1")
+    if st:
+        x = st[0]
+        fresh = now - x["updated_at"].timestamp() < 90
+        state = "working" if fresh and x["state"] != "waiting" else ("idle" if fresh else "stopped")
+        doing = x["doing"] if fresh else "no word from the Scout for over 90 s"
+        if x["state"] == "waiting" and x["next_feed"]:
+            doing += " at " + x["next_feed"].strftime("%H:%M:%S") + " UTC"
+        rows.append(("gz:agent", "agent:intel:scout", now, {"agent": "scout", "state": state, "scenario": "live",
+                                                             "doing": doing, "cve_id": x["cve_id"], "url": x["url"],
+                                                             "activity": x["state"]}))
+    # the other intel agents: working when they wrote something in the last two minutes
     for agent, sql in (("scout", "SELECT max(first_seen) FROM feed_entries"), ("librarian", "SELECT max(created_at) FROM claims WHERE agent = 'librarian'"),
                        ("compactor", "SELECT max(created_at) FROM intel_cards")):
         t = conn.execute(sql).fetchone()
         t = list(t.values())[0] if t else None
         state = "idle" if t is None else ("working" if now - t.timestamp() < 120 else "done")
+        if agent == "scout" and st:
+            continue
         rows.append(("gz:agent", f"agent:intel:{agent}", now, {"agent": agent, "state": state, "scenario": "live",
                                                               "last": t}))
     return rows

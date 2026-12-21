@@ -53,6 +53,20 @@ class Scout:
                 out.append(e)
         return out
 
+    def status(self, state: str, doing: str, cve_id: str | None = None, url: str | None = None) -> None:
+        """Write what the Scout is doing now (dashboards show it). Never fails the Scout."""
+        try:
+            settings = self.state.settings()
+            nxt = self.last_feed_read + float(settings["feed_interval_minutes"]) * 60
+            with db.connect(retries=1) as conn:
+                conn.execute("INSERT INTO scout_status (id, state, doing, cve_id, url, next_feed, updated_at) "
+                             "VALUES (1, %s, %s, %s, %s, to_timestamp(%s), now()) ON CONFLICT (id) DO UPDATE SET "
+                             "state = EXCLUDED.state, doing = EXCLUDED.doing, cve_id = EXCLUDED.cve_id, url = EXCLUDED.url, "
+                             "next_feed = EXCLUDED.next_feed, updated_at = now()",
+                             (state, doing[:300], cve_id, (url or "")[:500] or None, nxt))
+        except Exception:
+            pass
+
     def store_entry(self, e: dict[str, Any], deep: bool, reason: str) -> int:
         body = {k: v for k, v in e.items() if k not in ("feed", "scenario")}
         h = _sha(json.dumps(body, sort_keys=True))
@@ -110,6 +124,7 @@ class Scout:
                     counts["skipped"] += 1
                     continue
             opened.add(url)
+            self.status("crawling", f"reading page {len(opened)} for {cve_id}: {urlsplit(url).hostname}", cve_id, url)
             got = self.get_page(url, seeded, settings)
             if got is None:
                 if depth == 0:   # a start page that failed (rate limit, outage): the revisit list tries it again
@@ -205,7 +220,9 @@ class Scout:
     def revisit(self) -> None:
         settings = self.state.settings()
         revisit_s = (settings["demo_revisit_minutes"] * 60) if settings.get("demo_mode") else settings["revisit_hours"] * 3600
-        for r in self.state.due_revisits(time.time()):
+        due = self.state.due_revisits(time.time())
+        for i, r in enumerate(due, 1):
+            self.status("revisiting", f"checking page {i} of {len(due)} for changes ({r['cve_id']})", r["cve_id"], r["url"])
             got = self.get_page(r["url"], bool(r["seeded"]), settings)
             if got is None:
                 self.state.add_revisit(r["url"], r["cve_id"], r["kind"], r["hash"], bool(r["seeded"]),
@@ -228,9 +245,12 @@ class Scout:
             if (not config.OFFLINE and settings.get("mode") == "live"
                     and time.time() - self.last_feed_read >= settings["feed_interval_minutes"] * 60):
                 self.last_feed_read = time.time()
+                self.status("reading feeds", "reading the KEV catalog and NVD's new and changed records")
                 entries = live.read_feeds(settings, self.state)
                 session.save_entries(entries)
-                for e in entries:
+                for i, e in enumerate(entries, 1):
+                    if i % 10 == 1:
+                        self.status("reading feeds", f"sorting {len(entries)} feed records: {i} of {len(entries)}", e["cve_id"])
                     self.process_entry(e)
             elif ((config.OFFLINE or settings.get("mode") == "replay")
                   and time.time() - self.last_feed_read >= 30):
@@ -238,6 +258,7 @@ class Scout:
                 for e in session.load_entries():
                     self.process_entry(e)
             self.revisit()
+            self.status("waiting", "waiting for the next feed read")
 
 
 # settings endpoint (the page's settings panel talks to this, never through the database) -------

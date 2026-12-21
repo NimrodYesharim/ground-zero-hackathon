@@ -21,6 +21,7 @@ RANGES: dict[str, tuple[float, float]] = {
     "feed_interval_minutes": (1, 1440), "revisit_hours": (0.05, 168), "demo_revisit_minutes": (1, 120),
     "pages_per_cve": (1, 50), "depth": (0, 4), "deep_looks_per_hour": (0, 200), "max_page_mb": (0.1, 20),
     "fetch_timeout_seconds": (2, 120), "nvd_recent_max": (0, 500),
+    "nvd_modified_max": (0, 500), "nvd_modified_hours": (1, 720),
 }
 BOOLS = {"follow_official_refs", "demo_mode"}
 MODES = {"live", "replay"}
@@ -85,7 +86,13 @@ class State:
     def settings(self) -> dict[str, Any]:
         row = self.db.execute("SELECT v FROM kv WHERE k = 'settings'").fetchone()
         if row:
-            return json.loads(row[0])
+            stored = json.loads(row[0])
+            defaults = {k: v for k, v in json.loads(DEFAULTS_FILE.read_text()).items() if not k.startswith("_")}
+            missing = {k: v for k, v in defaults.items() if k not in stored}
+            if missing:            # a setting added later: its default joins the stored settings
+                stored.update(missing)
+                self.db.execute("INSERT OR REPLACE INTO kv VALUES ('settings', ?)", (json.dumps(stored),))
+            return stored
         s = validate({k: v for k, v in json.loads(DEFAULTS_FILE.read_text()).items() if not k.startswith("_")})
         self.db.execute("INSERT OR REPLACE INTO kv VALUES ('settings', ?)", (json.dumps(s),))
         return s

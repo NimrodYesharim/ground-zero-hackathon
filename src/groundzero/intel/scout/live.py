@@ -129,7 +129,22 @@ def read_feeds(settings: dict[str, Any], state) -> list[dict[str, Any]]:
         url = f"{q}&resultsPerPage={want}&startIndex={max(0, total - want)}"
         data = _get_json(fetcher, url) if head else None
         state.log_fetch(url, None, "ok" if data else "failed", "NVD recent records")
-        for item in (data or {}).get("vulnerabilities", []):
+        items = list((data or {}).get("vulnerabilities", []))
+        # records NVD changed recently (new scores, status, references): a changed record is a new entry, its card is
+        # updated; the newest first, as many as nvd_modified_max
+        mod_max = int(settings.get("nvd_modified_max", 0))
+        if mod_max > 0:
+            now = datetime.now(timezone.utc)
+            mq = (f"{base}?lastModStartDate={(now - timedelta(hours=int(settings.get('nvd_modified_hours', 24)))).strftime('%Y-%m-%dT%H:%M:%S.000')}"
+                  f"&lastModEndDate={now.strftime('%Y-%m-%dT%H:%M:%S.000')}")
+            mhead = _get_json(fetcher, f"{mq}&resultsPerPage=1")
+            mtotal = int((mhead or {}).get("totalResults") or 0)
+            murl = f"{mq}&resultsPerPage={mod_max}&startIndex={max(0, mtotal - mod_max)}"
+            mdata = _get_json(fetcher, murl) if mhead else None
+            state.log_fetch(murl, None, "ok" if mdata else "failed", "NVD recently changed records")
+            have = {i["cve"]["id"] for i in items}
+            items += [i for i in (mdata or {}).get("vulnerabilities", []) if i["cve"]["id"] not in have]
+        for item in items:
             cve = item["cve"]
             _RECORDS[cve["id"]] = cve
             if cve["id"] in kev_ids:

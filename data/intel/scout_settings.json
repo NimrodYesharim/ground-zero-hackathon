@@ -28,5 +28,7 @@
     "parser": "parser",
     "judge": "jev"
   },
-  "mode": "live"
+  "mode": "live",
+  "nvd_modified_max": 100,
+  "nvd_modified_hours": 24
 }

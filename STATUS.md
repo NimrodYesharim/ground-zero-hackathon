@@ -4,8 +4,8 @@ Updated at the end of every slice. Read this first in a new session.
 
 ## Now
 
-- **Slice 2 (intel card): gate 2 passed at 11:15**, ahead of the 1:10 PM gate. Health check all PASS
-  before the clean start (Splunk healthy); after a clean start Splunk needs a few minutes under emulation.
+- **Slice 2 (intel card): gate 2 passed at 11:45**, ahead of the 1:10 PM gate. Health check ALL PASS
+  after a full `docker compose down` and `up` (Splunk healthy in about 150 s).
 - **Next:** slice 3, the run (triage D1, Profiler, Correlator, Gatekeeper stage 2 in grades, planted
   claim, orchestrator graph, scorer, heartbeat beats and queue, demo prints the score). Tasks T025 to T035,
   T075, T076 in `specs/001-ground-zero-demo/tasks.md`.
@@ -63,8 +63,8 @@ PASS  read-only tools: 11 tools, 127 devices through the tools, write on the too
 PASS  model gateway or recordings: gateway up, keys set; 175 recordings; daily budget $2.00
 PASS  analyst page: page answers 200
 PASS  scorer waiting: scorer is listening for finished runs
-FAIL  splunk: not reachable on the management port (ConnectionError); still starting or not running
-(before the clean start the same check printed "PASS splunk: ready (splunkd health green)" and ALL PASS)
+PASS  splunk: ready (splunkd health green); log load: not done yet (slice 4)
+ALL PASS        (after the Splunk fix below; the first clean start caught Splunk in a restart loop)
 
 demo php2shell -> intel card CVE-2026-109618 v1; fixed 8.2.35, 8.3.36, 8.4.27, 8.5.12; 49 claims supported
   conflict fixed [real_conflict, jev]: vendor 8.3.36 vs writeup 8.3.35
@@ -110,8 +110,8 @@ run 4  java4shell  mode=online  status=finished
 
 ## Broken or waiting
 
-- Splunk takes several minutes to become healthy after a clean start (amd64 under Rosetta). It never
-  blocks a run. The HEC token's index rights are checked in slice 4/7 (notes item 20).
+- Splunk takes about 150 s to become healthy after a start (amd64 under Rosetta). It never blocks a run.
+  The HEC token's index rights are checked in slice 4/7 (notes item 20).
 - Java4Shell's golden agreement is 50% by the crude free-text match (see T023). Look again at gate 6.
 - The Librarian sometimes stores placeholder exploitation statuses ("not stated", "Unknown") as facts; they
   are quoted and harmless but noisy on the card. Small cleanup when the page shows the card.
@@ -126,6 +126,12 @@ run 4  java4shell  mode=online  status=finished
 - The heartbeat takes the newest feed entry first, one CVE per pass, so a demo entry never waits behind
   the live backlog.
 - `tools/build-dashboard/` changes outside this build; it is left out of my commits.
+- **Splunk under Rosetta:** any container that finds an earlier installation runs Splunk's start-time
+  CPU precheck, which fails (Rosetta reports no AVX) and loops the container. Fix in Compose: the
+  variable `SPLUNK_SKIP_PREINSTALL_CPU_CHECKS_CORRUPTING_DATA_IF_UNSUPPORTED=1`, and a sudoers line so
+  the start that Ansible runs as the splunk user keeps it. Splunk's data is derived and rebuilt from the
+  database, so the "corrupting data" risk is accepted. The named Splunk volumes were dropped; the image's
+  own volumes are used.
 
 - Docker Desktop set to 10 GB memory and Rosetta on (Nimi said "you do everything").
 - `GZ_OFFLINE=0` by default: live by default, with the daily budget at $0 so answers come from recordings.

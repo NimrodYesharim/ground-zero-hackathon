@@ -124,19 +124,24 @@ services:
       SPLUNK_PASSWORD: ${SPLUNK_PASSWORD:-}
       SPLUNK_HEC_TOKEN: ${SPLUNK_HEC_TOKEN:-}
       SPLUNK_HEC_SSL: "true"
+      # Rosetta reports no AVX, so Splunk's start-time precheck stops any container that finds an earlier
+      # installation. Splunk's data here is derived and rebuilt from the database, so the check is skipped;
+      # sudo is told to keep this one variable so the start that Ansible runs as the splunk user sees it.
+      SPLUNK_SKIP_PREINSTALL_CPU_CHECKS_CORRUPTING_DATA_IF_UNSUPPORTED: "1"
     # With the acceptance settings empty, Splunk is never started: the container waits and says why.
     entrypoint: ["/bin/sh", "-c"]
     command:
       - >
         if [ -z "$$SPLUNK_GENERAL_TERMS" ] || [ -z "$$SPLUNK_START_ARGS" ] || [ -z "$$SPLUNK_PASSWORD" ];
         then echo "splunk: acceptance settings or password empty in .env; not starting"; exec sleep infinity;
-        fi; exec /sbin/entrypoint.sh start-service
+        fi;
+        echo 'Defaults env_keep += "SPLUNK_SKIP_PREINSTALL_CPU_CHECKS_CORRUPTING_DATA_IF_UNSUPPORTED"' |
+        sudo tee /etc/sudoers.d/gz-keep-cpu-skip >/dev/null && sudo chmod 440 /etc/sudoers.d/gz-keep-cpu-skip;
+        exec /sbin/entrypoint.sh start-service
     ports:
       - "127.0.0.1:8000:8000"
       - "127.0.0.1:8089:8089"
     volumes:
-      - splunk-var:/opt/splunk/var
-      - splunk-etc:/opt/splunk/etc
       - ./deploy/splunk/groundzero:/opt/splunk/etc/apps/groundzero
     restart: always
 
@@ -187,5 +192,3 @@ volumes:
   pgdata:
   feed:
   scout-state:
-  splunk-var:
-  splunk-etc:

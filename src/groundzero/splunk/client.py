@@ -70,3 +70,17 @@ def oneshot(spl: str, timeout: float = 30, count: int = 0) -> list[dict[str, Any
         if obj.get("result"):
             rows.append(obj["result"])
     return rows
+
+
+def search_job(spl: str, timeout: float = 60) -> tuple[str, list[dict[str, Any]]]:
+    """Run a search over all time as a job, so it has a search id. Returns (sid, rows)."""
+    q = spl if spl.lstrip().startswith(("search ", "|")) else "search " + spl
+    r = requests.post(mgmt("/services/search/jobs"), auth=_auth(), verify=config.SPLUNK_VERIFY, timeout=timeout,
+                      data={"search": q, "exec_mode": "blocking", "earliest_time": "0", "latest_time": "now",
+                            "output_mode": "json"})
+    r.raise_for_status()
+    sid = r.json()["sid"]
+    res = requests.get(mgmt(f"/services/search/jobs/{sid}/results"), auth=_auth(), verify=config.SPLUNK_VERIFY,
+                       timeout=timeout, params={"output_mode": "json", "count": 0})
+    res.raise_for_status()
+    return sid, res.json().get("results", [])

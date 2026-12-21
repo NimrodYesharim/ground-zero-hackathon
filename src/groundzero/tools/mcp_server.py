@@ -159,6 +159,12 @@ def logs_search(indicators: dict[str, Any], device_ids: list[str] | None = None,
     return log_search.search(indicators, device_ids=device_ids, backend=backend)
 
 
+@server.tool()
+def logs_get_lines(device_id: str, log_id: int, minutes: int = 15) -> list[dict[str, Any]]:
+    """A device's stored web log lines within some minutes of one line (read-only)."""
+    return log_search.lines_around(device_id, int(log_id), max(1, min(int(minutes), 120)))
+
+
 def main() -> None:
     db.wait_until_seeded()
     app = server.streamable_http_app(stateless_http=True, json_response=True, host="0.0.0.0")

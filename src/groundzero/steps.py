@@ -5,6 +5,7 @@ from groundzero import runs
 from groundzero.correlation import correlator
 from groundzero.evidence import planted
 from groundzero.fleet import profiler
+from groundzero.hunt import hunter
 from groundzero.orchestrator import RunState, step
 from groundzero.tools import client as tools
 
@@ -33,6 +34,14 @@ def correlate(state: RunState) -> RunState:
     for cve in state["cve_ids"]:
         d = state["data"][cve]
         d["result"] = correlator.correlate(cve, d["card"], d["facts"], state["run_id"], state["bucket"], d["requests"])
+    return {"data": state["data"]}
+
+
+@step("hunt")
+def hunt(state: RunState) -> RunState:
+    for cve in state["cve_ids"]:
+        d = state["data"][cve]
+        d["hunt"] = hunter.hunt(state["run_id"], cve, d["card"], d["facts"], state["bucket"])
     return {"data": state["data"]}
 
 

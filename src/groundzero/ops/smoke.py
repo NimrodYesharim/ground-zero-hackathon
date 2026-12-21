@@ -176,7 +176,17 @@ def run_all() -> int:
         ok, why = splunk.health()
         if not ok:
             return False, why
-        return True, f"ready ({why}); log load: not done yet (slice 4)"
+        with db.connect(reader=True) as conn:
+            stored = {r["device_id"]: r["n"] for r in conn.execute(
+                "SELECT device_id, count(*) AS n FROM sim_logs GROUP BY device_id").fetchall()}
+        rows = splunk.oneshot('search index=gz_web sourcetype="gz:web" | stats dc(log_id) AS n by host', timeout=60)
+        indexed = {r["host"]: int(r["n"]) for r in rows}
+        short = sorted(d for d, n in stored.items() if indexed.get(d, 0) != n)
+        total_s, total_i = sum(stored.values()), sum(indexed.get(d, 0) for d in stored)
+        if short:
+            return False, (f"ready ({why}) but {total_i} of {total_s} lines indexed; differs on "
+                           + ", ".join(f"{d} ({indexed.get(d, 0)} of {stored[d]})" for d in short[:5]))
+        return True, f"ready ({why}); {total_i} of {total_s} lines indexed, every device matches"
 
     for ok, name, detail in results:
         print(f"{'PASS' if ok else 'FAIL'}  {name}: {detail}")

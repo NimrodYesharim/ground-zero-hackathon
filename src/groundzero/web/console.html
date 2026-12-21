@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ground Zero</title>
+<style>
+  :root {
+    --bg: #0f1216; --panel: #171b21; --panel2: #1d222a; --line: #2a313b; --text: #e6e9ee; --dim: #9aa4b2;
+    --accent: #5aa9ff; --confirmed: #ff5d5d; --likely: #ffa53d; --mitigated: #5aa9ff; --unknown: #a2abb8;
+    --not_affected: #3fbf7f; --ok: #3fbf7f; --bad: #ff5d5d; --warn: #ffa53d;
+    font-size: 18px;
+  }
+  :root.compact { font-size: 15px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.4 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  button { font: inherit; color: inherit; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px;
+           padding: .25rem .7rem; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.on { background: var(--accent); color: #0b1220; border-color: var(--accent); }
+  a { color: var(--accent); cursor: pointer; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .85em; }
+  pre { white-space: pre-wrap; word-break: break-word; margin: .3rem 0; background: var(--bg); padding: .5rem;
+        border-radius: 6px; border: 1px solid var(--line); font-size: .8rem; }
+  .bar { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; padding: .6rem 1rem; background: var(--panel);
+         border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .bar h1 { font-size: 1.15rem; margin: 0 .5rem 0 0; letter-spacing: .02em; }
+  .bar .meta { color: var(--dim); font-size: .85rem; }
+  .bar .spacer { flex: 1; }
+  .live { color: #0b1220; background: var(--ok); border-radius: 4px; padding: 0 .4rem; font-weight: 700; font-size: .8rem; }
+  .figs { display: flex; flex-wrap: wrap; gap: .5rem; padding: .7rem 1rem; }
+  .fig { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .4rem .8rem; min-width: 7.5rem; }
+  .fig b { display: block; font-size: 1.5rem; line-height: 1.2; }
+  .fig span { color: var(--dim); font-size: .8rem; }
+  .main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .8rem; padding: 0 1rem 1rem; }
+  @media (max-width: 1100px) { .main { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+  .panel h2 { font-size: 1rem; margin: 0; padding: .55rem .8rem; border-bottom: 1px solid var(--line); display: flex;
+              gap: .6rem; align-items: center; flex-wrap: wrap; }
+  .panel .body { padding: .6rem .8rem; }
+  .scroll { max-height: 62vh; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; font-size: .8rem; position: sticky; top: 0; background: var(--panel); }
+  tr.row { cursor: pointer; }
+  tr.row:hover { background: var(--panel2); }
+  tr.row.sel { background: #23304a; }
+  .g { display: inline-block; border-radius: 4px; padding: 0 .45rem; font-weight: 700; font-size: .8rem; color: #0b1220; white-space: nowrap; }
+  .g.confirmed { background: var(--confirmed); } .g.likely { background: var(--likely); } .g.mitigated { background: var(--mitigated); }
+  .g.unknown { background: var(--unknown); } .g.not_affected { background: var(--not_affected); }
+  .v-supported { color: var(--ok); } .v-unsupported, .v-contradicted, .v-rejected { color: var(--bad); }
+  .dim { color: var(--dim); } .small { font-size: .82rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: .35rem; padding: .5rem .8rem; border-bottom: 1px solid var(--line); }
+  .proof { border-left: 3px solid var(--accent); padding: .2rem .5rem; margin: .35rem 0; }
+  .item { padding: .35rem 0; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: 0; }
+  .note { padding: .45rem .8rem; background: #1d2a1f; border: 1px solid #2f5a3a; border-radius: 6px; margin: .5rem 1rem 0; }
+  .warnnote { background: #2b2417; border-color: #6a4f1f; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; z-index: 20; }
+  .modal.open { display: flex; }
+  .modal .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; max-width: 900px; width: 92vw;
+                max-height: 85vh; overflow: auto; padding: 1rem; }
+  input[type=text], input[type=number] { font: inherit; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+                                          border-radius: 5px; padding: .15rem .4rem; width: 100%; }
+  .full { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Ground Zero</h1>
+  <div class="chips" id="scenarios"></div>
+  <div class="meta" id="runmeta">loading…</div>
+  <div class="spacer"></div>
+  <div class="meta" id="beat"></div>
+  <button id="compact" title="Smaller text">Compact</button>
+</div>
+<div id="finalnote"></div>
+<div class="figs" id="figs"></div>
+
+<div class="main" id="runview">
+  <div class="panel">
+    <h2>Device queue <span class="dim small" id="qcount"></span>
+      <span class="chips" id="gfilter"></span>
+      <span class="spacer"></span><button id="sortgrade" style="display:none">Sort by grade</button></h2>
+    <div class="scroll"><table><thead><tr><th>Device</th><th>Grade</th><th>Hunt</th><th>Why</th></tr></thead>
+      <tbody id="queue"></tbody></table></div>
+  </div>
+  <div class="panel">
+    <h2 id="sidehead">Device</h2>
+    <div class="body scroll" id="side"><span class="dim">Pick a device in the queue. Its proofs show here.</span></div>
+  </div>
+  <div class="panel full">
+    <div class="tabs" id="tabs"></div>
+    <div class="body scroll" id="tabbody"></div>
+  </div>
+</div>
+
+<div class="main" id="liveview" style="display:none">
+  <div class="panel"><h2>Feed entries the Scout took</h2><div class="body scroll" id="lv-entries"></div></div>
+  <div class="panel"><h2>Agents' decisions (Scout, triage)</h2><div class="body scroll" id="lv-decisions"></div></div>
+  <div class="panel"><h2>Pages kept</h2><div class="body scroll" id="lv-docs"></div></div>
+  <div class="panel"><h2>Cards</h2><div class="body scroll" id="lv-cards"></div></div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><div style="display:flex"><b id="mtitle">Proof</b><span class="spacer" style="flex:1"></span>
+  <button onclick="closeModal()">Close</button></div><div id="mbody"></div></div></div>
+
+<script>
+window.addEventListener("error", e => { const m = document.getElementById("runmeta"); if (m) m.textContent = "page error: " + e.message; });
+window.addEventListener("unhandledrejection", e => { const m = document.getElementById("runmeta"); if (m) m.textContent = "page error: " + (e.reason && e.reason.message || e.reason); });
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const GRADES = ["confirmed", "likely", "mitigated", "unknown", "not_affected"];
+const gname = (g) => (g || "").replace("_", " ");
+const badge = (g) => `<span class="g ${esc(g)}">${esc(gname(g))}</span>`;
+const api = async (p, opt) => { const r = await fetch(p, opt); if (!r.ok) throw new Error((await r.text()) || r.status); return r.json(); };
+
+const S = { view: "run", runId: null, scenario: null, follow: true, run: null, devices: [], order: null, filter: null,
+            selected: null, tab: "activity", activity: [], decisions: [], es: null, sortByGrade: false };
+
+// ---------- run bar ----------
+async function loadRuns() {
+  const d = await api("/api/runs");
+  const box = $("scenarios");
+  box.innerHTML = d.latest.map(r => `<button data-run="${r.run_id}" class="${S.view === "run" && S.scenario === r.scenario ? "on" : ""}">${esc(r.scenario)}</button>`).join("")
+    + `<button data-live="1" class="${S.view === "live" ? "on" : ""}">Live intel</button>`;
+  box.querySelectorAll("button[data-run]").forEach(b => b.onclick = () => { S.follow = true; openRun(+b.dataset.run); });
+  box.querySelector("button[data-live]").onclick = openLive;
+  if (d.beat) {
+    const age = Math.round((Date.now() - new Date(d.beat.at)) / 1000);
+    $("beat").innerHTML = `last beat ${d.beat.beat_id}, ${age}s ago: ${esc(d.beat.note || "")}${d.beat.autonomy ? "" : " · <b>autonomy off</b>"}`;
+  }
+  // follow the newest run of the scenario on screen
+  if (S.view === "run" && S.follow && S.scenario) {
+    const latest = d.latest.find(r => r.scenario === S.scenario);
+    if (latest && latest.run_id !== S.runId) openRun(latest.run_id);
+  }
+  if (S.view === "run" && !S.runId && d.latest.length) openRun(d.latest[0].run_id);
+  return d;
+}
+
+// ---------- run view ----------
+async function openRun(id) {
+  S.view = "run"; S.runId = id; S.order = null; S.selected = null; S.activity = []; S.decisions = []; S.sortByGrade = false;
+  $("runview").style.display = ""; $("liveview").style.display = "none";
+  $("side").innerHTML = '<span class="dim">Pick a device in the queue. Its proofs show here.</span>'; $("sidehead").textContent = "Device";
+  await refreshRun();
+  S.scenario = S.run.run.scenario;
+  loadRuns();
+  startStream();
+  renderTab();
+  const m = location.hash.match(/device=([\w.-]+)/);
+  if (m && S.devices.some(d => d.device_id === m[1])) pick(m[1]);
+  const t = location.hash.match(/tab=(\w+)/);
+  if (t) { S.tab = t[1]; renderTab(); }
+}
+
+async function refreshRun() {
+  const [run, devs] = await Promise.all([api(`/api/run/${S.runId}`), api(`/api/run/${S.runId}/devices`)]);
+  S.run = run; S.devices = devs;
+  if (!S.order || S.order.length !== devs.length) S.order = devs.map(d => d.device_id);  // rows keep their order during a live run
+  renderBar(); renderFigs(); renderQueue();
+}
+
+function renderBar() {
+  const r = S.run.run;
+  const cost = (+r.cost_usd || 0).toFixed(4);
+  $("runmeta").innerHTML = `run ${r.run_id} · <b>${esc(r.scenario)}</b> · ${esc((r.cve_ids || []).join(", "))} · ${esc(r.mode)}`
+    + ` · ${r.status === "running" ? '<span class="live">RUNNING</span>' : esc(r.status)}`
+    + ` · search: <b>${esc((r.search_backend || "not yet").split(":")[0])}</b>`
+    + ` · cost $${cost}` + (r.trigger && (r.trigger.entry_id || r.trigger.feed_entry) ? ` · started by beat ${esc(r.trigger.beat_id ?? r.beat_id ?? "")} on feed entry ${esc(r.trigger.entry_id ?? "")}` : "");
+  $("finalnote").innerHTML = r.status === "finished"
+    ? `<div class="note">The grades are final for run ${r.run_id}. <a onclick="sortGrade()">Sort the queue by grade</a>.</div>`
+    : r.status === "failed" ? `<div class="note warnnote">Run failed at step ${esc(r.failed_step)}: ${esc(r.error)}</div>` : "";
+  $("sortgrade").style.display = r.status === "finished" ? "" : "none";
+}
+
+function fig(v, label, color) { return `<div class="fig"><b style="${color ? "color:" + color : ""}">${v}</b><span>${label}</span></div>`; }
+
+function renderFigs() {
+  const r = S.run.run, g = S.run.grades, s = S.run.score, h = S.run.hits || {};
+  const pct = (x) => x == null ? "–" : Math.round(x * 100) + "%";
+  let rej = 0, total = 0, planted = "";
+  for (const c of S.run.gatekeeper) {
+    if (c.planted) { planted = c.verdict === "supported" ? "planted claim passed!" : "planted claim rejected"; continue; }
+    total += c.n; if (c.verdict !== "supported") rej += c.n;
+  }
+  const top = S.devices.filter(d => d.exploited || d.grade === "confirmed").slice(0, 6);
+  $("figs").innerHTML = fig(r.device_count ?? S.devices.length, "devices")
+    + fig(`${r.variant_count ?? "–"}<span class="dim small"> / ${r.model_variants ?? 0} to Jev</span>`, "variants")
+    + GRADES.map(k => fig(g[k] || 0, gname(k), `var(--${k})`)).join("")
+    + fig(h.devices || 0, `devices hit · ${h.success || 0} exploited`, h.success ? "var(--bad)" : "")
+    + fig(s ? pct(s.agreement) : "–", s ? `agreement · ${s.false_confirmed} wrongly confirmed` : "score after the run")
+    + fig(`${rej}/${total}`, `claims rejected · ${planted || "no planted claim"}`)
+    + (top.length ? `<div class="fig"><span>top exposed</span><div class="chips">${top.map(d => `<a onclick="pick('${d.device_id}')">${esc(d.device_id)}</a>`).join(" ")}</div></div>` : "");
+}
+
+function renderQueue() {
+  const by = Object.fromEntries(S.devices.map(d => [d.device_id, d]));
+  let ids = S.order.filter(i => by[i]);
+  if (S.sortByGrade) ids = [...ids].sort((a, b) => GRADES.indexOf(by[a].grade) - GRADES.indexOf(by[b].grade) || (b.hits || 0) - (a.hits || 0));
+  if (S.filter) ids = ids.filter(i => by[i].grade === S.filter);
+  $("qcount").textContent = `${ids.length} shown`;
+  $("gfilter").innerHTML = [null, ...GRADES].map(k => `<button data-g="${k || ""}" class="${S.filter === k ? "on" : ""}">${k ? gname(k) : "all"}</button>`).join("");
+  $("gfilter").querySelectorAll("button").forEach(b => b.onclick = (e) => { e.stopPropagation(); S.filter = b.dataset.g || null; renderQueue(); });
+  $("queue").innerHTML = ids.map(i => {
+    const d = by[i];
+    const hunt = d.hits ? `<span style="color:${d.exploited ? "var(--bad)" : "var(--warn)"}">${d.exploited ? "exploited" : "probed"} (${d.hits})</span>` : "";
+    return `<tr class="row ${S.selected === i ? "sel" : ""}" data-id="${esc(i)}"><td style="white-space:nowrap"><b>${esc(i)}</b><div class="dim small">${esc(d.hostname || "")}</div></td>`
+      + `<td>${badge(d.grade)}<div class="dim small">${esc(d.decided_by)}</div></td><td>${hunt}${d.contradiction ? '<div class="small" style="color:var(--bad)">contradiction</div>' : ""}</td>`
+      + `<td class="small">${esc((d.reason || "").slice(0, 160))}</td></tr>`;
+  }).join("");
+  $("queue").querySelectorAll("tr.row").forEach(tr => tr.onclick = () => pick(tr.dataset.id));
+}
+
+function sortGrade() { S.sortByGrade = true; renderQueue(); }
+$("sortgrade").onclick = sortGrade;
+
+function proofHTML(p) {
+  const ref = p.ref || {};
+  const where = p.kind === "log_hit" ? `stored log line ${ref.log_id}${ref.backend ? " · found by " + ref.backend : ""}${ref.sid ? " · search id " + ref.sid : ""}`
+    : p.kind === "source_passage" ? `page ${ref.doc_id}, characters ${ref.start}–${ref.end}` : p.kind.replace("_", " ");
+  return `<div class="proof"><div class="small dim">proof ${p.proof_id} · ${esc(where)}</div><pre>${esc(p.excerpt)}</pre></div>`;
+}
+
+async function pick(id) {
+  S.selected = id; renderQueue();
+  const d = await api(`/api/run/${S.runId}/device/${encodeURIComponent(id)}`);
+  const g = d.grade, dev = d.device || {};
+  $("sidehead").innerHTML = `${esc(id)} ${badge(g.grade)} <span class="dim small">${esc(dev.hostname || "")} · ${esc(dev.type || "")} · ${esc(dev.os || "")} ${esc(dev.os_version || "")} · ${esc(dev.exposure || "")}</span>`;
+  let h = `<div><b>Why:</b> ${esc(g.reason)}</div><div class="small dim">decided by ${esc(g.decided_by)} · variant ${esc(g.variant)}</div>`;
+  if (g.collect) h += `<div class="small" style="color:var(--warn)">to collect: ${esc(g.collect)}</div>`;
+  if (d.case && d.case.evidence && d.case.evidence.contradiction) h += `<div class="small" style="color:var(--bad)">contradiction: ${esc(d.case.evidence.contradiction)}</div>`;
+  if ((g.rule_trace || []).length) h += `<details><summary class="small">rule trace (${g.rule_trace.length} steps)</summary><ol class="small">${g.rule_trace.map(t => `<li>${esc(t)}</li>`).join("")}</ol></details>`;
+  h += `<h3 class="small dim" style="margin:.6rem 0 0">Proofs</h3>` + (d.proofs.map(proofHTML).join("") || '<div class="dim small">none</div>');
+  if (d.hits.length) h += `<h3 class="small dim" style="margin:.6rem 0 0">Hunt hits</h3>` + d.hits.map(x => `<div class="proof"><div class="small">${x.outcome === "success" ? '<b style="color:var(--bad)">success</b>' : "attempt"} · ${esc(x.indicator)} · proof ${x.proof_id}</div><pre>${esc(x.excerpt)}</pre></div>`).join("");
+  if (d.claims.length) h += `<h3 class="small dim" style="margin:.6rem 0 0">Claims and the Gatekeeper</h3>` + d.claims.map(c => `<div class="item small"><b class="v-${esc(c.verdict)}">${esc(c.verdict || "pending")}</b> · ${esc(c.agent)}${c.planted ? " (planted)" : ""}: ${esc(c.statement)}<div class="dim">${esc(c.reason || "")} · proofs ${(c.proof_ids || []).map(p => `<a onclick="showProof(${p})">${p}</a>`).join(", ")}</div></div>`).join("");
+  if (d.decisions.length) h += `<h3 class="small dim" style="margin:.6rem 0 0">Decisions</h3>` + d.decisions.map(decHTML).join("");
+  $("side").innerHTML = h;
+}
+
+async function showProof(id) {
+  const p = await api(`/api/proof/${id}`);
+  $("mtitle").textContent = `Proof ${id}`;
+  $("mbody").innerHTML = proofHTML(p) + (p.source ? `<div class="small">from <span class="mono">${esc(p.source.url)}</span> (${esc(p.source.kind || p.source.source || "")}, fetched ${esc(p.source.fetched_at)})</div>` : "");
+  $("modal").classList.add("open");
+}
+function closeModal() { $("modal").classList.remove("open"); }
+$("modal").onclick = (e) => { if (e.target.id === "modal") closeModal(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+function decHTML(x) {
+  const subj = x.subject ? (x.subject.device_id || x.subject.cve_id || x.subject.url || x.subject.indicator || "") : "";
+  return `<div class="item small"><b>${esc(x.agent)}</b> <span class="dim">${esc(x.kind)}</span> · ${esc(subj)} · ${esc(x.question || "")}`
+    + `<div>→ <b>${esc(x.action)}</b> <span class="dim">(${esc(x.decided_by)}${x.probability != null ? " " + (+x.probability).toFixed(2) : ""})</span> ${esc(x.reason || "")}`
+    + ((x.proof_ids || []).length ? ` · proof ${x.proof_ids.slice(0, 6).map(p => `<a onclick="showProof(${p})">${p}</a>`).join(", ")}` : "") + `</div></div>`;
+}
+
+// ---------- tabs ----------
+const TABS = [["activity", "Live activity"], ["decisions", "Decisions"], ["card", "Intel card"], ["gatekeeper", "Gatekeeper"],
+              ["hunt", "Hunt"], ["score", "Score"], ["settings", "Scout settings"]];
+function renderTabs() {
+  $("tabs").innerHTML = TABS.map(([k, l]) => `<button data-t="${k}" class="${S.tab === k ? "on" : ""}">${l}${k === "decisions" ? ` (${S.decisions.length})` : ""}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { S.tab = b.dataset.t; renderTab(); });
+}
+
+function evText(e) {
+  const b = e.body || {};
+  if (e.kind === "grade") return `${badge(b.grade)} ${esc((b.devices || []).length)} device(s) in variant ${esc(b.variant)}: ${esc((b.reason || "").slice(0, 140))}`;
+  if (e.kind === "hit") return `${b.outcome === "success" ? '<b style="color:var(--bad)">success</b>' : "attempt"} on ${esc(b.device_id)} from ${esc(b.src_ip)} (log ${esc(b.log_id)}, ${esc(b.indicator)})`;
+  if (e.kind === "search") return `searched with <b>${esc(b.backend)}</b> (${esc(b.reason)}); ${esc(b.total)} line(s)` + (b.cross_check ? ` · cross-check ${b.cross_check.same ? "same lines in both" : "DIFFERS"} (${b.cross_check.splunk} vs ${b.cross_check.stored})` : "");
+  if (e.kind === "rule") return `drafted Sigma rule ${esc(b.rule_id)} and its SPL`;
+  if (e.kind === "decision") return `${esc(b.kind)} → <b>${esc(b.action)}</b> (${esc(b.decided_by)}) ${esc(b.reason || "")}`;
+  if (e.kind === "score") return `score: agreement ${b.agreement == null ? "–" : Math.round(b.agreement * 100) + "%"}`;
+  return esc(b.text || JSON.stringify(b).slice(0, 220));
+}
+
+async function renderTab() {
+  renderTabs();
+  const el = $("tabbody");
+  if (S.tab === "activity") {
+    el.innerHTML = S.activity.slice(-300).reverse().map(e => `<div class="item small"><span class="dim mono">${esc((e.ts || "").slice(11, 19))}</span> <b>${esc(e.agent)}</b> ${evText(e)}</div>`).join("") || '<span class="dim">waiting for events…</span>';
+  } else if (S.tab === "decisions") {
+    el.innerHTML = S.decisions.slice().reverse().map(decHTML).join("") || '<span class="dim">no decisions yet</span>';
+  } else if (S.tab === "card") {
+    const cve = (S.run.run.cve_ids || [])[0];
+    const c = await api(`/api/card/${cve}`);
+    const card = (c.card || {}).card || {};
+    let h = `<div><b>${esc(cve)}</b> · card version ${esc((c.card || {}).version)} of ${c.versions.length}${c.entry ? ` · feed entry ${esc(c.entry.entry_id)}: ${esc(c.entry.reason || "")}` : ""}</div>`;
+    for (const k of ["products", "affected", "fixed", "eol_branches", "preconditions", "mitigations", "deployment", "exploitation", "iocs", "scoped"]) {
+      if (card[k] == null || (Array.isArray(card[k]) && !card[k].length)) continue;
+      h += `<details ${["affected", "fixed", "preconditions", "iocs"].includes(k) ? "open" : ""}><summary><b>${esc(k)}</b></summary><pre>${esc(JSON.stringify(card[k], null, 1))}</pre></details>`;
+    }
+    h += `<h3 class="small dim">Facts the Librarian read (each quotes its page)</h3>` + c.facts.map(f => `<div class="item small"><b class="v-${esc(f.verdict)}">${esc(f.verdict || "pending")}</b> ${esc(f.statement)} · ${(f.proof_ids || []).map(p => `<a onclick="showProof(${p})">quote ${p}</a>`).join(", ")}</div>`).join("");
+    el.innerHTML = h;
+  } else if (S.tab === "gatekeeper") {
+    const cs = await api(`/api/run/${S.runId}/gatekeeper`);
+    el.innerHTML = `<table><thead><tr><th>Verdict</th><th>Agent</th><th>Claim</th><th>Proofs</th></tr></thead><tbody>` + cs.map(c =>
+      `<tr><td class="v-${esc(c.verdict)}"><b>${esc(c.verdict || "pending")}</b><div class="dim small">stage ${esc(c.stage)}</div></td><td>${esc(c.agent)}${c.planted ? ' <span class="g unknown">planted</span>' : ""}<div class="dim small">${esc(c.model || "")}</div></td>`
+      + `<td class="small">${esc(c.statement)}<div class="dim">${esc(c.reason || "")}</div></td><td class="small">${(c.proof_ids || []).map(p => `<a onclick="showProof(${p})">${p}</a>`).join(", ")}</td></tr>`).join("") + `</tbody></table>`;
+  } else if (S.tab === "hunt") {
+    const h = await api(`/api/run/${S.runId}/hunt`);
+    const search = h.events.filter(e => e.body && e.body.backend).pop();
+    const rule = h.events.filter(e => e.body && e.body.rule_id).pop();
+    let x = "";
+    if (search) {
+      const b = search.body;
+      x += `<div>Searched with <b>${esc(b.backend)}</b>: ${esc(b.reason)}${b.sid ? ` · search id <span class="mono">${esc(b.sid)}</span>` : ""} · ${esc(b.total)} line(s)</div>`;
+      if (b.cross_check) x += `<div class="small">Cross-check against the stored logs: ${b.cross_check.same ? '<b class="v-supported">same lines</b>' : '<b class="v-unsupported">differs</b>'} (Splunk ${b.cross_check.splunk}, stored ${b.cross_check.stored})</div>`;
+      if ((b.skipped || []).length) x += `<div class="small" style="color:var(--warn)">skipped: ${b.skipped.map(s => esc(s.indicator + " (" + s.reason + ")")).join("; ")}</div>`;
+      x += `<div class="small dim">SPL${b.backend === "splunk" ? "" : " (shown as text; Splunk did not run it)"}:</div><pre>${esc(b.spl || (rule && rule.body.spl) || "")}</pre>`;
+    } else x += '<div class="dim">The hunt has not run, or the card has no indicators.</div>';
+    x += `<table><thead><tr><th>Device</th><th>Outcome</th><th>Line (the proof)</th></tr></thead><tbody>` + h.hits.map(r =>
+      `<tr><td><a onclick="pick('${esc(r.device_id)}')">${esc(r.device_id)}</a></td><td>${r.outcome === "success" ? '<b style="color:var(--bad)">success</b>' : "attempt"}<div class="dim small">${esc(r.indicator)}</div></td><td><pre>${esc(r.excerpt)}</pre></td></tr>`).join("") + `</tbody></table>`;
+    el.innerHTML = x;
+  } else if (S.tab === "score") {
+    const s = S.run.score;
+    if (!s) { el.innerHTML = '<span class="dim">The scorer posts the score when the run finishes.</span>'; return; }
+    const pct = (v) => v == null ? "–" : Math.round(v * 100) + "%";
+    let h = `<div>Agreement <b>${pct(s.agreement)}</b> · precision ${pct(s.precision)} · recall ${pct(s.recall)} · wrongly confirmed <b>${s.false_confirmed}</b> · ${(s.hallucination || {}).keyed_devices ?? "–"} devices in the key</div>`;
+    h += `<table><thead><tr><th>key \\ run</th>${GRADES.map(g => `<th>${gname(g)}</th>`).join("")}</tr></thead><tbody>` + GRADES.map(k =>
+      `<tr><td>${badge(k)}</td>${GRADES.map(g => `<td>${((s.per_grade || {})[k] || {})[g] || ""}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
+    const hal = (s.hallucination || {}).agents || {};
+    h += `<div class="small" style="margin-top:.5rem">${Object.entries(hal).map(([a, v]) => `${esc(a)}: ${v.rejected ?? 0} of ${v.claims ?? 0} rejected`).join(" · ")}</div>`;
+    el.innerHTML = h;
+  } else if (S.tab === "settings") {
+    renderSettings(el);
+  }
+}
+
+async function renderSettings(el) {
+  let d;
+  try { d = await api("/api/settings"); } catch (e) { el.innerHTML = `<span class="dim">The Scout does not answer: ${esc(e.message)}</span>`; return; }
+  const rows = Object.entries(d.settings || {}).filter(([k]) => k !== "allow" && k !== "whitelist");
+  el.innerHTML = `<div class="small dim">Each change goes to the Scout, which checks it and logs it. The whitelist and the budget are read-only here.</div>`
+    + `<table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>` + rows.map(([k, v]) =>
+      `<tr><td class="mono">${esc(k)}</td><td><input type="text" data-k="${esc(k)}" data-t="${typeof v}" value="${esc(typeof v === "object" ? JSON.stringify(v) : v)}"></td></tr>`).join("")
+    + `</tbody></table><button id="savesettings" style="margin-top:.5rem">Send changes to the Scout</button> <span id="setmsg" class="small"></span>`
+    + `<h3 class="small dim">Whitelist (read-only)</h3><pre>${esc(JSON.stringify(d.whitelist, null, 1))}</pre>`
+    + `<div class="small">Daily model budget (read-only): $${esc(d.budget_usd)}</div>`
+    + `<h3 class="small dim">Change log</h3>` + (d.log || []).slice(-20).reverse().map(l => `<div class="item small mono">${esc(JSON.stringify(l))}</div>`).join("");
+  $("savesettings").onclick = async () => {
+    const changes = {};
+    el.querySelectorAll("input[data-k]").forEach(i => {
+      const old = d.settings[i.dataset.k], t = i.dataset.t;
+      let v = i.value;
+      if (t === "number") v = Number(v); else if (t === "boolean") v = v === "true"; else if (t === "object") { try { v = JSON.parse(v); } catch { v = i.value; } }
+      if (JSON.stringify(v) !== JSON.stringify(old)) changes[i.dataset.k] = v;
+    });
+    if (!Object.keys(changes).length) { $("setmsg").textContent = "nothing changed"; return; }
+    const r = await fetch("/api/settings", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ changes }) });
+    const j = await r.json();
+    $("setmsg").innerHTML = r.ok ? '<span class="v-supported">accepted by the Scout</span>' : `<span class="v-unsupported">refused: ${esc(j.detail || JSON.stringify(j))}</span>`;
+    if (r.ok) setTimeout(() => renderSettings(el), 600);
+  };
+}
+
+// ---------- live stream ----------
+let refreshTimer = null;
+function softRefresh() { clearTimeout(refreshTimer); refreshTimer = setTimeout(async () => { await refreshRun(); if (["score", "hunt", "gatekeeper"].includes(S.tab)) renderTab(); }, 400); }
+
+function startStream() {
+  if (S.es) S.es.close();
+  const runId = S.runId;
+  S.es = new EventSource(`/api/stream?run_id=${runId}`);
+  S.es.addEventListener("run_event", (m) => {
+    if (S.runId !== runId) return;
+    const e = JSON.parse(m.data); S.activity.push(e);
+    if (S.tab === "activity") renderTab();
+    if (["grade", "hit", "score", "search", "message", "contradiction"].includes(e.kind)) softRefresh();
+  });
+  S.es.addEventListener("decision", (m) => {
+    const d = JSON.parse(m.data);
+    if (d.run_id && d.run_id !== runId) return;
+    S.decisions.push(d);
+    if (S.tab === "decisions" || S.tab === "activity") renderTab(); else renderTabs();
+  });
+  S.es.addEventListener("beat", () => loadRuns());
+}
+
+// ---------- live intel view ----------
+let liveTimer = null;
+async function openLive() {
+  S.view = "live"; S.follow = false; if (S.es) S.es.close();
+  $("runview").style.display = "none"; $("liveview").style.display = ""; $("finalnote").innerHTML = "";
+  loadRuns();
+  await renderLive();
+  clearInterval(liveTimer); liveTimer = setInterval(() => { if (S.view === "live") renderLive(); }, 3000);
+}
+async function renderLive() {
+  const d = await api("/api/live");
+  const gk = d.gatekeeper.reduce((a, r) => { a[r.verdict || "pending"] = (a[r.verdict || "pending"] || 0) + r.n; return a; }, {});
+  $("runmeta").innerHTML = `<span class="live">LIVE</span> intel · model cost today $${(+d.cost.today).toFixed(4)} (${d.cost.calls} live call(s)) · Gatekeeper: ${Object.entries(gk).map(([k, v]) => `${esc(k)} ${v}`).join(", ") || "no claims yet"}`;
+  $("figs").innerHTML = fig(d.entries.length, "feed entries") + fig(d.entries.filter(e => e.deep_look).length, "taken for a deep look")
+    + fig(d.docs.length, "pages kept") + fig(d.cards.length, "cards");
+  $("lv-entries").innerHTML = d.entries.map(e => `<div class="item small"><b>${esc(e.cve_id)}</b> ${esc(e.name || "")} · ${e.deep_look ? '<b class="v-supported">deep look</b>' : '<span class="dim">passed over</span>'}<div class="dim">${esc(e.reason || "")}</div></div>`).join("") || '<span class="dim">no entries yet</span>';
+  $("lv-decisions").innerHTML = d.decisions.map(decHTML).join("") || '<span class="dim">none yet</span>';
+  $("lv-docs").innerHTML = d.docs.map(x => `<div class="item small"><b>${esc(x.cve_id)}</b> <span class="mono">${esc(x.url)}</span><div class="dim">${esc(x.kind || "")} · ${x.read_at ? "read by the Librarian" : "not read yet"}</div></div>`).join("") || '<span class="dim">none yet</span>';
+  $("lv-cards").innerHTML = d.cards.map(c => `<div class="item small"><b>${esc(c.cve_id)}</b> version ${esc(c.version)} · ${esc(c.created_at)}</div>`).join("") || '<span class="dim">none yet</span>';
+}
+
+// ---------- start ----------
+$("compact").onclick = () => { document.documentElement.classList.toggle("compact"); $("compact").classList.toggle("on"); };
+loadRuns();
+setInterval(loadRuns, 5000);
+</script>
+</body>
+</html>

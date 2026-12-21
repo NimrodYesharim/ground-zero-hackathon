@@ -189,10 +189,10 @@ class Scout:
             deep, reason = True, "seeded feed entry: deep look by rule"
         else:
             settings = self.state.settings()
-            if self.state.deep_looks_last_hour() >= int(settings["deep_looks_per_hour"]):
-                return  # cap reached; the entry is taken in a later cycle
             o = decide.deep_look(e, settings.get("deep_look", {}), "live")
             deep, reason = o.yes, o.reason
+            if deep and self.state.deep_looks_last_hour() >= int(settings["deep_looks_per_hour"]):
+                return  # the cap is on deep looks only: this one is taken in a later cycle; others are still recorded
         entry_id = self.store_entry(e, deep, reason)
         if deep:
             self.state.mark_deep_look(e["cve_id"], reason)

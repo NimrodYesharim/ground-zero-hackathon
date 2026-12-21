@@ -19,7 +19,7 @@
   },
   "pages_per_cve": 12,
   "depth": 2,
-  "deep_looks_per_hour": 30,
+  "deep_looks_per_hour": 60,
   "max_page_mb": 2,
   "fetch_timeout_seconds": 20,
   "nvd_recent_max": 100,

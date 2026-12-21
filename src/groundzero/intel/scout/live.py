@@ -112,10 +112,14 @@ def read_feeds(settings: dict[str, Any], state) -> list[dict[str, Any]]:
     if settings.get("feeds", {}).get("nvd") and int(settings.get("nvd_recent_max", 0)) > 0:
         base = feeds["nvd"]["url"]
         start = max(window, datetime.now(timezone.utc) - timedelta(days=7))  # NVD allows short windows only
-        url = (f"{base}?pubStartDate={start.strftime('%Y-%m-%dT%H:%M:%S.000')}"
-               f"&pubEndDate={datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000')}"
-               f"&resultsPerPage={int(settings['nvd_recent_max'])}")
-        data = _get_json(fetcher, url)
+        want = int(settings["nvd_recent_max"])
+        q = (f"{base}?pubStartDate={start.strftime('%Y-%m-%dT%H:%M:%S.000')}"
+             f"&pubEndDate={datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000')}")
+        # NVD lists the oldest first: ask for the count, then read the newest records
+        head = _get_json(fetcher, f"{q}&resultsPerPage=1")
+        total = int((head or {}).get("totalResults") or 0)
+        url = f"{q}&resultsPerPage={want}&startIndex={max(0, total - want)}"
+        data = _get_json(fetcher, url) if head else None
         state.log_fetch(url, None, "ok" if data else "failed", "NVD recent records")
         for item in (data or {}).get("vulnerabilities", []):
             cve = item["cve"]

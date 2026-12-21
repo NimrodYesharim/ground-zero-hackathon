@@ -1,0 +1,154 @@
+# Ground Zero: one command starts everything.  docker compose up -d --build
+# Health check:  docker compose run --rm smoke
+# Demo:          docker compose run --rm demo <scenario>
+name: groundzero
+
+x-app: &app
+  build: .
+  image: groundzero-app:local
+  environment: &app-env
+    GZ_OFFLINE: ${GZ_OFFLINE:-0}
+    GZ_AUTONOMY: ${GZ_AUTONOMY:-1}
+    GZ_BEAT_SECONDS: ${GZ_BEAT_SECONDS:-30}
+    GZ_DAILY_BUDGET_USD: ${GZ_DAILY_BUDGET_USD:-0}
+    GZ_PLANTED_CLAIM: ${GZ_PLANTED_CLAIM:-1}
+    GZ_SPLUNK: ${GZ_SPLUNK:-1}
+  depends_on: &app-deps
+    db:
+      condition: service_healthy
+    seed:
+      condition: service_completed_successfully
+  restart: always
+
+services:
+  db:
+    image: postgres:16@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
+    environment:
+      POSTGRES_USER: gz
+      POSTGRES_DB: groundzero
+      POSTGRES_HOST_AUTH_METHOD: trust   # hackathon only; the port is on 127.0.0.1
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gz -d groundzero"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    restart: always
+
+  seed:
+    image: postgres:16@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
+    environment: {PGHOST: db, PGUSER: gz}
+    volumes:
+      - ./db/groundzero_seed.sql:/seed/groundzero_seed.sql:ro
+      - ./db/migrations:/migrations:ro
+      - ./deploy/seed.sh:/seed.sh:ro
+    entrypoint: ["sh", "/seed.sh"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+
+  cyfleet:
+    <<: *app
+    command: ["uvicorn", "groundzero.fleet.cyfleet_api:app", "--host", "0.0.0.0", "--port", "8100", "--log-level", "warning"]
+    ports: ["127.0.0.1:8100:8100"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8100/health',timeout=3).status==200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  tools:
+    <<: *app
+    command: ["python", "-m", "groundzero.tools.mcp_server"]
+    ports: ["127.0.0.1:8200:8200"]
+    depends_on:
+      <<: *app-deps
+      cyfleet: {condition: service_started}
+
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.108.32@sha256:82cf850efed986f1ccef9a0b1d4c05b142636a33c13fca14e740fe7d0e1ce735
+    command: ["--config", "/config/litellm.yaml", "--port", "4000"]
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}
+      LITELLM_TELEMETRY: "False"
+    volumes: ["./deploy/litellm.yaml:/config/litellm.yaml:ro"]
+    ports: ["127.0.0.1:4000:4000"]
+    restart: always
+
+  page:
+    <<: *app
+    command: ["uvicorn", "groundzero.web.app:app", "--host", "0.0.0.0", "--port", "8501", "--log-level", "warning"]
+    ports: ["127.0.0.1:8501:8501"]
+
+  scorer:
+    <<: *app
+    command: ["python", "-m", "groundzero.scoring.score"]
+    volumes:
+      # The only mount of the answer key, read-only. No other service mounts it.
+      - ${GZ_KEY_DIR:-../ground-zero-key/lab/answer_key}:/key:ro
+
+  splunk:
+    image: splunk/splunk:10.2@sha256:e41ac00d00ca141e5bdc0fcae0f50da91a6a23c4cb495e97c38cafb942db0a0b
+    platform: linux/amd64
+    environment:
+      SPLUNK_START_ARGS: ${SPLUNK_START_ARGS:-}
+      SPLUNK_GENERAL_TERMS: ${SPLUNK_GENERAL_TERMS:-}
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD:-}
+      SPLUNK_HEC_TOKEN: ${SPLUNK_HEC_TOKEN:-}
+      SPLUNK_HEC_SSL: "true"
+    # With the acceptance settings empty, Splunk is never started: the container waits and says why.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        if [ -z "$$SPLUNK_GENERAL_TERMS" ] || [ -z "$$SPLUNK_START_ARGS" ] || [ -z "$$SPLUNK_PASSWORD" ];
+        then echo "splunk: acceptance settings or password empty in .env; not starting"; exec sleep infinity;
+        fi; exec /sbin/entrypoint.sh start-service
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8089:8089"
+    volumes:
+      - splunk-var:/opt/splunk/var
+      - splunk-etc:/opt/splunk/etc
+      - ./deploy/splunk/groundzero:/opt/splunk/etc/apps/groundzero
+    restart: always
+
+  smoke:
+    <<: *app
+    profiles: [cli]
+    command: ["python", "-m", "groundzero.ops.smoke"]
+    environment:
+      <<: *app-env
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:-}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}
+      SPLUNK_START_ARGS: ${SPLUNK_START_ARGS:-}
+      SPLUNK_GENERAL_TERMS: ${SPLUNK_GENERAL_TERMS:-}
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD:-}
+      SPLUNK_HEC_TOKEN: ${SPLUNK_HEC_TOKEN:-}
+    restart: "no"
+
+  test:
+    <<: *app
+    profiles: [cli]
+    entrypoint: ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+    environment:
+      <<: *app-env
+      GZ_DB_NAME: groundzero_test
+      GZ_EVAL_DIR: /eval
+    volumes:
+      # Evaluation references for tests only; never in the image, never in a prompt.
+      - ./data/intel:/eval:ro
+    restart: "no"
+
+  demo:
+    <<: *app
+    profiles: [cli]
+    entrypoint: ["python", "-m", "groundzero.ops.demo"]
+    restart: "no"
+
+volumes:
+  pgdata:
+  splunk-var:
+  splunk-etc:

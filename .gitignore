@@ -11,3 +11,7 @@ lab/
 .DS_Store
 __pycache__/
 .venv/
+
+# Splunk writes its own state into the app folder at run time
+deploy/splunk/groundzero/local/
+deploy/splunk/groundzero/metadata/local.meta

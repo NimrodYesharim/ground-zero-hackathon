@@ -1,0 +1,15 @@
+.git
+.env
+.venv
+**/__pycache__
+lab/
+answer_key/
+**/answer_key
+**/fleet_truth*
+docs/
+specs/
+.claude/
+.specify/
+db/groundzero_seed.sql
+data/intel/golden_record.json
+data/intel/scout_reference.json

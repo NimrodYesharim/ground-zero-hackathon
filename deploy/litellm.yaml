@@ -1,0 +1,25 @@
+# One file maps role names to models. Every text-model call goes through these roles.
+model_list:
+  - model_name: parser
+    litellm_params:
+      model: openrouter/deepseek/deepseek-v4-flash
+      api_key: os.environ/OPENROUTER_API_KEY
+      timeout: 120
+  - model_name: reasoner
+    litellm_params:
+      model: openrouter/deepseek/deepseek-v4-pro
+      api_key: os.environ/OPENROUTER_API_KEY
+      timeout: 180
+  - model_name: judge
+    litellm_params:
+      model: openrouter/deepseek/deepseek-v4-pro
+      api_key: os.environ/OPENROUTER_API_KEY
+      timeout: 180
+
+litellm_settings:
+  drop_params: true
+  telemetry: false
+  num_retries: 1
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

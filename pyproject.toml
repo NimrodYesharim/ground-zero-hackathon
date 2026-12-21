@@ -1,0 +1,31 @@
+[project]
+name = "groundzero"
+version = "0.1.0"
+description = "Ground Zero: vulnerability exposure and hunting for a SOC"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "psycopg[binary]>=3.2,<4",
+    "psycopg-pool>=3.2,<4",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "mcp>=1.20,<3",
+    "langgraph>=1.0,<2",
+    "requests>=2.31,<3",
+    "httpx>=0.27,<1",
+    "pysigma>=0.11,<3",
+    "pysigma-backend-splunk>=1.1,<4",
+    "beautifulsoup4>=4.12,<5",
+    "pyyaml>=6,<7",
+    "pytest>=8,<9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/groundzero"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,116 @@
+"""gz-tools: the read-only tool server. Agents reach devices, intel, evidence and logs only here.
+
+It connects to Postgres as the read-only role in read-only transactions, and to CyFleet over HTTP.
+No tool writes anything.
+"""
+from __future__ import annotations
+
+import json
+import os
+from typing import Any
+
+import requests
+import uvicorn
+from mcp.server.mcpserver import MCPServer
+
+from groundzero import config, db
+from groundzero.hunt import search as log_search
+
+server = MCPServer(name="gz-tools", instructions="Read-only tools over the Ground Zero fleet, intel, evidence and logs.")
+
+
+def _rows(sql: str, params: tuple = ()) -> list[dict[str, Any]]:
+    with db.connect(reader=True, retries=10) as conn:
+        return [json.loads(json.dumps(dict(r), default=str)) for r in conn.execute(sql, params).fetchall()]
+
+
+@server.tool()
+def fleet_list_devices(type: str | None = None, vendor: str | None = None) -> list[dict[str, Any]]:
+    """Device summaries from the fleet API."""
+    params = {k: v for k, v in {"type": type, "vendor": vendor}.items() if v}
+    r = requests.get(f"{config.CYFLEET_URL}/devices", params=params, timeout=20)
+    r.raise_for_status()
+    return r.json()
+
+
+@server.tool()
+def fleet_get_device(device_id: str) -> dict[str, Any]:
+    """Full profile of one device from the fleet API."""
+    r = requests.get(f"{config.CYFLEET_URL}/devices/{device_id}", timeout=20)
+    if r.status_code == 404:
+        raise ValueError(f"unknown device {device_id}")
+    r.raise_for_status()
+    return r.json()
+
+
+@server.tool()
+def fleet_links() -> list[dict[str, Any]]:
+    """Network links between devices."""
+    r = requests.get(f"{config.CYFLEET_URL}/links", timeout=20)
+    r.raise_for_status()
+    return r.json()
+
+
+@server.tool()
+def intel_get_sources(cve_id: str) -> list[dict[str, Any]]:
+    """The stored source documents for a CVE, without their text."""
+    return _rows("SELECT doc_id, cve_id, source, url, simulated, sha256, fetched_at FROM source_docs "
+                 "WHERE cve_id = %s ORDER BY doc_id", (cve_id,))
+
+
+@server.tool()
+def intel_get_passage(doc_id: int, start: int = 0, end: int | None = None) -> dict[str, Any]:
+    """The exact text of a source document, or of one passage of it."""
+    rows = _rows("SELECT doc_id, cve_id, source, url, text FROM source_docs WHERE doc_id = %s", (doc_id,))
+    if not rows:
+        raise ValueError(f"unknown document {doc_id}")
+    row = rows[0]
+    text = row.pop("text")
+    end = len(text) if end is None else min(end, len(text))
+    row.update({"start": start, "end": end, "text": text[start:end], "length": len(text)})
+    return row
+
+
+@server.tool()
+def intel_get_card(cve_id: str) -> dict[str, Any] | None:
+    """The current version of a CVE's intel card: supported fields, field claims, changed fields."""
+    with db.connect(reader=True, retries=10) as conn:
+        has_view = conn.execute("SELECT to_regclass('public.intel_cards_current') IS NOT NULL AS ok").fetchone()["ok"]
+    if not has_view:
+        return None
+    rows = _rows("SELECT * FROM intel_cards_current WHERE cve_id = %s", (cve_id,))
+    return rows[0] if rows else None
+
+
+@server.tool()
+def intel_get_cve(cve_id: str) -> dict[str, Any] | None:
+    """The stored CVE record: name, vendor, product, scores, dates. Intel facts come from the card."""
+    rows = _rows("SELECT cve_id, name, title, description, vendor, product, cwe, cvss, epss, kev_added, "
+                 "published, refs FROM cves WHERE cve_id = %s", (cve_id,))
+    return rows[0] if rows else None
+
+
+@server.tool()
+def evidence_get_proof(proof_id: int) -> dict[str, Any]:
+    """One proof row from the evidence ledger."""
+    rows = _rows("SELECT * FROM proofs WHERE proof_id = %s", (proof_id,))
+    if not rows:
+        raise ValueError(f"unknown proof {proof_id}")
+    return rows[0]
+
+
+@server.tool()
+def logs_search(indicators: dict[str, Any], device_ids: list[str] | None = None,
+                backend: str | None = None) -> dict[str, Any]:
+    """Search web logs by indicators: user_agent_contains[], upload_filename_regex, ips[]."""
+    return log_search.search(indicators, device_ids=device_ids, backend=backend)
+
+
+def main() -> None:
+    db.wait_until_seeded()
+    app = server.streamable_http_app(stateless_http=True, json_response=True, host="0.0.0.0")
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("GZ_TOOLS_PORT", "8200")), log_level="warning")
+
+
+if __name__ == "__main__":
+    main()

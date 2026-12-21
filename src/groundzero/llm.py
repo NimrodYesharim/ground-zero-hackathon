@@ -39,7 +39,8 @@ PRICES = {
 OPENROUTER_FEE = 1.055
 
 _state = threading.local()
-_degraded = {"on": False, "reason": None}
+_degraded = {"on": False, "reason": None, "at": 0.0}
+DEGRADED_RETRY_S = 60     # outside a run, the live service is tried again after this long
 
 
 @dataclass
@@ -65,7 +66,7 @@ def degraded() -> dict[str, Any]:
 
 
 def reset_degraded() -> None:
-    _degraded.update({"on": False, "reason": None})
+    _degraded.update({"on": False, "reason": None, "at": 0.0})
 
 
 def _hash(kind: str, payload: dict[str, Any]) -> str:
@@ -140,6 +141,8 @@ def _gate(role: str, est_cost: float) -> str | None:
     """Return a stop reason when a live call may not happen, else None."""
     if config.OFFLINE:
         return "offline_miss"
+    if _degraded["on"] and time.time() - _degraded.get("at", 0.0) >= DEGRADED_RETRY_S:
+        _degraded.update({"on": False, "reason": None, "at": 0.0})   # try the live service again
     if _degraded["on"]:
         return "offline_miss"
     if config.DAILY_BUDGET_USD <= 0 or spent_today() + est_cost > config.DAILY_BUDGET_USD:
@@ -202,7 +205,7 @@ def chat(role: str, messages: list[dict[str, str]], *, run_id: int | None = None
             raise requests.RequestException(f"gateway answered {r.status_code}")
         data = r.json()
     except (requests.RequestException, ValueError) as exc:
-        _degraded.update({"on": True, "reason": f"model service failed: {str(exc)[:200]}"})
+        _degraded.update({"on": True, "reason": f"model service failed: {str(exc)[:200]}", "at": time.time()})
         return _pending("chat", role, h, payload, "error", meta, _degraded["reason"])
     choice = (data.get("choices") or [{}])[0]
     content = (choice.get("message") or {}).get("content")
@@ -255,7 +258,7 @@ def judge(state: Any, questions: dict[str, dict[str, Any]], *, run_id: int | Non
             return _pending("judge", "jev", h, payload, "error", meta, f"request refused: {r.text[:300]}")
         data = r.json()
     except (requests.RequestException, ValueError) as exc:
-        _degraded.update({"on": True, "reason": f"judgment service failed: {str(exc)[:200]}"})
+        _degraded.update({"on": True, "reason": f"judgment service failed: {str(exc)[:200]}", "at": time.time()})
         return _pending("judge", "jev", h, payload, "error", meta, _degraded["reason"])
     answers = data.get("answers") or {}
     usage = data.get("usage") or {}

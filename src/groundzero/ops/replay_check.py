@@ -25,7 +25,9 @@ def main(scenario: str) -> int:
         score = conn.execute("SELECT agreement, per_grade, precision, recall, false_confirmed FROM scores WHERE run_id = %s",
                              (run["run_id"],)).fetchone()
         misses = conn.execute("SELECT count(*) AS n FROM llm_calls WHERE stop_reason <> 'end_turn' AND "
-                              "(run_id = %s OR run_id IS NULL)", (run["run_id"],)).fetchone()["n"]
+                              "(run_id = %s OR (run_id IS NULL AND EXISTS (SELECT 1 FROM unnest(%s::text[]) c "
+                              "WHERE request::text LIKE '%%' || c || '%%')))",
+                              (run["run_id"], list(run["cve_ids"]))).fetchone()["n"]
         live = conn.execute("SELECT count(*) AS n FROM llm_calls WHERE NOT replayed").fetchone()["n"]
         rows = conn.execute(
             "SELECT * FROM agent_decisions WHERE run_id = %s OR (run_id IS NULL AND subject->>'cve_id' = ANY(%s)) "

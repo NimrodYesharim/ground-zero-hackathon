@@ -206,3 +206,19 @@ def submit_inline(*, agent: str, subject: dict[str, Any], statement: str, value:
     claim = {"claim_id": cid, "agent": agent, "subject": subject, "statement": statement, "value": value,
              "proof_ids": list(proofs), "run_id": run_id, "model": model, "prompt": prompt, "planted": False}
     return cid, _decide(claim, proofs, bucket)
+
+
+def check_decision(*, agent: str, subject: dict[str, Any], statement: str, value: Any,
+                   evidence: list[tuple[str, dict[str, Any], str]], run_id: int | None = None,
+                   model: str | None = None, call_id: int | None = None, key: str,
+                   bucket: str = "live") -> tuple[int, str, list[int]]:
+    """A model decision as a claim (spec 017 FR-011): store the proofs it rests on (kind, ref, excerpt), then
+    check it inline. The caller acts only on SUPPORTED. Returns (claim_id, verdict, proof_ids)."""
+    proofs: dict[int, dict[str, Any]] = {}
+    for kind, ref, excerpt in evidence:
+        pid = ledger.store_proof(kind, ref, excerpt, cve_id=subject.get("cve_id"), device_id=subject.get("device_id"))
+        proofs[pid] = {"proof_id": pid, "kind": kind, "cve_id": subject.get("cve_id"),
+                       "device_id": subject.get("device_id"), "excerpt": excerpt}
+    cid, verdict = submit_inline(agent=agent, subject=subject, statement=statement, value=value, proofs=proofs,
+                                 run_id=run_id, model=model, call_id=call_id, claim_key="decision:" + key, bucket=bucket)
+    return cid, verdict, list(proofs)

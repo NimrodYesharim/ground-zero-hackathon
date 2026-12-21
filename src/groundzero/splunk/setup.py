@@ -66,8 +66,24 @@ def ensure_dashboards() -> list[str]:
 
 
 # --------------------------------------------------------------------------------------------- rules
+def saved_search_names() -> dict[int, str]:
+    """One saved search per rule, named from the run's data (016 FR-002): GZ <scenario> <cve> indicators; a later
+    rule for the same CVE gets its rule number, so an approved saved search is never rewritten (FR-008)."""
+    with db.connect(reader=True, retries=5) as conn:
+        rules = [dict(r) for r in conn.execute("SELECT rule_id, cve_id FROM rules WHERE format = 'sigma' AND cve_id IS NOT NULL "
+                                               "ORDER BY rule_id").fetchall()]
+        scen = {r["c"]: r["scenario"] for r in conn.execute(
+            "SELECT DISTINCT ON (c) c, scenario FROM runs, unnest(cve_ids) c ORDER BY c, run_id DESC").fetchall()}
+    names, first = {}, set()
+    for r in rules:
+        base = f"GZ {scen.get(r['cve_id'], 'live')} {r['cve_id']} indicators"
+        names[r["rule_id"]] = base if r["cve_id"] not in first else f"{base} r{r['rule_id']}"
+        first.add(r["cve_id"])
+    return names
+
+
 def saved_search_name(rule: dict[str, Any]) -> str:
-    return f"Ground Zero detection {rule['cve_id']}"
+    return saved_search_names().get(rule["rule_id"], f"GZ live {rule['cve_id']} indicators r{rule['rule_id']}")
 
 
 def _spl(body: str) -> str:
@@ -80,18 +96,22 @@ def _sigma(body: str) -> dict[str, Any]:
 
 
 def sync_rules() -> list[dict[str, Any]]:
-    """Make each CVE's saved search follow its newest rule row. Returns what Splunk answered."""
+    """Each rule's saved search follows its row: enabled if and only if approved. A draft's query follows the rule;
+    an approved saved search's query is never changed. Nothing is deleted."""
     out = []
+    names = saved_search_names()
     with db.connect(reader=True, retries=5) as conn:
         rules = [dict(r) for r in conn.execute(
-            "SELECT DISTINCT ON (cve_id) rule_id, cve_id, body, approved FROM rules WHERE format = 'sigma' "
-            "AND cve_id IS NOT NULL ORDER BY cve_id, rule_id DESC").fetchall()]
+            "SELECT rule_id, cve_id, body, approved FROM rules WHERE format = 'sigma' AND cve_id IS NOT NULL "
+            "ORDER BY rule_id").fetchall()]
     for r in rules:
-        name, spl = saved_search_name(r), _spl(r["body"])
+        name, spl = names[r["rule_id"]], _spl(r["body"])
         sig = _sigma(r["body"])
-        cur = _rest("GET", f"/saved/searches/{requests.utils.quote(name, safe='')}", ok404=True)
         want_on = r["approved"] is True
-        desc = f"Sigma rule {sig.get('id')} ({r['cve_id']}). Draft until the analyst approves it on the Ground Zero page."
+        desc = (f"Sigma rule {sig.get('id')} ({r['cve_id']}). "
+                + ("Approved by the analyst on the Ground Zero page." if want_on else "draft: awaiting analyst approval"))
+        q = requests.utils.quote(name, safe="")
+        cur = _rest("GET", f"/saved/searches/{q}", ok404=True)
         common = {"description": desc, "dispatch.earliest_time": "-15m", "dispatch.latest_time": "now",
                   "cron_schedule": "* * * * *", "is_scheduled": "1", "alert_type": "number of events",
                   "alert_comparator": "greater than", "alert_threshold": "0", "alert.track": "1",
@@ -101,15 +121,17 @@ def sync_rules() -> list[dict[str, Any]]:
             action = "created"
         else:
             c = cur["entry"][0]["content"]
-            upd = {"disabled": common["disabled"]}
-            if not want_on and c.get("search") != spl:      # a draft follows the rule; an approved one is never changed
-                upd.update(common, search=spl)
             is_off = str(c.get("disabled")).lower() in ("1", "true")
-            if is_off == want_on or len(upd) > 1:
-                _rest("POST", f"/saved/searches/{requests.utils.quote(name, safe='')}", upd)
-                action = "updated"
-            else:
-                action = "unchanged"
+            upd: dict[str, Any] = {}
+            if is_off == want_on:
+                upd["disabled"] = common["disabled"]
+            if c.get("description") != desc:
+                upd["description"] = desc
+            if not want_on and is_off and c.get("search") != spl:   # only a disabled draft follows new rule text
+                upd["search"] = spl
+            if upd:
+                _rest("POST", f"/saved/searches/{q}", upd)
+            action = "updated" if upd else "unchanged"
         out.append({"rule_id": r["rule_id"], "saved_search": name, "enabled": want_on, "action": action})
     return out
 

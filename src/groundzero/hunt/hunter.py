@@ -191,10 +191,24 @@ def _follow_ups(run_id: int, cve_id: str, hits: list[dict[str, Any]], iocs: dict
                              run_id=run_id, key=f"D9:{run_id}:{ip}")
             runs.message(run_id, "hunter", f"follow-up search for {ip} refused: cap of {MAX_FOLLOW_UPS} reached")
             continue
+        seen = [h for h in hits if h["src_ip"] == ip][:5]
+        cid, gv, pids = gatekeeper.check_decision(
+            agent="hunter", subject={"cve_id": cve_id, "field": "follow_up"},
+            statement=f"the address {ip} is specific to the attacker and worth a search on all devices", value=ip,
+            run_id=run_id, model=r.model, call_id=r.call_id, bucket=bucket, key=f"D9:{run_id}:{ip}",
+            evidence=[("log_hit", {"follow_up": ip, "log_ids": [h["log_id"] for h in seen]},
+                       "\n".join(_line(h) for h in seen))])
+        if gv != gatekeeper.SUPPORTED:
+            decisions.record(agent="hunter", kind="D9", subject={"cve_id": cve_id, "indicator": ip}, decided_by="jev",
+                             question="Is this address worth a search on all devices?", probability=p, action="no search",
+                             reason=f"model said worth a search, but the Gatekeeper found it {gv}", claim_id=cid,
+                             proof_ids=pids, run_id=run_id, key=f"D9:{run_id}:{ip}")
+            continue
         searches += 1
         decisions.record(agent="hunter", kind="D9", subject={"cve_id": cve_id, "indicator": ip}, decided_by="jev",
-                         question="Is this address worth a search on all devices?", probability=p,
-                         action="search all devices", reason="judged specific to the attacker", run_id=run_id, key=f"D9:{run_id}:{ip}")
+                         question="Is this address worth a search on all devices?", probability=p, claim_id=cid,
+                         proof_ids=pids, action="search all devices", reason="judged specific to the attacker; Gatekeeper supported",
+                         run_id=run_id, key=f"D9:{run_id}:{ip}")
         res = tools.call("logs_search", indicators={"ips": [ip]}) or {}
         done.append({"indicator": ip, "result": res})
     return done

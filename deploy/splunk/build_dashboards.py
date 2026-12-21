@@ -117,7 +117,7 @@ def live() -> dict:
                    '| eval scenario=coalesce(scenario, "live") '
                    '| eventstats max(eval(if(sourcetype="gz:run", run_id, null()))) AS latest_run by scenario '
                    '| where isnull(run_id) OR run_id=latest_run | search scenario="$scenario$"' + TABLE)
-    d.base("ds_llm", 'index=gz_runs sourcetype="gz:llm" | dedup event_key | eval scenario=coalesce(scenario, "intel") '
+    d.base("ds_llm", 'index=gz_runs sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, "intel") '
                      '| search scenario="$scenario$"' + TABLE, "30s")
     case = '| search sourcetype="gz:case"'
     # ---- row A: how open are we
@@ -159,7 +159,7 @@ def live() -> dict:
     table(d, "p1", "ds_p1", "Exposure by CVE · the risk register (click a CVE for its full view)", (20, y, 1180, 260),
           [{"type": "drilldown.linkToDashboard", "options": {"app": "groundzero", "dashboard": "gz_vulnerability",
                                                               "tokens": [{"token": "cve", "value": "row.CVE.value"}], "newTab": False}}])
-    d.base("ds_p2", 'index=gz_runs sourcetype="gz:case" | dedup event_key | eval scenario=coalesce(scenario, "live") '
+    d.base("ds_p2", 'index=gz_runs sourcetype="gz:case" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, "live") '
                     '| search scenario="$scenario$" exposed="true" | timechart span=1m dc(device) AS exposed', "30s")
     d.viz("p2", "splunk.line", (1210, y, 690, 260), "ds_p2", "Exposure over time",
           {"seriesColors": ["#E5484D"], "nullValueDisplay": "connect"})
@@ -415,7 +415,7 @@ def overview() -> dict:
     """The manager's one screen: how exposed we are, the alerts, new intel, exposure, cost."""
     d = Dash("Ground Zero overview", "For a manager: exposure, rule coverage, exploited CVEs, alerts, new intel and cost.", 1080)
     d.base("ds_o", LATEST + TABLE)
-    d.base("ds_ollm", 'index=gz_runs sourcetype="gz:llm" | dedup event_key' + TABLE, "30s")
+    d.base("ds_ollm", 'index=gz_runs sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key' + TABLE, "30s")
     d.text("t_title", "## Ground Zero · overview", (20, 4, 700, 46), 22)
     d.text("t_links", "[Tiles](/app/groundzero/gz_tiles) · [Fleet](/app/groundzero/gz_fleet) · [Live](/app/groundzero/gz_live) · "
            "[Vulnerability](/app/groundzero/gz_vulnerability)", (1100, 14, 800, 36), 16)

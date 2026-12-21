@@ -86,3 +86,15 @@ def test_follow_up_cap_and_one_recheck(conn, monkeypatch):
                         "ORDER BY decision_id", (rid,)).fetchall()
     assert [a["action"] for a in acts].count("refused") == 1
     assert {a["ind"]: a["action"] for a in acts}["10.0.0.9"] == "no search"
+
+
+def test_model_decision_acts_only_when_the_gatekeeper_supports_it():
+    from groundzero.evidence import gatekeeper
+    ok = gatekeeper.check_decision(agent="hunter", subject={"cve_id": "CVE-2000-0001", "field": "follow_up"},
+                                   statement="203.0.113.7 is specific to the attacker", value="203.0.113.7",
+                                   evidence=[("log_hit", {"t": "ok"}, "GET /x from 203.0.113.7 status 200")], key="t-ok")
+    bad = gatekeeper.check_decision(agent="hunter", subject={"cve_id": "CVE-2000-0001", "field": "follow_up"},
+                                    statement="198.51.100.9 is specific to the attacker", value="198.51.100.9",
+                                    evidence=[("log_hit", {"t": "bad"}, "GET /x from 203.0.113.7 status 200")], key="t-bad")
+    assert ok[1] == gatekeeper.SUPPORTED and ok[2]
+    assert bad[1] != gatekeeper.SUPPORTED

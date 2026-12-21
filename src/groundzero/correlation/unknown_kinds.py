@@ -59,7 +59,18 @@ class Checker:
         pick = ans.get("choice")
         prob = float((ans.get("probabilities") or {}).get(pick, ans.get("confidence") or 0)) if pick else None
         fld = pick if (pick in fields and prob is not None and prob >= 0.80) else None
-        decisions.record(agent="correlator", kind="D6", subject={"cve_id": self.cve_id, "precondition": _text(p)},
+        cid = None
+        if fld:
+            cid, gv, _ = gatekeeper.check_decision(
+                agent="correlator", subject={"cve_id": self.cve_id, "field": "precondition_fact"},
+                statement=f"the device field {fld} is the fact that tests the precondition '{_text(p)}'", value=fld,
+                run_id=self.run_id, model=r.model, call_id=r.call_id, bucket=self.bucket, key=f"D6u:{self.run_id}:{i}",
+                evidence=[("source_passage", {"card_field": "preconditions", "cve": self.cve_id, "text": _text(p)},
+                           f"card precondition for {self.cve_id}: {_text(p)}"),
+                          ("device_fact", {"device_record_fields": fields}, "device record fields: " + ", ".join(fields))])
+            if gv != gatekeeper.SUPPORTED:
+                fld = None
+        decisions.record(claim_id=cid, agent="correlator", kind="D6", subject={"cve_id": self.cve_id, "precondition": _text(p)},
                          question="Which device field answers this precondition?", answer=ans,
                          probability=prob, decided_by="jev" if r.ok else "pending",
                          action=f"read {fld}" if fld else "collect", run_id=self.run_id,

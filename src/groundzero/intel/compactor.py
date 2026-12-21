@@ -193,6 +193,17 @@ def build(cve_id: str, entry: dict[str, Any], claims: list[dict[str, Any]], doc_
         state, qs = questions.field_too_vague("preconditions", p, "")
         r = llm.judge(state, qs, bucket=bucket, agent="compactor", prompt_version=questions.VERSION)
         verdict = llm.decide_noul(llm.noul((r.content or {}).get("testable"))) if r.ok else "pending"
+        cid = None
+        if verdict == "no":
+            ptext = _norm_text(p)
+            cid, gv, _ = gatekeeper.check_decision(
+                agent="compactor", subject={"cve_id": cve_id, "field": "preconditions"},
+                statement=f"the precondition '{ptext}' names no setting or fact a device record can show",
+                value=None, model=r.model, call_id=r.call_id, bucket=bucket, key=f"D5v:{cve_id}:{ptext}",
+                evidence=[("source_passage", {"card_field": "preconditions", "cve": cve_id, "text": ptext},
+                           f"card precondition for {cve_id}: {ptext}")])
+            if gv != gatekeeper.SUPPORTED:
+                verdict = "unsettled"          # nothing acts on an unchecked answer: kept as stated
         if verdict == "no":
             p["vague"] = True
             gaps.append(f"preconditions:{p.get('key') or p.get('text') or 'unnamed'}")
@@ -200,8 +211,8 @@ def build(cve_id: str, entry: dict[str, Any], claims: list[dict[str, Any]], doc_
                          question="Is this precondition concrete enough to test on a device?",
                          decided_by="jev" if r.ok else "rule", model=r.model, answer=verdict,
                          action="marked vague" if verdict == "no" else "kept",
-                         reason="model judged it untestable" if verdict == "no" else "kept as stated",
-                         beat_id=beat_id, key=f"D5v:{cve_id}:{_norm_text(p)}")
+                         reason="model judged it untestable; Gatekeeper supported" if verdict == "no" else "kept as stated",
+                         claim_id=cid, beat_id=beat_id, key=f"D5v:{cve_id}:{_norm_text(p)}")
 
     for k in ("products", "affected", "fixed", "eol_branches", "preconditions", "mitigations", "deployment", "exploitation"):
         card[k] = sorted(card[k], key=lambda x: str(x))

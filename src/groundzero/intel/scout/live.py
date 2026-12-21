@@ -13,8 +13,20 @@ from typing import Any
 
 from groundzero.intel.scout import fetch
 
-NVD_DETAIL = __import__("re").compile(r"^https://nvd\.nist\.gov/vuln/detail/(CVE-\d{4}-\d{4,7})$", __import__("re").I)
 FEEDS_FILE = Path(os.environ.get("GZ_FEEDS_FILE", "/app/data/intel/feeds.json"))
+
+
+def record_page(cve_id: str) -> str:
+    """The official record page of a CVE, from feeds.json (no host in code)."""
+    return _feeds()["nvd"]["record_page"].format(cve_id=cve_id)
+
+
+def record_page_cve(url: str) -> str | None:
+    """The CVE whose official record page this URL is, else None."""
+    import re
+    pat = re.escape(_feeds()["nvd"]["record_page"]).replace(re.escape("{cve_id}"), r"(CVE-\d{4}-\d{4,7})")
+    m = re.match("^" + pat + "$", url, re.I)
+    return m.group(1).upper() if m else None
 
 
 def _feeds() -> dict[str, Any]:
@@ -96,7 +108,7 @@ def read_feeds(settings: dict[str, Any], state) -> list[dict[str, Any]]:
                             "vendor": v.get("vendorProject"), "product": v.get("product"),
                             "date_added": v.get("dateAdded"), "in_kev": True,
                             "description": v.get("shortDescription", ""),
-                            "start": [f"https://nvd.nist.gov/vuln/detail/{v['cveID']}"]})
+                            "start": [record_page(v['cveID'])]})
     if settings.get("feeds", {}).get("nvd") and int(settings.get("nvd_recent_max", 0)) > 0:
         base = feeds["nvd"]["url"]
         start = max(window, datetime.now(timezone.utc) - timedelta(days=7))  # NVD allows short windows only
@@ -112,5 +124,5 @@ def read_feeds(settings: dict[str, Any], state) -> list[dict[str, Any]]:
             _, _, facts = render_nvd(cve)
             entries.append({"cve_id": cve["id"], "feed": "nvd", "name": None, "vendor": None, "product": None,
                             "in_kev": False, "cvss": facts["cvss"], "description": facts["description"],
-                            "status": facts["status"], "start": [f"https://nvd.nist.gov/vuln/detail/{cve['id']}"]})
+                            "status": facts["status"], "start": [record_page(cve['id'])]})
     return entries

@@ -155,9 +155,9 @@ class Scout:
             return rec
         self.live_fetcher = self.live_fetcher or fetch.LiveFetcher(settings)
         self.live_fetcher.settings = settings
-        m = live.NVD_DETAIL.match(url)
-        if m:  # an official record: read it through the record API, references become links
-            cve = live.nvd_record(self.live_fetcher, m.group(1))
+        rec_cve = live.record_page_cve(url)
+        if rec_cve:  # an official record: read it through the record API, references become links
+            cve = live.nvd_record(self.live_fetcher, rec_cve)
             if not cve:
                 self.state.log_fetch(url, None, "failed", "NVD record not available")
                 return None

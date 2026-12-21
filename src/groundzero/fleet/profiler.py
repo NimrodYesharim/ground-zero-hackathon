@@ -103,7 +103,21 @@ def triage(entry: dict[str, Any], card: dict[str, Any] | None = None, beat_id: i
             r = llm.judge(state, qs, bucket=bucket, agent="profiler", prompt_version=questions.VERSION)
             p = llm.noul((r.content or {}).get("in_fleet")) if r.ok else None
             if r.ok and llm.decide_noul(p) == "yes":
-                t = Triage(True, f"model: software from the same vendor is the product ({p:.2f})", cands, "jev")
+                cid, gv, pids = gatekeeper.check_decision(
+                    agent="profiler", subject={"cve_id": subject.get("cve_id"), "field": "fleet_match"},
+                    statement=f"{', '.join(cands[:3])} in the fleet is the product {', '.join(wanted)} the entry names",
+                    value=cands[0], model=r.model, call_id=r.call_id, bucket=bucket, key=f"D1:{key}",
+                    evidence=[("source_passage", {"feed_entry": subject.get("cve_id"), "vendor": entry.get("vendor"),
+                                                  "product": entry.get("product")},
+                               f"feed entry {subject.get('cve_id')}: vendor {entry.get('vendor')}, product {entry.get('product')}"),
+                              ("device_fact", {"fleet_software_vendor": entry.get("vendor"), "products": cands[:20]},
+                               f"fleet software from vendor {entry.get('vendor')}: {', '.join(cands[:20])}")])
+                if gv == gatekeeper.SUPPORTED:
+                    t = Triage(True, f"model: software from the same vendor is the product ({p:.2f}); Gatekeeper "
+                                     f"supported claim {cid}", cands, "jev")
+                else:
+                    t = Triage(False, f"model said the same-vendor software is the product ({p:.2f}), but the "
+                                      f"Gatekeeper found it {gv}; rule path: record only", [], "rule")
             elif r.ok:
                 t = Triage(False, f"no software matches {', '.join(wanted)}; model: same-vendor software is not it "
                                   f"({p if p is not None else 'unsettled'})", [], "jev")

@@ -70,7 +70,7 @@ Each has a default. If you change nothing, the builder uses the default tomorrow
 | 8 | Switch that turns the planted claim off | Kept for checks only, on in every demo run | Spec 003 asks for a switch, the umbrella spec asks for the claim in every run |
 | 9 | Report view | Tied to its own run | The old one showed the newest rule whatever the run |
 | 10 | Live crawling on stage | Off. Seeded pages only | Three public sources were blocked on the test network |
-| 11 | Model budget for the day, and the system's own daily budget | Yours to set. The system's own is 0 until you set it | The whole test build spent under one cent. A written budget lets the builder record without waiting for you |
+| 11 | Model budget for the day, and the system's own daily budget | **Nimi, Dec 21: $2, then raised to $15 a day on OpenRouter at 16:05 for the constant live flow** (`GZ_DAILY_BUDGET_USD=15`). A local model or Groq's free API is allowed too | The whole test build spent under one cent. A written budget lets the builder record without waiting for you |
 | 12 | The intel reference file | Used only to measure the card after it is built, never as a source and never shown to a model | Spec 004 says the reference is the Librarian's evaluation, so feeding it in as a source would make the score meaningless |
 | 13 | Exploits in the demo | Two: PHP2Shell, then Java4Shell in slice 6 on the same code | Your decision today. Both have seeded pages, fleet facts and answer-key entries already. A third would need all three made new on the Windows machine today |
 

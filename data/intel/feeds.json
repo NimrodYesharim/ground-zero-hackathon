@@ -6,7 +6,8 @@
   },
   "nvd": {
     "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
-    "kind": "nvd"
+    "kind": "nvd",
+    "record_page": "https://nvd.nist.gov/vuln/detail/{cve_id}"
   },
   "advisories": []
 }

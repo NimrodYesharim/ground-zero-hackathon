@@ -123,7 +123,7 @@ require([
     search('sources', 'sourcetype="gz:source" | sort 0 - sent_at | dedup event_key | table cve_id url domain kind kept reason facts');
     search('next', 'sourcetype="gz:next"' + LATEST + '| sort 0 cve_id order | table cve_id order action cites');
     search('agents', 'sourcetype="gz:agent" | sort 0 - sent_at | dedup event_key | sort 0 - _time | dedup agent ' +
-           '| table agent state');
+           '| table agent state activity doing cve_id url');
     search('llm', 'sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key ' +
            '| eval model=coalesce(model_name, model) | fillnull value="none" agent model cve_id phase replayed ' +
            '| stats count AS calls sum(tokens_in) AS tin ' +
@@ -165,7 +165,8 @@ require([
         root.empty();
         S.clock = el('span', 'gzk-time');
         root.append(el('div', 'gzk-head').append(
-            el('div', 'gzk-title').append(el('h1', null, 'Ground Zero'), el('span', 'gzk-q', 'Exposure to exploited CVEs')),
+            el('div', 'gzk-title').append(el('h1', 'gzk-brand').append(S.logo = $('<img class="gzk-logo" alt="Ground Zero">')),
+                                         el('span', 'gzk-q', 'Exposure to exploited CVEs')),
             el('div', 'gzk-tools').append(
                 el('span', 'gzk-pill').attr('title', 'Refreshes every 5 seconds').append(el('span', 'gzk-live'), S.clock),
                 opener(el('a', 'gzk-pill gzk-btn', 'Statistics'), 'stats', null),
@@ -209,7 +210,10 @@ require([
     function theme() {
         var c = (window.getComputedStyle(document.body).backgroundColor || '').match(/\d+(\.\d+)?/g) || [255, 255, 255];
         var lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
-        root.attr('data-theme', c.length > 3 && Number(c[3]) === 0 ? 'light' : (lum < 0.5 ? 'dark' : 'light'));
+        var t = c.length > 3 && Number(c[3]) === 0 ? 'light' : (lum < 0.5 ? 'dark' : 'light');
+        root.attr('data-theme', t);
+        // the logo that reads on this background: grey text on light, white text on dark
+        if (S.logo) { S.logo.attr('src', '/static/app/groundzero/gz_logo_' + (t === 'dark' ? 'dark' : 'light') + '.png?v=2'); }
     }
 
     // ------------------------------------------------------------------ derived state
@@ -488,10 +492,26 @@ require([
         }
         return ['', '', ''];
     }
+
+    // the Scout's live line: what it is reading right now (state working, idle, or stopped after 90 s without word)
+    function scoutNow(P) {
+        var s = (data.agents || []).filter(function (a) { return a.agent === 'scout'; })[0];
+        var line = el('div', P + '-scout');
+        if (!s) { return line.addClass(P + '-scout-off').append(el('span', P + '-scout-dot'), el('span', null, 'Scout now: no word yet')); }
+        var st = s.state || 'idle', host = '';
+        var m = /^https?:\/\/([^\/?#]+)/.exec(String(s.url || ''));
+        if (m) { host = m[1]; }
+        line.addClass(P + '-scout-' + st).attr('title', (s.activity || st) + (s.url ? ' · ' + s.url : ''));
+        line.append(el('span', P + '-scout-dot'), el('b', null, 'Scout now'),
+                    el('span', P + '-scout-doing', st === 'stopped' ? 'stopped: no word for 90 s' : (s.doing || s.activity || st)));
+        if (s.cve_id) { line.append(cveLink(P === 'gzk' ? 'gzk-cve-sm' : 'gzc-cve-sm', s.cve_id)); }
+        if (host && String(s.doing || '').indexOf(host) < 0) { line.append(el('span', P + '-scout-host', host)); }
+        return line;
+    }
     function renderAgents() {
         var state = {};
         (data.agents || []).forEach(function (a) { state[a.agent] = a.state || 'idle'; });
-        var b = body(S.agents).empty();
+        var b = body(S.agents).empty().append(scoutNow('gzk'));
         PIPELINE.forEach(function (a, i) {
             var s = state[a] || 'idle', w = agentWork(a);
             var t = llmTotals((data.llm || []).filter(function (m) { return m.agent === a; }));

@@ -268,3 +268,16 @@ body.gzc-resizing .gzc-drawer { transition: none !important; }
 #gz-command .gzc-table a.gzc-badge, #gz-command .gzc-table .gzc-badge { white-space: nowrap; width: auto; }
 #gz-command .gzc-table td:last-child a.gzc-badge { white-space: normal; }
 #gz-command .gzc-badge::before { flex: none; }
+
+/* Scout now: the live line under the pipeline title */
+#gz-command .gzc-scout { display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; padding: 6px 10px; border-radius: 8px;
+  background: rgba(62,142,247,.08); color: #C9D1DC; font-size: 13px; min-width: 0; }
+#gz-command .gzc-scout b { color: #fff; white-space: nowrap; }
+#gz-command .gzc-scout-doing { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#gz-command .gzc-scout-host { color: var(--muted); font-size: 12px; }
+#gz-command .gzc-scout-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--muted); }
+#gz-command .gzc-scout-working .gzc-scout-dot { background: #3E8EF7; animation: gzc-scoutblink 1s ease-in-out infinite; }
+#gz-command .gzc-scout-stopped .gzc-scout-dot { background: #F5A524; }
+#gz-command .gzc-scout-stopped .gzc-scout-doing { color: #F5A524; }
+#gz-command .gzc-stopped { border-color: rgba(245,165,36,.6); opacity: .8; }
+@keyframes gzc-scoutblink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }

@@ -73,3 +73,16 @@ def test_side_panel_can_be_stretched(view, root):
 def test_calm_view_shows_hallucinations_and_statistics_at_the_bottom():
     js = _static("gz_command_calm", "script").read_text()
     assert "renderQuality" in js and "Hallucinations" in js
+
+
+@pytest.mark.parametrize("view,root", VIEWS)
+def test_view_shows_what_the_scout_is_doing_now(view, root):
+    js = _static(view, "script").read_text()
+    assert "scoutNow(" in js and "activity doing cve_id url" in js
+
+
+def test_calm_view_logo_follows_the_theme():
+    js = _static("gz_command_calm", "script").read_text()
+    assert "gz_logo_' + (t === 'dark' ? 'dark' : 'light')" in js
+    for f in ("gz_logo_dark.png", "gz_logo_light.png"):
+        assert (APP / "appserver/static" / f).exists()

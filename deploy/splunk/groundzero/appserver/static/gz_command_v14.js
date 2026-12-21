@@ -110,7 +110,7 @@ require([
     search('sources', 'sourcetype="gz:source" | sort 0 - sent_at | dedup event_key | table cve_id url domain kind kept reason facts');
     search('next', 'sourcetype="gz:next"' + LATEST + '| sort 0 cve_id order | table cve_id order action cites');
     search('agents', 'sourcetype="gz:agent" | sort 0 - sent_at | dedup event_key | sort 0 - _time | dedup agent ' +
-           '| table agent state');
+           '| table agent state activity doing cve_id url');
     search('llm', 'sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key ' +
            '| eval model=coalesce(model_name, model) | fillnull value="none" agent model cve_id phase replayed ' +
            '| stats count AS calls sum(tokens_in) AS tin ' +
@@ -140,7 +140,7 @@ require([
     function skeleton() {
         root.empty();
         var head = el('div', 'gzc-head');
-        head.append(el('div', 'gzc-brand').append($('<img class="gzc-logo" alt="Ground Zero">').attr('src', '/static/app/groundzero/gz_logo_dark.png'),
+        head.append(el('div', 'gzc-brand').append($('<img class="gzc-logo" alt="Ground Zero">').attr('src', '/static/app/groundzero/gz_logo_dark.png?v=2'),
             el('span', 'gzc-sub', 'How open are we to exploited CVEs')));
         S.clock = el('span', 'gzc-clock');
         head.append(el('div', 'gzc-right').append(el('span', 'gzc-live-dot'), el('span', 'gzc-live', 'LIVE'), S.clock,
@@ -272,12 +272,29 @@ require([
         return ['', ''];
     }
 
+
+    // the Scout's live line: what it is reading right now (state working, idle, or stopped after 90 s without word)
+    function scoutNow(P) {
+        var s = (data.agents || []).filter(function (a) { return a.agent === 'scout'; })[0];
+        var line = el('div', P + '-scout');
+        if (!s) { return line.addClass(P + '-scout-off').append(el('span', P + '-scout-dot'), el('span', null, 'Scout now: no word yet')); }
+        var st = s.state || 'idle', host = '';
+        var m = /^https?:\/\/([^\/?#]+)/.exec(String(s.url || ''));
+        if (m) { host = m[1]; }
+        line.addClass(P + '-scout-' + st).attr('title', (s.activity || st) + (s.url ? ' · ' + s.url : ''));
+        line.append(el('span', P + '-scout-dot'), el('b', null, 'Scout now'),
+                    el('span', P + '-scout-doing', st === 'stopped' ? 'stopped: no word for 90 s' : (s.doing || s.activity || st)));
+        if (s.cve_id) { line.append(cveLink(P === 'gzk' ? 'gzk-cve-sm' : 'gzc-cve-sm', s.cve_id)); }
+        if (host && String(s.doing || '').indexOf(host) < 0) { line.append(el('span', P + '-scout-host', host)); }
+        return line;
+    }
     function renderPipeline() {
         var state = {};
         (data.agents || []).forEach(function (a) { state[a.agent] = a.state || 'idle'; });
         S.pipe.empty().append(el('div', 'gzc-pipe-cap').append(
             el('span', 'gzc-pipe-title', 'How a new CVE becomes a graded fleet'),
-            el('span', 'gzc-dsub', ' · each agent: what it did so far and what it cost · click one for its decisions and checks')));
+            el('span', 'gzc-dsub', ' · each agent: what it did so far and what it cost · click one for its decisions and checks')),
+            scoutNow('gzc'));
         var row = el('div', 'gzc-pipe-row');
         PIPELINE.forEach(function (a, i) {
             var s = state[a] || 'idle', w = agentWork(a);

@@ -329,3 +329,23 @@ body.gzc-resizing .gzc-drawer { transition: none !important; }
 #gz-calm .gzc-back { display: inline-block; margin-bottom: 10px; color: var(--accent); font-size: 13px; }
 #gz-calm .gzc-quote { padding: 10px 12px; border-left: 3px solid var(--down); background: var(--soft); border-radius: 0 8px 8px 0; }
 #gz-calm .gzc-prompt { max-height: 420px; }
+
+/* logo: the image carries the name; height matches the title row */
+#gz-calm .gzk-brand { display: flex; align-items: center; }
+#gz-calm .gzk-logo { height: 26px; width: auto; display: block; }
+#gz-calm .gzk-title { align-items: center; }
+
+/* Scout now: one live line above the agents; the Scout row breathes while it works */
+#gz-calm .gzk-scout { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin: 2px 0 6px; border-radius: 9px;
+  background: var(--soft); color: var(--ink-2); font-size: 13px; min-width: 0; }
+#gz-calm .gzk-scout b { font-weight: 500; color: var(--ink); white-space: nowrap; }
+#gz-calm .gzk-scout-doing { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#gz-calm .gzk-scout-host { color: var(--muted); font-size: 12px; white-space: nowrap; }
+#gz-calm .gzk-scout-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--muted); }
+#gz-calm .gzk-scout-working .gzk-scout-dot { background: var(--accent); animation: gzk-breathe 1.2s ease-in-out infinite; }
+#gz-calm .gzk-scout-stopped .gzk-scout-dot { background: var(--warn); border-radius: 1px; transform: rotate(45deg); }
+#gz-calm .gzk-scout-stopped .gzk-scout-doing { color: var(--warn); }
+#gz-calm .gzk-agent.gzk-s-working { animation: gzk-pulse 1.6s ease-in-out infinite; border-radius: 8px; }
+#gz-calm .gzk-s-stopped .gzk-state { border-color: var(--warn); border-radius: 2px; }
+@keyframes gzk-pulse { 0%, 100% { background-color: transparent; } 50% { background-color: color-mix(in srgb, var(--accent) 12%, transparent); } }
+@media (prefers-reduced-motion: reduce) { #gz-calm .gzk-agent.gzk-s-working { animation: none; background: color-mix(in srgb, var(--accent) 8%, transparent); } }

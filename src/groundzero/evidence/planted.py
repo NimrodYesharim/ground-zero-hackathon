@@ -19,12 +19,15 @@ def plant(run_id: int, cve_id: str, card: dict[str, Any], facts: list) -> tuple[
     target = next((f for f in facts if not f.present and "software" in f.proofs), None)
     rng = next((r for r in card.get("affected", []) if r.get("from")), None)
     if target is None or rng is None:
+        runs.message(run_id, "gatekeeper", "planted claim NOT made: no device without the product, or no affected "
+                     "range on the card; this run does not show the Gatekeeper catching it")
         return None
     version = str(rng["from"])
+    product = next((p.get("product") for p in card.get("products", []) if p.get("product")), None) or "the affected product"
     cid, verdict = gatekeeper.submit(
         agent="planted", subject={"cve_id": cve_id, "device_id": target.device_id, "planted": True},
-        statement=f"[planted] {target.device_id} runs the affected product at version {version}",
-        value={"version": version}, proof_ids=[target.proofs["software"]], run_id=run_id, planted=True,
+        statement=f"[planted] {target.device_id} runs {product} at version {version}",
+        value={"product": product, "version": version}, proof_ids=[target.proofs["software"]], run_id=run_id, planted=True,
         claim_key=f"planted:{run_id}")
     runs.message(run_id, "gatekeeper", f"planted claim on {target.device_id}: {verdict} (it must be rejected)")
     return cid, verdict

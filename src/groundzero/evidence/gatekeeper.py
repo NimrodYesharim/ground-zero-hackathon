@@ -108,6 +108,9 @@ def stage1(claim: dict[str, Any], proofs: dict[int, dict[str, Any]]) -> tuple[st
         missing.append(str(n))
     if not missing:
         return SUPPORTED, "every claimed value is in the cited proof", None
+    if all(proofs[p]["kind"] in ("device_fact", "command_output") for p in pids):
+        # a device's own record is exact for what it covers: a value it does not show is not supported
+        return UNSUPPORTED, f"the device's own record does not show {', '.join(missing[:3])}", text[:500]
     return None, f"value not found literally in the proof: {', '.join(missing[:3])}", text[:500]
 
 

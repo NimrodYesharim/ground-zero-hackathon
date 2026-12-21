@@ -27,9 +27,8 @@ def publish(scenario: str) -> dict:
                  published_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     config.FEED_DIR.mkdir(parents=True, exist_ok=True)
     target = config.FEED_DIR / f"{entry['cve_id']}.json"
-    if target.exists():
-        old = json.loads(target.read_text())
-        entry["published_at"] = old.get("published_at", entry["published_at"])  # same entry, not a new one
+    # each publish is a new feed entry (its own time), so each demo is one run started by the heartbeat;
+    # the pages and the card are unchanged, so the intel step has nothing new and the answers replay
     target.write_text(json.dumps(entry, indent=1))
     # the unrelated entries that triage is seen to turn down (data, spec 017 FR-007)
     extra = config.DATA_DIR / "feed" / "unrelated"
@@ -138,14 +137,16 @@ def print_score(run: dict) -> None:
     sc = run.get("score") or {}
     pct = lambda x: "n/a" if x is None else f"{float(x):.0%}"  # noqa: E731
     print("\n=== score ===")
-    print(f"run {run['run_id']} · {run['scenario']} · {', '.join(run['cve_ids'])} · mode {run['mode']}")
+    print(f"run {run['run_id']} · {run['scenario']} · {', '.join(run['cve_ids'])} · mode {run['mode']}"
+          + (f" ({run['mode_note']})" if run.get("mode_note") else ""))
     print(f"devices {run.get('device_count')} in {run.get('variant_count')} variants; "
           f"{run.get('model_variants')} variant(s) sent to the model")
     if sc.get("agreement") is None:
         print("agreement: no key entries for this CVE (scored for hallucinations only)")
     else:
         print(f"agreement {pct(sc['agreement'])} · precision {pct(sc['precision'])} · recall {pct(sc['recall'])} "
-              f"· wrongly confirmed {sc['false_confirmed']}")
+              f"· wrongly confirmed {sc['false_confirmed']} · keyed {(sc.get('hallucination') or {}).get('keyed_devices', '?')} "
+              f"of {run.get('device_count') or '?'} devices (the rest are not in the key for this CVE)")
     h = sc.get("hallucination") or {}
     for name, x in sorted((h.get("agents") or {}).items()):
         print(f"  {name:<12} claims {x['claims']:>4}  rejected {x['rejected']:>3}  rate {x['rate']:.1%}")

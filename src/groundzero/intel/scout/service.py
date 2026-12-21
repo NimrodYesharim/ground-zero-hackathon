@@ -22,7 +22,7 @@ from pydantic import BaseModel
 
 from groundzero import config, db
 from groundzero.evidence import decisions
-from groundzero.intel.scout import decide, fetch, live
+from groundzero.intel.scout import decide, fetch, live, session
 from groundzero.intel.scout.state import SettingsError, State
 
 
@@ -146,9 +146,13 @@ class Scout:
                 return None
             self.state.log_fetch(url, None, "ok", "seeded copy")
             return fetch.drop_code(page[0]), page[1]
-        if config.OFFLINE:
-            self.state.log_fetch(url, None, "blocked", "offline: no outside fetch")
-            return None
+        if config.OFFLINE or settings.get("mode") == "replay":   # the recorded live session; never the web
+            rec = session.load_page(url)
+            if rec is None:
+                self.state.log_fetch(url, None, "blocked", "offline: no outside fetch and no recording")
+                return None
+            self.state.log_fetch(url, None, "ok", f"replay of live session {session.name()}")
+            return rec
         self.live_fetcher = self.live_fetcher or fetch.LiveFetcher(settings)
         self.live_fetcher.settings = settings
         m = live.NVD_DETAIL.match(url)
@@ -159,6 +163,7 @@ class Scout:
                 return None
             text, refs, _ = live.render_nvd(cve)
             self.state.log_fetch(url, None, "ok", "live record")
+            session.save_page(url, text, refs)
             return text, refs
         status, body, ctype = self.live_fetcher.get(url)
         if status != 200 or not body:
@@ -170,6 +175,7 @@ class Scout:
         else:
             links, text = [], body
         self.state.log_fetch(url, None, "ok", "live")
+        session.save_page(url, fetch.drop_code(text), links)
         return fetch.drop_code(text), links
 
     # cycle ------------------------------------------------------------------------------------
@@ -219,7 +225,14 @@ class Scout:
             if (not config.OFFLINE and settings.get("mode") == "live"
                     and time.time() - self.last_feed_read >= settings["feed_interval_minutes"] * 60):
                 self.last_feed_read = time.time()
-                for e in live.read_feeds(settings, self.state):
+                entries = live.read_feeds(settings, self.state)
+                session.save_entries(entries)
+                for e in entries:
+                    self.process_entry(e)
+            elif ((config.OFFLINE or settings.get("mode") == "replay")
+                  and time.time() - self.last_feed_read >= 30):
+                self.last_feed_read = time.time()   # replay: the recorded session's entries, no outside call
+                for e in session.load_entries():
                     self.process_entry(e)
             self.revisit()
 
@@ -253,7 +266,9 @@ def post_settings(c: Change) -> dict[str, Any]:
 @app.get("/status")
 def status() -> dict[str, Any]:
     assert _scout
-    return _scout.state.stats()
+    mode = _scout.state.settings().get("mode")
+    shown = "replay" if config.OFFLINE else ("recorded example" if mode == "replay" else "live")
+    return dict(_scout.state.stats(), mode=shown, session=session.info())
 
 
 def loop(scout: Scout) -> None:

@@ -68,14 +68,16 @@ def watch(beat_id: int | None) -> dict[str, Any]:
     for u in unread:
         _queue("intel", u["cve_id"], {"unread": u["n"]}, f"doc:{u['last']}", beat_id)
     saw["unread_docs"] = sum(u["n"] for u in unread)
-    # 3. card versions that no run has graded yet, once their documents are all read
-    cards = _q("SELECT c.cve_id, c.version, c.changed_fields FROM intel_cards_current c WHERE c.cve_id = ANY(%s) "
-               "AND NOT EXISTS (SELECT 1 FROM work_queue w WHERE w.kind = 'run' AND w.cve_id = c.cve_id "
-               "AND w.trigger_key = 'card:v' || c.version) "
+    # 3. a run per relevant CVE for each (newest feed entry, card version) not run yet, once its documents are
+    #    all read: a new card version or a new feed entry starts one run (spec 017: work starts from a feed entry)
+    cards = _q("SELECT c.cve_id, c.version, c.changed_fields, (SELECT max(entry_id) FROM feed_entries f "
+               "WHERE f.cve_id = c.cve_id AND f.deep_look) AS entry_id FROM intel_cards_current c WHERE c.cve_id = ANY(%s) "
                "AND NOT EXISTS (SELECT 1 FROM source_docs d WHERE d.cve_id = c.cve_id AND d.read_at IS NULL)", (rel_ids,))
+    cards = [c for c in cards if not _q("SELECT 1 FROM work_queue WHERE kind = 'run' AND cve_id = %s AND trigger_key = %s",
+                                        (c["cve_id"], f"card:v{c['version']}:entry:{c['entry_id']}"))]
     for c in cards:
-        _queue("run", c["cve_id"], {"card_version": c["version"], "changed_fields": c["changed_fields"]},
-               f"card:v{c['version']}", beat_id)
+        _queue("run", c["cve_id"], {"card_version": c["version"], "changed_fields": c["changed_fields"],
+                                    "entry_id": c["entry_id"]}, f"card:v{c['version']}:entry:{c['entry_id']}", beat_id)
     saw["new_cards"] = len(cards)
     return saw
 

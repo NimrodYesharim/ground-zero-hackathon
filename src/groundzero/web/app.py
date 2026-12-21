@@ -167,7 +167,12 @@ def live() -> dict[str, Any]:
     cards = q("SELECT cve_id, version, created_at FROM intel_cards_current ORDER BY created_at DESC LIMIT 20")
     gk = q("SELECT agent, verdict, count(*) AS n FROM claims WHERE run_id IS NULL GROUP BY 1, 2 ORDER BY 1, 2")
     cost = one("SELECT coalesce(sum(cost_usd), 0) AS today, count(*) AS calls FROM llm_calls WHERE created_at >= current_date AND NOT replayed")
-    return {"entries": entries, "decisions": scout, "docs": docs, "cards": cards, "gatekeeper": gk, "cost": cost}
+    try:
+        scout_status = requests.get(f"{SCOUT}/status", timeout=3).json()
+    except Exception:
+        scout_status = {"mode": "unknown", "session": {}}
+    return {"entries": entries, "decisions": scout, "docs": docs, "cards": cards, "gatekeeper": gk, "cost": cost,
+            "scout": {"mode": scout_status.get("mode"), "session": scout_status.get("session")}}
 
 
 @app.get("/api/settings")

@@ -169,7 +169,7 @@ async function refreshRun() {
 function renderBar() {
   const r = S.run.run;
   const cost = (+r.cost_usd || 0).toFixed(4);
-  $("runmeta").innerHTML = `run ${r.run_id} · <b>${esc(r.scenario)}</b> · ${esc((r.cve_ids || []).join(", "))} · ${esc(r.mode)}`
+  $("runmeta").innerHTML = `run ${r.run_id} · <b>${esc(r.scenario)}</b> · ${esc((r.cve_ids || []).join(", "))} · ${r.mode === "offline" ? '<b style="color:var(--warn)">replay</b>' : esc(r.mode)}${r.mode_note ? ` <span style="color:var(--warn)">(${esc(r.mode_note)})</span>` : ""}`
     + ` · ${r.status === "running" ? '<span class="live">RUNNING</span>' : esc(r.status)}`
     + ` · search: <b>${esc((r.search_backend || "not yet").split(":")[0])}</b>`
     + ` · cost $${cost}` + (r.trigger && (r.trigger.entry_id || r.trigger.feed_entry) ? ` · started by beat ${esc(r.trigger.beat_id ?? r.beat_id ?? "")} on feed entry ${esc(r.trigger.entry_id ?? "")}` : "");
@@ -194,7 +194,7 @@ function renderFigs() {
     + fig(`${r.variant_count ?? "–"}<span class="dim small"> / ${r.model_variants ?? 0} to Jev</span>`, "variants")
     + GRADES.map(k => fig(g[k] || 0, gname(k), `var(--${k})`)).join("")
     + fig(h.devices || 0, `devices hit · ${h.success || 0} exploited`, h.success ? "var(--bad)" : "")
-    + fig(s ? pct(s.agreement) : "–", s ? `agreement · ${s.false_confirmed} wrongly confirmed` : "score after the run")
+    + fig(s ? pct(s.agreement) : "–", s ? `agreement on ${(s.hallucination || {}).keyed_devices ?? "?"} of ${r.device_count ?? "?"} keyed · ${s.false_confirmed} wrongly confirmed` : "score after the run")
     + fig(`${rej}/${total}`, `claims rejected · ${planted || "no planted claim"}`)
     + (top.length ? `<div class="fig"><span>top exposed</span><div class="chips">${top.map(d => `<a onclick="pick('${d.device_id}')">${esc(d.device_id)}</a>`).join(" ")}</div></div>` : "");
 }
@@ -321,7 +321,7 @@ async function renderTab() {
     const s = S.run.score;
     if (!s) { el.innerHTML = '<span class="dim">The scorer posts the score when the run finishes.</span>'; return; }
     const pct = (v) => v == null ? "–" : Math.round(v * 100) + "%";
-    let h = `<div>Agreement <b>${pct(s.agreement)}</b> · precision ${pct(s.precision)} · recall ${pct(s.recall)} · wrongly confirmed <b>${s.false_confirmed}</b> · ${(s.hallucination || {}).keyed_devices ?? "–"} devices in the key</div>`;
+    let h = `<div>Agreement <b>${pct(s.agreement)}</b> · precision ${pct(s.precision)} · recall ${pct(s.recall)} · wrongly confirmed <b>${s.false_confirmed}</b> · ${(s.hallucination || {}).keyed_devices ?? "–"} of ${S.run.run.device_count ?? "–"} devices in the key for this CVE (only those are scored)</div>`;
     h += `<table><thead><tr><th>key \\ run</th>${GRADES.map(g => `<th>${gname(g)}</th>`).join("")}</tr></thead><tbody>` + GRADES.map(k =>
       `<tr><td>${badge(k)}</td>${GRADES.map(g => `<td>${((s.per_grade || {})[k] || {})[g] || ""}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
     const hal = (s.hallucination || {}).agents || {};
@@ -395,7 +395,13 @@ async function openLive() {
 async function renderLive() {
   const d = await api("/api/live");
   const gk = d.gatekeeper.reduce((a, r) => { a[r.verdict || "pending"] = (a[r.verdict || "pending"] || 0) + r.n; return a; }, {});
-  $("runmeta").innerHTML = `<span class="live">LIVE</span> intel · model cost today $${(+d.cost.today).toFixed(4)} (${d.cost.calls} live call(s)) · Gatekeeper: ${Object.entries(gk).map(([k, v]) => `${esc(k)} ${v}`).join(", ") || "no claims yet"}`;
+  const sc = d.scout || {}, ses = sc.session || {};
+  const when = ses.started ? new Date(ses.started * 1000).toLocaleString() : "";
+  const badgeLive = sc.mode === "live" ? '<span class="live">LIVE</span>'
+    : `<span class="live" style="background:var(--warn)">${esc((sc.mode || "").toUpperCase())}</span> session ${esc(ses.session || "")}${when ? ", recorded " + esc(when) : ""}`;
+  const btn = sc.mode === "recorded example" ? `<button onclick="setMode('live')">Back to live</button>`
+    : sc.mode === "live" && ses.recorded ? `<button onclick="setMode('replay')">Play recorded example</button>` : "";
+  $("runmeta").innerHTML = `${badgeLive} ${btn} intel · model cost today $${(+d.cost.today).toFixed(4)} (${d.cost.calls} live call(s)) · Gatekeeper: ${Object.entries(gk).map(([k, v]) => `${esc(k)} ${v}`).join(", ") || "no claims yet"}`;
   $("figs").innerHTML = fig(d.entries.length, "feed entries") + fig(d.entries.filter(e => e.deep_look).length, "taken for a deep look")
     + fig(d.docs.length, "pages kept") + fig(d.cards.length, "cards");
   $("lv-entries").innerHTML = d.entries.map(e => `<div class="item small"><b>${esc(e.cve_id)}</b> ${esc(e.name || "")} · ${e.deep_look ? '<b class="v-supported">deep look</b>' : '<span class="dim">passed over</span>'}<div class="dim">${esc(e.reason || "")}</div></div>`).join("") || '<span class="dim">no entries yet</span>';
@@ -403,6 +409,13 @@ async function renderLive() {
   $("lv-docs").innerHTML = d.docs.map(x => `<div class="item small"><b>${esc(x.cve_id)}</b> <span class="mono">${esc(x.url)}</span><div class="dim">${esc(x.kind || "")} · ${x.read_at ? "read by the Librarian" : "not read yet"}</div></div>`).join("") || '<span class="dim">none yet</span>';
   $("lv-cards").innerHTML = d.cards.map(c => `<div class="item small"><b>${esc(c.cve_id)}</b> version ${esc(c.version)} · ${esc(c.created_at)}</div>`).join("") || '<span class="dim">none yet</span>';
 }
+
+async function setMode(m) {
+  const r = await fetch("/api/settings", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ changes: { mode: m } }) });
+  if (!r.ok) alertBar((await r.json()).detail || "refused");
+  renderLive();
+}
+function alertBar(t) { $("finalnote").innerHTML = `<div class="note warnnote">${esc(t)}</div>`; }
 
 // ---------- start ----------
 $("compact").onclick = () => { document.documentElement.classList.toggle("compact"); $("compact").classList.toggle("on"); };

@@ -147,6 +147,9 @@ def search(indicators: dict[str, Any], device_ids: list[str] | None = None,
     sp["cross_check"] = {"same": a == b, "splunk": len(a), "stored": len(b),
                          "splunk_only": sorted(a - b)[:20], "stored_only": sorted(b - a)[:20]}
     sp["backend_reason"] = f"Splunk healthy ({why})" + ("" if a == b else "; cross-check differs from the stored logs")
+    if a != b:   # 010 FR-009: proofs come from the stored logs; Splunk's search text and id stay on them
+        sp["hits"], sp["total"], sp["capped"] = stored["hits"], stored["total"], stored["capped"]
+        sp["backend_reason"] += ", so the stored-log hits are used"
     return sp
 
 

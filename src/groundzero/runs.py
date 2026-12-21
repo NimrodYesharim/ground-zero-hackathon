@@ -15,6 +15,7 @@ class RunBusy(RuntimeError):
 def start_run(scenario: str, cve_ids: list[str], trigger: dict[str, Any] | None = None,
               beat_id: int | None = None) -> int:
     mode = "offline" if config.OFFLINE else "online"
+    llm.reset_degraded()   # each run tries the live services again; a drop mid-run switches it to recordings
     try:
         with db.connect() as conn:
             row = conn.execute(

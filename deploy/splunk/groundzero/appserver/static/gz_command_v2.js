@@ -68,7 +68,7 @@ require([
     }
 
     search('cases', 'sourcetype="gz:case"' + LATEST + '| table _time cve_id device hostname device_type grade ' +
-           'internet_facing decided_by reason os criticality rule_trace facts collect');
+           'decided_by reason os criticality rule_trace facts collect');
     search('hits', 'sourcetype="gz:hit"' + LATEST + '| table _time cve_id device hostname outcome indicator src_ip log_id');
     search('rules', 'sourcetype="gz:rule"' + LATEST + '| table cve_id state spl saved_search tp fp');
     search('intel', 'sourcetype="gz:intel" kind="entry" deep_look="true" | sort 0 - sent_at | dedup event_key ' +
@@ -109,7 +109,7 @@ require([
         root.append(S.shade, S.drawer);
         $(document).on('keydown', function (ev) { if (ev.key === 'Escape') { closeDrawer(); } });
         var defs = [['exposed', 'Devices exposed', 'confirmed or likely', 'gzc-red'],
-                    ['inet', 'Internet-facing exposed', 'reachable from outside', 'gzc-orange'],
+                    ['cves', 'Exploited CVEs hitting us', 'with an exposed device', 'gzc-orange'],
                     ['unknown', 'Unknown', 'a fact to collect', 'gzc-grey'],
                     ['cover', 'Rule coverage', 'exposed CVEs with an enabled rule', 'gzc-blue'],
                     ['seen', 'Attacks seen', 'log lines the hunt found', 'gzc-red'],
@@ -134,10 +134,9 @@ require([
         var dev = {};
         (data.cases || []).forEach(function (c) {
             var d = dev[c.device] || (dev[c.device] = {device: c.device, hostname: c.hostname, grade: 'not_affected',
-                                                       inet: false, cves: []});
+                                                       cves: []});
             if ((RANK[c.grade] || 0) > (RANK[d.grade] || 0)) { d.grade = c.grade; }
             if (exposedGrade(c.grade)) { d.cves.push(c.cve_id); }
-            if (String(c.internet_facing) === 'true') { d.inet = true; }
         });
         return dev;
     }
@@ -173,7 +172,9 @@ require([
             var dev = worstByDevice(), ids = Object.keys(dev);
             var ex = ids.filter(function (i) { return exposedGrade(dev[i].grade); });
             setKpi('exposed', ex.length, true, 'confirmed or likely · of ' + ids.length + ' graded');
-            setKpi('inet', ex.filter(function (i) { return dev[i].inet; }).length, true);
+            var hitCves = {};
+            data.cases.forEach(function (c) { if (exposedGrade(c.grade)) { hitCves[c.cve_id] = 1; } });
+            setKpi('cves', Object.keys(hitCves).length, true);
             setKpi('unknown', ids.filter(function (i) { return dev[i].grade === 'unknown'; }).length, true);
             if (data.rules) {
                 var exCves = {}, on = {};
@@ -237,8 +238,7 @@ require([
             now[d.device] = d.grade;
             counts[d.grade] = (counts[d.grade] || 0) + 1;
             var sq = devLink('gzc-sq gzc-bg-' + d.grade, null, d.device)
-                .attr('title', d.hostname + ' · ' + LABEL[d.grade] + (d.inet ? ' · internet-facing' : ''));
-            if (d.inet && exposedGrade(d.grade)) { sq.addClass('gzc-sq-inet'); }
+                .attr('title', d.hostname + ' · ' + LABEL[d.grade]);
             if (!first && old[d.device] !== d.grade) { sq.addClass('gzc-pulse'); }
             grid.append(sq);
         });
@@ -361,8 +361,7 @@ require([
         S.drawer.append(el('div', 'gzc-dkind', 'Device'),
                         el('div', 'gzc-dtitle').append(el('span', null, d.hostname || id), ' ', gradeChip(worst)),
                         el('div', 'gzc-dsub', [String(d.device_type || '').replace(/_/g, ' '), d.os,
-                            d.criticality ? 'criticality ' + d.criticality : null,
-                            String(d.internet_facing) === 'true' ? 'internet-facing' : 'internal']
+                            d.criticality ? 'criticality ' + d.criticality : null]
                             .filter(Boolean).join(' · ')),
                         el('div', 'gzc-dofirst', DO_FIRST[worst]));
         var exposed = rows.filter(function (r) { return RANK[r.grade] >= 3; });
@@ -439,8 +438,7 @@ require([
             .forEach(function (r) {
                 ds.append(el('div', 'gzc-alert').append(gradeChip(r.grade),
                     el('div', 'gzc-alert-main').append(devLink('gzc-host', r.hostname || r.device, r.device),
-                                                       el('div', 'gzc-alert-detail', r.reason || '')),
-                    String(r.internet_facing) === 'true' ? el('span', 'gzc-chip', 'internet-facing') : null));
+                                                       el('div', 'gzc-alert-detail', r.reason || ''))));
             });
         S.drawer.append(ds);
         var rs = section('Detection rule');

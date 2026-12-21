@@ -1,0 +1,381 @@
+{
+ "title": "Ground Zero device",
+ "description": "One device: its exploited CVEs, the facts and proofs behind each grade, checks, hits and cost.",
+ "inputs": {
+  "in_dev": {
+   "type": "input.dropdown",
+   "title": "Device",
+   "options": {
+    "token": "device",
+    "items": ">frame(label, value) | objects()",
+    "selectFirstSearchResult": true
+   },
+   "context": {
+    "formattedConfig": {
+     "number": {
+      "prefix": ""
+     }
+    },
+    "label": "> primary | seriesByName(\"label\") | renameSeries(\"label\") | formatByType(formattedConfig)",
+    "value": "> primary | seriesByName(\"value\") | renameSeries(\"value\") | formatByType(formattedConfig)"
+   },
+   "dataSources": {
+    "primary": "ds_devlist"
+   }
+  }
+ },
+ "visualizations": {
+  "t_back": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "[\u2190 Overview](/app/groundzero/gz_overview) \u00b7 [Fleet](/app/groundzero/gz_fleet) \u00b7 **$device$**",
+    "fontSize": "custom",
+    "customFontSize": 20
+   }
+  },
+  "h_host": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": ""
+   },
+   "title": "Hostname",
+   "dataSources": {
+    "primary": "ds_h_host"
+   }
+  },
+  "h_os": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": ""
+   },
+   "title": "Type and OS",
+   "dataSources": {
+    "primary": "ds_h_os"
+   }
+  },
+  "h_exp": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": ""
+   },
+   "title": "Exposure",
+   "dataSources": {
+    "primary": "ds_h_exp"
+   }
+  },
+  "h_worst": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": ""
+   },
+   "title": "Worst grade",
+   "dataSources": {
+    "primary": "ds_h_worst"
+   }
+  },
+  "dv": {
+   "type": "splunk.table",
+   "options": {
+    "count": 5,
+    "columnFormat": {
+     "grade": {
+      "rowBackgroundColors": "> table | seriesByName(\"grade\") | matchValue(gradeColors)"
+     }
+    }
+   },
+   "title": "Exploited CVEs and this device's grade \u00b7 click a CVE for the intel card",
+   "dataSources": {
+    "primary": "ds_dv"
+   },
+   "context": {
+    "gradeColors": [
+     {
+      "match": "confirmed",
+      "value": "#E5484D"
+     },
+     {
+      "match": "likely",
+      "value": "#F5A623"
+     },
+     {
+      "match": "unknown",
+      "value": "#8B8D98"
+     },
+     {
+      "match": "mitigated",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "not_affected",
+      "value": "#30A46C"
+     },
+     {
+      "match": "hit: success",
+      "value": "#B42318"
+     },
+     {
+      "match": "hit: attempt",
+      "value": "#7A5AF8"
+     }
+    ]
+   },
+   "eventHandlers": [
+    {
+     "type": "drilldown.linkToDashboard",
+     "options": {
+      "app": "groundzero",
+      "dashboard": "gz_vulnerability",
+      "tokens": [
+       {
+        "token": "cve",
+        "value": "row.CVE.value"
+       }
+      ],
+      "newTab": false
+     }
+    }
+   ]
+  },
+  "df": {
+   "type": "splunk.table",
+   "options": {
+    "count": 8
+   },
+   "title": "What the device's own record shows (the proofs)",
+   "dataSources": {
+    "primary": "ds_df"
+   }
+  },
+  "dh": {
+   "type": "splunk.table",
+   "options": {
+    "count": 8
+   },
+   "title": "Gatekeeper verdicts and hunt hits",
+   "dataSources": {
+    "primary": "ds_dh"
+   }
+  },
+  "dc": {
+   "type": "splunk.table",
+   "options": {
+    "count": 5
+   },
+   "title": "Cost of this device's intel",
+   "dataSources": {
+    "primary": "ds_dc"
+   }
+  }
+ },
+ "dataSources": {
+  "ds_devlist": {
+   "type": "ds.search",
+   "name": "ds_devlist",
+   "options": {
+    "query": "index=gz_runs sourcetype=\"gz:case\" | stats first(hostname) AS h by device | eval label=device.\" \u00b7 \".h, value=device | table label value",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "60s",
+    "refreshType": "delay"
+   }
+  },
+  "ds_d": {
+   "type": "ds.search",
+   "name": "ds_d",
+   "options": {
+    "query": "index=gz_runs sourcetype!=\"gz:llm\" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, \"live\") | eventstats max(eval(if(sourcetype=\"gz:run\", run_id, null()))) AS latest_run by scenario | where isnull(run_id) OR run_id=latest_run | search device=\"$device$\" | table _time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator outcome path status claim_id agent model statement verdict stage planted agreement precision recall false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded card_action whats_new times_seen cost_grade cost_grade_live tokens_grade cost_checks cost_checks_live cost_hunt cost_hunt_live cost_intel cost_intel_live cost_total cost_total_live phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "5s",
+    "refreshType": "delay"
+   }
+  },
+  "ds_h_host": {
+   "type": "ds.chain",
+   "name": "ds_h_host",
+   "options": {
+    "extend": "ds_d",
+    "query": "| search sourcetype=\"gz:case\" | head 1 | eval v=hostname | fields v"
+   }
+  },
+  "ds_h_os": {
+   "type": "ds.chain",
+   "name": "ds_h_os",
+   "options": {
+    "extend": "ds_d",
+    "query": "| search sourcetype=\"gz:case\" | head 1 | eval v=device_type.\" \u00b7 \".os | fields v"
+   }
+  },
+  "ds_h_exp": {
+   "type": "ds.chain",
+   "name": "ds_h_exp",
+   "options": {
+    "extend": "ds_d",
+    "query": "| search sourcetype=\"gz:case\" | head 1 | eval v=exposure | fields v"
+   }
+  },
+  "ds_h_worst": {
+   "type": "ds.chain",
+   "name": "ds_h_worst",
+   "options": {
+    "extend": "ds_d",
+    "query": "| search sourcetype=\"gz:case\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | stats max(rank) AS r first(device_type) AS device_type by device | eval grade=case(r=5, \"confirmed\", r=4, \"likely\", r=3, \"unknown\", r=2, \"mitigated\", true(), \"not_affected\") | fields grade"
+   }
+  },
+  "ds_dv": {
+   "type": "ds.chain",
+   "name": "ds_dv",
+   "options": {
+    "extend": "ds_d",
+    "query": "| search sourcetype=\"gz:case\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | sort - rank | table cve_id scenario grade reason collect decided_by | rename cve_id AS CVE"
+   }
+  },
+  "ds_df": {
+   "type": "ds.chain",
+   "name": "ds_df",
+   "options": {
+    "extend": "ds_d",
+    "query": "| search sourcetype=\"gz:case\" | head 1 | eval fact=split(facts, \" | \") | mvexpand fact | table fact"
+   }
+  },
+  "ds_dh": {
+   "type": "ds.chain",
+   "name": "ds_dh",
+   "options": {
+    "extend": "ds_d",
+    "query": "| search sourcetype=\"gz:verdict\" OR sourcetype=\"gz:hit\" | eval what=if(sourcetype=\"gz:hit\", \"hit: \".outcome.\" \u00b7 \".indicator, agent.\" claim: \".verdict), detail=coalesce(reason, path) | table what statement detail"
+   }
+  },
+  "ds_dc": {
+   "type": "ds.chain",
+   "name": "ds_dc",
+   "options": {
+    "extend": "ds_d",
+    "query": "| search sourcetype=\"gz:case\" | stats sum(cost_grade) AS g sum(cost_grade_live) AS gl sum(cost_checks) AS c sum(cost_checks_live) AS cl sum(cost_hunt) AS h sum(cost_hunt_live) AS hl sum(cost_intel) AS i sum(cost_intel_live) AS il sum(tokens_grade) AS tok count(eval(decided_by=\"rule\")) AS byrule count AS n | eval l1=\"Its grades|\".byrule.\" of \".n.\" decided by rule ($0)|\".g.\"|\".gl, l2=\"Gatekeeper checks on its claims||\".c.\"|\".cl, l3=\"Its share of the hunts||\".h.\"|\".hl, l4=\"Its share of the intel (shared)||\".i.\"|\".il, l5=\"TOTAL|\".tok.\" tokens for its grades|\".(g + c + h + i).\"|\".(gl + cl + hl + il) | eval line=mvappend(l1, l2, l3, l4, l5) | mvexpand line | eval p=split(line, \"|\") | eval what=mvindex(p, 0), how=mvindex(p, 1), \"paid (USD)\"=printf(\"%.8f\", tonumber(mvindex(p, 2))), \"at live price (USD)\"=printf(\"%.8f\", tonumber(mvindex(p, 3))) | table what how \"paid (USD)\" \"at live price (USD)\""
+   }
+  }
+ },
+ "defaults": {
+  "dataSources": {
+   "ds.search": {
+    "options": {
+     "queryParameters": {
+      "earliest": "0",
+      "latest": "now"
+     }
+    }
+   }
+  }
+ },
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1920,
+   "height": 1080,
+   "display": "auto-scale"
+  },
+  "structure": [
+   {
+    "item": "t_back",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 6,
+     "w": 1200,
+     "h": 40
+    }
+   },
+   {
+    "item": "h_host",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 55,
+     "w": 462,
+     "h": 110
+    }
+   },
+   {
+    "item": "h_os",
+    "type": "block",
+    "position": {
+     "x": 492,
+     "y": 55,
+     "w": 462,
+     "h": 110
+    }
+   },
+   {
+    "item": "h_exp",
+    "type": "block",
+    "position": {
+     "x": 964,
+     "y": 55,
+     "w": 462,
+     "h": 110
+    }
+   },
+   {
+    "item": "h_worst",
+    "type": "block",
+    "position": {
+     "x": 1436,
+     "y": 55,
+     "w": 462,
+     "h": 110
+    }
+   },
+   {
+    "item": "dv",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 175,
+     "w": 1880,
+     "h": 230
+    }
+   },
+   {
+    "item": "df",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 415,
+     "w": 940,
+     "h": 300
+    }
+   },
+   {
+    "item": "dh",
+    "type": "block",
+    "position": {
+     "x": 970,
+     "y": 415,
+     "w": 930,
+     "h": 300
+    }
+   },
+   {
+    "item": "dc",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 725,
+     "w": 1880,
+     "h": 250
+    }
+   }
+  ],
+  "globalInputs": [
+   "in_dev"
+  ]
+ }
+}

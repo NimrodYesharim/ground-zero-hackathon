@@ -1633,7 +1633,607 @@
     "https://nvd.nist.gov/vuln/detail/CVE-2026-145510"
    ],
    "recorded_at": 1797855644.9692857
+  },
+  {
+   "cve_id": "CVE-2026-135412",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.7,
+   "description": "Inefficient algorithmic complexity in the certificate verification error path in OpenVPN version 2.6.0 through 2.6.23 and 2.7_alpha1 through 2.7.9 built against Mbed TLS v3.x allows remote unauthenticated attackers to cause a denial of service via a crafted certificate.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-135412"
+   ],
+   "recorded_at": 1797859376.5393825
+  },
+  {
+   "cve_id": "CVE-2026-137813",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 2.3,
+   "description": "Missing authorization in the REST API endpoint for updating hosts in Checkmk <2.5.0p24, <2.4.0p44 and 2.3.0 (EOL) allows an authenticated user with the permission to edit hosts and write access to a host's folder to remove attributes, such as the contact groups set in the host's permissions, from hosts they are not permitted to edit.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-137813"
+   ],
+   "recorded_at": 1797859376.5393898
+  },
+  {
+   "cve_id": "CVE-2026-150218",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.6,
+   "description": "Nagios XI before 2026R2.1 contains an unauthenticated server-side request forgery vulnerability in the legacy dashlet wrapper where classic-dashlet-wrapper.php accepts a base64-encoded JSON args parameter and passes its url1 value to the RSS dashlet's MagpieRSS magpie_fetch_url() function without authentication or any restriction on protocol or host. Unauthenticated attackers can send crafted GET requests to make the server issue requests to internal hosts and, using php://filter chains as an error-based oracle, read portions of arbitrary local files such as htpasswd.users, which holds password hashes for Nagios XI users.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-150218"
+   ],
+   "recorded_at": 1797859376.5393913
+  },
+  {
+   "cve_id": "CVE-2026-150219",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "Nagios XI before 2026R2.1 contains a reflected cross-site scripting vulnerability in the legacy RSS dashlet where rss_dashlet.inc.php writes the title element of each fetched RSS feed item into the page without HTML encoding, while adjacent fields are encoded. Unauthenticated attackers can host an RSS feed with a malicious item title and send a crafted classic-dashlet-wrapper.php link whose url1 parameter points to that feed, executing arbitrary JavaScript in the browser of any user who opens the link.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-150219"
+   ],
+   "recorded_at": 1797859376.539392
+  },
+  {
+   "cve_id": "CVE-2026-151117",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.9,
+   "description": "A vulnerability has been found in TRENDnet TEW-635BRM up to 20261115. Affected by this issue is the function ping_test/vpn_connect/vpn_drop of the file /usr/sbin/setup.cgi. The manipulation of the argument c4_IPAddr/policy_name leads to os command injection. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151117"
+   ],
+   "recorded_at": 1797859376.539393
+  },
+  {
+   "cve_id": "CVE-2026-151118",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 10.0,
+   "description": "A vulnerability was found in TRENDnet TEW-635BRM up to 20261115. This affects the function addPortForward/delPortForward of the file /usr/sbin/upnpd. The manipulation of the argument NewInternalClient/NewProtocol/NewRemoteHost results in os command injection. The attack can be launched remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151118"
+   ],
+   "recorded_at": 1797859376.539394
+  },
+  {
+   "cve_id": "CVE-2026-151156",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "A security vulnerability has been detected in Ruijie ReyeeOS 2.248. Impacted is an unknown function of the component Easydisc SON EasyDiscovery Discovery Daemon. Such manipulation of the argument networkId leads to os command injection. The attack requires being on the local network. The exploit has been disclosed publicly and may be used. It is suggested to upgrade the affected component. Ruijie Networks' assessment: the easydisc command injection is reachable only from the device's LAN-side interfaces and cannot be triggered directly from the WAN side; the daemon executes with root privileges within the device's own operating system, with no sandbox or confinement, so no security-authority boundary is crossed and the impact remains confined to the affected device.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151156"
+   ],
+   "recorded_at": 1797859376.5393946
+  },
+  {
+   "cve_id": "CVE-2026-151157",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.3,
+   "description": "A vulnerability was detected in Suwayomi Suwayomi-Server up to 2.4.2372. The affected element is the function installFile of the file server/src/main/kotlin/suwayomi/tachidesk/manga/controller/ExtensionController.kt of the component Legacy REST Extension API. Performing a manipulation results in incorrect authorization. The attack is possible to be carried out remotely. This product adopts a rolling release strategy to maintain continuous delivery. Therefore, version details for affected or updated releases cannot be specified. The patch is named 97e0444dd126a4789f95ce44ea0213335b7e8b0b. Upgrading the affected component is recommended.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151157"
+   ],
+   "recorded_at": 1797859376.5393953
+  },
+  {
+   "cve_id": "CVE-2026-151407",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "A flaw was found in Red Hat OpenShift Logging's LokiStack gateway. The gateway authorizes LogQL queries using selector values from the request URL, but Loki can execute selector values from the request body or alternate query parameters. An authenticated user with application-log access to one namespace could use this mismatch to read application logs from another namespace.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151407"
+   ],
+   "recorded_at": 1797859376.539396
+  },
+  {
+   "cve_id": "CVE-2026-151414",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.7,
+   "description": "XWiki Pro Macros is a set of macros for XWiki. Pro Macros is not bundled with XWiki Standard by default and must be installed manually; only instances where it is installed are affected.\n\nA user with a standard account can execute arbitrary code on the server through the Alignment parameter of the Confluence Wireframe macro, which is not escaped.\n\nThe vulnerability has been patched in XWiki Pro Macros 1.31.3.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151414"
+   ],
+   "recorded_at": 1797859376.5393965
+  },
+  {
+   "cve_id": "CVE-2026-151442",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "A flaw was found in the keycloak-services component of Keycloak, which handles authentication and authorization services. When a user approves or denies an OAuth 2.0 Device Authorization request, the system fails to maintain the original expiration time for the associated security token in the cache. This causes the token to remain in memory indefinitely, allowing an authenticated user to intentionally or accidentally exhaust server memory over time, potentially leading to a system crash or requiring a restart.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151442"
+   ],
+   "recorded_at": 1797859376.5393975
+  },
+  {
+   "cve_id": "CVE-2026-151563",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.3,
+   "description": "XWiki Pro Macros is a set of macros for XWiki. Pro Macros is not bundled with XWiki Standard by default and must be installed manually; only instances where it is installed are affected.\n\n\n\nAny user, including guests, can execute arbitrary code on the server through the width parameter of the Confluence Float macro, which is not escaped.\n\n\n\nThe vulnerability has been patched in XWiki Pro Macros 1.31.3.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151563"
+   ],
+   "recorded_at": 1797859376.539398
+  },
+  {
+   "cve_id": "CVE-2003-20002",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.4,
+   "description": "id3lib through 3.8.3 contains a stack-based buffer overflow in Mp3Info::Parse() because VBR_HEADER_MAX_SIZE is miscomputed, making the vbrheaderdata array too small. Attackers can supply an MP3 file with all four Xing flags set, opened via ID3_Tag::Link(), to write file-controlled bytes past the buffer and corrupt stack memory.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2003-20002"
+   ],
+   "recorded_at": 1797859376.539399
+  },
+  {
+   "cve_id": "CVE-2021-48029",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "libcddb through 1.3.2 contains a stack-based buffer overflow in cddb_write_data() where the CDDB_WRITE_APPEND macro advances past a 4096-byte stack buffer without bounds checking. Attackers controlling a queried CDDB server or the local ~/.cddbslave cache can supply long track titles that overflow the buffer during cddb_write(), crashing the application or corrupting the stack frame.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-48029"
+   ],
+   "recorded_at": 1797859376.5393994
+  },
+  {
+   "cve_id": "CVE-2026-116777",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.5,
+   "description": "Wazuh is a free and open source platform used for threat prevention, detection, and response. Starting in version 4.4.4 and prior to version 4.14.10, an out-of-bounds read and write in wazuh-syscheckd gen_diff_str() (FIM report_changes) lets an unprivileged local user terminate the FIM daemon. Version 4.14.10 fixes the issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-116777"
+   ],
+   "recorded_at": 1797859376.5394
+  },
+  {
+   "cve_id": "CVE-2026-125939",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "In Valkey before 7.2.17, 8.0.x before 8.0.14, 8.1.x before 8.1.13, 9.0.x before 9.0.9, 9.1.x before 9.1.5 and 9.2.x before 9.2.2, the script debugger stores the connection of the client that enabled it (SCRIPT DEBUG) in process-wide state and does not clear it when that client disconnects; later debugger sessions keep reading and writing through the freed connection. An authenticated user who can run SCRIPT DEBUG and EVAL can use this to crash the server, and the reclaimed allocation can be used to redirect execution and run arbitrary commands as the user the server runs as. In 9.1.x and 9.2.x the debugger is also activated for the whole process, so a new connection can receive another client's debugger stream and issue debugger commands inside that client's script.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125939"
+   ],
+   "recorded_at": 1797859376.5394008
+  },
+  {
+   "cve_id": "CVE-2026-125940",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "In Valkey 9.0.x before 9.0.9, 9.1.x before 9.1.5 and 9.2.x before 9.2.2, RESTORE can load a hash that repeats an already-expired field, because the duplicate-field check in rdbLoadObject() treats expired entries as absent once the hash holds a field with a TTL. After an HSET on that field, active expiry frees one copy while the hash keeps pointing to it. An authenticated user who can run RESTORE and HSET on their own keys can use the dangling entry to read and overwrite heap memory that belongs to other keys, including keys their ACL denies, or to crash the server.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125940"
+   ],
+   "recorded_at": 1797859376.5394013
+  },
+  {
+   "cve_id": "CVE-2026-125941",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "In Valkey 8.1.x before 8.1.13, 9.0.x before 9.0.9, 9.1.x before 9.1.5 and 9.2.x before 9.2.2, sdsnsplitargs_internal() counts a token's length in an unsigned int, so a token longer than 4 GiB gets an undersized heap buffer and is then copied into it without a bound. An authenticated user who can run FUNCTION RESTORE can supply a compressed library of about 47 MiB whose first line expands to such a token, and write more than 4 GiB of attacker-chosen bytes past the buffer. This crashes the server, or can be used to read and overwrite other users' keys that the attacker's ACL denies. The host must be able to supply about 4.2 GiB of memory for the command; maxmemory does not prevent it.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125941"
+   ],
+   "recorded_at": 1797859376.5394022
+  },
+  {
+   "cve_id": "CVE-2026-125943",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "In Valkey 9.1.x before 9.1.5 and 9.2.x before 9.2.2, the Lua script debugger's eval command leaves an error message on the Lua stack each time its argument fails to compile, and the print command then pushes values for nested tables without checking the remaining stack space. An authenticated user who can run EVAL and SCRIPT DEBUG can write 32 bytes past the end of the Lua stack's heap block, eight of them chosen by the user, which corrupts an adjacent Lua object and crashes the server at an address the user supplies. Only SCRIPT DEBUG SYNC reaches the server process; in YES mode the forked child is affected.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125943"
+   ],
+   "recorded_at": 1797859376.5394032
+  },
+  {
+   "cve_id": "CVE-2026-125944",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "In Valkey before 7.2.17, 8.0.x before 8.0.14, 8.1.x before 8.1.13, 9.0.x before 9.0.9, 9.1.x before 9.1.5 and 9.2.x before 9.2.2, Sentinel trusts the configuration epoch carried in hello messages on the __sentinel__:hello channel. A user on a monitored primary or replica whose ACL allows only PUBLISH to that channel can publish a hello message with a higher epoch and an attacker-chosen primary address. Every Sentinel watching the instance then switches to that address, persists the change, and sends the configured primary password (auth-pass) to it in plaintext.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125944"
+   ],
+   "recorded_at": 1797859376.5394034
+  },
+  {
+   "cve_id": "CVE-2026-125945",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "In Valkey before 7.2.17, 8.0.x before 8.0.14, 8.1.x before 8.1.13, 9.0.x before 9.0.9, 9.1.x before 9.1.5 and 9.2.x before 9.2.2, when Sentinel runs with both sentinel resolve-hostnames yes and sentinel announce-hostnames yes (both default to no), it keeps an unresolvable address from a hello message verbatim and writes it unquoted into sentinel.conf. A user who can PUBLISH to __sentinel__:hello on a monitored primary or replica can include spaces and newlines in the address and write arbitrary directives into the configuration of every Sentinel watching that instance, such as client-reconfig-script, dir, logfile and ACL user entries. The injected directives take effect at the next Sentinel restart and can lead to execution of a command as the Sentinel's operating system user.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125945"
+   ],
+   "recorded_at": 1797859376.5394044
+  },
+  {
+   "cve_id": "CVE-2026-125946",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.6,
+   "description": "In Valkey 9.0.x from 9.0.2 before 9.0.9, 9.1.x before 9.1.5 and 9.2.x before 9.2.2, hsetexCommand() does not reject a negative field count, and a count that wraps to zero makes HSETEX run with no field-value pairs. An authenticated user who can run HSETEX can then make the server permanently lose memory that neither eviction nor FLUSHALL recovers, and grow memory use past maxmemory. The same command reads one slot past its argument array and can write one pointer past the propagation vector, which has been used to crash the server at a chosen address and, with a known heap address, to read server memory.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125946"
+   ],
+   "recorded_at": 1797859376.5394046
+  },
+  {
+   "cve_id": "CVE-2026-125947",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.2,
+   "description": "In Valkey 9.0.x before 9.0.9, 9.1.x before 9.1.5 and 9.2.x before 9.2.2, CLUSTER REPLICATE lacks the NOSCRIPT flag, so a script or function can call it. On a cluster replica, CLUSTER REPLICATE NO ONE resets the function engine and closes the Lua state that the calling function is still running in. A user with @admin privileges who can run FCALL can use this to keep executing on freed memory and run arbitrary commands as the user the server runs as, which crosses the boundary that enable-module-command, enable-debug-command and enable-protected-configs keep between an administrator of the data store and the host. Standalone servers are not affected.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125947"
+   ],
+   "recorded_at": 1797859376.539405
+  },
+  {
+   "cve_id": "CVE-2026-142094",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.1,
+   "description": "OpenVPN version 2.4.0 through 2.7.9 allows adjacent-network attackers to cause a denial of service via a crafted UDP datagram using an improper source address.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-142094"
+   ],
+   "recorded_at": 1797859376.5394056
+  },
+  {
+   "cve_id": "CVE-2026-142125",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.2,
+   "description": "Improper privilege management in the DNS script hook handling in OpenVPN 2.7_alpha1 through 2.7.9 on POSIX platforms allows local unprivileged users to execute arbitrary code with elevated privileges via a crafted temporary file.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-142125"
+   ],
+   "recorded_at": 1797859376.539406
+  },
+  {
+   "cve_id": "CVE-2026-146440",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Verbose error messages in Checkmk <2.5.0p24, <2.4.0p44 and 2.3.0 (EOL) allow an authenticated user with the permissions \"Make changes, perform actions\" and \"Modify existing hosts\" or \"Move existing hosts\" to read the SNMP communities, SNMPv3 passwords and IPMI credentials of all hosts of a site through the error response for a missing or mismatching ETag header.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-146440"
+   ],
+   "recorded_at": 1797859376.5394065
+  },
+  {
+   "cve_id": "CVE-2026-151158",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "A flaw has been found in lelong182 FileManager up to a7497307d444f795d4f4186b9704c1b73204cb23. The impacted element is an unknown function. Executing a manipulation can lead to cross-site request forgery. The attack may be performed from remote. The exploit has been published and may be used. This product utilizes a rolling release system for continuous delivery, and as such, version information for affected or updated releases is not disclosed. The project was informed of the problem early through an issue report but has not responded yet.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151158"
+   ],
+   "recorded_at": 1797859376.5394068
+  },
+  {
+   "cve_id": "CVE-2026-151159",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "A vulnerability has been found in lelong182 FileManager up to a7497307d444f795d4f4186b9704c1b73204cb23. This affects the function render_list_folder of the file application/modules/filemanager/controllers/filemanager.php. The manipulation of the argument folder_name leads to cross site scripting. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151159"
+   ],
+   "recorded_at": 1797859376.5394077
+  },
+  {
+   "cve_id": "CVE-2026-151160",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "A vulnerability was found in lelong182 FileManager up to a7497307d444f795d4f4186b9704c1b73204cb23. This impacts the function get_list_file of the file application/modules/filemanager/controllers/filemanager.php. The manipulation of the argument Value results in cross site scripting. It is possible to launch the attack remotely. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151160"
+   ],
+   "recorded_at": 1797859376.5394082
+  },
+  {
+   "cve_id": "CVE-2026-151161",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.3,
+   "description": "A vulnerability was determined in lelong182 FileManager up to a7497307d444f795d4f4186b9704c1b73204cb23. Affected is the function download_file of the file application/modules/filemanager/controllers/filemanager.php. This manipulation of the argument file_id causes unrestricted upload. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151161"
+   ],
+   "recorded_at": 1797859376.5394084
+  },
+  {
+   "cve_id": "CVE-2026-151461",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 3.1,
+   "description": "Keycloak is an open-source identity and access management solution. A flaw was found in how Keycloak handles SAML requests when acting as an identity provider. If a client is configured to require signatures, Keycloak may incorrectly validate a completely unsigned request if it contains a signed piece of data (an assertion) hidden inside it. An attacker can use this to send forged logout commands, allowing them to prematurely end the sessions of other users if they can obtain certain non-public session identifiers.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151461"
+   ],
+   "recorded_at": 1797859376.5394092
+  },
+  {
+   "cve_id": "CVE-2026-151496",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "WWBN AVideo before 29.10.0 contains a cross-site request forgery vulnerability in plugin/API/kill.ffmpeg.json.php and check.ffmpeg.json.php because autoCSRFGuard() exempts all /plugin/api/ paths. Attackers can lure a logged-in admin to a malicious page that submits pid values to kill in-progress ffmpeg encodes on the remote encoder server.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151496"
+   ],
+   "recorded_at": 1797859376.5394094
+  },
+  {
+   "cve_id": "CVE-2026-151497",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.2,
+   "description": "WWBN AVideo before 29.10.0 contains an improper authentication vulnerability in plugin/Live/verifyToken.json.php that accepts any publicly rendered getToken() value without binding users_id or purpose. Unauthenticated attackers can reuse the token from public pages to drive restreamer.json.php into relaying attacker HLS to arbitrary RTMP destinations and send control.json.php commands like drop_publisher to stop live streams.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151497"
+   ],
+   "recorded_at": 1797859376.5394099
+  },
+  {
+   "cve_id": "CVE-2026-151498",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "WWBN AVideo before 29.10.0 contains an authorization bypass vulnerability in objects/videoAddNew.json.php that allows authenticated uploaders to attribute videos to any account by setting users_id_company without an affiliation check. Attackers can publish videos listed on a victim creator's or admin's channel with the victim shown as author, enabling impersonation, defamation, or spam injection.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151498"
+   ],
+   "recorded_at": 1797859376.5394104
+  },
+  {
+   "cve_id": "CVE-2026-151499",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "Parse Server before 9.12.0-alpha.7 contains a denial of service vulnerability that allows unauthenticated attackers to block the Node.js event loop by sending object writes with many keys. Attackers can submit requests with many dot notation keys during user sign-up or to classes with triggers or LiveQuery, stalling the server for seconds to minutes.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151499"
+   ],
+   "recorded_at": 1797859376.5394106
+  },
+  {
+   "cve_id": "CVE-2026-151500",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "SiYuan before 3.9.0 contains a code execution vulnerability that allows attackers to run bundled executables by luring users into clicking file links in imported documents. Attackers can craft documents whose links invoke shell.openPath without type checks or confirmation, executing code with the user's privileges.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151500"
+   ],
+   "recorded_at": 1797859376.5394115
+  },
+  {
+   "cve_id": "CVE-2026-151501",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "SiYuan before 3.9.0 contains an information disclosure vulnerability that allows anonymous publish readers to discover hidden databases through docInfo.attrViews metadata. Attackers can obtain the name and ID of databases hosted only in unlisted documents and request them by ID to read their rows.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151501"
+   ],
+   "recorded_at": 1797859376.539412
+  },
+  {
+   "cve_id": "CVE-2026-151502",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "SiYuan before 3.9.0 contains an information disclosure vulnerability that allows anonymous publish readers to retrieve notebook save-path configuration by querying save-path resolvers lacking authorization. Attackers can query the document, reference, and shorthand save-path resolvers to learn administrator-configured destinations for disabled or password-protected notebooks.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151502"
+   ],
+   "recorded_at": 1797859376.5394125
+  },
+  {
+   "cve_id": "CVE-2026-151503",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "SiYuan before 3.9.0 contains an information disclosure vulnerability that allows publish readers to view password-protected row values through database field calculations. Attackers can read calculation results in published attribute views that include protected rows, even when those rows are filtered from the response.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151503"
+   ],
+   "recorded_at": 1797859376.539413
+  },
+  {
+   "cve_id": "CVE-2026-151504",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "SiYuan before 3.9.0 contains an improper access control vulnerability that allows publish readers to list and read attachments referenced only by blocks excluded from publishing. Attackers with publish reader access to an otherwise accessible document can enumerate document images and fetch attachments from unpublished blocks, exposing restricted content.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151504"
+   ],
+   "recorded_at": 1797859376.5394135
   }
  ],
- "updated": 1797855793.6459324
+ "updated": 1797859874.485438
 }

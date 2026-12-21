@@ -1,0 +1,538 @@
+{
+ "title": "Ground Zero overview",
+ "description": "For a manager: exposure, rule coverage, exploited CVEs, alerts, new intel and cost.",
+ "inputs": {},
+ "visualizations": {
+  "t_title": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "## Ground Zero \u00b7 overview",
+    "fontSize": "custom",
+    "customFontSize": 22
+   }
+  },
+  "o_exposed": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": "confirmed or likely, across every exploited CVE",
+    "majorColor": "#E5484D"
+   },
+   "title": "Devices exposed",
+   "dataSources": {
+    "primary": "ds_o_exposed"
+   }
+  },
+  "o_cover": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": "exposed CVEs with an enabled detection rule",
+    "majorColor": "#3E8EF7"
+   },
+   "title": "Rule coverage",
+   "dataSources": {
+    "primary": "ds_o_cover"
+   }
+  },
+  "o_kev30": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": "added to CISA KEV in the last 30 days",
+    "majorColor": "#F5A623"
+   },
+   "title": "Exploited CVEs, last 30 days",
+   "dataSources": {
+    "primary": "ds_o_kev30"
+   }
+  },
+  "o_alerts": {
+   "type": "splunk.table",
+   "options": {
+    "count": 11,
+    "columnFormat": {
+     "what": {
+      "rowBackgroundColors": "> table | seriesByName(\"what\") | matchValue(gradeColors)"
+     }
+    }
+   },
+   "title": "Alerts \u00b7 click a device for its intel",
+   "dataSources": {
+    "primary": "ds_oal"
+   },
+   "context": {
+    "gradeColors": [
+     {
+      "match": "confirmed",
+      "value": "#E5484D"
+     },
+     {
+      "match": "likely",
+      "value": "#F5A623"
+     },
+     {
+      "match": "unknown",
+      "value": "#8B8D98"
+     },
+     {
+      "match": "mitigated",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "not_affected",
+      "value": "#30A46C"
+     },
+     {
+      "match": "hit: success",
+      "value": "#B42318"
+     },
+     {
+      "match": "hit: attempt",
+      "value": "#7A5AF8"
+     }
+    ]
+   },
+   "eventHandlers": [
+    {
+     "type": "drilldown.linkToDashboard",
+     "options": {
+      "app": "groundzero",
+      "dashboard": "gz_device",
+      "tokens": [
+       {
+        "token": "device",
+        "value": "row.device.value"
+       }
+      ],
+      "newTab": false
+     }
+    }
+   ]
+  },
+  "o_intel": {
+   "type": "splunk.table",
+   "options": {
+    "count": 11
+   },
+   "title": "New intel \u00b7 click a card or CVE for its full details",
+   "dataSources": {
+    "primary": "ds_oin"
+   },
+   "eventHandlers": [
+    {
+     "type": "drilldown.linkToDashboard",
+     "options": {
+      "app": "groundzero",
+      "dashboard": "gz_vulnerability",
+      "tokens": [
+       {
+        "token": "cve",
+        "value": "row.CVE.value"
+       }
+      ],
+      "newTab": false
+     }
+    }
+   ]
+  },
+  "o_donut": {
+   "type": "splunk.pie",
+   "options": {
+    "showDonutHole": true,
+    "seriesColorsByField": {
+     "confirmed": "#E5484D",
+     "likely": "#F5A623",
+     "unknown": "#8B8D98",
+     "mitigated": "#3E8EF7",
+     "not_affected": "#30A46C"
+    },
+    "labelDisplay": "valuesAndPercentage"
+   },
+   "title": "Exposure of the fleet (worst grade per device)",
+   "dataSources": {
+    "primary": "ds_odonut"
+   }
+  },
+  "o_map": {
+   "type": "splunk.column",
+   "options": {
+    "stackMode": "stacked",
+    "seriesColorsByField": {
+     "confirmed": "#E5484D",
+     "likely": "#F5A623",
+     "unknown": "#8B8D98",
+     "mitigated": "#3E8EF7",
+     "not_affected": "#30A46C"
+    },
+    "legendDisplay": "right"
+   },
+   "title": "Exposure map \u00b7 devices by type and grade",
+   "dataSources": {
+    "primary": "ds_omap"
+   }
+  },
+  "c_live": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": ""
+   },
+   "title": "Cost of the work (live price)",
+   "dataSources": {
+    "primary": "ds_c_live"
+   }
+  },
+  "c_paid": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": ""
+   },
+   "title": "Paid (replays are free)",
+   "dataSources": {
+    "primary": "ds_c_paid"
+   }
+  },
+  "c_per": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": ""
+   },
+   "title": "Per exploited CVE (live price)",
+   "dataSources": {
+    "primary": "ds_c_per"
+   }
+  },
+  "c_tokens": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": ""
+   },
+   "title": "Tokens",
+   "dataSources": {
+    "primary": "ds_c_tokens"
+   }
+  },
+  "c_replayed": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": ""
+   },
+   "title": "Replayed from recordings",
+   "dataSources": {
+    "primary": "ds_c_replayed"
+   }
+  },
+  "c_rules": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "underLabel": "",
+    "majorColor": "#30A46C"
+   },
+   "title": "Grades decided by rules ($0)",
+   "dataSources": {
+    "primary": "ds_c_rules"
+   }
+  }
+ },
+ "dataSources": {
+  "ds_o": {
+   "type": "ds.search",
+   "name": "ds_o",
+   "options": {
+    "query": "index=gz_runs sourcetype!=\"gz:llm\" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, \"live\") | eventstats max(eval(if(sourcetype=\"gz:run\", run_id, null()))) AS latest_run by scenario | where isnull(run_id) OR run_id=latest_run | table _time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator outcome path status claim_id agent model statement verdict stage planted agreement precision recall false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded card_action whats_new times_seen cost_grade cost_grade_live tokens_grade cost_checks cost_checks_live cost_hunt cost_hunt_live cost_intel cost_intel_live cost_total cost_total_live phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "5s",
+    "refreshType": "delay"
+   }
+  },
+  "ds_ollm": {
+   "type": "ds.search",
+   "name": "ds_ollm",
+   "options": {
+    "query": "index=gz_runs sourcetype=\"gz:llm\" | dedup event_key | table _time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator outcome path status claim_id agent model statement verdict stage planted agreement precision recall false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded card_action whats_new times_seen cost_grade cost_grade_live tokens_grade cost_checks cost_checks_live cost_hunt cost_hunt_live cost_intel cost_intel_live cost_total cost_total_live phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "30s",
+    "refreshType": "delay"
+   }
+  },
+  "ds_o_exposed": {
+   "type": "ds.chain",
+   "name": "ds_o_exposed",
+   "options": {
+    "extend": "ds_o",
+    "query": "| search sourcetype=\"gz:case\" exposed=\"true\" | stats dc(device) AS n"
+   }
+  },
+  "ds_o_cover": {
+   "type": "ds.chain",
+   "name": "ds_o_cover",
+   "options": {
+    "extend": "ds_o",
+    "query": "| search sourcetype=\"gz:case\" OR sourcetype=\"gz:rule\" | eval ex=if(sourcetype=\"gz:case\" AND exposed=\"true\", 1, 0), on=if(sourcetype=\"gz:rule\" AND state=\"enabled\", 1, 0) | stats max(ex) AS ex max(on) AS on by cve_id | where ex=1 | stats sum(on) AS covered count AS n | eval coverage=round(100*covered/n, 0).\"% (\".covered.\" of \".n.\")\" | fields coverage"
+   }
+  },
+  "ds_o_kev30": {
+   "type": "ds.chain",
+   "name": "ds_o_kev30",
+   "options": {
+    "extend": "ds_o",
+    "query": "| search sourcetype=\"gz:intel\" kind=\"entry\" in_kev=\"true\" | eval t=strptime(date_added, \"%Y-%m-%d\") | where t >= relative_time(now(), \"-30d@d\") | stats dc(cve_id) AS n"
+   }
+  },
+  "ds_oal": {
+   "type": "ds.chain",
+   "name": "ds_oal",
+   "options": {
+    "extend": "ds_o",
+    "query": "| search (sourcetype=\"gz:case\" exposed=\"true\") OR sourcetype=\"gz:hit\" | eval what=if(sourcetype=\"gz:hit\", \"hit: \".outcome, grade), detail=if(sourcetype=\"gz:hit\", indicator.\" from \".src_ip, reason), at=strftime(_time, \"%m-%d %H:%M\") | sort - _time | table at what hostname device cve_id detail | rename cve_id AS CVE"
+   }
+  },
+  "ds_oin": {
+   "type": "ds.chain",
+   "name": "ds_oin",
+   "options": {
+    "extend": "ds_o",
+    "query": "| search sourcetype=\"gz:intel\" kind=\"entry\" deep_look=\"true\" | sort - _time | dedup cve_id | head 12 | eval arrived=strftime(_time, \"%m-%d %H:%M\"), action=card_action.if(times_seen > 1, \" (seen \".times_seen.\"\u00d7)\", \"\") | rename cve_id AS CVE, name AS \"intel card\", whats_new AS \"what is new\" | table arrived \"intel card\" CVE action \"what is new\""
+   }
+  },
+  "ds_odonut": {
+   "type": "ds.chain",
+   "name": "ds_odonut",
+   "options": {
+    "extend": "ds_o",
+    "query": "| search sourcetype=\"gz:case\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | stats max(rank) AS r first(device_type) AS device_type by device | eval grade=case(r=5, \"confirmed\", r=4, \"likely\", r=3, \"unknown\", r=2, \"mitigated\", true(), \"not_affected\") | stats count by grade"
+   }
+  },
+  "ds_omap": {
+   "type": "ds.chain",
+   "name": "ds_omap",
+   "options": {
+    "extend": "ds_o",
+    "query": "| search sourcetype=\"gz:case\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | stats max(rank) AS r first(device_type) AS device_type by device | eval grade=case(r=5, \"confirmed\", r=4, \"likely\", r=3, \"unknown\", r=2, \"mitigated\", true(), \"not_affected\") | chart count over device_type by grade | fields device_type confirmed likely unknown mitigated not_affected"
+   }
+  },
+  "ds_c_live": {
+   "type": "ds.chain",
+   "name": "ds_c_live",
+   "options": {
+    "extend": "ds_ollm",
+    "query": "| stats sum(live_price_usd) AS v | eval v=\"USD \".printf(\"%.4f\", v)"
+   }
+  },
+  "ds_c_paid": {
+   "type": "ds.chain",
+   "name": "ds_c_paid",
+   "options": {
+    "extend": "ds_ollm",
+    "query": "| stats sum(cost_usd) AS v | eval v=\"USD \".printf(\"%.4f\", v)"
+   }
+  },
+  "ds_c_per": {
+   "type": "ds.chain",
+   "name": "ds_c_per",
+   "options": {
+    "extend": "ds_ollm",
+    "query": "| stats sum(live_price_usd) AS v dc(cve_id) AS n | eval v=\"USD \".printf(\"%.5f\", v / max(n, 1)) | fields v"
+   }
+  },
+  "ds_c_tokens": {
+   "type": "ds.chain",
+   "name": "ds_c_tokens",
+   "options": {
+    "extend": "ds_ollm",
+    "query": "| stats sum(eval(tokens_in + tokens_out)) AS v"
+   }
+  },
+  "ds_c_replayed": {
+   "type": "ds.chain",
+   "name": "ds_c_replayed",
+   "options": {
+    "extend": "ds_ollm",
+    "query": "| stats count(eval(replayed=\"true\")) AS r count AS n | eval v=round(100*r/n, 0).\"%\" | fields v"
+   }
+  },
+  "ds_c_rules": {
+   "type": "ds.chain",
+   "name": "ds_c_rules",
+   "options": {
+    "extend": "ds_o",
+    "query": "| search sourcetype=\"gz:case\" | stats count AS n count(eval(decided_by=\"rule\")) AS r | eval v=round(100*r/n, 0).\"%\" | fields v"
+   }
+  }
+ },
+ "defaults": {
+  "dataSources": {
+   "ds.search": {
+    "options": {
+     "queryParameters": {
+      "earliest": "0",
+      "latest": "now"
+     }
+    }
+   }
+  }
+ },
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1920,
+   "height": 1080,
+   "display": "auto-scale"
+  },
+  "structure": [
+   {
+    "item": "t_title",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 4,
+     "w": 900,
+     "h": 46
+    }
+   },
+   {
+    "item": "o_exposed",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 55,
+     "w": 620,
+     "h": 150
+    }
+   },
+   {
+    "item": "o_cover",
+    "type": "block",
+    "position": {
+     "x": 650,
+     "y": 55,
+     "w": 620,
+     "h": 150
+    }
+   },
+   {
+    "item": "o_kev30",
+    "type": "block",
+    "position": {
+     "x": 1280,
+     "y": 55,
+     "w": 620,
+     "h": 150
+    }
+   },
+   {
+    "item": "o_alerts",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 215,
+     "w": 1150,
+     "h": 470
+    }
+   },
+   {
+    "item": "o_intel",
+    "type": "block",
+    "position": {
+     "x": 1180,
+     "y": 215,
+     "w": 720,
+     "h": 470
+    }
+   },
+   {
+    "item": "o_donut",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 695,
+     "w": 600,
+     "h": 270
+    }
+   },
+   {
+    "item": "o_map",
+    "type": "block",
+    "position": {
+     "x": 630,
+     "y": 695,
+     "w": 1270,
+     "h": 270
+    }
+   },
+   {
+    "item": "c_live",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 975,
+     "w": 306,
+     "h": 95
+    }
+   },
+   {
+    "item": "c_paid",
+    "type": "block",
+    "position": {
+     "x": 336,
+     "y": 975,
+     "w": 306,
+     "h": 95
+    }
+   },
+   {
+    "item": "c_per",
+    "type": "block",
+    "position": {
+     "x": 652,
+     "y": 975,
+     "w": 306,
+     "h": 95
+    }
+   },
+   {
+    "item": "c_tokens",
+    "type": "block",
+    "position": {
+     "x": 968,
+     "y": 975,
+     "w": 306,
+     "h": 95
+    }
+   },
+   {
+    "item": "c_replayed",
+    "type": "block",
+    "position": {
+     "x": 1284,
+     "y": 975,
+     "w": 306,
+     "h": 95
+    }
+   },
+   {
+    "item": "c_rules",
+    "type": "block",
+    "position": {
+     "x": 1600,
+     "y": 975,
+     "w": 300,
+     "h": 95
+    }
+   }
+  ],
+  "globalInputs": []
+ }
+}

@@ -22,7 +22,7 @@ FIELDS = ("_time event_key rev sent_at sourcetype scenario run_id latest_run cve
           "false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored "
           "kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question "
           "action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded "
-          "cost_grade cost_grade_live tokens_grade cost_checks cost_checks_live cost_hunt cost_hunt_live "
+          "card_action whats_new times_seen cost_grade cost_grade_live tokens_grade cost_checks cost_checks_live cost_hunt cost_hunt_live "
           "cost_intel cost_intel_live cost_total cost_total_live phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms")
 TABLE = " | table " + FIELDS
 
@@ -143,8 +143,8 @@ def live() -> dict:
         d.chain(f"ds_{k}", "ds_b", q)
         single(d, k, f"ds_{k}", t, (20 + i * w, y, w - 10, 130), u, c)
     d.chain("ds_a_cost", "ds_llm", '| stats sum(cost_usd) AS paid sum(live_price_usd) AS live '
-                                   '| eval cost="USD ".tostring(round(paid, 4))." paid · USD ".tostring(round(live, 4))." live price" | fields cost')
-    single(d, "a_cost", "ds_a_cost", "Model cost", (20 + 7 * w, y, w - 10, 130), "replayed calls cost $0", None)
+                                   '| eval cost="USD ".printf("%.4f", live) | fields cost')
+    single(d, "a_cost", "ds_a_cost", "Model cost at live price", (20 + 7 * w, y, w - 10, 130), "replays themselves pay $0", None)
     # ---- row P: the risk register
     y = 205
     d.chain("ds_p1", "ds_b",
@@ -165,9 +165,9 @@ def live() -> dict:
           {"seriesColors": ["#E5484D"], "nullValueDisplay": "connect"})
     # ---- row B: new intel, agent flow, now
     y = 480
-    d.chain("ds_b1", "ds_b", '| search sourcetype="gz:intel" kind="entry" deep_look="true" | sort - _time | head 8 '
-                             '| eval arrived=strftime(_time, "%H:%M:%S"), new=if(now() - _time < 60, "new", "") '
-                             '| table arrived new cve_id name product why pages facts | rename cve_id AS CVE')
+    d.chain("ds_b1", "ds_b", '| search sourcetype="gz:intel" kind="entry" deep_look="true" | sort - _time | dedup cve_id | head 8 '
+                             '| eval arrived=strftime(_time, "%H:%M:%S"), action=card_action.if(times_seen > 1, " (seen ".times_seen."×)", "") '
+                             '| table arrived cve_id name action whats_new pages facts | rename cve_id AS CVE, whats_new AS "what is new"')
     table(d, "b1", "ds_b1", "New intel · the Scout's deep looks, newest first", (20, y, 900, 330),
           [{"type": "drilldown.linkToDashboard", "options": {"app": "groundzero", "dashboard": "gz_vulnerability",
                                                               "tokens": [{"token": "cve", "value": "row.CVE.value"}], "newTab": False}}], rows=8)
@@ -279,7 +279,7 @@ def vulnerability() -> dict:
         ("v1_card", '| search sourcetype="gz:intel" kind="card" | stats max(card_version) AS v | eval v="v".v', "Card version", "facts quote pages"),
         ("v1_exposed", '| search sourcetype="gz:case" exposed="true" | stats dc(device) AS n', "Devices exposed", "confirmed or likely"),
         ("v1_cost", '| search sourcetype="gz:llm" | stats sum(cost_usd) AS paid sum(live_price_usd) AS live count AS calls '
-                    '| eval cost="USD ".tostring(round(paid, 4))." · USD ".tostring(round(live, 4))." live" | fields cost', "Cost of this CVE", "all phases: paid · at live price"),
+                    '| eval cost="USD ".printf("%.5f", live)." live · ".printf("%.4f", paid)." paid" | fields cost', "Cost of this CVE", "all phases: paid · at live price"),
     ]):
         d.chain(f"ds_{k}", "ds_v", q)
         single(d, k, f"ds_{k}", t, (590 + i * 262, y, 252, 120), u)
@@ -398,8 +398,118 @@ def fleet() -> dict:
     return d.d
 
 
+LATEST = ('index=gz_runs sourcetype!="gz:llm" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, "live") '
+          '| eventstats max(eval(if(sourcetype="gz:run", run_id, null()))) AS latest_run by scenario '
+          '| where isnull(run_id) OR run_id=latest_run')
+TO_DEVICE = [{"type": "drilldown.linkToDashboard", "options": {"app": "groundzero", "dashboard": "gz_device",
+                                                                "tokens": [{"token": "device", "value": "row.device.value"}], "newTab": False}}]
+TO_CVE = [{"type": "drilldown.linkToDashboard", "options": {"app": "groundzero", "dashboard": "gz_vulnerability",
+                                                             "tokens": [{"token": "cve", "value": "row.CVE.value"}], "newTab": False}}]
+WORST = ('| eval rank=case(grade="confirmed", 5, grade="likely", 4, grade="unknown", 3, grade="mitigated", 2, true(), 1) '
+         '| stats max(rank) AS r first(device_type) AS device_type by device '
+         '| eval grade=case(r=5, "confirmed", r=4, "likely", r=3, "unknown", r=2, "mitigated", true(), "not_affected") ')
+
+
+# ============================================================================================ overview
+def overview() -> dict:
+    """The manager's one screen: how exposed we are, the alerts, new intel, exposure, cost."""
+    d = Dash("Ground Zero overview", "For a manager: exposure, rule coverage, exploited CVEs, alerts, new intel and cost.", 1080)
+    d.base("ds_o", LATEST + TABLE)
+    d.base("ds_ollm", 'index=gz_runs sourcetype="gz:llm" | dedup event_key' + TABLE, "30s")
+    d.text("t_title", "## Ground Zero · overview", (20, 4, 900, 46), 22)
+    case = '| search sourcetype="gz:case"'
+    for i, (k, q, t, u, c) in enumerate([
+        ("o_exposed", f'{case} exposed="true" | stats dc(device) AS n', "Devices exposed", "confirmed or likely, across every exploited CVE", "#E5484D"),
+        ("o_cover", '| search sourcetype="gz:case" OR sourcetype="gz:rule" | eval ex=if(sourcetype="gz:case" AND exposed="true", 1, 0), '
+                    'on=if(sourcetype="gz:rule" AND state="enabled", 1, 0) | stats max(ex) AS ex max(on) AS on by cve_id | where ex=1 '
+                    '| stats sum(on) AS covered count AS n | eval coverage=round(100*covered/n, 0)."% (".covered." of ".n.")" | fields coverage',
+         "Rule coverage", "exposed CVEs with an enabled detection rule", "#3E8EF7"),
+        ("o_kev30", '| search sourcetype="gz:intel" kind="entry" in_kev="true" | eval t=strptime(date_added, "%Y-%m-%d") '
+                    '| where t >= relative_time(now(), "-30d@d") | stats dc(cve_id) AS n', "Exploited CVEs, last 30 days",
+         "added to CISA KEV in the last 30 days", "#F5A623"),
+    ]):
+        d.chain(f"ds_{k}", "ds_o", q)
+        single(d, k, f"ds_{k}", t, (20 + i * 630, 55, 620, 150), u, c)
+    d.chain("ds_oal", "ds_o", '| search (sourcetype="gz:case" exposed="true") OR sourcetype="gz:hit" '
+                              '| eval what=if(sourcetype="gz:hit", "hit: ".outcome, grade), '
+                              'detail=if(sourcetype="gz:hit", indicator." from ".src_ip, reason), at=strftime(_time, "%m-%d %H:%M") '
+                              '| sort - _time | table at what hostname device cve_id detail | rename cve_id AS CVE')
+    table(d, "o_alerts", "ds_oal", "Alerts · click a device for its intel", (20, 215, 1150, 470), TO_DEVICE,
+          grade_col="what", rows=11)
+    d.chain("ds_oin", "ds_o", '| search sourcetype="gz:intel" kind="entry" deep_look="true" | sort - _time | head 12 '
+                              '| eval arrived=strftime(_time, "%m-%d %H:%M") | table arrived name CVE why '
+                              '| rename name AS "intel card" | eval CVE=cve_id')
+    d.d["dataSources"]["ds_oin"]["options"]["query"] = ('| search sourcetype="gz:intel" kind="entry" deep_look="true" '
+        '| sort - _time | dedup cve_id | head 12 | eval arrived=strftime(_time, "%m-%d %H:%M"), '
+        'action=card_action.if(times_seen > 1, " (seen ".times_seen."×)", "") '
+        '| rename cve_id AS CVE, name AS "intel card", whats_new AS "what is new" | table arrived "intel card" CVE action "what is new"')
+    table(d, "o_intel", "ds_oin", "New intel · click a card or CVE for its full details", (1180, 215, 720, 470), TO_CVE, rows=11)
+    d.chain("ds_odonut", "ds_o", f'{case} {WORST}| stats count by grade')
+    d.viz("o_donut", "splunk.pie", (20, 695, 600, 270), "ds_odonut", "Exposure of the fleet (worst grade per device)",
+          {"showDonutHole": True, "seriesColorsByField": GRADE_COLORS, "labelDisplay": "valuesAndPercentage"})
+    d.chain("ds_omap", "ds_o", f'{case} {WORST}| chart count over device_type by grade '
+                               '| fields device_type confirmed likely unknown mitigated not_affected')
+    d.viz("o_map", "splunk.column", (630, 695, 1270, 270), "ds_omap", "Exposure map · devices by type and grade",
+          {"stackMode": "stacked", "seriesColorsByField": GRADE_COLORS, "legendDisplay": "right"})
+    # cost strip
+    for i, (k, q, t) in enumerate([
+        ("c_live", '| stats sum(live_price_usd) AS v | eval v="USD ".printf("%.4f", v)', "Cost of the work (live price)"),
+        ("c_paid", '| stats sum(cost_usd) AS v | eval v="USD ".printf("%.4f", v)', "Paid (replays are free)"),
+        ("c_per", '| stats sum(live_price_usd) AS v dc(cve_id) AS n | eval v="USD ".printf("%.5f", v / max(n, 1)) | fields v', "Per exploited CVE (live price)"),
+        ("c_tokens", '| stats sum(eval(tokens_in + tokens_out)) AS v', "Tokens"),
+        ("c_replayed", '| stats count(eval(replayed="true")) AS r count AS n | eval v=round(100*r/n, 0)."%" | fields v', "Replayed from recordings"),
+    ]):
+        d.chain(f"ds_{k}", "ds_ollm", q)
+        single(d, k, f"ds_{k}", t, (20 + i * 316, 975, 306, 95), "")
+    d.chain("ds_c_rules", "ds_o", f'{case} | stats count AS n count(eval(decided_by="rule")) AS r | eval v=round(100*r/n, 0)."%" | fields v')
+    single(d, "c_rules", "ds_c_rules", "Grades decided by rules ($0)", (20 + 5 * 316, 975, 300, 95), "", "#30A46C")
+    return d.d
+
+
+# ============================================================================================ device
+def device() -> dict:
+    """Device intel: everything about one device, opened from an alert or the fleet."""
+    d = Dash("Ground Zero device", "One device: its exploited CVEs, the facts and proofs behind each grade, checks, hits and cost.", 1080)
+    d.base("ds_devlist", 'index=gz_runs sourcetype="gz:case" | stats first(hostname) AS h by device '
+                         '| eval label=device." · ".h, value=device | table label value', "60s")
+    d.dropdown("in_dev", "device", "Device", "ds_devlist", None, None)
+    d.base("ds_d", LATEST + ' | search device="$device$"' + TABLE)
+    d.text("t_back", "[← Overview](/app/groundzero/gz_overview) · [Fleet](/app/groundzero/gz_fleet) · **$device$**", (20, 6, 1200, 40), 20)
+    case = '| search sourcetype="gz:case"'
+    for i, (k, q, t) in enumerate([
+        ("h_host", f'{case} | head 1 | eval v=hostname | fields v', "Hostname"),
+        ("h_os", f'{case} | head 1 | eval v=device_type." · ".os | fields v', "Type and OS"),
+        ("h_exp", f'{case} | head 1 | eval v=exposure | fields v', "Exposure"),
+        ("h_worst", f'{case} {WORST}| fields grade', "Worst grade"),
+    ]):
+        d.chain(f"ds_{k}", "ds_d", q)
+        single(d, k, f"ds_{k}", t, (20 + i * 472, 55, 462, 110), "")
+    d.chain("ds_dv", "ds_d", f'{case} | eval rank=case(grade="confirmed", 5, grade="likely", 4, grade="unknown", 3, grade="mitigated", 2, true(), 1) '
+                             '| sort - rank | table cve_id scenario grade reason collect decided_by | rename cve_id AS CVE')
+    table(d, "dv", "ds_dv", "Exploited CVEs and this device's grade · click a CVE for the intel card", (20, 175, 1880, 230),
+          TO_CVE, grade_col="grade", rows=5)
+    d.chain("ds_df", "ds_d", f'{case} | head 1 | eval fact=split(facts, " | ") | mvexpand fact | table fact')
+    table(d, "df", "ds_df", "What the device's own record shows (the proofs)", (20, 415, 940, 300), rows=8)
+    d.chain("ds_dh", "ds_d", '| search sourcetype="gz:verdict" OR sourcetype="gz:hit" '
+                             '| eval what=if(sourcetype="gz:hit", "hit: ".outcome." · ".indicator, agent." claim: ".verdict), detail=coalesce(reason, path) '
+                             '| table what statement detail')
+    table(d, "dh", "ds_dh", "Gatekeeper verdicts and hunt hits", (970, 415, 930, 300), rows=8)
+    d.chain("ds_dc", "ds_d", f'{case} | stats sum(cost_grade) AS g sum(cost_grade_live) AS gl sum(cost_checks) AS c '
+                             'sum(cost_checks_live) AS cl sum(cost_hunt) AS h sum(cost_hunt_live) AS hl sum(cost_intel) AS i '
+                             'sum(cost_intel_live) AS il sum(tokens_grade) AS tok count(eval(decided_by="rule")) AS byrule count AS n '
+                             '| eval l1="Its grades|".byrule." of ".n." decided by rule ($0)|".g."|".gl, l2="Gatekeeper checks on its claims||".c."|".cl, '
+                             'l3="Its share of the hunts||".h."|".hl, l4="Its share of the intel (shared)||".i."|".il, '
+                             'l5="TOTAL|".tok." tokens for its grades|".(g + c + h + i)."|".(gl + cl + hl + il) '
+                             '| eval line=mvappend(l1, l2, l3, l4, l5) | mvexpand line | eval p=split(line, "|") '
+                             '| eval what=mvindex(p, 0), how=mvindex(p, 1), "paid (USD)"=printf("%.8f", tonumber(mvindex(p, 2))), '
+                             '"at live price (USD)"=printf("%.8f", tonumber(mvindex(p, 3))) | table what how "paid (USD)" "at live price (USD)"')
+    table(d, "dc", "ds_dc", "Cost of this device's intel", (20, 725, 1880, 250), rows=5)
+    return d.d
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for name, defn in (("gz_live", live()), ("gz_vulnerability", vulnerability()), ("gz_fleet", fleet())):
+    for name, defn in (("gz_overview", overview()), ("gz_live", live()), ("gz_vulnerability", vulnerability()),
+                       ("gz_fleet", fleet()), ("gz_device", device())):
         (OUT / f"{name}.json").write_text(json.dumps(defn, indent=1) + "\n")
         print(name, len(defn["visualizations"]), "panels,", len(defn["dataSources"]), "searches")

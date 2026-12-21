@@ -130,15 +130,36 @@ def build_rows(conn) -> list[tuple[str, str, float, dict[str, Any]]]:
             "attack_lines": test.get("attack_lines"), "clean_lines": test.get("clean_lines"),
             "splunk_equals_stored": test.get("splunk_equals_stored"), "decided_by_analyst": r.get("decided_by_analyst")}))
     # intel: feed entries and card versions
-    for e in q(conn, "SELECT f.*, (SELECT count(*) FROM source_docs d WHERE d.cve_id = f.cve_id) AS pages, "
-                     "(SELECT count(*) FROM claims c WHERE c.agent = 'librarian' AND c.subject->>'cve_id' = f.cve_id "
-                     " AND c.verdict = 'supported') AS facts FROM feed_entries f"):
+    # each feed entry with what it led to: the card created, updated (and what changed), or seen again unchanged
+    cards_by_cve: dict[str, list[dict[str, Any]]] = {}
+    for c in q(conn, "SELECT cve_id, version, changed_fields, created_at FROM intel_cards ORDER BY cve_id, version"):
+        cards_by_cve.setdefault(c["cve_id"], []).append(c)
+    entries = q(conn, "SELECT f.*, (SELECT count(*) FROM source_docs d WHERE d.cve_id = f.cve_id) AS pages, "
+                      "(SELECT count(*) FROM claims c WHERE c.agent = 'librarian' AND c.subject->>'cve_id' = f.cve_id "
+                      " AND c.verdict = 'supported') AS facts FROM feed_entries f ORDER BY f.cve_id, f.first_seen")
+    for i, e in enumerate(entries):
         ent = e["entry"] or {}
+        nxt = entries[i + 1] if i + 1 < len(entries) and entries[i + 1]["cve_id"] == e["cve_id"] else None
+        seen = sum(1 for x in entries[:i + 1] if x["cve_id"] == e["cve_id"])
+        made = [c for c in cards_by_cve.get(e["cve_id"], []) if c["created_at"] >= e["first_seen"]
+                and (nxt is None or c["created_at"] < nxt["first_seen"])]
+        before = [c for c in cards_by_cve.get(e["cve_id"], []) if c["created_at"] < e["first_seen"]]
+        if made:
+            c = made[-1]
+            action = "card created" if c["version"] == 1 else f"card updated to v{c['version']}"
+            new = ", ".join(c["changed_fields"] or []) if c["version"] > 1 else "first card: " + ", ".join((c["changed_fields"] or [])[:6])
+        elif before:
+            action, new = f"seen again · card v{before[-1]['version']} unchanged", "nothing new on the card"
+        elif e["deep_look"]:
+            action, new = "reading the pages", "card not ready yet"
+        else:
+            action, new = "recorded only", e["reason"] or ""
         out.append(("gz:intel", f"entry:{e['entry_id']}", _ts(e["first_seen"]), {
             "kind": "entry", "scenario": e["scenario"] or "live", "cve_id": e["cve_id"], "feed": e["feed"],
             "name": ent.get("name"), "vendor": ent.get("vendor"), "product": ent.get("product"),
             "deep_look": bool(e["deep_look"]), "why": e["reason"], "pages": e["pages"], "facts": e["facts"],
-            "in_kev": ent.get("in_kev"), "cvss": ent.get("cvss"), "date_added": ent.get("date_added")}))
+            "in_kev": ent.get("in_kev"), "cvss": ent.get("cvss"), "date_added": ent.get("date_added"),
+            "card_action": action, "whats_new": new[:300], "times_seen": seen}))
     for c in q(conn, "SELECT cve_id, version, changed_fields, created_at, card FROM intel_cards"):
         card = c["card"] or {}
         prod = ", ".join(sorted({p.get("product") for p in card.get("products", []) if p.get("product")}))
@@ -177,8 +198,7 @@ def build_rows(conn) -> list[tuple[str, str, float, dict[str, Any]]]:
             "agent": agent, "role": m["role"],
             "model": m["model"], "kind": m["kind"], "replayed": bool(m["replayed"]), "stop": m["stop_reason"],
             "tokens_in": m["tokens_in"], "tokens_out": m["tokens_out"], "cost_usd": m["cost_usd"],
-            "live_price_usd": m["list_cost_usd"] if m["list_cost_usd"] is not None else m["cost_usd"],
-            "latency_ms": m["latency_ms"]}))
+            "live_price_usd": live_price(m), "latency_ms": m["latency_ms"]}))
     out += next_steps(conn, scen)
     out += agents(conn, runs, scen)
     # the CVE's life: the world's events (never the golden rows, never a link) and ours
@@ -241,48 +261,70 @@ def agents(conn, runs: list[dict[str, Any]], scen: dict[int, str]) -> list[tuple
     return rows
 
 
+def live_price(m: dict[str, Any]) -> float:
+    """What the call costs when made live: its own price when it was live or recorded with one, else the model
+    client's price table on its tokens (one place for prices: groundzero.llm.PRICES)."""
+    from groundzero import llm
+    for v in (m.get("list_cost_usd"), m.get("cost_usd")):
+        if v:
+            return float(v)
+    return round(llm._cost(m.get("role") or "reasoner", int(m.get("tokens_in") or 0), int(m.get("tokens_out") or 0)), 8)
+
+
 def device_costs(conn) -> dict[tuple, dict[str, Any]]:
     """What one device's grade cost, divided by code from the model-call log (docs/13, cost of what you see):
     its grade (the variant's call ÷ the devices in the variant), the Gatekeeper checks that name it, its share of
     the run's hunt, its share of the CVE's intel. Paid, and at the live price (a replay pays $0)."""
-    out: dict[tuple, dict[str, Any]] = {}
-    grade = {(r["run_id"], r["device_id"], r["cve_id"]): r for r in q(conn,
-        "SELECT g.run_id, g.device_id, g.cve_id, "
-        " coalesce(sum(l.cost_usd / v.n), 0) AS paid, coalesce(sum(l.list_cost_usd / v.n), 0) AS live, "
-        " coalesce(sum((l.tokens_in + l.tokens_out) / v.n), 0) AS tokens "
-        "FROM grades g "
-        "JOIN LATERAL (SELECT count(*) AS n FROM grades x WHERE x.run_id = g.run_id AND x.cve_id = g.cve_id AND x.variant = g.variant) v ON true "
-        "LEFT JOIN claims c ON c.claim_id = ANY(g.claim_ids) AND c.agent = 'correlator' "
-        "LEFT JOIN llm_calls l ON l.call_id = c.call_id GROUP BY 1, 2, 3")}
-    checks = {(r["run_id"], r["device_id"]): r for r in q(conn,
-        "SELECT l.run_id, d.device_id, sum(l.cost_usd) AS paid, sum(l.list_cost_usd) AS live FROM llm_calls l "
-        "JOIN devices d ON l.request::text LIKE '%%' || d.device_id || '%%' WHERE l.agent = 'gatekeeper' AND l.run_id IS NOT NULL "
-        "GROUP BY 1, 2")}
-    hunt = {r["run_id"]: r for r in q(conn, "SELECT l.run_id, sum(l.cost_usd) / max(r.device_count) AS paid, "
-                                            "sum(l.list_cost_usd) / max(r.device_count) AS live FROM llm_calls l JOIN runs r USING (run_id) "
-                                            "WHERE l.agent = 'hunter' AND r.device_count > 0 GROUP BY 1")}
-    intel = {}
-    for r in q(conn, "SELECT l.call_id, l.cost_usd, l.list_cost_usd, (SELECT c.subject->>'cve_id' FROM claims c "
-                     "WHERE c.call_id = l.call_id AND c.subject ? 'cve_id' LIMIT 1) AS cve FROM llm_calls l WHERE l.run_id IS NULL"):
-        if r["cve"]:
-            t = intel.setdefault(r["cve"], [0.0, 0.0])
-            t[0] += float(r["cost_usd"] or 0)
-            t[1] += float(r["list_cost_usd"] or 0)
+    from collections import Counter, defaultdict
+    calls = {c["call_id"]: dict(c, live=live_price(c)) for c in q(conn,
+             "SELECT call_id, run_id, agent, role, request::text AS request, cost_usd, list_cost_usd, tokens_in, tokens_out "
+             "FROM llm_calls")}
+    claims = {c["claim_id"]: c for c in q(conn, "SELECT claim_id, agent, call_id, subject->>'cve_id' AS cve FROM claims")}
+    grades = q(conn, "SELECT run_id, device_id, cve_id, variant, claim_ids FROM grades")
+    devices = [r["device_id"] for r in q(conn, "SELECT device_id FROM devices")]
+    vsize = Counter((g["run_id"], g["cve_id"], g["variant"]) for g in grades)
     ndev = {r["cve_id"]: r["n"] for r in q(conn, "SELECT cve_id, count(DISTINCT device_id) AS n FROM grades GROUP BY 1")}
-    for key, g in grade.items():
-        run_id, dev, cve = key
-        ch = checks.get((run_id, dev), {})
-        hu = hunt.get(run_id, {})
-        it = intel.get(cve, [0.0, 0.0])
-        n = ndev.get(cve) or 1
-        parts = {"cost_grade": float(g["paid"]), "cost_grade_live": float(g["live"]), "tokens_grade": int(g["tokens"]),
-                 "cost_checks": float(ch.get("paid") or 0), "cost_checks_live": float(ch.get("live") or 0),
-                 "cost_hunt": float(hu.get("paid") or 0), "cost_hunt_live": float(hu.get("live") or 0),
-                 "cost_intel": it[0] / n, "cost_intel_live": it[1] / n}
-        parts = {k: round(v, 8) if isinstance(v, float) else v for k, v in parts.items()}
-        parts["cost_total"] = round(sum(v for k, v in parts.items() if k.startswith("cost_") and not k.endswith("_live")), 8)
-        parts["cost_total_live"] = round(sum(v for k, v in parts.items() if k.endswith("_live")), 8)
-        out[key] = parts
+    rundev = {r["run_id"]: r["device_count"] or 1 for r in q(conn, "SELECT run_id, device_count FROM runs")}
+    checks: dict[tuple, list[float]] = defaultdict(lambda: [0.0, 0.0])
+    hunt: dict[int, list[float]] = defaultdict(lambda: [0.0, 0.0])
+    intel: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
+    cve_of_call = {c["call_id"]: c["cve"] for c in claims.values() if c["call_id"] and c["cve"]}
+    for c in calls.values():
+        paid, live = float(c["cost_usd"] or 0), float(c["live"] or 0)
+        if c["run_id"] is None:
+            cve = cve_of_call.get(c["call_id"])
+            if cve:
+                intel[cve][0] += paid
+                intel[cve][1] += live
+        elif c["agent"] == "hunter":
+            hunt[c["run_id"]][0] += paid / rundev.get(c["run_id"], 1)
+            hunt[c["run_id"]][1] += live / rundev.get(c["run_id"], 1)
+        elif c["agent"] == "gatekeeper":
+            named = [d for d in devices if d in (c["request"] or "")]
+            for d in named:
+                checks[(c["run_id"], d)][0] += paid / len(named)
+                checks[(c["run_id"], d)][1] += live / len(named)
+    out: dict[tuple, dict[str, Any]] = {}
+    for g in grades:
+        n = vsize[(g["run_id"], g["cve_id"], g["variant"])] or 1
+        gp = gl = 0.0
+        tok = 0
+        for cid in g["claim_ids"] or []:
+            cl = claims.get(cid)
+            call = calls.get(cl["call_id"]) if cl and cl["agent"] == "correlator" else None
+            if call:
+                gp += float(call["cost_usd"] or 0) / n
+                gl += float(call["live"] or 0) / n
+                tok += int((call["tokens_in"] or 0) + (call["tokens_out"] or 0)) // n
+        ch, hu, it = checks[(g["run_id"], g["device_id"])], hunt[g["run_id"]], intel[g["cve_id"]]
+        nd = ndev.get(g["cve_id"]) or 1
+        parts = {"cost_grade": gp, "cost_grade_live": gl, "cost_checks": ch[0], "cost_checks_live": ch[1],
+                 "cost_hunt": hu[0], "cost_hunt_live": hu[1], "cost_intel": it[0] / nd, "cost_intel_live": it[1] / nd}
+        parts = {k: round(v, 9) for k, v in parts.items()}
+        parts["cost_total"] = round(sum(v for k, v in parts.items() if not k.endswith("_live")), 9)
+        parts["cost_total_live"] = round(sum(v for k, v in parts.items() if k.endswith("_live")), 9)
+        parts["tokens_grade"] = tok
+        out[(g["run_id"], g["device_id"], g["cve_id"])] = parts
     return out
 
 

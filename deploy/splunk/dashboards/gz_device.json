@@ -1,5 +1,5 @@
 {
- "title": "Device",
+ "title": "Ground Zero device",
  "description": "One device: its exploited CVEs, the facts and proofs behind each grade, checks, hits and cost.",
  "inputs": {
   "in_dev": {
@@ -25,13 +25,6 @@
   }
  },
  "visualizations": {
-  "t_logo": {
-   "type": "splunk.image",
-   "options": {
-    "src": "/en-US/static/app/groundzero/gz_logo_light.png",
-    "preserveAspectRatio": true
-   }
-  },
   "t_back": {
    "type": "splunk.markdown",
    "options": {
@@ -291,22 +284,12 @@
   },
   "structure": [
    {
-    "item": "t_logo",
-    "type": "block",
-    "position": {
-     "x": 20,
-     "y": 8,
-     "w": 200,
-     "h": 37
-    }
-   },
-   {
     "item": "t_back",
     "type": "block",
     "position": {
-     "x": 240,
+     "x": 20,
      "y": 6,
-     "w": 980,
+     "w": 1200,
      "h": 40
     }
    },

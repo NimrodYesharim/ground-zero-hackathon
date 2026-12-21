@@ -1,5 +1,5 @@
-<dashboard version="1.1" script="gz_tiles.js" stylesheet="gz_tiles.css" hideEdit="true" hideTitle="true">
-  <label>Tiles</label>
+<dashboard version="1.1" script="gz_tiles.js" stylesheet="gz_tiles.css" hideEdit="true">
+  <label>Ground Zero tiles</label>
   <description>One tile per vulnerability, coloured by its most exposed device. Click a tile for its devices, a device for why it was graded and what to do. Latest run of each CVE; every value comes from the gz_runs index.</description>
   <row>
     <panel>

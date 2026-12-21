@@ -1,5 +1,5 @@
 {
- "title": "Fleet",
+ "title": "Ground Zero fleet",
  "description": "The whole fleet against every exploited CVE: filter by grade and vulnerability, click a device for its data and a CVE for its full view.",
  "inputs": {
   "in_cve": {
@@ -72,17 +72,10 @@
   }
  },
  "visualizations": {
-  "t_logo": {
-   "type": "splunk.image",
-   "options": {
-    "src": "/en-US/static/app/groundzero/gz_logo_light.png",
-    "preserveAspectRatio": true
-   }
-  },
   "t_title": {
    "type": "splunk.markdown",
    "options": {
-    "markdown": "## Fleet",
+    "markdown": "## Ground Zero \u00b7 fleet",
     "fontSize": "custom",
     "customFontSize": 22
    }
@@ -474,22 +467,12 @@
   },
   "structure": [
    {
-    "item": "t_logo",
-    "type": "block",
-    "position": {
-     "x": 20,
-     "y": 8,
-     "w": 200,
-     "h": 37
-    }
-   },
-   {
     "item": "t_title",
     "type": "block",
     "position": {
-     "x": 240,
+     "x": 20,
      "y": 4,
-     "w": 380,
+     "w": 600,
      "h": 46
     }
    },

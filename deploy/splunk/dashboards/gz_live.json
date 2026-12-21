@@ -1,6 +1,6 @@
 {
- "title": "Live",
- "description": "How open the organization is to exploited CVEs, and whether we can see the attack. Latest run of every scenario; every number comes from our database.",
+ "title": "Ground Zero live",
+ "description": "How open the organization is to exploited CVEs, and whether we can see the attack. Latest run of every scenario; every number comes from the Ground Zero database.",
  "inputs": {
   "in_scen": {
    "type": "input.dropdown",
@@ -34,17 +34,10 @@
   }
  },
  "visualizations": {
-  "t_logo": {
-   "type": "splunk.image",
-   "options": {
-    "src": "/en-US/static/app/groundzero/gz_logo_light.png",
-    "preserveAspectRatio": true
-   }
-  },
   "t_title": {
    "type": "splunk.markdown",
    "options": {
-    "markdown": "## How open are we to exploited CVEs",
+    "markdown": "## Ground Zero \u00b7 how open are we to exploited CVEs",
     "fontSize": "custom",
     "customFontSize": 22
    }
@@ -1045,22 +1038,12 @@
   },
   "structure": [
    {
-    "item": "t_logo",
-    "type": "block",
-    "position": {
-     "x": 20,
-     "y": 10,
-     "w": 200,
-     "h": 37
-    }
-   },
-   {
     "item": "t_title",
     "type": "block",
     "position": {
-     "x": 240,
+     "x": 20,
      "y": 8,
-     "w": 1080,
+     "w": 1300,
      "h": 50
     }
    },

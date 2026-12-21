@@ -19,11 +19,14 @@ require([
     // fixed icons per device type (no row data in them)
     var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
     var ICON = {
-        linux_server: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="13.2" rx="6.8" ry="8.8" fill="#111"/>' +
-            '<ellipse cx="12" cy="15.4" rx="4.4" ry="5.8" fill="#fff"/><circle cx="10.1" cy="8" r="1.6" fill="#fff"/>' +
-            '<circle cx="13.9" cy="8" r="1.6" fill="#fff"/><circle cx="10.4" cy="8.2" r=".75" fill="#111"/>' +
-            '<circle cx="13.6" cy="8.2" r=".75" fill="#111"/><path d="M9.9 10.2h4.2L12 12.1z" fill="#F5B301"/>' +
-            '<ellipse cx="8.4" cy="21.7" rx="2.7" ry="1.2" fill="#F5B301"/><ellipse cx="15.6" cy="21.7" rx="2.7" ry="1.2" fill="#F5B301"/></svg>',
+        linux_server: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">' +
+            '<path d="M12.2 3.6C10.3 3.6 9.6 5.2 9.7 7c.1 1.5-.5 2.5-1.2 3.7-.9 1.6-1.4 3.2-1 4.7l-2 1.3c-.6.4-.4 1.4 0 2l.6 1' +
+            'c.4.6 1.4.6 2.4.3l1.4-.5c1.3-.2 2.7-.2 4 0l1.4.5c1 .3 2.2.1 2.8-.4.6-.5.4-1.5-.2-1.9l-1.2-1.3c.4-1.7-.2-3.7-1.2-5.3' +
+            '-.8-1.2-1-2.4-1-3.8 0-1.8-.6-3.4-2.4-3.4z"/>' +
+            '<path d="M10.2 10.4c-1.1 1.6-1.5 3.6-1 5.4.4 1.6 1.5 2.4 2.9 2.4s2.5-.9 2.8-2.6c.3-1.8-.4-4-1.4-5.2"/>' +
+            '<ellipse cx="11" cy="6.9" rx=".8" ry="1.05" fill="#fff" stroke="none"/><ellipse cx="13.4" cy="6.9" rx=".8" ry="1.05" fill="#fff" stroke="none"/>' +
+            '<circle cx="11.25" cy="7.15" r=".38" fill="#111" stroke="none"/><circle cx="13.15" cy="7.15" r=".38" fill="#111" stroke="none"/>' +
+            '<path d="M10.5 8.6c.9-.4 2.5-.5 3.4.1-.5.8-1.3 1.3-1.8 1.4-.6-.2-1.3-.8-1.6-1.5z" fill="#fff" stroke="none"/></svg>',
         windows_server: SVG + '<rect x="4" y="3" width="16" height="6" rx="1.5"/><rect x="4" y="10" width="16" height="6" rx="1.5"/><path d="M7 6h.01M7 13h.01M8 20h8M12 16v4"/></svg>',
         hypervisor: SVG + '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg>',
         firewall: SVG + '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 4v5.3M6 9.3v5.4M12 9.3v5.4M18 9.3v5.4M9 14.7V20M15 14.7V20"/></svg>',

@@ -4,6 +4,15 @@ Updated at the end of every slice. Read this first in a new session.
 
 ## Now
 
+- **Slice 3 (grades, score, heartbeat): built and tested, gate not passed.** From a clean start,
+  `demo php2shell` publishes the entry, the beat triages it, the Librarian builds the card, the beat
+  starts the run, and the run grades 127 devices in 22 variants (A25; 4 variants went to Jev, 97% of devices
+  rule-decided). The planted claim is rejected, and the score block and cost print. 30 tests pass.
+  **Blocked:** agreement is not computed. The scorer finds no expected grades in the key, because they sit
+  in the per-device `story` (research R9), and my session's permission check blocked letting the scorer
+  read `story`. Nimi decides: allow the scorer (only the scorer, at run time) to read `story`, or say
+  where the expected grade is.
+
 - **Slice 2 (intel card): gate 2 passed at 11:45**, ahead of the 1:10 PM gate. Health check ALL PASS
   after a full `docker compose down` and `up` (Splunk healthy in about 150 s).
 - **Next:** slice 3, the run (triage D1, Profiler, Correlator, Gatekeeper stage 2 in grades, planted

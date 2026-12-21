@@ -23,7 +23,7 @@ Plan change, Dec 20 evening (Nimi). The main idea is auto-scraping that keeps th
 - **The analyst controls the scraper.** Publish window, workers, feeds, intervals, thresholds, caps and the model per role are settings, shown and changed on the page.
 - **A recorded example is always ready.** The first live session is recorded as soon as the live loop works, and the presenter can play a recorded example from the page at any time, online or offline, at $0.
 - **A live budget is needed.** Live model calls need `GZ_DAILY_BUDGET_USD` above 0. Nimi sets it before rehearsal 1.
-- **Time.** S2.10 to S2.13, S4.9 to S4.11 and S5.5 add about 2 hours. The proposal is in the cut list below: Java4Shell and slice 7's rule approval move up to pay for it. Nimi's call, before 10:00.
+- **Time.** S2.10 to S2.13, S4.9 to S4.11 and S5.5 add about 2 hours. Nothing is cut before the start: Nimi decided on Dec 21 that the cuts are made at gate 4, by the rule at the top of the cut list.
 
 ## It runs by itself
 
@@ -140,7 +140,7 @@ Two rules keep Splunk from sinking the day:
 
 **Gate 4, 4:55 PM:** the five-minute script runs end to end on the page with the decisions shown live, and the hunt's search returns the same hits in Splunk.
 
-**Checkpoint, 4:55 to 5:05 PM:** audit slices 1 to 4 against the specs and the amendments. Fix gaps before anything new.
+**Checkpoint, 4:55 to 5:05 PM:** audit slices 1 to 4 against the specs and the amendments. Fix gaps before anything new. This is also where the day's cuts are decided, by the rule at the top of the cut list: tell Nimi the time left before 7:15 PM and what fits.
 
 ## Slice 5. Offline and recordings (5:05 to 5:35 PM) · spec 007
 
@@ -222,7 +222,9 @@ Take one of these, in this order, only while every gate so far is green:
 
 ## Cut list, in order, each one Nimi's call
 
-Proposed for the live intel time (Nimi's call before 10:00): take items 5 and 1 first, before anything in the live work. Inside the live work, cut in the order of spec 018's assumptions: the paste box, then OSV and GitHub lookups, then the advisory feeds.
+Nothing is cut before the start (Nimi, Dec 21 morning). The day starts with everything in, and the cuts are decided at gate 4, at the checkpoint. Count the time left before the 7:15 PM freeze. The checkpoint, slice 5 and the second audit need 65 minutes and are fixed. If Java4Shell (30 minutes) and slice 7 (45 minutes) no longer fit in the rest, Java4Shell (item 5) and rule approval (item 1) go first, the smaller one alone if that is enough, then the list in order. The 7:15 PM freeze and the two rehearsals do not move.
+
+Inside the live work, cut in the order of spec 018's assumptions: the paste box, then OSV and GitHub lookups, then the advisory feeds.
 
 1. Rule approval in Splunk: the saved search stays a switched-off draft.
 2. Dashboard down to two panels: exposure by grade and hunt hits by device.

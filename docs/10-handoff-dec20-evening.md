@@ -25,7 +25,7 @@ Written for the other session (Duet). Pull `main` and `diagram-tools`.
 
 ## Open, for Nimi
 
-- **Time:** the live work adds about 2 hours to a full day. The plan proposes paying with Java4Shell and Splunk rule approval first. Nimi decides before 10:00.
+- **Time:** the live work adds about 2 hours to a full day. Decided by Nimi on Dec 21 morning: nothing is cut before the start, and the cuts are made at gate 4 from the time left before the 7:15 PM freeze, Java4Shell and Splunk rule approval first (`docs/05-build-plan.md`, cut list).
 - **Budget:** live model calls need `GZ_DAILY_BUDGET_USD` above 0, set by Nimi before rehearsal 1.
 - **Data:** `data/intel/feeds.json` and `data/intel/scout_settings.json` do not exist yet (tasks T081, T088). The whitelist is the crawl policy's allow list; check at rehearsal that it covers the real CVEs of the window.
 - **Fleet:** checked against live KEV (catalog 2026.12.18): of 50 entries in the last 14 days, 21 share a vendor or product with the fleet's 80 products, and Drupal Core (CVE-2026-154269) matches exactly. No fleet change needed.

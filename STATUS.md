@@ -4,25 +4,51 @@ Updated at the end of every slice. Read this first in a new session.
 
 ## Now
 
-- **Slice 3 (grades, score, heartbeat): gate 3 passed at 13:15** on a clean start. `demo php2shell`
-  publishes the entry; the beat triages it, the Librarian builds the card, the beat starts the run; agreement
-  **91%**, precision 90%, recall 100%, **0 wrongly confirmed**, $0 on replay. Java4Shell: 75% (its gate is slice 6).
-- **Next:** slice 4, hunt, Splunk search and page (T036 to T043, T077, T078, T083, T089, T084).
-- **Slice 2 (intel card): gate 2 passed at 11:45**, ahead of the 1:10 PM gate. Health check ALL PASS
-  after a full `docker compose down` and `up` (Splunk healthy in about 150 s).
-- **Next:** slice 3, the run (triage D1, Profiler, Correlator, Gatekeeper stage 2 in grades, planted
-  claim, orchestrator graph, scorer, heartbeat beats and queue, demo prints the score). Tasks T025 to T035,
-  T075, T076 in `specs/001-ground-zero-demo/tasks.md`.
+- **Slice 4 (hunt, Splunk search, page): gate 4 passed at 13:52** on a clean start. `demo php2shell`: the
+  Hunter searched every device in **Splunk** (search id recorded), the cross-check against the stored logs
+  gave the same 9 lines, 2 devices exploited and 1 refused attempt, each outcome a supported claim citing
+  its lines; agreement 91%, 0 wrongly confirmed, $0. The page followed the run live with no reload.
+- **Also:** 11 real KEV CVEs became cards with no human hand (spec 018); triage now gates only the run.
+- **Next:** T045 audit of slices 1 to 4 requirement by requirement, then slice 5 (offline and recordings).
 
-## Commands
+## What works (slice 4)
+
+| Task | State | Check shown |
+|---|---|---|
+| T036 log search | done | test: bad pattern and bad address skipped and named, the run goes on; patterns anchored (`MARKER_` alone finds nothing) |
+| T037 Sigma draft | done | pySigma 2.5.0 + Splunk backend 3.3.0; rule and SPL stored as a draft in `rules`; test: same row and text on a re-run |
+| T038 Hunter | done | 9 of 9 indicator lines, no clean line (test against the indicators); 3 devices, every source named; refused request = attempt by rule; under 1 s |
+| T039 Splunk loader | done | `splunk-load` service: 843 sent; second load "sent 0, already 843" |
+| T040 Splunk backend | done | Splunk by default when healthy; cross-check event "same: true, 9 vs 9"; Splunk stopped: run 5 finished with "stored: Splunk not healthy (... ConnectionError ...)" |
+| T041 health line | done, partly shown | "843 of 843 lines indexed, every device matches"; the deleted-event FAIL was not demonstrated (needs Splunk's can_delete role) |
+| T042 console | done | run bar, key figures, device queue, side panel with proofs (proof in 1 click), tabs, live stream replaying from the start; 18px, compact switch; rows keep order, "grades are final" + sort by grade |
+| T043 local only | done | Chrome network log on reload: only `http://127.0.0.1:8501`; 200% zoom: no sideways scroll |
+| T077 D8 to D10 | done, D10 not exercised | D8 rule first then Jev; D9 test: 3 searches, the 4th refused and recorded, an internal address not searched; D10 one re-check, case flagged, grade kept (no data case triggers it) |
+| T078 decisions panel | done | 20 decisions for run 1 (Scout D2/D3, triage D1, Compactor D4, Hunter D8), new ones appended live; each proof one click |
+| T083 live intel view | done | Live intel tab: entries, Scout decisions, pages, cards, cost today, Gatekeeper counts; 11 real KEV CVEs became cards with no human hand, 50 facts all supported |
+| T089 settings panel | done | change through the page accepted by the Scout and logged ("analyst page", old 1, new 2), out-of-range value refused with the reason, restored |
+| T084 unknown kinds | done | tests: D6 picks the field, Jev judges the fact and the grade cites it; no fact gives unknown with a collection request |
+
+Gate 4 output (clean start, 13:43):
 
 ```
-docker compose up -d --build          # start everything
-docker compose run --rm smoke         # health check, one line per check
-docker compose run --rm demo php2shell
-docker compose run --rm demo java4shell
-docker compose run --rm test          # pytest on the test database groundzero_test
+PASS  ... PASS heartbeat ... PASS  splunk: ready (splunkd health green); 843 of 843 lines indexed, every device matches
+ALL PASS
+  [hunter] searched every device's logs with splunk (Splunk healthy (splunkd health green)): 9 line(s) on 3 device(s)
+           from 206.188.197.105; success on GZ-LNX-001, GZ-LNX-002
+=== score ===
+run 1 · php2shell · CVE-2026-109618 · mode online
+devices 127 in 22 variants; 7 variant(s) sent to the model
+agreement 91% · precision 90% · recall 100% · wrongly confirmed 0
+  correlator   claims    7  rejected   0  rate 0.0%
+  hunter       claims    3  rejected   0  rate 0.0%
+  planted      claims    1  rejected   1  (counted apart)
+cost $0.0000 · tokens in 8166 out 398
 ```
+
+Known gaps after slice 4: the Java4Shell card has no indicators, so no hunt (slice 6); a repeated demo with an
+unchanged card starts no new run; Approve/Reject on drafts (009 FR-004, stretch) not built; the Chrome
+extension was not connected, so the page was checked in headless Chrome.
 
 ## What works (slice 3)
 
@@ -163,6 +189,11 @@ run 4  java4shell  mode=online  status=finished
 - Recordings of earlier prompt versions remain in `data/recordings/` (unused, small).
 
 ## Decisions and defaults taken
+
+- **Cards for every deep-look CVE (mine, from spec 018 story 1, scenario 3):** the Librarian reads every
+  triaged CVE's pages; triage decides only whether devices are graded. This replaces my slice 3 default
+  "triage gates the Librarian", which kept real CVEs from becoming cards.
+- **Hunt outcome per burst (mine):** hits from one source on one device within 10 minutes get one outcome.
 
 - **Scorer and the key (Nimi, Dec 21, through the dialog):** the scorer reads the key's per-device `story`
   at run time (research R9), and the key's field names and types were printed once (no values, no story

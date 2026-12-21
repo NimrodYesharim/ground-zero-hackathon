@@ -138,6 +138,7 @@ async function loadRuns() {
     if (latest && latest.run_id !== S.runId) openRun(latest.run_id);
   }
   if (S.view === "run" && !S.runId && d.latest.length) openRun(d.latest[0].run_id);
+  if (S.view === "run" && !d.latest.length) $("runmeta").textContent = "no run yet: the heartbeat starts one when a feed entry concerns the fleet";
   return d;
 }
 
@@ -148,6 +149,7 @@ async function openRun(id) {
   $("side").innerHTML = '<span class="dim">Pick a device in the queue. Its proofs show here.</span>'; $("sidehead").textContent = "Device";
   await refreshRun();
   S.scenario = S.run.run.scenario;
+  S.decisions = await api(`/api/run/${id}/decisions`);   // the beat's decisions that led to the run, and the run's own
   loadRuns();
   startStream();
   renderTab();
@@ -374,6 +376,7 @@ function startStream() {
   S.es.addEventListener("decision", (m) => {
     const d = JSON.parse(m.data);
     if (d.run_id && d.run_id !== runId) return;
+    if (S.decisions.some(x => x.decision_id === d.decision_id)) return;
     S.decisions.push(d);
     if (S.tab === "decisions" || S.tab === "activity") renderTab(); else renderTabs();
   });

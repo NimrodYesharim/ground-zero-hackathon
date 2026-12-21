@@ -1,24 +1,32 @@
-# The 30-second recording
+# The 40-second recording
 
 Decided Dec 21 (Nimi):
 
-- The demo is one 30-second screen recording of the system running. There is no live demo.
+- The demo is one screen recording of the system running, now 40 seconds (first planned as 30). There is no live demo.
 - **The whole video is in Splunk.** Our analyst page does not appear.
 - PHP2Shell and Java4Shell are shown together, in one continuous shot.
 - Cost and time data must be collected and shown.
 
-## Storyboard, all in one Splunk dashboard
+## Storyboard, all in one Splunk dashboard, 40 seconds
 
-There is no time for a voice-over, so every point is a caption of at most 8 words. Every number on
-screen comes from the run being recorded.
+Nimi stretched the video to 40 s so that everything is readable. There is no time for a voice-over, so
+every point is a caption of at most 8 words. Every number on screen comes from the run being recorded.
 
 | Time | What happens in Splunk | Caption |
 |---|---|---|
 | 0:00 to 0:05 | New vulnerabilities pop into a "New intel" panel: the two exploits among real live CVEs, with when each arrived and its card version | New exploited CVEs, read from the live web |
 | 0:05 to 0:12 | The run status panel shows "Correlating…" for each scenario, and the grade counts grow | 127 devices. Rules first, model only where needed. |
-| 0:12 to 0:17 | Alerts pop: confirmed and likely devices appear in the alerts table, and the figures update (time to alert, cost, share decided by rules) | Alerts in seconds. Cost: $X. |
-| 0:17 to 0:23 | Click a device: a detail panel opens with its facts, grade, reason and the proof behind each fact | Every grade traces to proof |
-| 0:23 to 0:30 | Click the vulnerability: next steps, and the recommended detection rule as SPL with its saved search | Next steps and a ready detection rule |
+| 0:12 to 0:18 | Alerts pop: confirmed and likely devices appear in the alerts table. The figures update: time to alert, cost, share decided by rules | Alerts in seconds. Cost: $X. |
+| 0:18 to 0:24 | Click a device: a detail panel opens with its facts, grade, reason and the proof behind each fact | Every grade traces to proof |
+| 0:24 to 0:29 | Click the vulnerability: next steps, and the recommended detection rule as SPL with its saved search | Next steps and a ready detection rule |
+| 0:29 to 0:34 | Same view, scrolled: recent exploit uses, in the wild and the hunt's hits on our own devices | Exploited in the wild, and here |
+| 0:34 to 0:40 | Known exploits (count and first date) and the history timeline: disclosed, first PoC, KEV, our card versions and runs | From disclosure to detection rule |
+
+Keep the vulnerability view in one screen if possible: next steps and SPL on top, exploit uses and
+known exploits in the middle, the timeline at the bottom. If it does not fit, scroll once, slowly, at
+0:29.
+
+The full dashboard plan (panels, data, interactions, build order) is in `docs/13-splunk-dashboard.md`.
 
 ## Starting point: spec 015 (slice 7) already plans most of the data
 
@@ -82,8 +90,23 @@ This needs an amendment in `specs/AMENDMENTS.md`. The builder writes it.
      was modelled on. Leave out a PoC dated before disclosure, or mark it.
 7. **Alerts.** For the video, the alerts are a dashboard table of confirmed and likely devices and hunt
    hits that refreshes every few seconds. A real Splunk alert (the saved search of spec 016) runs at
-   most once a minute, too slow for a 30-second shot. Show it only in the vulnerability view as
+   most once a minute, too slow for a 40-second video. Show it only in the vulnerability view as
    "rule: enabled".
+8. **Agent flow panel (Nimi asked for an "agentic flow" widget).** Dashboard Studio has no raw HTML
+   panel. It does have a **Choropleth SVG** visualization: an SVG whose shapes are coloured by a search.
+   - Draw the flow once as `deploy/splunk/agent-flow.svg`: Scout → Librarian → Gatekeeper →
+     Compactor → Profiler → Correlator → Hunter → Scorer.
+   - Give each agent's box a `<path>` with a unique `id` equal to the agent's name. Draw the arrows and
+     labels as fixed parts of the SVG.
+   - A search over the live agent events returns `agent, state` (idle, working, done, rejected), and
+     each box takes the colour of its state. With the dashboard's refresh, the boxes light up as the
+     run moves.
+   - Clicking a box sets a token, and a panel below shows that agent's latest decisions, calls and cost.
+   - It sits at the top of the dashboard from 0:05 to 0:18, behind "Correlating…".
+   - It needs no custom code, so it stays inside the definition-file rule (spec 015 FR-001).
+   - The other route, a Classic (Simple XML) dashboard with custom JavaScript, gives full HTML. But it
+     means app files with JS, Splunk calls it a fallback, and custom visualizations in Classic dashboards
+     are deprecated. Not for today.
 
 ## Risks
 
@@ -134,12 +157,12 @@ when a feed entry arrived and when its card was made.
 2. Open the dashboard full screen at 1080p, zoomed for the projector, with notifications off.
 3. Run `demo php2shell` and `demo java4shell` back to back and record continuously.
 4. Click slowly and deliberately: a device first, then the vulnerability.
-5. Keep the raw footage and two exports: the 30-second cut, and a 60-second cut.
+5. Keep the raw footage and two exports: the 40-second cut, and a 60-second cut.
 
 | Time | Step |
 |---|---|
 | After the dashboard first fills | Rough take. It shows what is missing and doubles as a backup |
 | 16:30 to 17:15 (freeze) | Final takes from a clean start |
-| By 17:45 | 30-second cut finished and played once on the presentation machine |
+| By 17:45 | 40-second cut finished and played once on the presentation machine |
 
 Nothing on screen is faked. Every row in Splunk comes from a real run.

@@ -147,12 +147,14 @@ def hunt(run_id: int) -> dict[str, Any]:
 
 @app.get("/api/run/{run_id}/decisions")
 def run_decisions(run_id: int) -> list[dict[str, Any]]:
-    r = one("SELECT beat_id, started_at, finished_at FROM runs WHERE run_id = %s", (run_id,))
+    r = one("SELECT cve_ids, finished_at FROM runs WHERE run_id = %s", (run_id,))
     if not r:
         return []
-    return q("SELECT decision_id, created_at AS at, agent, kind, subject, question, answer, probability, decided_by, model, action, "
-             "reason, proof_ids, claim_id FROM agent_decisions WHERE run_id = %s OR (beat_id IS NOT NULL AND beat_id = %s) "
-             "ORDER BY decision_id", (run_id, r.get("beat_id")))
+    # the run's own decisions, and the ones about its CVE that led to it (Scout, triage, Compactor)
+    return q("SELECT decision_id, created_at AS at, run_id, agent, kind, subject, question, answer, probability, decided_by, model, "
+             "action, reason, proof_ids, claim_id FROM agent_decisions WHERE run_id = %s OR (run_id IS NULL AND "
+             "subject->>'cve_id' = ANY(%s) AND created_at <= coalesce(%s, now())) ORDER BY decision_id",
+             (run_id, r["cve_ids"], r["finished_at"]))
 
 
 @app.get("/api/live")

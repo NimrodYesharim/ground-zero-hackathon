@@ -219,7 +219,7 @@
     "majorFontSize": 44,
     "underLabel": ""
    },
-   "title": "Tokens",
+   "title": "Tokens \u00b7 last model call",
    "dataSources": {
     "primary": "ds_c_tokens"
    }
@@ -271,7 +271,7 @@
      "earliest": "0",
      "latest": "now"
     },
-    "refresh": "30s",
+    "refresh": "5s",
     "refreshType": "delay"
    }
   },
@@ -360,7 +360,7 @@
    "name": "ds_c_tokens",
    "options": {
     "extend": "ds_ollm",
-    "query": "| stats sum(eval(tokens_in + tokens_out)) AS v"
+    "query": "| stats sum(eval(tokens_in + tokens_out)) AS v max(_time) AS t | eval v=tostring(v, \"commas\").\" \u00b7 last call \".strftime(t, \"%H:%M:%S\") | fields v"
    }
   },
   "ds_c_replayed": {

@@ -118,7 +118,7 @@ def live() -> dict:
                    '| eventstats max(eval(if(sourcetype="gz:run", run_id, null()))) AS latest_run by scenario '
                    '| where isnull(run_id) OR run_id=latest_run | search scenario="$scenario$"' + TABLE)
     d.base("ds_llm", 'index=gz_runs sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, "intel") '
-                     '| search scenario="$scenario$"' + TABLE, "30s")
+                     '| search scenario="$scenario$"' + TABLE, "5s")
     case = '| search sourcetype="gz:case"'
     # ---- row A: how open are we
     y = 60
@@ -415,7 +415,7 @@ def overview() -> dict:
     """The manager's one screen: how exposed we are, the alerts, new intel, exposure, cost."""
     d = Dash("Ground Zero overview", "For a manager: exposure, rule coverage, exploited CVEs, alerts, new intel and cost.", 1080)
     d.base("ds_o", LATEST + TABLE)
-    d.base("ds_ollm", 'index=gz_runs sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key' + TABLE, "30s")
+    d.base("ds_ollm", 'index=gz_runs sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key' + TABLE, "5s")
     d.text("t_title", "## Ground Zero · overview", (20, 4, 700, 46), 22)
     d.text("t_links", "[Tiles](/app/groundzero/gz_tiles) · [Fleet](/app/groundzero/gz_fleet) · [Live](/app/groundzero/gz_live) · "
            "[Vulnerability](/app/groundzero/gz_vulnerability)", (1100, 14, 800, 36), 16)
@@ -458,7 +458,8 @@ def overview() -> dict:
         ("c_live", '| stats sum(live_price_usd) AS v | eval v="USD ".printf("%.4f", v)', "Cost of the work (live price)"),
         ("c_paid", '| stats sum(cost_usd) AS v | eval v="USD ".printf("%.4f", v)', "Paid (replays are free)"),
         ("c_per", '| stats sum(live_price_usd) AS v dc(cve_id) AS n | eval v="USD ".printf("%.5f", v / max(n, 1)) | fields v', "Per exploited CVE (live price)"),
-        ("c_tokens", '| stats sum(eval(tokens_in + tokens_out)) AS v', "Tokens"),
+        ("c_tokens", '| stats sum(eval(tokens_in + tokens_out)) AS v max(_time) AS t '
+                     '| eval v=tostring(v, "commas")." · last call ".strftime(t, "%H:%M:%S") | fields v', "Tokens · last model call"),
         ("c_replayed", '| stats count(eval(replayed="true")) AS r count AS n | eval v=round(100*r/n, 0)."%" | fields v', "Replayed from recordings"),
     ]):
         d.chain(f"ds_{k}", "ds_ollm", q)

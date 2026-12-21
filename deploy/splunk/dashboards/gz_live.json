@@ -736,7 +736,7 @@
      "earliest": "0",
      "latest": "now"
     },
-    "refresh": "30s",
+    "refresh": "5s",
     "refreshType": "delay"
    }
   },

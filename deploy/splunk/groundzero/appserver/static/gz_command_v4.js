@@ -112,6 +112,8 @@ require([
            'decided_by | stats count by agent decided_by');
     search('timeline', 'sourcetype="gz:timeline" | sort 0 - sent_at | dedup event_key | sort 0 date ' +
            '| table cve_id stage date origin note ours');
+    search('intelstats', 'sourcetype="gz:intel" | sort 0 - sent_at | dedup event_key | stats count(eval(kind="entry")) AS entries ' +
+           'count(eval(kind="entry" AND deep_look="true")) AS deep count(eval(kind="card")) AS cards dc(cve_id) AS cves');
     search('runs', 'sourcetype="gz:run" | sort 0 - sent_at | dedup event_key | sort 0 - run_id ' +
            '| table run_id scenario status step mode search_backend started finished');
 
@@ -229,17 +231,53 @@ require([
         }
     }
 
+    // what each agent has done so far, as one number and a short label, from the rows
+    function agentWork(a) {
+        var cases = data.cases || [], ver = data.verdicts || [], is = (data.intelstats || [])[0] || {};
+        var vsum = function (pred) { return sum(ver.filter(pred), 'count'); };
+        var n = function (v) { return String(Number(v) || 0); };
+        switch (a) {
+        case 'scout': return [n(is.entries), 'entries found · ' + n(is.deep) + ' read closely'];
+        case 'librarian': return [n(vsum(function (v) { return v.agent === 'librarian'; })), 'facts read · ' +
+            n(vsum(function (v) { return v.agent === 'librarian' && v.verdict === 'supported'; })) + ' accepted'];
+        case 'gatekeeper': return [n(vsum(function () { return true; })), 'claims checked · ' +
+            n(vsum(function (v) { return v.verdict === 'unsupported'; })) + ' rejected'];
+        case 'compactor': return [n(is.cards), 'intel cards · ' + n(is.cves) + ' CVEs'];
+        case 'profiler': return [n(Object.keys(worstByDevice()).length), 'devices profiled'];
+        case 'correlator':
+            var rl = cases.filter(function (c) { return c.decided_by === 'rule'; }).length;
+            return [n(cases.length), 'grades · ' + Math.round(100 * rl / Math.max(cases.length, 1)) + '% by rules'];
+        case 'hunter': return [n((data.hits || []).length), 'attacks found in the logs'];
+        case 'scorer':
+            var sc = (data.scores || []).filter(function (x) { return x.agreement !== undefined && x.agreement !== ''; });
+            return [sc.length ? pct(sc[sc.length - 1].agreement) : '–', 'agreement, latest run'];
+        }
+        return ['', ''];
+    }
+
     function renderPipeline() {
         var state = {};
         (data.agents || []).forEach(function (a) { state[a.agent] = a.state || 'idle'; });
-        S.pipe.empty();
+        S.pipe.empty().append(el('div', 'gzc-pipe-cap').append(
+            el('span', 'gzc-pipe-title', 'How a new CVE becomes a graded fleet'),
+            el('span', 'gzc-dsub', ' · each agent: what it did so far and what it cost · click one for its decisions and checks')));
+        var row = el('div', 'gzc-pipe-row');
         PIPELINE.forEach(function (a, i) {
-            var s = state[a] || 'idle';
-            if (i) { S.pipe.append(el('div', 'gzc-arrow' + (s === 'working' ? ' gzc-arrow-on' : ''))); }
-            S.pipe.append(opener(el('a', 'gzc-node gzc-' + s), 'agent', a).append(
-                el('div', 'gzc-node-name', a.charAt(0).toUpperCase() + a.slice(1)),
-                el('div', 'gzc-node-role', s === 'working' ? 'working…' : ROLE[a])));
+            var s = state[a] || 'idle', w = agentWork(a);
+            var t = llmTotals((data.llm || []).filter(function (m) { return m.agent === a; }));
+            if (i) {
+                var arrow = el('div', 'gzc-arrow' + (s === 'working' ? ' gzc-arrow-on' : ''));
+                for (var k = 0; k < 3; k++) { arrow.append(el('span', 'gzc-dotflow').css('animation-delay', (k * 0.5) + 's')); }
+                row.append(arrow);
+            }
+            row.append(opener(el('a', 'gzc-node gzc-' + s), 'agent', a).append(
+                el('div', 'gzc-node-head').append(el('span', 'gzc-node-name', a.charAt(0).toUpperCase() + a.slice(1)),
+                                                  el('span', 'gzc-state gzc-state-' + s, s === 'working' ? 'working' : s)),
+                el('div', 'gzc-node-num', w[0]),
+                el('div', 'gzc-node-role', w[1]),
+                el('div', 'gzc-node-cost', t.calls ? money(t.live) + ' · ' + t.calls + ' calls' : 'no model · $0')));
         });
+        S.pipe.append(row);
     }
 
     function renderIntel() {

@@ -180,3 +180,27 @@ body, .dashboard-body, .main-section-body, .dashboard-row, .dashboard-cell, .das
 #gz-command .gzc-ticon svg { width: 16px; height: 16px; }
 #gz-command .gzc-dicon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9px; color: #fff; }
 #gz-command .gzc-dicon svg { width: 24px; height: 24px; }
+
+/* agent pipeline with real numbers and flowing data */
+#gz-command .gzc-pipe { display: block; padding: 10px 16px 12px; }
+#gz-command .gzc-pipe-cap { margin-bottom: 8px; font-size: 13px; }
+#gz-command .gzc-pipe-title { font-weight: 700; }
+#gz-command .gzc-pipe-row { display: flex; align-items: stretch; }
+#gz-command .gzc-node { text-align: left; padding: 8px 10px; opacity: 1; }
+#gz-command .gzc-idle { opacity: .8; }
+#gz-command .gzc-node-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+#gz-command .gzc-node-name { font-size: 14px; }
+#gz-command .gzc-state { font-size: 9px; text-transform: uppercase; letter-spacing: .06em; padding: 1px 6px; border-radius: 999px; background: #1B2333; color: var(--muted); }
+#gz-command .gzc-state-working { background: rgba(62,142,247,.3); color: #CFE2FF; }
+#gz-command .gzc-state-done { background: rgba(48,164,108,.25); color: #7EE2B0; }
+#gz-command .gzc-state-rejected { background: rgba(229,72,77,.25); color: #FF9A9D; }
+#gz-command .gzc-node-num { font-size: 26px; font-weight: 700; line-height: 1.15; margin-top: 2px; font-variant-numeric: tabular-nums; }
+#gz-command .gzc-node .gzc-node-role { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#gz-command .gzc-node-cost { font-size: 11px; color: #7EE2B0; margin-top: 3px; white-space: nowrap; }
+#gz-command .gzc-arrow { align-self: center; width: 30px; height: 2px; overflow: visible; background: #26324A; }
+#gz-command .gzc-dotflow { position: absolute; top: -2px; left: 0; width: 6px; height: 6px; border-radius: 50%; background: #5B8DEF;
+  animation: gzc-dotmove 1.5s linear infinite; opacity: 0; }
+#gz-command .gzc-arrow-on { background: #3E8EF7; animation: none; }
+#gz-command .gzc-arrow-on .gzc-dotflow { background: #CFE2FF; box-shadow: 0 0 8px #3E8EF7; animation-duration: .6s; }
+@keyframes gzc-dotmove { 0% { left: -4px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 28px; opacity: 0; } }
+#gz-command .gzc-cols .gzc-col { height: 380px; }

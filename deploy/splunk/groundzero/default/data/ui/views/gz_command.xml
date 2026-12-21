@@ -1,4 +1,4 @@
-<dashboard version="1.1" script="gz_command_v3.js" stylesheet="gz_command_v3.css" hideEdit="true" hideTitle="true" hideFilters="true">
+<dashboard version="1.1" script="gz_command_v4.js" stylesheet="gz_command_v4.css" hideEdit="true" hideTitle="true" hideFilters="true">
   <label>Ground Zero command</label>
   <description>How open we are to exploited CVEs, live: new intel, the agents at work, every device by its worst grade, alerts and cost. Every value comes from the gz_runs index.</description>
   <row>

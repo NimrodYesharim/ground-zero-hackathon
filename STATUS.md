@@ -4,7 +4,7 @@ Updated at the end of every slice. Read this first in a new session.
 
 ## Now
 
-- **Splunk command view `gz_command` (16:10), the video's main screen.** A custom HTML view in the Splunk app (`gz_command.xml`, `appserver/static/gz_command_v2.js` and `.css`): headline numbers, the agent pipeline, new intel, every device by worst grade, alerts and vulnerabilities, redrawn every 5 s. Every click opens a details panel on the page (no jump to other dashboards). No internet-facing anywhere: the network is air-gapped (Nimi). Static files carry a version suffix: after an edit, rename them (v3…) or Splunk Web serves the cached copy. `gz_tiles.js` starts its queries with `search` too, which SplunkJS doubles: it likely shows nothing; not fixed. Nimi confirmed it works in the browser.
+- **Splunk command view `gz_command` (16:10), the video's main screen.** A custom HTML view in the Splunk app (`gz_command.xml`, `appserver/static/gz_command_v4.js` and `.css`): headline numbers, the agent pipeline, new intel, every device by worst grade, alerts and vulnerabilities, redrawn every 5 s. Every click opens a details panel on the page (no jump to other dashboards). No internet-facing anywhere: the network is air-gapped (Nimi). Static files carry a version suffix: after an edit, rename them (v3…) or Splunk Web serves the cached copy. `gz_tiles.js` starts its queries with `search` too, which SplunkJS doubles: it likely shows nothing; not fixed. Nimi confirmed it works in the browser.
 
 - **Second audit (T069) at 15:30, fixes by 16:00.** Fixed: model decisions D1, D5, D6 and D9 now act only on a
   claim the Gatekeeper supports (017 FR-011, SC-007); one saved search per rule, named `GZ <scenario> <CVE>

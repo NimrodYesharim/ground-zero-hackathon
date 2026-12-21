@@ -22,7 +22,7 @@ FIELDS = ("_time event_key rev sent_at sourcetype scenario run_id latest_run cve
           "false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored "
           "kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question "
           "action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded "
-          "role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms")
+          "phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms")
 TABLE = " | table " + FIELDS
 
 
@@ -270,7 +270,7 @@ def vulnerability() -> dict:
         ("v1_card", '| search sourcetype="gz:intel" kind="card" | stats max(card_version) AS v | eval v="v".v', "Card version", "facts quote pages"),
         ("v1_exposed", '| search sourcetype="gz:case" exposed="true" | stats dc(device) AS n', "Devices exposed", "confirmed or likely"),
         ("v1_cost", '| search sourcetype="gz:llm" | stats sum(cost_usd) AS paid sum(live_price_usd) AS live count AS calls '
-                    '| eval cost="USD ".tostring(round(paid, 4))." · USD ".tostring(round(live, 4))." live" | fields cost', "Cost of this CVE's runs", "paid · at live price"),
+                    '| eval cost="USD ".tostring(round(paid, 4))." · USD ".tostring(round(live, 4))." live" | fields cost', "Cost of this CVE", "all phases: paid · at live price"),
     ]):
         d.chain(f"ds_{k}", "ds_v", q)
         single(d, k, f"ds_{k}", t, (590 + i * 262, y, 252, 120), u)
@@ -308,9 +308,16 @@ def vulnerability() -> dict:
     table(d, "v8", "ds_v8", "Card versions", (20, y, 940, 300), rows=6)
     d.chain("ds_v9", "ds_v", '| search sourcetype="gz:source" | table domain kind kept seeded facts')
     table(d, "v9", "ds_v9", "Sources: pages kept and the facts quoted from each", (970, y, 930, 300), rows=8)
-    d.chain("ds_v0", "ds_v", '| search sourcetype="gz:llm" | stats count AS calls sum(tokens_in) AS "tokens in" sum(tokens_out) AS "tokens out" '
-                             'sum(cost_usd) AS "paid (USD)" sum(live_price_usd) AS "at live price (USD)" sum(eval(if(replayed="true", 1, 0))) AS replayed by agent')
-    table(d, "v0", "ds_v0", "Cost of this view: the model calls behind it, per agent", (20, y + 315, 1880, 260), rows=6)
+    d.chain("ds_v0", "ds_v", '| search sourcetype="gz:llm" | eval order=case(phase="finding and reading the intel", 1, '
+                             'phase="grading the fleet", 2, true(), 3) '
+                             '| stats count AS calls sum(tokens_in) AS "tokens in" sum(tokens_out) AS "tokens out" '
+                             'sum(cost_usd) AS paid sum(live_price_usd) AS live sum(eval(if(replayed="true", 1, 0))) AS replayed '
+                             'values(agent) AS agents min(order) AS order by phase | sort order '
+                             '| appendpipe [stats sum(calls) AS calls sum("tokens in") AS "tokens in" sum("tokens out") AS "tokens out" '
+                             'sum(paid) AS paid sum(live) AS live sum(replayed) AS replayed | eval phase="TOTAL, all phases", agents="all"] '
+                             '| eval "paid (USD)"=round(paid, 6), "at live price (USD)"=round(live, 6) '
+                             '| table phase agents calls "tokens in" "tokens out" "paid (USD)" "at live price (USD)" replayed')
+    table(d, "v0", "ds_v0", "Cost of this view: every model call behind this CVE, per phase, and the total", (20, y + 315, 1880, 260), rows=6)
     return d.d
 
 

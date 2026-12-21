@@ -158,11 +158,21 @@ def build_rows(conn) -> list[tuple[str, str, float, dict[str, Any]]]:
             f"{ref.get('rule_id') or ref.get('device_id') or ''}".strip(), "decided_by": d["analyst"] or "analyst",
             "action": d["decision"], "reason": (d["note"] or "")[:300], "cve_id": ref.get("cve_id"),
             "rule_id": ref.get("rule_id")}))
-    for m in q(conn, "SELECT call_id, run_id, role, model, agent, replayed, stop_reason, tokens_in, tokens_out, cost_usd, "
-                     "list_cost_usd, latency_ms, kind, created_at FROM llm_calls"):
+    # every model call with the CVE it was for: its run's CVE, else the claim it checked, else the one CVE its
+    # request names; and the phase it belongs to
+    for m in q(conn, "SELECT l.call_id, l.run_id, l.role, l.model, l.agent, l.replayed, l.stop_reason, l.tokens_in, "
+                     "l.tokens_out, l.cost_usd, l.list_cost_usd, l.latency_ms, l.kind, l.created_at, "
+                     "(SELECT c.subject->>'cve_id' FROM claims c WHERE c.call_id = l.call_id AND c.subject ? 'cve_id' LIMIT 1) AS claim_cve, "
+                     "(SELECT CASE WHEN count(DISTINCT x[1]) = 1 THEN min(x[1]) END "
+                     " FROM regexp_matches(l.request::text, '(CVE-[0-9]{4}-[0-9]+)', 'g') AS x) AS request_cve "
+                     "FROM llm_calls l"):
+        agent = m["agent"] or m["role"]
+        phase = ("finding and reading the intel" if m["run_id"] is None else
+                 "hunt and rule" if agent == "hunter" else "grading the fleet")
         out.append(("gz:llm", f"llm:{m['call_id']}", _ts(m["created_at"]), {
-            "run_id": m["run_id"], "scenario": scen.get(m["run_id"]), "cve_id": run_cve.get(m["run_id"]),
-            "agent": m["agent"] or m["role"], "role": m["role"],
+            "run_id": m["run_id"], "scenario": scen.get(m["run_id"]),
+            "cve_id": run_cve.get(m["run_id"]) or m["claim_cve"] or m["request_cve"], "phase": phase,
+            "agent": agent, "role": m["role"],
             "model": m["model"], "kind": m["kind"], "replayed": bool(m["replayed"]), "stop": m["stop_reason"],
             "tokens_in": m["tokens_in"], "tokens_out": m["tokens_out"], "cost_usd": m["cost_usd"],
             "live_price_usd": m["list_cost_usd"] if m["list_cost_usd"] is not None else m["cost_usd"],

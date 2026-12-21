@@ -69,17 +69,17 @@
     "primary": "ds_a_share"
    }
   },
-  "a_inet": {
+  "a_rules": {
    "type": "splunk.singlevalue",
    "options": {
     "majorFontSize": 44,
     "backgroundColor": "#16171B",
-    "majorColor": "#F5A623",
-    "underLabel": "exposed and facing the internet"
+    "majorColor": "#30A46C",
+    "underLabel": "grades with no model call"
    },
-   "title": "Internet-facing exposed",
+   "title": "Decided by rules",
    "dataSources": {
-    "primary": "ds_a_inet"
+    "primary": "ds_a_rules"
    }
   },
   "a_unknown": {
@@ -179,8 +179,7 @@
    "options": {
     "backgroundColor": "#16171B",
     "seriesColors": [
-     "#E5484D",
-     "#F5A623"
+     "#E5484D"
     ],
     "nullValueDisplay": "connect"
    },
@@ -762,7 +761,7 @@
    "type": "ds.search",
    "name": "ds_b",
    "options": {
-    "query": "index=gz_runs sourcetype!=\"gz:llm\" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, \"live\") | eventstats max(eval(if(sourcetype=\"gz:run\", run_id, null()))) AS latest_run by scenario | where isnull(run_id) OR run_id=latest_run | search scenario=\"$scenario$\" | fields - _raw",
+    "query": "index=gz_runs sourcetype!=\"gz:llm\" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, \"live\") | eventstats max(eval(if(sourcetype=\"gz:run\", run_id, null()))) AS latest_run by scenario | where isnull(run_id) OR run_id=latest_run | search scenario=\"$scenario$\" | table _time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator outcome path status claim_id agent model statement verdict stage planted agreement precision recall false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms",
     "queryParameters": {
      "earliest": "0",
      "latest": "now"
@@ -775,7 +774,7 @@
    "type": "ds.search",
    "name": "ds_llm",
    "options": {
-    "query": "index=gz_runs sourcetype=\"gz:llm\" | dedup event_key | eval scenario=coalesce(scenario, \"intel\") | search scenario=\"$scenario$\" | fields - _raw",
+    "query": "index=gz_runs sourcetype=\"gz:llm\" | dedup event_key | eval scenario=coalesce(scenario, \"intel\") | search scenario=\"$scenario$\" | table _time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator outcome path status claim_id agent model statement verdict stage planted agreement precision recall false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms",
     "queryParameters": {
      "earliest": "0",
      "latest": "now"
@@ -800,12 +799,12 @@
     "query": "| search sourcetype=\"gz:case\" | stats dc(device) AS fleet dc(eval(if(exposed=\"true\", device, null()))) AS ex | eval share=round(100*ex/fleet, 0).\"%\" | fields share"
    }
   },
-  "ds_a_inet": {
+  "ds_a_rules": {
    "type": "ds.chain",
-   "name": "ds_a_inet",
+   "name": "ds_a_rules",
    "options": {
     "extend": "ds_b",
-    "query": "| search sourcetype=\"gz:case\" exposed=\"true\" internet_facing=\"true\" | stats dc(device) AS n"
+    "query": "| search sourcetype=\"gz:case\" | stats count AS n count(eval(decided_by=\"rule\")) AS r | eval share=round(100*r/n, 0).\"%\" | fields share"
    }
   },
   "ds_a_unknown": {
@@ -853,14 +852,14 @@
    "name": "ds_p1",
    "options": {
     "extend": "ds_b",
-    "query": "| search sourcetype=\"gz:case\" OR sourcetype=\"gz:rule\" OR sourcetype=\"gz:hit\" OR (sourcetype=\"gz:intel\" kind=\"card\") | eval c=if(sourcetype=\"gz:case\" AND grade=\"confirmed\", 1, 0), l=if(sourcetype=\"gz:case\" AND grade=\"likely\", 1, 0), u=if(sourcetype=\"gz:case\" AND grade=\"unknown\", 1, 0), ife=if(sourcetype=\"gz:case\" AND exposed=\"true\" AND internet_facing=\"true\", 1, 0), h=if(sourcetype=\"gz:hit\", 1, 0), rs=if(sourcetype=\"gz:rule\", state, null()), cv=if(sourcetype=\"gz:intel\", card_version, null()), pr=if(sourcetype=\"gz:intel\", product, null()) | stats sum(c) AS confirmed sum(l) AS likely sum(u) AS unknown sum(ife) AS \"internet-facing exposed\" values(rs) AS rule sum(h) AS \"attacks seen\" max(cv) AS card first(pr) AS product by cve_id | where confirmed + likely + unknown > 0 | eval rule=coalesce(rule, \"none\") | sort - confirmed - likely | rename cve_id AS CVE"
+    "query": "| search sourcetype=\"gz:case\" OR sourcetype=\"gz:rule\" OR sourcetype=\"gz:hit\" OR (sourcetype=\"gz:intel\" kind=\"card\") | eval c=if(sourcetype=\"gz:case\" AND grade=\"confirmed\", 1, 0), l=if(sourcetype=\"gz:case\" AND grade=\"likely\", 1, 0), u=if(sourcetype=\"gz:case\" AND grade=\"unknown\", 1, 0), h=if(sourcetype=\"gz:hit\", 1, 0), rs=if(sourcetype=\"gz:rule\", state, null()), cv=if(sourcetype=\"gz:intel\", card_version, null()), pr=if(sourcetype=\"gz:intel\", product, null()) | stats sum(c) AS confirmed sum(l) AS likely sum(u) AS unknown values(rs) AS rule sum(h) AS \"attacks seen\" max(cv) AS card first(pr) AS product by cve_id | where confirmed + likely + unknown > 0 | eval rule=coalesce(rule, \"none\") | sort - confirmed - likely | rename cve_id AS CVE"
    }
   },
   "ds_p2": {
    "type": "ds.search",
    "name": "ds_p2",
    "options": {
-    "query": "index=gz_runs sourcetype=\"gz:case\" | dedup event_key | eval scenario=coalesce(scenario, \"live\") | search scenario=\"$scenario$\" exposed=\"true\" | timechart span=1m dc(device) AS exposed dc(eval(if(internet_facing=\"true\", device, null()))) AS \"internet-facing\"",
+    "query": "index=gz_runs sourcetype=\"gz:case\" | dedup event_key | eval scenario=coalesce(scenario, \"live\") | search scenario=\"$scenario$\" exposed=\"true\" | timechart span=1m dc(device) AS exposed",
     "queryParameters": {
      "earliest": "0",
      "latest": "now"
@@ -978,7 +977,7 @@
    "name": "ds_d1",
    "options": {
     "extend": "ds_b",
-    "query": "| search sourcetype=\"gz:case\" device=\"$device$\" | table hostname device device_type os exposure internet_facing grade reason collect cve_id | transpose 0 column_name=\"field\" header_field=cve_id"
+    "query": "| search sourcetype=\"gz:case\" device=\"$device$\" | table hostname device device_type os exposure grade reason collect cve_id | transpose 0 column_name=\"field\" header_field=cve_id"
    }
   },
   "ds_d2": {
@@ -1113,7 +1112,7 @@
     }
    },
    {
-    "item": "a_inet",
+    "item": "a_rules",
     "type": "block",
     "position": {
      "x": 490,

@@ -1,0 +1,586 @@
+{
+ "title": "Ground Zero fleet",
+ "description": "The whole fleet against every exploited CVE: filter by grade and vulnerability, click a device for its data and a CVE for its full view.",
+ "inputs": {
+  "in_cve": {
+   "type": "input.dropdown",
+   "title": "Vulnerability",
+   "options": {
+    "token": "cve",
+    "items": ">frame(label, value) | prepend(formattedStatics) | objects()",
+    "defaultValue": "*"
+   },
+   "context": {
+    "formattedConfig": {
+     "number": {
+      "prefix": ""
+     }
+    },
+    "label": "> primary | seriesByName(\"label\") | renameSeries(\"label\") | formatByType(formattedConfig)",
+    "value": "> primary | seriesByName(\"value\") | renameSeries(\"value\") | formatByType(formattedConfig)",
+    "formattedStatics": ">statics | formatByType(formattedConfig)",
+    "statics": [
+     [
+      "All"
+     ],
+     [
+      "*"
+     ]
+    ]
+   },
+   "dataSources": {
+    "primary": "ds_cvelist"
+   }
+  },
+  "in_grade": {
+   "type": "input.dropdown",
+   "title": "Grade",
+   "options": {
+    "token": "grade",
+    "defaultValue": "*",
+    "items": [
+     {
+      "label": "All",
+      "value": "*"
+     },
+     {
+      "label": "Exposed (confirmed or likely)",
+      "value": "exposed"
+     },
+     {
+      "label": "Confirmed",
+      "value": "confirmed"
+     },
+     {
+      "label": "Likely",
+      "value": "likely"
+     },
+     {
+      "label": "Unknown",
+      "value": "unknown"
+     },
+     {
+      "label": "Mitigated",
+      "value": "mitigated"
+     },
+     {
+      "label": "Not affected",
+      "value": "not_affected"
+     }
+    ]
+   }
+  }
+ },
+ "visualizations": {
+  "t_title": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "## Ground Zero \u00b7 fleet",
+    "fontColor": "#EDEEF0",
+    "fontSize": "custom",
+    "customFontSize": 22
+   }
+  },
+  "t_confirmed": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#E5484D",
+    "underLabel": "devices (worst grade)"
+   },
+   "title": "Confirmed",
+   "dataSources": {
+    "primary": "ds_t_confirmed"
+   }
+  },
+  "t_likely": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#F5A623",
+    "underLabel": "devices (worst grade)"
+   },
+   "title": "Likely",
+   "dataSources": {
+    "primary": "ds_t_likely"
+   }
+  },
+  "t_unknown": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#8B8D98",
+    "underLabel": "devices (worst grade)"
+   },
+   "title": "Unknown",
+   "dataSources": {
+    "primary": "ds_t_unknown"
+   }
+  },
+  "t_mitigated": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#3E8EF7",
+    "underLabel": "devices (worst grade)"
+   },
+   "title": "Mitigated",
+   "dataSources": {
+    "primary": "ds_t_mitigated"
+   }
+  },
+  "t_not_affected": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorFontSize": 44,
+    "backgroundColor": "#16171B",
+    "majorColor": "#30A46C",
+    "underLabel": "devices (worst grade)"
+   },
+   "title": "Not affected",
+   "dataSources": {
+    "primary": "ds_t_not_affected"
+   }
+  },
+  "fleet": {
+   "type": "splunk.table",
+   "options": {
+    "count": 14,
+    "backgroundColor": "#16171B",
+    "columnFormat": {
+     "grade": {
+      "rowBackgroundColors": "> table | seriesByName(\"grade\") | matchValue(gradeColors)"
+     }
+    }
+   },
+   "title": "Fleet \u00b7 click a device for its data",
+   "dataSources": {
+    "primary": "ds_fleet"
+   },
+   "context": {
+    "gradeColors": [
+     {
+      "match": "confirmed",
+      "value": "#E5484D"
+     },
+     {
+      "match": "likely",
+      "value": "#F5A623"
+     },
+     {
+      "match": "unknown",
+      "value": "#8B8D98"
+     },
+     {
+      "match": "mitigated",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "not_affected",
+      "value": "#30A46C"
+     },
+     {
+      "match": "hit: success",
+      "value": "#B42318"
+     },
+     {
+      "match": "hit: attempt",
+      "value": "#7A5AF8"
+     }
+    ]
+   },
+   "eventHandlers": [
+    {
+     "type": "drilldown.setToken",
+     "options": {
+      "tokens": [
+       {
+        "token": "device",
+        "key": "row.device.value"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "dev": {
+   "type": "splunk.table",
+   "options": {
+    "count": 4,
+    "backgroundColor": "#16171B",
+    "columnFormat": {
+     "grade": {
+      "rowBackgroundColors": "> table | seriesByName(\"grade\") | matchValue(gradeColors)"
+     }
+    }
+   },
+   "title": "Vulnerabilities of $device$ \u00b7 click a CVE for its drill-down, detection rule and full info",
+   "dataSources": {
+    "primary": "ds_dev"
+   },
+   "context": {
+    "gradeColors": [
+     {
+      "match": "confirmed",
+      "value": "#E5484D"
+     },
+     {
+      "match": "likely",
+      "value": "#F5A623"
+     },
+     {
+      "match": "unknown",
+      "value": "#8B8D98"
+     },
+     {
+      "match": "mitigated",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "not_affected",
+      "value": "#30A46C"
+     },
+     {
+      "match": "hit: success",
+      "value": "#B42318"
+     },
+     {
+      "match": "hit: attempt",
+      "value": "#7A5AF8"
+     }
+    ]
+   },
+   "eventHandlers": [
+    {
+     "type": "drilldown.linkToDashboard",
+     "options": {
+      "app": "groundzero",
+      "dashboard": "gz_vulnerability",
+      "tokens": [
+       {
+        "token": "cve",
+        "value": "row.CVE.value"
+       }
+      ],
+      "newTab": false
+     }
+    }
+   ]
+  },
+  "facts": {
+   "type": "splunk.table",
+   "options": {
+    "count": 4,
+    "backgroundColor": "#16171B"
+   },
+   "title": "What the device's own record shows (the proofs)",
+   "dataSources": {
+    "primary": "ds_facts"
+   }
+  },
+  "alerts": {
+   "type": "splunk.table",
+   "options": {
+    "count": 24,
+    "backgroundColor": "#16171B",
+    "columnFormat": {
+     "what": {
+      "rowBackgroundColors": "> table | seriesByName(\"what\") | matchValue(gradeColors)"
+     }
+    }
+   },
+   "title": "Live alerts \u00b7 newest first",
+   "dataSources": {
+    "primary": "ds_alerts"
+   },
+   "context": {
+    "gradeColors": [
+     {
+      "match": "confirmed",
+      "value": "#E5484D"
+     },
+     {
+      "match": "likely",
+      "value": "#F5A623"
+     },
+     {
+      "match": "unknown",
+      "value": "#8B8D98"
+     },
+     {
+      "match": "mitigated",
+      "value": "#3E8EF7"
+     },
+     {
+      "match": "not_affected",
+      "value": "#30A46C"
+     },
+     {
+      "match": "hit: success",
+      "value": "#B42318"
+     },
+     {
+      "match": "hit: attempt",
+      "value": "#7A5AF8"
+     }
+    ]
+   },
+   "eventHandlers": [
+    {
+     "type": "drilldown.setToken",
+     "options": {
+      "tokens": [
+       {
+        "token": "device",
+        "key": "row.device.value"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "dataSources": {
+  "ds_cvelist": {
+   "type": "ds.search",
+   "name": "ds_cvelist",
+   "options": {
+    "query": "index=gz_runs sourcetype=\"gz:case\" | stats count by cve_id scenario | eval label=cve_id.\" (\".scenario.\")\", value=cve_id | table label value",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "60s",
+    "refreshType": "delay"
+   }
+  },
+  "ds_f": {
+   "type": "ds.search",
+   "name": "ds_f",
+   "options": {
+    "query": "index=gz_runs sourcetype=\"gz:case\" OR sourcetype=\"gz:run\" | sort 0 - sent_at | dedup event_key | eventstats max(eval(if(sourcetype=\"gz:run\", run_id, null()))) AS latest_run by scenario | where sourcetype=\"gz:case\" AND run_id=latest_run | table _time device hostname device_type os exposure cve_id scenario grade exposed reason collect decided_by facts rule_trace",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "5s",
+    "refreshType": "delay"
+   }
+  },
+  "ds_t_confirmed": {
+   "type": "ds.chain",
+   "name": "ds_t_confirmed",
+   "options": {
+    "extend": "ds_f",
+    "query": "| search cve_id=\"$cve$\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | stats max(rank) AS rank by device | stats count(eval(rank=5)) AS n"
+   }
+  },
+  "ds_t_likely": {
+   "type": "ds.chain",
+   "name": "ds_t_likely",
+   "options": {
+    "extend": "ds_f",
+    "query": "| search cve_id=\"$cve$\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | stats max(rank) AS rank by device | stats count(eval(rank=4)) AS n"
+   }
+  },
+  "ds_t_unknown": {
+   "type": "ds.chain",
+   "name": "ds_t_unknown",
+   "options": {
+    "extend": "ds_f",
+    "query": "| search cve_id=\"$cve$\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | stats max(rank) AS rank by device | stats count(eval(rank=3)) AS n"
+   }
+  },
+  "ds_t_mitigated": {
+   "type": "ds.chain",
+   "name": "ds_t_mitigated",
+   "options": {
+    "extend": "ds_f",
+    "query": "| search cve_id=\"$cve$\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | stats max(rank) AS rank by device | stats count(eval(rank=2)) AS n"
+   }
+  },
+  "ds_t_not_affected": {
+   "type": "ds.chain",
+   "name": "ds_t_not_affected",
+   "options": {
+    "extend": "ds_f",
+    "query": "| search cve_id=\"$cve$\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | stats max(rank) AS rank by device | stats count(eval(rank=1)) AS n"
+   }
+  },
+  "ds_fleet": {
+   "type": "ds.chain",
+   "name": "ds_fleet",
+   "options": {
+    "extend": "ds_f",
+    "query": "| search cve_id=\"$cve$\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | eventstats max(rank) AS worst_rank by device | eval exposed_cve=if(rank >= 4, cve_id, null()) | stats max(worst_rank) AS r values(exposed_cve) AS \"exposed to\" first(hostname) AS hostname first(device_type) AS type first(os) AS os first(exposure) AS exposure by device | eval grade=case(r=5, \"confirmed\", r=4, \"likely\", r=3, \"unknown\", r=2, \"mitigated\", true(), \"not_affected\"), exposed_flag=if(r >= 4, \"exposed\", \"-\") | search grade=\"$grade$\" OR exposed_flag=\"$grade$\" | sort - r hostname | table device hostname grade \"exposed to\" type os exposure"
+   }
+  },
+  "ds_dev": {
+   "type": "ds.chain",
+   "name": "ds_dev",
+   "options": {
+    "extend": "ds_f",
+    "query": "| search device=\"$device$\" grade!=\"not_affected\" | eval rank=case(grade=\"confirmed\", 5, grade=\"likely\", 4, grade=\"unknown\", 3, grade=\"mitigated\", 2, true(), 1) | sort - rank | table cve_id scenario grade reason collect decided_by | rename cve_id AS CVE | appendpipe [stats count AS n | where n=0 | eval CVE=\"none\", grade=\"not_affected\", reason=\"no exploited CVE on record affects this device\" | fields - n]"
+   }
+  },
+  "ds_facts": {
+   "type": "ds.chain",
+   "name": "ds_facts",
+   "options": {
+    "extend": "ds_f",
+    "query": "| search device=\"$device$\" | head 1 | eval fact=split(facts, \" | \") | mvexpand fact | table fact"
+   }
+  },
+  "ds_alerts": {
+   "type": "ds.search",
+   "name": "ds_alerts",
+   "options": {
+    "query": "index=gz_runs (sourcetype=\"gz:hit\" OR (sourcetype=\"gz:case\" exposed=\"true\")) | sort 0 - sent_at | dedup event_key | eval what=if(sourcetype=\"gz:hit\", \"hit: \".outcome, grade), detail=if(sourcetype=\"gz:hit\", indicator.\" from \".src_ip, reason), at=strftime(_time, \"%m-%d %H:%M\") | sort - _time | head 30 | table at what hostname device cve_id detail | rename cve_id AS CVE",
+    "queryParameters": {
+     "earliest": "0",
+     "latest": "now"
+    },
+    "refresh": "5s",
+    "refreshType": "delay"
+   }
+  }
+ },
+ "defaults": {
+  "dataSources": {
+   "ds.search": {
+    "options": {
+     "queryParameters": {
+      "earliest": "0",
+      "latest": "now"
+     }
+    }
+   }
+  },
+  "tokens": {
+   "default": {
+    "device": {
+     "value": "none"
+    }
+   }
+  }
+ },
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1920,
+   "height": 1080,
+   "backgroundColor": "#0B0C0E",
+   "display": "auto-scale"
+  },
+  "structure": [
+   {
+    "item": "t_title",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 4,
+     "w": 600,
+     "h": 46
+    }
+   },
+   {
+    "item": "t_confirmed",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 55,
+     "w": 244,
+     "h": 105
+    }
+   },
+   {
+    "item": "t_likely",
+    "type": "block",
+    "position": {
+     "x": 274,
+     "y": 55,
+     "w": 244,
+     "h": 105
+    }
+   },
+   {
+    "item": "t_unknown",
+    "type": "block",
+    "position": {
+     "x": 528,
+     "y": 55,
+     "w": 244,
+     "h": 105
+    }
+   },
+   {
+    "item": "t_mitigated",
+    "type": "block",
+    "position": {
+     "x": 782,
+     "y": 55,
+     "w": 244,
+     "h": 105
+    }
+   },
+   {
+    "item": "t_not_affected",
+    "type": "block",
+    "position": {
+     "x": 1036,
+     "y": 55,
+     "w": 244,
+     "h": 105
+    }
+   },
+   {
+    "item": "fleet",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 170,
+     "w": 1270,
+     "h": 560
+    }
+   },
+   {
+    "item": "dev",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 740,
+     "w": 1270,
+     "h": 160
+    }
+   },
+   {
+    "item": "facts",
+    "type": "block",
+    "position": {
+     "x": 20,
+     "y": 910,
+     "w": 1270,
+     "h": 160
+    }
+   },
+   {
+    "item": "alerts",
+    "type": "block",
+    "position": {
+     "x": 1300,
+     "y": 55,
+     "w": 600,
+     "h": 1015
+    }
+   }
+  ],
+  "globalInputs": [
+   "in_cve",
+   "in_grade"
+  ]
+ }
+}

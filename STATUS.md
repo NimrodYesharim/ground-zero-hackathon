@@ -4,6 +4,16 @@ Updated at the end of every slice. Read this first in a new session.
 
 ## Now
 
+- **Slice 7 (Splunk dashboards and rules): gate 7 passed at 15:15.** Three dashboards built from files in
+  `deploy/splunk/dashboards/` (made by `deploy/splunk/build_dashboards.py`) and created through REST at every
+  start: `gz_live` (how open we are, risk register, new intel, agent flow, alerts, device detail, cost,
+  Gatekeeper), `gz_vulnerability` (one CVE: next steps, detection rule SPL, the attack in our logs, history,
+  card versions, sources, cost) and `gz_fleet` (Nimi's request: the whole fleet on one screen, grade and
+  vulnerability filters, a device click lists its vulnerabilities, a CVE click opens its full view, live alerts box).
+  Nimi checked them in Splunk Web: the panels show data, clicks work. Internet-facing is dropped (Nimi: the real
+  deployment is a closed network).
+- **Next:** second audit, freeze 16:30, rehearsal.
+
 - **Slice 6 (Java4Shell): gate 6 passed at 14:50.** Online and offline from a clean start: Java4Shell
   agreement **100%** (keyed 8 of 127), 0 wrongly confirmed, all 127 devices by rules, $0; PHP2Shell unchanged
   on all 127 devices (replay digest `207fe409054d4af7` as before). Two general rules, no scenario named:
@@ -11,6 +21,24 @@ Updated at the end of every slice. Read this first in a new session.
   (hardware, network reach, runtime flags) is verified by a device fact.
 - **Cut (Nimi, through the dialog):** T080, a held-back device joining the fleet (spec 017 user story 4, its cut order).
 - **Next:** slice 7, the Splunk dashboard from `docs/13-splunk-dashboard.md` and rule creation.
+
+## What works (slice 7)
+
+| Task | State | Check shown |
+|---|---|---|
+| T057 sender | done | service `splunk-sync` sends `gz:run, case, hit, verdict, score, rule, intel, decision, llm, next, agent, timeline, source` with `event_key` and `rev`; Splunk's counts equal the database's for all 13 row types; a restart sends 0 rows |
+| T058 key check | done | health check: "answer key hidden: ... Splunk gz_runs (107 field names)" |
+| T059 dashboards | done | created from the files at a clean start with no manual step; every panel's search checked through saved base results as Splunk Web runs them: none empty |
+| T060 saved search | done | "Ground Zero detection <CVE>" in app groundzero, disabled as a draft, description with the Sigma id; two PHP2Shell runs leave one saved search |
+| T061 approve, reject, undo | done | page Hunt tab buttons with saving state and retry; approve, undo, approve leaves it enabled; decision_log rows (database trigger) carry who, when and Splunk's answer; approve ran it once over all logs: 9 results |
+| T062 detection test | done | PHP2Shell: 5 of 5 attack lines, 0 of 8 clean, in Splunk (gz_detect) and in code, same |
+| T063 Java set | not made | the Java card publishes no indicators, so there is no rule and no set; the page says "no log search" |
+| T064 filter | done | scenario filter on gz_live; latest run of each scenario |
+| T065 gate 7 | done | health check ALL PASS, both demo commands print as before (91%, 100%), 47 tests |
+
+**Known:** Splunk starts empty after `docker compose down`; wait until the health check's Splunk line passes
+(about 3 minutes) before the demo, or the hunt uses the stored logs (and says so). Replayed calls show a live price
+of $0 because the recordings hold no original price.
 
 ## What works (slice 6)
 

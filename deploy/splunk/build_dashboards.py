@@ -15,6 +15,15 @@ GRADE_COLORS = {"confirmed": "#E5484D", "likely": "#F5A623", "unknown": "#8B8D98
 STATE_COLORS = [{"match": "working", "value": "#3E8EF7"}, {"match": "done", "value": "#30A46C"},
                 {"match": "rejected", "value": "#E5484D"}, {"match": "idle", "value": "#3A3B42"}]
 ALL_TIME = {"earliest": "0", "latest": "now"}
+# Splunk Web extracts only the fields a base search names, so every base search ends with this explicit table
+FIELDS = ("_time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure "
+          "grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator "
+          "outcome path status claim_id agent model statement verdict stage planted agreement precision recall "
+          "false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored "
+          "kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question "
+          "action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded "
+          "role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms")
+TABLE = " | table " + FIELDS
 BG = "#0B0C0E"
 
 
@@ -108,9 +117,9 @@ def live() -> dict:
     d.base("ds_b", 'index=gz_runs sourcetype!="gz:llm" | sort 0 - sent_at | dedup event_key '
                    '| eval scenario=coalesce(scenario, "live") '
                    '| eventstats max(eval(if(sourcetype="gz:run", run_id, null()))) AS latest_run by scenario '
-                   '| where isnull(run_id) OR run_id=latest_run | search scenario="$scenario$" | fields - _raw')
+                   '| where isnull(run_id) OR run_id=latest_run | search scenario="$scenario$"' + TABLE)
     d.base("ds_llm", 'index=gz_runs sourcetype="gz:llm" | dedup event_key | eval scenario=coalesce(scenario, "intel") '
-                     '| search scenario="$scenario$" | fields - _raw', "30s")
+                     '| search scenario="$scenario$"' + TABLE, "30s")
     case = '| search sourcetype="gz:case"'
     # ---- row A: how open are we
     y = 60
@@ -119,7 +128,8 @@ def live() -> dict:
         ("a_exposed", f'{case} exposed="true" | stats dc(device) AS exposed', "Devices exposed", "confirmed or likely", "#E5484D"),
         ("a_share", f'{case} | stats dc(device) AS fleet dc(eval(if(exposed="true", device, null()))) AS ex | eval share=round(100*ex/fleet, 0)."%" | fields share',
          "Share of the fleet", "exposed ÷ devices graded", None),
-        ("a_inet", f'{case} exposed="true" internet_facing="true" | stats dc(device) AS n', "Internet-facing exposed", "exposed and facing the internet", "#F5A623"),
+        ("a_rules", f'{case} | stats count AS n count(eval(decided_by="rule")) AS r | eval share=round(100*r/n, 0)."%" | fields share',
+         "Decided by rules", "grades with no model call", "#30A46C"),
         ("a_unknown", f'{case} grade="unknown" | stats dc(device) AS n', "Unknown", "a fact to collect", "#8B8D98"),
         ("a_cves", f'{case} exposed="true" | stats dc(cve_id) AS n', "Exploited CVEs hitting us", "with an exposed device", None),
         ("a_cover", '| search sourcetype="gz:case" OR sourcetype="gz:rule" | eval ex=if(sourcetype="gz:case" AND exposed="true", 1, 0), '
@@ -141,20 +151,19 @@ def live() -> dict:
     d.chain("ds_p1", "ds_b",
             '| search sourcetype="gz:case" OR sourcetype="gz:rule" OR sourcetype="gz:hit" OR (sourcetype="gz:intel" kind="card") '
             '| eval c=if(sourcetype="gz:case" AND grade="confirmed", 1, 0), l=if(sourcetype="gz:case" AND grade="likely", 1, 0), '
-            'u=if(sourcetype="gz:case" AND grade="unknown", 1, 0), ife=if(sourcetype="gz:case" AND exposed="true" AND internet_facing="true", 1, 0), '
+            'u=if(sourcetype="gz:case" AND grade="unknown", 1, 0), '
             'h=if(sourcetype="gz:hit", 1, 0), rs=if(sourcetype="gz:rule", state, null()), cv=if(sourcetype="gz:intel", card_version, null()), '
             'pr=if(sourcetype="gz:intel", product, null()) '
-            '| stats sum(c) AS confirmed sum(l) AS likely sum(u) AS unknown sum(ife) AS "internet-facing exposed" values(rs) AS rule '
+            '| stats sum(c) AS confirmed sum(l) AS likely sum(u) AS unknown values(rs) AS rule '
             'sum(h) AS "attacks seen" max(cv) AS card first(pr) AS product by cve_id | where confirmed + likely + unknown > 0 '
             '| eval rule=coalesce(rule, "none") | sort - confirmed - likely | rename cve_id AS CVE')
     table(d, "p1", "ds_p1", "Exposure by CVE · the risk register (click a CVE for its full view)", (20, y, 1180, 260),
           [{"type": "drilldown.linkToDashboard", "options": {"app": "groundzero", "dashboard": "gz_vulnerability",
                                                               "tokens": [{"token": "cve", "value": "row.CVE.value"}], "newTab": False}}])
     d.base("ds_p2", 'index=gz_runs sourcetype="gz:case" | dedup event_key | eval scenario=coalesce(scenario, "live") '
-                    '| search scenario="$scenario$" exposed="true" | timechart span=1m dc(device) AS exposed '
-                    'dc(eval(if(internet_facing="true", device, null()))) AS "internet-facing"', "30s")
+                    '| search scenario="$scenario$" exposed="true" | timechart span=1m dc(device) AS exposed', "30s")
     d.viz("p2", "splunk.line", (1210, y, 690, 260), "ds_p2", "Exposure over time",
-          {"backgroundColor": "#16171B", "seriesColors": ["#E5484D", "#F5A623"], "nullValueDisplay": "connect"})
+          {"backgroundColor": "#16171B", "seriesColors": ["#E5484D"], "nullValueDisplay": "connect"})
     # ---- row B: new intel, agent flow, now
     y = 480
     d.chain("ds_b1", "ds_b", '| search sourcetype="gz:intel" kind="entry" deep_look="true" | sort - _time | head 8 '
@@ -199,7 +208,7 @@ def live() -> dict:
     y = 1220
     d.d["defaults"]["tokens"] = {"default": {"device": {"value": "none"}}}
     d.text("t_dev", "**Device detail** · $device$ (click a device in Alerts)", (20, y, 1880, 30), 15)
-    d.chain("ds_d1", "ds_b", f'{case} device="$device$" | table hostname device device_type os exposure internet_facing grade reason collect cve_id '
+    d.chain("ds_d1", "ds_b", f'{case} device="$device$" | table hostname device device_type os exposure grade reason collect cve_id '
                              '| transpose 0 column_name="field" header_field=cve_id')
     table(d, "d1", "ds_d1", "Device and grade", (20, y + 35, 560, 330), rows=12)
     d.chain("ds_d2", "ds_b", f'{case} device="$device$" | eval fact=split(facts, " | ") | mvexpand fact | table fact')
@@ -250,7 +259,7 @@ def vulnerability() -> dict:
     d.dropdown("in_cve", "cve", "CVE", "ds_cves", None, None)
     d.base("ds_v", 'index=gz_runs cve_id="$cve$" | sort 0 - sent_at | dedup event_key '
                    '| eventstats max(eval(if(sourcetype="gz:run", run_id, null()))) AS latest_run '
-                   '| where isnull(run_id) OR run_id=latest_run OR sourcetype="gz:llm" | fields - _raw', "10s")
+                   '| where isnull(run_id) OR run_id=latest_run OR sourcetype="gz:llm"' + TABLE, "10s")
     d.text("t_back", "[← Ground Zero live](/app/groundzero/gz_live) · **$cve$**", (20, 8, 1200, 40), 20)
     y = 55
     d.chain("ds_v1", "ds_v", '| search sourcetype="gz:intel" | eval name=coalesce(name, product) | stats latest(name) AS name '
@@ -258,7 +267,7 @@ def vulnerability() -> dict:
                              '| eval title=coalesce(name, "")." · ".coalesce(product, "") | fields title')
     single(d, "v1", "ds_v1", "Vulnerability", (20, y, 560, 120), "name · product")
     for i, (k, q, t, u) in enumerate([
-        ("v1_cvss", '| search sourcetype="gz:intel" | stats max(cvss) AS cvss | eval cvss=coalesce(cvss, "-") | fields cvss', "CVSS", "from the feed"),
+        ("v1_cvss", '| search sourcetype="gz:intel" | stats count AS n max(cvss) AS cvss | eval cvss=coalesce(cvss, "not in the feed") | fields cvss', "CVSS", "from the feed"),
         ("v1_kev", '| search sourcetype="gz:intel" | stats min(date_added) AS kev | eval kev=coalesce(kev, "-") | fields kev', "In KEV since", "CISA KEV"),
         ("v1_card", '| search sourcetype="gz:intel" kind="card" | stats max(card_version) AS v | eval v="v".v', "Card version", "facts quote pages"),
         ("v1_exposed", '| search sourcetype="gz:case" exposed="true" | stats dc(device) AS n', "Devices exposed", "confirmed or likely"),
@@ -307,8 +316,76 @@ def vulnerability() -> dict:
     return d.d
 
 
+# ============================================================================================ dashboard 3
+def fleet() -> dict:
+    """One screen: the whole fleet, filtered by grade and by vulnerability; a device click shows its data, a CVE
+    click opens the vulnerability view (drill-down, detection rule, full info); live alerts in a box."""
+    d = Dash("Ground Zero fleet", "The whole fleet against every exploited CVE: filter by grade and vulnerability, "
+             "click a device for its data and a CVE for its full view.", 1080)
+    d.d["defaults"]["tokens"] = {"default": {"device": {"value": "none"}}}
+    d.base("ds_cvelist", 'index=gz_runs sourcetype="gz:case" | stats count by cve_id scenario '
+                         '| eval label=cve_id." (".scenario.")", value=cve_id | table label value', "60s")
+    d.dropdown("in_cve", "cve", "Vulnerability", "ds_cvelist", "*", [["All"], ["*"]])
+    d.d["inputs"]["in_grade"] = {"type": "input.dropdown", "title": "Grade", "options": {
+        "token": "grade", "defaultValue": "*", "items": [
+            {"label": "All", "value": "*"}, {"label": "Exposed (confirmed or likely)", "value": "exposed"},
+            {"label": "Confirmed", "value": "confirmed"}, {"label": "Likely", "value": "likely"},
+            {"label": "Unknown", "value": "unknown"}, {"label": "Mitigated", "value": "mitigated"},
+            {"label": "Not affected", "value": "not_affected"}]}}
+    d.d["layout"]["globalInputs"].append("in_grade")
+    # every device's case for every CVE, latest run of each scenario
+    d.base("ds_f", 'index=gz_runs sourcetype="gz:case" OR sourcetype="gz:run" | sort 0 - sent_at | dedup event_key '
+                   '| eventstats max(eval(if(sourcetype="gz:run", run_id, null()))) AS latest_run by scenario '
+                   '| where sourcetype="gz:case" AND run_id=latest_run'
+                   ' | table _time device hostname device_type os exposure cve_id scenario grade exposed '
+                   'reason collect decided_by facts rule_trace')
+    rank = ('| eval rank=case(grade="confirmed", 5, grade="likely", 4, grade="unknown", 3, grade="mitigated", 2, true(), 1) ')
+    d.text("t_title", "## Ground Zero · fleet", (20, 4, 600, 46), 22)
+    # grade tiles
+    for i, (g, label) in enumerate([("confirmed", "Confirmed"), ("likely", "Likely"), ("unknown", "Unknown"),
+                                    ("mitigated", "Mitigated"), ("not_affected", "Not affected")]):
+        d.chain(f"ds_t_{g}", "ds_f", f'| search cve_id="$cve$" {rank}| stats max(rank) AS rank by device '
+                                     f'| stats count(eval(rank={5 - i if i < 4 else 1})) AS n')
+        single(d, f"t_{g}", f"ds_t_{g}", label, (20 + i * 254, 55, 244, 105), "devices (worst grade)", GRADE_COLORS[g])
+    # the fleet
+    d.chain("ds_fleet", "ds_f", f'| search cve_id="$cve$" {rank}'
+                                '| eventstats max(rank) AS worst_rank by device '
+                                '| eval exposed_cve=if(rank >= 4, cve_id, null()) '
+                                '| stats max(worst_rank) AS r values(exposed_cve) AS "exposed to" first(hostname) AS hostname '
+                                'first(device_type) AS type first(os) AS os first(exposure) AS exposure by device '
+                                '| eval grade=case(r=5, "confirmed", r=4, "likely", r=3, "unknown", r=2, "mitigated", true(), "not_affected"), '
+                                'exposed_flag=if(r >= 4, "exposed", "-") '
+                                '| search grade="$grade$" OR exposed_flag="$grade$" | sort - r hostname '
+                                '| table device hostname grade "exposed to" type os exposure')
+    table(d, "fleet", "ds_fleet", "Fleet · click a device for its data", (20, 170, 1270, 560),
+          [{"type": "drilldown.setToken", "options": {"tokens": [{"token": "device", "key": "row.device.value"}]}}],
+          grade_col="grade", rows=14)
+    # the selected device
+    d.chain("ds_dev", "ds_f", f'| search device="$device$" grade!="not_affected" {rank}| sort - rank '
+                              '| table cve_id scenario grade reason collect decided_by | rename cve_id AS CVE '
+                              '| appendpipe [stats count AS n | where n=0 | eval CVE="none", grade="not_affected", '
+                              'reason="no exploited CVE on record affects this device" | fields - n]')
+    table(d, "dev", "ds_dev", "Vulnerabilities of $device$ · click a CVE for its drill-down, detection rule and full info",
+          (20, 740, 1270, 160),
+          [{"type": "drilldown.linkToDashboard", "options": {"app": "groundzero", "dashboard": "gz_vulnerability",
+                                                              "tokens": [{"token": "cve", "value": "row.CVE.value"}], "newTab": False}}],
+          grade_col="grade", rows=4)
+    d.chain("ds_facts", "ds_f", '| search device="$device$" | head 1 | eval fact=split(facts, " | ") | mvexpand fact '
+                                '| table fact')
+    table(d, "facts", "ds_facts", "What the device's own record shows (the proofs)", (20, 910, 1270, 160), rows=4)
+    # live alerts, in a box
+    d.base("ds_alerts", 'index=gz_runs (sourcetype="gz:hit" OR (sourcetype="gz:case" exposed="true")) | sort 0 - sent_at '
+                        '| dedup event_key | eval what=if(sourcetype="gz:hit", "hit: ".outcome, grade), '
+                        'detail=if(sourcetype="gz:hit", indicator." from ".src_ip, reason), at=strftime(_time, "%m-%d %H:%M") '
+                        '| sort - _time | head 30 | table at what hostname device cve_id detail | rename cve_id AS CVE')
+    table(d, "alerts", "ds_alerts", "Live alerts · newest first", (1300, 55, 600, 1015),
+          [{"type": "drilldown.setToken", "options": {"tokens": [{"token": "device", "key": "row.device.value"}]}}],
+          grade_col="what", rows=24)
+    return d.d
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for name, defn in (("gz_live", live()), ("gz_vulnerability", vulnerability())):
+    for name, defn in (("gz_live", live()), ("gz_vulnerability", vulnerability()), ("gz_fleet", fleet())):
         (OUT / f"{name}.json").write_text(json.dumps(defn, indent=1) + "\n")
         print(name, len(defn["visualizations"]), "panels,", len(defn["dataSources"]), "searches")

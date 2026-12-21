@@ -35,10 +35,10 @@ def _aliases() -> dict[str, str]:
     """The proxy's own config: model alias (parser, reasoner, judge) -> the real model, without the router prefix."""
     try:
         conf = yaml.safe_load(_LITELLM.read_text()) or {}
-    except OSError:
+        return {m["model_name"]: str(m["litellm_params"]["model"]).removeprefix("openrouter/")
+                for m in conf.get("model_list", []) if m.get("model_name") and m.get("litellm_params", {}).get("model")}
+    except Exception:            # a missing or broken proxy config never stops the sender: names stay as aliases
         return {}
-    return {m["model_name"]: str(m["litellm_params"]["model"]).removeprefix("openrouter/")
-            for m in conf.get("model_list", []) if m.get("model_name") and m.get("litellm_params", {}).get("model")}
 
 
 def model_name(model: str | None) -> str | None:

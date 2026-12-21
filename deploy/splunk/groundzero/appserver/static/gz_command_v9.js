@@ -47,7 +47,7 @@ require([
                  '| where isnull(run_id) OR run_id=lr ';
 
     var root = $('#gz-command');
-    var data = {}, failed = {}, managers = {};
+    var data = {}, failed = {}, managers = {}, running = {}, sigs = {};
     var prev = {kpi: {}, fleet: null, intel: null, alerts: null};
 
     // ------------------------------------------------------------------ helpers
@@ -91,7 +91,9 @@ require([
         sm.on('search:done', function (props) {
             if (props.content.resultCount === 0) { data[key] = []; failed[key] = false; render(); }
         });
-        sm.on('search:error search:fail', function () { failed[key] = true; render(); });
+        sm.on('search:start', function () { running[key] = true; });
+        sm.on('search:done search:cancelled', function () { running[key] = false; });
+        sm.on('search:error search:fail', function () { running[key] = false; failed[key] = true; render(); });
     }
 
     search('cases', 'sourcetype="gz:case"' + LATEST + '| table _time cve_id device hostname device_type grade ' +
@@ -126,7 +128,8 @@ require([
            '| table run_id scenario status step mode search_backend started finished');
 
     setInterval(function () {
-        Object.keys(managers).forEach(function (k) { managers[k].startSearch(); });
+        // a search still running under a slow Splunk is left to finish, never cancelled by the next tick
+        Object.keys(managers).forEach(function (k) { if (!running[k]) { managers[k].startSearch(); } });
     }, 5000);
 
     // ------------------------------------------------------------------ the page skeleton
@@ -357,7 +360,8 @@ require([
     }
 
     function renderAlerts() {
-        if (data.cases === undefined || data.hits === undefined) { return; }
+        if (failed.cases || failed.hits) { body(S.alerts).empty().append(el('div', 'gzc-empty gzc-fail', 'Search failed: alerts')); return; }
+        if (data.cases === undefined || data.hits === undefined) { body(S.alerts).empty().append(el('div', 'gzc-empty', 'Loading…')); return; }
         var rows = [];
         data.cases.forEach(function (c) {
             if (exposedGrade(c.grade)) {
@@ -735,7 +739,17 @@ require([
         window.requestAnimationFrame(function () {
             pending = false;
             S.clock.text('updated ' + hhmmss());
-            renderKpis(); renderPipeline(); renderIntel(); renderFleet(); renderAlerts(); renderVulns(); renderDrawer();
+            // a section is rebuilt only when its own rows changed, so running animations play to their end
+            [['kpis', renderKpis, ['cases', 'rules', 'hits', 'llm']],
+             ['pipe', renderPipeline, ['agents', 'llm', 'verdicts', 'intelstats', 'cases', 'hits', 'scores']],
+             ['intel', renderIntel, ['intel']], ['fleet', renderFleet, ['cases']], ['alerts', renderAlerts, ['cases', 'hits']],
+             ['vulns', renderVulns, ['cases', 'rules', 'hits', 'cards']], ['drawer', renderDrawer, Object.keys(managers)]
+            ].forEach(function (x) {
+                var sig = x[2].map(function (k) { return (failed[k] ? 'F' : '') + JSON.stringify(data[k]); }).join('|');
+                if (sigs[x[0]] === sig) { return; }
+                sigs[x[0]] = sig;
+                try { x[1](); } catch (e) { if (window.console) { window.console.warn('gz_command ' + x[0] + ': ' + e); } }
+            });
         });
     }
     skeleton();

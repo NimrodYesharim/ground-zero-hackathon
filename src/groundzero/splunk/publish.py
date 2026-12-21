@@ -41,6 +41,27 @@ def _aliases() -> dict[str, str]:
         return {}
 
 
+PROMPT_CAP = 8000
+ANSWER_CAP = 4000
+
+
+def prompt_text(request: Any) -> str | None:
+    """A model call's messages as readable text, each under its role, cut at PROMPT_CAP characters."""
+    msgs = (request or {}).get("messages") if isinstance(request, dict) else None
+    if not msgs:
+        return None
+    t = "\n\n".join(f"{str(m.get('role', '')).upper()}\n{m.get('content', '')}" for m in msgs if isinstance(m, dict))
+    return t if len(t) <= PROMPT_CAP else t[:PROMPT_CAP] + "… (cut)"
+
+
+def answer_text(response: Any) -> str | None:
+    """The model's answer as text: a string as it is, anything else as JSON, cut at ANSWER_CAP characters."""
+    if response is None:
+        return None
+    t = response if isinstance(response, str) else json.dumps(response, ensure_ascii=False)
+    return t if len(t) <= ANSWER_CAP else t[:ANSWER_CAP] + "… (cut)"
+
+
 def model_name(model: str | None) -> str | None:
     """The real model behind an alias; a name that is not an alias (jev-1.16.0) is already real."""
     return _aliases().get(model, model) if model else model
@@ -120,15 +141,23 @@ def build_rows(conn) -> list[tuple[str, str, float, dict[str, Any]]]:
             "device": h["device_id"], "hostname": h["hostname"], "log_id": h["log_id"], "src_ip": h["src_ip"],
             "indicator": h["indicator"], "outcome": h["outcome"], "path": h["path"], "status": h["status"],
             "proof_id": h["proof_id"]}))
-    claims = q(conn, "SELECT claim_id, run_id, agent, model, subject, statement, verdict, stage, planted, reason, "
-                     "created_at FROM claims")
+    claims = q(conn, "SELECT c.claim_id, c.run_id, c.agent, c.model, c.subject, c.statement, c.verdict, c.stage, c.planted, "
+                     "c.reason, c.created_at, "
+                     "CASE WHEN c.verdict = 'unsupported' THEN l.request END AS request, "
+                     "CASE WHEN c.verdict = 'unsupported' THEN l.response END AS response "
+                     "FROM claims c LEFT JOIN llm_calls l ON l.call_id = c.call_id")
     for c in claims:
         subj = c["subject"] or {}
-        out.append(("gz:verdict", f"verdict:{c['claim_id']}", _ts(c["created_at"]), {
+        row = {
             "run_id": c["run_id"], "scenario": scen.get(c["run_id"]) or "intel", "cve_id": subj.get("cve_id"),
             "claim_id": c["claim_id"], "agent": c["agent"], "model": c["model"], "device": subj.get("device_id"),
             "statement": (c["statement"] or "")[:300], "verdict": c["verdict"] or "pending", "stage": c["stage"],
-            "planted": bool(c["planted"]), "reason": (c["reason"] or "")[:300]}))
+            "planted": bool(c["planted"]), "reason": (c["reason"] or "")[:300]}
+        # a rejected claim (a hallucination) carries the prompt and the answer that made it, so it can be read
+        if c["verdict"] == "unsupported" and c["request"] is not None:
+            row["prompt"] = prompt_text(c["request"])
+            row["model_answer"] = answer_text(c["response"])
+        out.append(("gz:verdict", f"verdict:{c['claim_id']}", _ts(c["created_at"]), row))
     # the score: aggregates only, never a per-device expected grade
     for s in q(conn, "SELECT s.*, r.cost_usd, r.tokens_in, r.tokens_out, r.device_count, r.model_variants, r.variant_count "
                      "FROM scores s JOIN runs r USING (run_id)"):

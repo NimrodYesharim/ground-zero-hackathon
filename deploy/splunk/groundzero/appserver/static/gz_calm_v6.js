@@ -134,6 +134,8 @@ require([
            'model_variants cost_usd tokens_in tokens_out');
     search('verdicts', 'sourcetype="gz:verdict" | sort 0 - sent_at | dedup event_key | fillnull value="none" agent ' +
            '| stats count by agent verdict planted');
+    search('rejected', 'sourcetype="gz:verdict" verdict="unsupported" | sort 0 - sent_at | dedup event_key | sort 0 - _time ' +
+           '| table _time claim_id agent model cve_id statement reason planted prompt model_answer');
     search('decisions', 'sourcetype="gz:decision" | sort 0 - sent_at | dedup event_key | fillnull value="none" agent ' +
            'decided_by | stats count by agent decided_by');
     search('timeline', 'sourcetype="gz:timeline" | sort 0 - sent_at | dedup event_key | sort 0 date ' +
@@ -563,6 +565,37 @@ require([
                 return [a === 'planted test claim' ? a : opener(el('a', 'gzc-host', a.charAt(0).toUpperCase() + a.slice(1)), 'agent', a),
                         String(x.checked), String(x.rejected), String(x.pending), x.checked ? (x.rejected / x.checked * 100).toFixed(1) + '%' : '—'];
             }))));
+        var rej = data.rejected || [], real = rej.filter(function (x) { return String(x.planted) !== 'true'; });
+        var rs = section('Rejected claims · ' + real.length + ' (click one for its prompt)');
+        if (!real.length) { rs.append(el('div', 'gzc-empty', failed.rejected ? 'Search failed: rejected claims' : 'No claim rejected.')); }
+        real.forEach(function (x) {
+            rs.append(opener(el('a', 'gzc-claim'), 'claim', x.claim_id).append(
+                el('div', 'gzc-claim-top').append(el('span', 'gzc-host', x.agent ? x.agent.charAt(0).toUpperCase() + x.agent.slice(1) : ''),
+                    x.cve_id ? el('span', 'gzc-cve-sm', x.cve_id) : null, el('span', 'gzc-time', hhmmss(x._time))),
+                el('div', 'gzc-claim-st', x.statement || ''),
+                el('div', 'gzc-dsub', 'Rejected: ' + (x.reason || ''))));
+        });
+        var pl = rej.filter(function (x) { return String(x.planted) === 'true'; }).length;
+        if (pl) { rs.append(el('div', 'gzc-dsub', '+ ' + pl + ' planted test claims, made up by code, all rejected')); }
+        S.drawer.append(rs);
+    }
+    function drawClaim(id) {
+        var x = (data.rejected || []).filter(function (c) { return String(c.claim_id) === String(id); })[0];
+        S.drawer.append(opener(el('a', 'gzc-back', '← Hallucinations'), 'halluc', null));
+        if (!x) { S.drawer.append(el('div', 'gzc-empty', 'Loading the claim…')); return; }
+        var planted = String(x.planted) === 'true';
+        S.drawer.append(el('div', 'gzc-dkind', 'Rejected claim #' + x.claim_id),
+            el('div', 'gzc-dtitle').append(gradeChip('confirmed').text('Unsupported'),
+                x.cve_id ? cveLink('gzc-cve-sm', x.cve_id) : null),
+            el('div', 'gzc-dfacts').append(kv('Agent', x.agent || ''), kv('Model', x.model || '—'), kv('When', hhmmss(x._time))));
+        S.drawer.append(section('What the model claimed').append(el('div', 'gzc-quote', x.statement || '')),
+                        section('Why the Gatekeeper rejected it').append(el('div', 'gzc-why', x.reason || '')));
+        if (planted) {
+            S.drawer.append(section('Prompt').append(el('div', 'gzc-empty', 'A test claim made up by code, not by a model: there is no prompt.')));
+            return;
+        }
+        S.drawer.append(section('Prompt').append(x.prompt ? el('pre', 'gzc-spl gzc-prompt', x.prompt) : el('div', 'gzc-empty', 'No prompt recorded for this claim.')),
+                        section('Model answer').append(x.model_answer ? el('pre', 'gzc-spl gzc-prompt', x.model_answer) : el('div', 'gzc-empty', '—')));
     }
 
     // ------------------------------------------------------------------ intel and alerts: recent activity
@@ -682,7 +715,7 @@ require([
         var top = S.drawer.scrollTop(), evTop = S.drawer.find('.gzc-evlist').scrollTop() || 0;
         S.drawer.empty().append(el('button', 'gzc-close', '×').attr('title', 'Close (Esc)').on('click', closeDrawer));
         ({device: drawDevice, cve: drawCve, kpi: drawKpi, agent: drawAgent, stats: drawStats, event: drawEvent,
-          grade: drawGrade, cell: drawCell, halluc: drawHalluc})[drawerView.kind](drawerView.id);
+          grade: drawGrade, cell: drawCell, halluc: drawHalluc, claim: drawClaim})[drawerView.kind](drawerView.id);
         if (drawerView.kind === 'event') {
             var hit = S.drawer.find('.gzc-ev-focus').first(), lst = S.drawer.find('.gzc-evlist');
             if (hit.length && !drawerView.jumped) {

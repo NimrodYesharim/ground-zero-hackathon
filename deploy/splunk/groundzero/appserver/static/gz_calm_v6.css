@@ -319,3 +319,13 @@ body.gzc-resizing .gzc-drawer { transition: none !important; }
 #gz-calm .gzc-table a.gzc-badge, #gz-calm .gzc-table .gzc-badge { white-space: nowrap; width: auto; }
 #gz-calm .gzc-table td:last-child a.gzc-badge { white-space: normal; }
 #gz-calm .gzc-badge::before { flex: none; }
+
+/* hallucinations: rejected claims and their prompt */
+#gz-calm .gzc-claim { display: block; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+#gz-calm .gzc-claim:hover { background: var(--soft); border-radius: 8px; }
+#gz-calm .gzc-claim-top { display: flex; gap: 8px; align-items: baseline; }
+#gz-calm .gzc-claim-top .gzc-time { margin-left: auto; }
+#gz-calm .gzc-claim-st { margin: 3px 0; color: var(--ink); }
+#gz-calm .gzc-back { display: inline-block; margin-bottom: 10px; color: var(--accent); font-size: 13px; }
+#gz-calm .gzc-quote { padding: 10px 12px; border-left: 3px solid var(--down); background: var(--soft); border-radius: 0 8px 8px 0; }
+#gz-calm .gzc-prompt { max-height: 420px; }

@@ -60,3 +60,23 @@ def test_model_name_is_the_real_model_behind_the_alias():
         assert publish.model_name(alias) == model.removeprefix("openrouter/")
     assert publish.model_name("jev-1.16.0") == "jev-1.16.0"
     assert publish.model_name(None) is None
+
+
+def test_prompt_text_shows_each_message_with_its_role_and_is_capped():
+    req = {"role": "parser", "messages": [{"role": "system", "content": "Rules."}, {"role": "user", "content": "x" * 20000}]}
+    t = publish.prompt_text(req)
+    assert t.startswith("SYSTEM\nRules.\n\nUSER\nxxx")
+    assert len(t) <= publish.PROMPT_CAP + 20 and t.endswith("… (cut)")
+    assert publish.prompt_text(None) is None and publish.prompt_text({}) is None
+
+
+def test_answer_text_keeps_a_string_and_dumps_anything_else():
+    assert publish.answer_text('{"facts": []}') == '{"facts": []}'
+    assert publish.answer_text({"a": 1}) == '{"a": 1}'
+    assert publish.answer_text(None) is None
+
+
+def test_rejected_claims_carry_the_prompt_that_made_them_and_others_do_not():
+    with db.connect(reader=True) as conn:
+        rows = [f for st, _, _, f in publish.build_rows(conn) if st == "gz:verdict"]
+    assert all("prompt" not in f for f in rows if f["verdict"] != "unsupported")

@@ -4,6 +4,21 @@ Updated at the end of every slice. Read this first in a new session.
 
 ## Now
 
+- **Second audit (T069) at 15:30, fixes by 16:00.** Fixed: model decisions D1, D5, D6 and D9 now act only on a
+  claim the Gatekeeper supports (017 FR-011, SC-007); one saved search per rule, named `GZ <scenario> <CVE>
+  indicators`, an approved one never rewritten (016 FR-002, FR-008); the NVD record page is data in
+  `feeds.json` (018 FR-005); every panel keeps the newest row per key (015 FR-004); beat every 10 s (017 FR-001).
+  Open (not built): D7 raw-output reading by a model (017 FR-009); pending decisions retried three times
+  (017 FR-012); a new card version re-grades every device, not only those citing a changed field (A24);
+  live intel view without facts and quotes (018 FR-010, FR-016); only KEV and NVD lookups (018 FR-002: OSV
+  and GitHub not built); product terms `jvm_flags`, `sapi` and a `-XX:` pattern in `profiler.py` (A14);
+  a test names the scenario's user agent; plus the earlier open items below.
+- **Constant live flow (Nimi, 16:00):** the stack runs online all the time: the Scout reads KEV and NVD every
+  5 min (30-day window, 100 NVD records, 30 deep looks an hour), the Librarian makes and updates cards, the
+  heartbeat (10 s) triages and correlates each card with the fleet, and splunk-sync streams it to Splunk.
+  Model budget $15 a day (Nimi). Splunk: dashboards `gz_overview` (manager), `gz_fleet`, `gz_device`,
+  `gz_vulnerability`, `gz_live`, plus `gz_tiles` from the other session.
+
 - **Slice 7 (Splunk dashboards and rules): gate 7 passed at 15:15.** Three dashboards built from files in
   `deploy/splunk/dashboards/` (made by `deploy/splunk/build_dashboards.py`) and created through REST at every
   start: `gz_live` (how open we are, risk register, new intel, agent flow, alerts, device detail, cost,

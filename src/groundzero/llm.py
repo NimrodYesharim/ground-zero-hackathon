@@ -112,7 +112,9 @@ def spent_today() -> float:
 
 def _log(*, run_id: int | None, role: str, model: str | None, h: str, replayed: bool, stop: str,
          tin: int, tout: int, cost: float, latency_ms: int | None, kind: str, request: Any,
-         response: Any, scenario: str | None, agent: str | None, prompt_version: str | None) -> int | None:
+         response: Any, scenario: str | None, agent: str | None, prompt_version: str | None,
+         live_price: float | None = None) -> int | None:
+    """cost is what this call paid; live_price what the same call costs when made live (a replay pays $0)."""
     try:
         with db.connect(retries=3) as conn:
             row = conn.execute(
@@ -120,7 +122,8 @@ def _log(*, run_id: int | None, role: str, model: str | None, h: str, replayed: 
                 "tokens_out, cost_usd, latency_ms, kind, request, response, list_cost_usd, scenario, agent, "
                 "prompt_version) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING call_id",
                 (run_id, role, model, h, replayed, stop, tin, tout, round(cost, 6), latency_ms, kind,
-                 db.jsonb(request), db.jsonb(response), round(cost, 6), scenario, agent, prompt_version),
+                 db.jsonb(request), db.jsonb(response), round(cost if live_price is None else live_price, 6), scenario,
+                 agent, prompt_version),
             ).fetchone()
             return int(row["call_id"])
     except Exception:
@@ -149,10 +152,14 @@ def _finish(kind: str, role: str, h: str, payload: dict[str, Any], rec: dict[str
     """Replay a recording into a Result and log it at $0."""
     assert rec is not None
     stop = rec.get("stop_reason", "end_turn")
+    tin = rec.get("usage", {}).get("input_tokens", 0)
+    tout = rec.get("usage", {}).get("output_tokens", 0)
+    # the live price: what the recorded call paid, else the price table on its tokens
+    live = rec.get("cost_usd") or _cost(role, tin, tout)
     call_id = _log(run_id=meta.get("run_id"), role=role, model=rec.get("model"), h=h, replayed=True, stop=stop,
-                   tin=rec.get("usage", {}).get("input_tokens", 0), tout=rec.get("usage", {}).get("output_tokens", 0),
-                   cost=0.0, latency_ms=0, kind=kind, request=payload, response=rec.get("content"),
-                   scenario=meta.get("scenario"), agent=meta.get("agent"), prompt_version=meta.get("prompt_version"))
+                   tin=tin, tout=tout, cost=0.0, latency_ms=0, kind=kind, request=payload, response=rec.get("content"),
+                   scenario=meta.get("scenario"), agent=meta.get("agent"), prompt_version=meta.get("prompt_version"),
+                   live_price=live)
     status = "ok" if stop == "end_turn" else "pending"
     return Result(status=status, stop_reason=stop, content=rec.get("content"), model=rec.get("model"),
                   call_id=call_id, replayed=True, cost_usd=0.0, request_hash=h, usage=rec.get("usage", {}))

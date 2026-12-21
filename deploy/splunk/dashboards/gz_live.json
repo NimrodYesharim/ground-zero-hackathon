@@ -599,7 +599,7 @@
   "d3": {
    "type": "splunk.table",
    "options": {
-    "count": 8
+    "count": 5
    },
    "title": "Gatekeeper verdicts and hunt hits",
    "dataSources": {
@@ -607,11 +607,9 @@
    }
   },
   "d4": {
-   "type": "splunk.singlevalue",
+   "type": "splunk.table",
    "options": {
-    "majorFontSize": 44,
-    "underLabel": "",
-    "majorColor": "#30A46C"
+    "count": 5
    },
    "title": "Cost of this grade",
    "dataSources": {
@@ -720,7 +718,7 @@
    "type": "ds.search",
    "name": "ds_b",
    "options": {
-    "query": "index=gz_runs sourcetype!=\"gz:llm\" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, \"live\") | eventstats max(eval(if(sourcetype=\"gz:run\", run_id, null()))) AS latest_run by scenario | where isnull(run_id) OR run_id=latest_run | search scenario=\"$scenario$\" | table _time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator outcome path status claim_id agent model statement verdict stage planted agreement precision recall false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms",
+    "query": "index=gz_runs sourcetype!=\"gz:llm\" | sort 0 - sent_at | dedup event_key | eval scenario=coalesce(scenario, \"live\") | eventstats max(eval(if(sourcetype=\"gz:run\", run_id, null()))) AS latest_run by scenario | where isnull(run_id) OR run_id=latest_run | search scenario=\"$scenario$\" | table _time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator outcome path status claim_id agent model statement verdict stage planted agreement precision recall false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded cost_grade cost_grade_live tokens_grade cost_checks cost_checks_live cost_hunt cost_hunt_live cost_intel cost_intel_live cost_total cost_total_live phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms",
     "queryParameters": {
      "earliest": "0",
      "latest": "now"
@@ -733,7 +731,7 @@
    "type": "ds.search",
    "name": "ds_llm",
    "options": {
-    "query": "index=gz_runs sourcetype=\"gz:llm\" | dedup event_key | eval scenario=coalesce(scenario, \"intel\") | search scenario=\"$scenario$\" | table _time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator outcome path status claim_id agent model statement verdict stage planted agreement precision recall false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms",
+    "query": "index=gz_runs sourcetype=\"gz:llm\" | dedup event_key | eval scenario=coalesce(scenario, \"intel\") | search scenario=\"$scenario$\" | table _time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator outcome path status claim_id agent model statement verdict stage planted agreement precision recall false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded cost_grade cost_grade_live tokens_grade cost_checks cost_checks_live cost_hunt cost_hunt_live cost_intel cost_intel_live cost_total cost_total_live phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms",
     "queryParameters": {
      "earliest": "0",
      "latest": "now"
@@ -960,7 +958,7 @@
    "name": "ds_d4",
    "options": {
     "extend": "ds_b",
-    "query": "| search sourcetype=\"gz:case\" device=\"$device$\" | eval cost=if(decided_by=\"rule\", \"USD 0 \u00b7 decided by rule\", \"one model call for its variant, shared\") | stats values(cost) AS cost | fields cost"
+    "query": "| search sourcetype=\"gz:case\" device=\"$device$\" | head 1 | eval l1=\"This device's grade|\".if(decided_by=\"rule\", \"decided by rule, no model call\", \"its variant's model call, its share\").\"|\".cost_grade.\"|\".cost_grade_live, l2=\"Gatekeeper checks on its claims|model checks that name this device|\".cost_checks.\"|\".cost_checks_live, l3=\"Its hunt|the run's hunt calls \u00f7 devices searched|\".cost_hunt.\"|\".cost_hunt_live, l4=\"Share of the intel (shared)|the card's calls \u00f7 devices graded|\".cost_intel.\"|\".cost_intel_live, l5=\"TOTAL|\".tokens_grade.\" tokens for its grade|\".cost_total.\"|\".cost_total_live | eval line=mvappend(l1, l2, l3, l4, l5) | mvexpand line | eval p=split(line, \"|\") | eval what=mvindex(p, 0), how=mvindex(p, 1), \"paid (USD)\"=printf(\"%.8f\", tonumber(mvindex(p, 2))), \"at live price (USD)\"=printf(\"%.8f\", tonumber(mvindex(p, 3))) | table what how \"paid (USD)\" \"at live price (USD)\""
    }
   },
   "ds_e1": {
@@ -1035,7 +1033,7 @@
   "type": "absolute",
   "options": {
    "width": 1920,
-   "height": 2700,
+   "height": 2910,
    "display": "auto-scale"
   },
   "structure": [
@@ -1323,19 +1321,19 @@
     "item": "d3",
     "type": "block",
     "position": {
-     "x": 1240,
-     "y": 1255,
-     "w": 440,
-     "h": 330
+     "x": 20,
+     "y": 1595,
+     "w": 1880,
+     "h": 200
     }
    },
    {
     "item": "d4",
     "type": "block",
     "position": {
-     "x": 1690,
+     "x": 1240,
      "y": 1255,
-     "w": 210,
+     "w": 660,
      "h": 330
     }
    },
@@ -1344,7 +1342,7 @@
     "type": "block",
     "position": {
      "x": 20,
-     "y": 1600,
+     "y": 1810,
      "w": 1880,
      "h": 30
     }
@@ -1354,7 +1352,7 @@
     "type": "block",
     "position": {
      "x": 20,
-     "y": 1635,
+     "y": 1845,
      "w": 620,
      "h": 300
     }
@@ -1364,7 +1362,7 @@
     "type": "block",
     "position": {
      "x": 650,
-     "y": 1635,
+     "y": 1845,
      "w": 620,
      "h": 300
     }
@@ -1374,7 +1372,7 @@
     "type": "block",
     "position": {
      "x": 1280,
-     "y": 1635,
+     "y": 1845,
      "w": 620,
      "h": 300
     }
@@ -1384,7 +1382,7 @@
     "type": "block",
     "position": {
      "x": 20,
-     "y": 1960,
+     "y": 2170,
      "w": 940,
      "h": 330
     }
@@ -1394,7 +1392,7 @@
     "type": "block",
     "position": {
      "x": 970,
-     "y": 1960,
+     "y": 2170,
      "w": 930,
      "h": 330
     }
@@ -1404,7 +1402,7 @@
     "type": "block",
     "position": {
      "x": 20,
-     "y": 2305,
+     "y": 2515,
      "w": 1880,
      "h": 330
     }

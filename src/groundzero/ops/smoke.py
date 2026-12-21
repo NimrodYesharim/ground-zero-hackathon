@@ -97,6 +97,23 @@ def run_all() -> int:
         if str(config.KEY_DIR) in mounts.split() or Path(config.KEY_DIR).exists():
             problems.append(f"key path {config.KEY_DIR} is present in this container")
         searched.append("mounts")
+        # every app container checked itself at start (groundzero.ops.selfcheck): only the scorer holds the key
+        want = {"groundzero.fleet.cyfleet_api", "groundzero.tools.mcp_server", "groundzero.intel.scout.service",
+                "groundzero.beat", "groundzero.splunk.load", "groundzero.splunk.service", "groundzero.web.app",
+                "groundzero.scoring.score"}
+        with db.connect(retries=3) as conn:
+            rows = [dict(r) for r in conn.execute(
+                "SELECT DISTINCT ON (service) service, key_present, detail FROM container_checks "
+                "ORDER BY service, checked_at DESC").fetchall()]
+        seen = {r["service"]: r for r in rows}
+        for svc in sorted(want - set(seen)):
+            problems.append(f"no start check from {svc}")
+        for r in rows:
+            if r["key_present"] and r["service"] != "groundzero.scoring.score":
+                problems.append(f"{r['service']} holds the key ({r['detail']})")
+        scorer_ok = seen.get("groundzero.scoring.score", {}).get("key_present")
+        searched.append(f"{len(want & set(seen))} app containers' own start checks (scorer "
+                        f"{'holds the key, read-only, as designed' if scorer_ok else 'does not see the key'})")
         # the run results in Splunk (spec 015 FR-006): no answer-key field name in index gz_runs
         try:
             from groundzero.splunk import client as sc

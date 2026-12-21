@@ -22,7 +22,8 @@ FIELDS = ("_time event_key rev sent_at sourcetype scenario run_id latest_run cve
           "false_confirmed keyed_devices rule_id state saved_search spl tp fp attack_lines clean_lines splunk_equals_stored "
           "kind feed name vendor product deep_look why pages in_kev cvss date_added card_version changed fixed question "
           "action seconds started mode step search_backend order cites date origin note ours approx domain kept seeded "
-          "phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms")
+          "cost_grade cost_grade_live tokens_grade cost_checks cost_checks_live cost_hunt cost_hunt_live "
+          "cost_intel cost_intel_live cost_total cost_total_live phase role replayed tokens_in tokens_out cost_usd live_price_usd latency_ms")
 TABLE = " | table " + FIELDS
 
 
@@ -107,7 +108,7 @@ def table(d: Dash, key: str, ds: str, title: str, pos, handlers=None, grade_col:
 # ============================================================================================ dashboard 1
 def live() -> dict:
     d = Dash("Ground Zero live", "How open the organization is to exploited CVEs, and whether we can see the attack. "
-             "Latest run of every scenario; every number comes from the Ground Zero database.", 2700)
+             "Latest run of every scenario; every number comes from the Ground Zero database.", 2910)
     d.base("ds_scen", 'index=gz_runs sourcetype="gz:run" | stats count by scenario | eval label=scenario, value=scenario '
            '| table label value', "60s")
     d.dropdown("in_scen", "scenario", "Scenario", "ds_scen", "*", [["All"], ["*"]])
@@ -214,12 +215,20 @@ def live() -> dict:
     d.chain("ds_d3", "ds_b", '| search (sourcetype="gz:verdict" device="$device$") OR (sourcetype="gz:hit" device="$device$") '
                              '| eval what=if(sourcetype="gz:hit", "hit: ".outcome." · ".indicator, agent." claim: ".verdict), detail=coalesce(reason, path) '
                              '| table what statement detail')
-    table(d, "d3", "ds_d3", "Gatekeeper verdicts and hunt hits", (1240, y + 35, 440, 330), rows=8)
-    d.chain("ds_d4", "ds_b", f'{case} device="$device$" | eval cost=if(decided_by="rule", "USD 0 · decided by rule", '
-                             '"one model call for its variant, shared") | stats values(cost) AS cost | fields cost')
-    single(d, "d4", "ds_d4", "Cost of this grade", (1690, y + 35, 210, 330), "", "#30A46C")
+    table(d, "d3", "ds_d3", "Gatekeeper verdicts and hunt hits", (20, y + 375, 1880, 200), rows=5)
+    d.chain("ds_d4", "ds_b", f'{case} device="$device$" | head 1 '
+                             '| eval l1="This device\'s grade|".if(decided_by="rule", "decided by rule, no model call", "its variant\'s model call, its share")."|".cost_grade."|".cost_grade_live, '
+                             'l2="Gatekeeper checks on its claims|model checks that name this device|".cost_checks."|".cost_checks_live, '
+                             'l3="Its hunt|the run\'s hunt calls ÷ devices searched|".cost_hunt."|".cost_hunt_live, '
+                             'l4="Share of the intel (shared)|the card\'s calls ÷ devices graded|".cost_intel."|".cost_intel_live, '
+                             'l5="TOTAL|".tokens_grade." tokens for its grade|".cost_total."|".cost_total_live '
+                             '| eval line=mvappend(l1, l2, l3, l4, l5) | mvexpand line | eval p=split(line, "|") '
+                             '| eval what=mvindex(p, 0), how=mvindex(p, 1), "paid (USD)"=printf("%.8f", tonumber(mvindex(p, 2))), '
+                             '"at live price (USD)"=printf("%.8f", tonumber(mvindex(p, 3))) '
+                             '| table what how "paid (USD)" "at live price (USD)"')
+    table(d, "d4", "ds_d4", "Cost of this grade", (1240, y + 35, 660, 330), rows=5)
     # ---- row E: cost
-    y = 1600
+    y = 1810
     d.text("t_e", "**How we got there** · cost, agents, steps", (20, y, 1880, 30), 15)
     d.chain("ds_e1", "ds_llm", '| sort 0 _time | streamstats sum(cost_usd) AS paid sum(live_price_usd) AS live '
                                '| timechart span=1m max(paid) AS "paid" max(live) AS "live price"')
@@ -232,7 +241,7 @@ def live() -> dict:
     d.viz("e3", "splunk.bar", (1280, y + 35, 620, 300), "ds_e3", "Step durations per run (s)",
           {"stackMode": "stacked", "legendDisplay": "bottom"})
     # ---- row F: the Gatekeeper
-    y = 1960
+    y = 2170
     d.chain("ds_f1", "ds_b", '| search sourcetype="gz:verdict" | chart count over agent by verdict')
     d.viz("f1", "splunk.bar", (20, y, 940, 330), "ds_f1", "Gatekeeper verdicts per agent",
           {"stackMode": "stacked", "legendDisplay": "bottom",

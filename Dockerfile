@@ -22,3 +22,6 @@ COPY pyproject.toml /app/pyproject.toml
 
 RUN useradd --create-home --uid 10001 gz && mkdir -p /scout /feed /app/data/recordings && chown -R gz /app/data /scout /feed
 USER gz
+
+# Every app container records at start whether it holds the answer key (only the scorer may), then runs its command.
+ENTRYPOINT ["python", "-m", "groundzero.ops.selfcheck"]

@@ -79,7 +79,9 @@ def build_rows(conn) -> list[tuple[str, str, float, dict[str, Any]]]:
                     " WHERE p.proof_id = ANY(g.proof_ids)) AS facts "
                     "FROM grades g JOIN devices d USING (device_id) "
                     "LEFT JOIN cases c ON c.device_id = g.device_id AND c.cve_id = g.cve_id AND c.run_id = g.run_id")
+    cost = device_costs(conn)
     for g in cases:
+        c = cost.get((g["run_id"], g["device_id"], g["cve_id"]), {})
         out.append(("gz:case", f"case:{g['run_id']}:{g['device_id']}:{g['cve_id']}", _ts(g["created_at"]), {
             "run_id": g["run_id"], "scenario": scen.get(g["run_id"]), "cve_id": g["cve_id"],
             "device": g["device_id"], "hostname": g["hostname"], "os": g["os"], "device_type": g["type"],
@@ -88,7 +90,7 @@ def build_rows(conn) -> list[tuple[str, str, float, dict[str, Any]]]:
             "variant": g["variant"], "reason": g["reason"], "rule_trace": " → ".join(g["rule_trace"] or []),
             "collect": g["collect"], "facts": g["facts"], "approved": g["approved"],
             "decided_by_analyst": g["decided_by_analyst"], "prev_grade": g["prev_grade"],
-            "contradiction": g["contradiction"]}))
+            "contradiction": g["contradiction"], **c}))
     hits = q(conn, "SELECT h.*, d.hostname, l.ts, host(l.src_ip) AS src_ip, l.path, l.status, r.cve_ids "
                    "FROM hunt_hits h JOIN devices d USING (device_id) JOIN sim_logs l USING (log_id) JOIN runs r USING (run_id)")
     for h in hits:
@@ -237,6 +239,51 @@ def agents(conn, runs: list[dict[str, Any]], scen: dict[int, str]) -> list[tuple
         rows.append(("gz:agent", f"agent:intel:{agent}", now, {"agent": agent, "state": state, "scenario": "live",
                                                               "last": t}))
     return rows
+
+
+def device_costs(conn) -> dict[tuple, dict[str, Any]]:
+    """What one device's grade cost, divided by code from the model-call log (docs/13, cost of what you see):
+    its grade (the variant's call ÷ the devices in the variant), the Gatekeeper checks that name it, its share of
+    the run's hunt, its share of the CVE's intel. Paid, and at the live price (a replay pays $0)."""
+    out: dict[tuple, dict[str, Any]] = {}
+    grade = {(r["run_id"], r["device_id"], r["cve_id"]): r for r in q(conn,
+        "SELECT g.run_id, g.device_id, g.cve_id, "
+        " coalesce(sum(l.cost_usd / v.n), 0) AS paid, coalesce(sum(l.list_cost_usd / v.n), 0) AS live, "
+        " coalesce(sum((l.tokens_in + l.tokens_out) / v.n), 0) AS tokens "
+        "FROM grades g "
+        "JOIN LATERAL (SELECT count(*) AS n FROM grades x WHERE x.run_id = g.run_id AND x.cve_id = g.cve_id AND x.variant = g.variant) v ON true "
+        "LEFT JOIN claims c ON c.claim_id = ANY(g.claim_ids) AND c.agent = 'correlator' "
+        "LEFT JOIN llm_calls l ON l.call_id = c.call_id GROUP BY 1, 2, 3")}
+    checks = {(r["run_id"], r["device_id"]): r for r in q(conn,
+        "SELECT l.run_id, d.device_id, sum(l.cost_usd) AS paid, sum(l.list_cost_usd) AS live FROM llm_calls l "
+        "JOIN devices d ON l.request::text LIKE '%%' || d.device_id || '%%' WHERE l.agent = 'gatekeeper' AND l.run_id IS NOT NULL "
+        "GROUP BY 1, 2")}
+    hunt = {r["run_id"]: r for r in q(conn, "SELECT l.run_id, sum(l.cost_usd) / max(r.device_count) AS paid, "
+                                            "sum(l.list_cost_usd) / max(r.device_count) AS live FROM llm_calls l JOIN runs r USING (run_id) "
+                                            "WHERE l.agent = 'hunter' AND r.device_count > 0 GROUP BY 1")}
+    intel = {}
+    for r in q(conn, "SELECT l.call_id, l.cost_usd, l.list_cost_usd, (SELECT c.subject->>'cve_id' FROM claims c "
+                     "WHERE c.call_id = l.call_id AND c.subject ? 'cve_id' LIMIT 1) AS cve FROM llm_calls l WHERE l.run_id IS NULL"):
+        if r["cve"]:
+            t = intel.setdefault(r["cve"], [0.0, 0.0])
+            t[0] += float(r["cost_usd"] or 0)
+            t[1] += float(r["list_cost_usd"] or 0)
+    ndev = {r["cve_id"]: r["n"] for r in q(conn, "SELECT cve_id, count(DISTINCT device_id) AS n FROM grades GROUP BY 1")}
+    for key, g in grade.items():
+        run_id, dev, cve = key
+        ch = checks.get((run_id, dev), {})
+        hu = hunt.get(run_id, {})
+        it = intel.get(cve, [0.0, 0.0])
+        n = ndev.get(cve) or 1
+        parts = {"cost_grade": float(g["paid"]), "cost_grade_live": float(g["live"]), "tokens_grade": int(g["tokens"]),
+                 "cost_checks": float(ch.get("paid") or 0), "cost_checks_live": float(ch.get("live") or 0),
+                 "cost_hunt": float(hu.get("paid") or 0), "cost_hunt_live": float(hu.get("live") or 0),
+                 "cost_intel": it[0] / n, "cost_intel_live": it[1] / n}
+        parts = {k: round(v, 8) if isinstance(v, float) else v for k, v in parts.items()}
+        parts["cost_total"] = round(sum(v for k, v in parts.items() if k.startswith("cost_") and not k.endswith("_live")), 8)
+        parts["cost_total_live"] = round(sum(v for k, v in parts.items() if k.endswith("_live")), 8)
+        out[key] = parts
+    return out
 
 
 def next_steps(conn, scen: dict[int, str]) -> list[tuple[str, str, float, dict[str, Any]]]:

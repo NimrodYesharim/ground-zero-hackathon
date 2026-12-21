@@ -97,7 +97,7 @@
 #gz-calm .gzk-rule-enabled { color: var(--money); border-color: color-mix(in srgb, var(--money) 40%, transparent); }
 
 /* needs attention */
-#gz-calm .gzk-attn > .gzc-body { max-height: 330px; overflow-y: auto; }
+#gz-calm .gzk-c-attn > .gzc-body { max-height: 330px; overflow-y: auto; }
 #gz-calm .gzk-attn { display: grid; grid-template-columns: 10px auto 1fr auto; align-items: center; gap: 10px; padding: 9px 4px;
   border-bottom: 1px solid var(--line); }
 #gz-calm .gzk-attn:last-child { border-bottom: 0; }
@@ -126,7 +126,7 @@
 #gz-calm .gzc-sq:hover { transform: scale(1.15); box-shadow: 0 0 0 2px var(--ink); }
 #gz-calm .gzk-g-confirmed { background: var(--g-confirmed); }
 #gz-calm .gzk-g-likely { background: var(--g-likely); }
-#gz-calm .gzk-g-unknown { background: transparent; border: 1.5px dashed var(--muted); color: var(--muted); }
+#gz-calm .gzk-g-unknown { background: var(--card); border: 1.5px dashed var(--muted); color: var(--ink-2); }
 #gz-calm .gzk-g-mitigated { background: color-mix(in srgb, var(--accent) 55%, transparent); }
 #gz-calm .gzk-g-not_affected { background: var(--g-not_affected); color: var(--card); }
 #gz-calm[data-theme="dark"] .gzk-g-not_affected { color: #8c8c95; }
@@ -149,10 +149,10 @@
 #gz-calm .gzk-agent-cost { text-align: right; color: var(--muted); font-size: 12px; }
 
 /* intel and alerts */
-#gz-calm .gzk-intel > .gzc-body, #gz-calm .gzk-alerts > .gzc-body { height: 300px; overflow-y: auto; }
+#gz-calm .gzk-c-intel > .gzc-body, #gz-calm .gzk-c-alerts > .gzc-body { height: 300px; overflow-y: auto; }
 #gz-calm .gzk-feed { display: grid; grid-template-columns: 70px auto 1fr auto; align-items: center; gap: 10px; padding: 7px 2px;
   border-bottom: 1px solid var(--line); }
-#gz-calm .gzk-alerts .gzk-feed { grid-template-columns: 70px 86px 1fr auto; }
+#gz-calm .gzk-c-alerts .gzk-feed { grid-template-columns: 70px 86px 1fr auto; }
 #gz-calm .gzk-feed-t { color: var(--muted); font-size: 12px; }
 #gz-calm .gzk-feed-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
 #gz-calm .gzk-chip { font-size: 12px; color: var(--ink-2); padding: 2px 8px; border-radius: 999px; background: var(--soft);
@@ -257,3 +257,12 @@
 @media (prefers-reduced-motion: reduce) {
   #gz-calm *, #gz-calm *::before { animation: none !important; transition: none !important; }
 }
+
+/* the CVE record in the side panel */
+#gz-calm .gzc-desc { margin-top: 12px; color: var(--ink-2); line-height: 1.5; }
+#gz-calm .gzc-record { display: inline-flex; margin-top: 10px; height: 30px; align-items: center; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line-strong); color: var(--accent); font-size: 13px; }
+#gz-calm .gzc-record:hover { background: var(--soft); }
+#gz-calm .gzc-page { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+#gz-calm .gzc-page-url { color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#gz-calm .gzc-page-off .gzc-page-url { color: var(--muted); }

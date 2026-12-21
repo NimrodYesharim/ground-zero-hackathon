@@ -1,17 +1,4 @@
-/* Ground Zero command, calm (gz_command_calm view): a redesign of gz_command on the dashboard-design rules.
- *
- * Question: which devices are exposed to an exploited CVE right now, and are we seeing attacks on them?
- * Numbers:  exposed devices · attacks seen (succeeded) · unknown · rule coverage · model cost.
- * Problems: a successful hit; a confirmed device; an exposed CVE with no enabled rule; an unknown device.
- * Actions:  open the hit's log lines; open the device; open the CVE and its rule; open what to collect.
- * Layout:   Monitor grid. KPI strip (one card, hairline tiles) → CVE × device-type matrix + needs attention →
- *           fleet + agents → intel + alerts. Every number and label opens its detail in the side panel.
- * Look:     follows the viewer's Splunk theme (light or dark tokens, read from the page background); grey and one
- *           accent for healthy data, warm only on problems; no count-up, no glow, nothing loops but the live dot.
- *
- * The original header follows.
- *
- * Ground Zero command (gz_command view): the live screen.
+/* Ground Zero command (gz_command view): the live screen.
  * Headline numbers, the agent pipeline, new intel, every graded device by its worst grade, alerts and the
  * vulnerabilities, redrawn every 5 s from the gz_runs index. Only what changed animates.
  * Reads the newest row per event_key and the latest run per CVE. Names no scenario, CVE or product. Every
@@ -59,7 +46,7 @@ require([
     var LATEST = ' | sort 0 - sent_at | dedup event_key | eventstats max(run_id) AS lr by cve_id ' +
                  '| where isnull(run_id) OR run_id=lr ';
 
-    var root = $('#gz-calm');
+    var root = $('#gz-command');
     var data = {}, failed = {}, managers = {}, running = {}, sigs = {};
     var prev = {kpi: {}, fleet: null, intel: null, alerts: null};
 
@@ -86,7 +73,7 @@ require([
 
     // ------------------------------------------------------------------ searches
     function search(key, spl) {
-        var sm = new SearchManager({id: 'gzk_' + key, search: 'index=gz_runs ' + spl, earliest_time: '0',
+        var sm = new SearchManager({id: 'gzc_' + key, search: 'index=gz_runs ' + spl, earliest_time: '0',
                                     latest_time: 'now', preview: false, cache: false, autostart: true});
         managers[key] = sm;
         var res = sm.data('results', {count: 0, output_mode: 'json_rows'});
@@ -116,8 +103,11 @@ require([
     search('rules', 'sourcetype="gz:rule"' + LATEST + '| table cve_id state spl saved_search tp fp');
     search('intel', 'sourcetype="gz:intel" kind="entry" deep_look="true" | sort 0 - sent_at | dedup event_key ' +
            '| sort 0 - _time | dedup cve_id | head 30 | table _time cve_id name product why card_action');
-    search('cards', 'sourcetype="gz:intel" | sort 0 - _time | stats first(name) AS name first(product) AS product first(vendor) AS vendor first(cvss) AS cvss '
-           + 'first(in_kev) AS in_kev first(date_added) AS date_added first(fixed) AS fixed by cve_id');
+    search('cards', 'sourcetype="gz:intel" | sort 0 - sent_at | dedup event_key | sort 0 - _time | stats first(name) AS name '
+           + 'first(product) AS product first(vendor) AS vendor first(cvss) AS cvss first(in_kev) AS in_kev '
+           + 'first(date_added) AS date_added first(fixed) AS fixed first(description) AS description first(link) AS link '
+           + 'first(status) AS status by cve_id');
+    search('sources', 'sourcetype="gz:source" | sort 0 - sent_at | dedup event_key | table cve_id url domain kind kept reason facts');
     search('next', 'sourcetype="gz:next"' + LATEST + '| sort 0 cve_id order | table cve_id order action cites');
     search('agents', 'sourcetype="gz:agent" | sort 0 - sent_at | dedup event_key | sort 0 - _time | dedup agent ' +
            '| table agent state');
@@ -145,61 +135,48 @@ require([
         Object.keys(managers).forEach(function (k) { if (!running[k]) { managers[k].startSearch(); } });
     }, 5000);
 
-    // ------------------------------------------------------------------ the page: Monitor grid
+    // ------------------------------------------------------------------ the page skeleton
     var S = {};
-    function card(key, title, tip) {
-        var h = el('header', 'gzk-card-h').append(el('h2', null, title).attr('title', tip || ''));
-        return el('section', 'gzk-card gzk-' + key).append(h, el('div', 'gzc-body'));
-    }
-    var KPIS = [['exposed', 'Exposed', 'Devices confirmed or likely vulnerable to at least one exploited CVE'],
-                ['seen', 'Attacks', 'Exploit lines the hunt found in the web logs'],
-                ['unknown', 'Unknown', 'Devices missing a fact the grade needs; collect it and they are graded again'],
-                ['cover', 'Rule coverage', 'Exposed CVEs with an enabled detection rule'],
-                ['cost', 'Model cost', 'At the live price; replayed calls cost $0']];
     function skeleton() {
         root.empty();
-        S.clock = el('span', 'gzk-time');
-        root.append(el('div', 'gzk-head').append(
-            el('div', 'gzk-title').append(el('h1', null, 'Ground Zero'), el('span', 'gzk-q', 'Exposure to exploited CVEs')),
-            el('div', 'gzk-tools').append(
-                el('span', 'gzk-pill').attr('title', 'Refreshes every 5 seconds').append(el('span', 'gzk-live'), S.clock),
-                opener(el('a', 'gzk-pill gzk-btn', 'Statistics'), 'stats', null),
-                opener(el('a', 'gzk-pill gzk-btn', 'Costs'), 'kpi', 'cost'))));
-        S.kpis = el('div', 'gzk-card gzk-strip');
-        S.kpi = {};
-        KPIS.forEach(function (d) {
-            var v = el('div', 'gzk-kv', '—'), u = el('div', 'gzk-ku', '');
-            S.kpi[d[0]] = {v: v, u: u};
-            S.kpis.append(opener(el('a', 'gzk-tile'), 'kpi', d[0]).attr('title', d[2]).append(el('div', 'gzk-kt', d[1]), v, u));
-        });
-        S.matrix = card('matrix', 'Exploited CVEs × device type', 'Devices confirmed or likely exposed, per CVE and device type');
-        S.attn = card('attn', 'Needs attention');
-        S.fleet = card('fleet', 'Fleet', 'Every device by its worst grade');
-        S.agents = card('agents', 'Agents', 'What each agent has done so far, and its model cost');
-        S.intel = card('intel', 'Intel', 'The Scout\'s newest deep looks');
-        S.alerts = card('alerts', 'Alerts', 'Exposed devices and attacks, newest first');
-        root.append(S.kpis,
-            el('div', 'gzk-row gzk-row-main').append(S.matrix, S.attn),
-            el('div', 'gzk-row gzk-row-fleet').append(S.fleet, S.agents),
-            el('div', 'gzk-row gzk-row-feed').append(S.intel, S.alerts));
+        var head = el('div', 'gzc-head');
+        head.append(el('div', 'gzc-brand').append($('<img class="gzc-logo" alt="Ground Zero">').attr('src', '/static/app/groundzero/gz_logo_dark.png'),
+            el('span', 'gzc-sub', 'How open are we to exploited CVEs')));
+        S.clock = el('span', 'gzc-clock');
+        head.append(el('div', 'gzc-right').append(el('span', 'gzc-live-dot'), el('span', 'gzc-live', 'LIVE'), S.clock,
+            opener(el('a', 'gzc-nav', 'Statistics'), 'stats', null), opener(el('a', 'gzc-nav', 'Costs'), 'kpi', 'cost')));
+        S.kpis = el('div', 'gzc-kpis');
+        S.pipe = el('div', 'gzc-pipe gzc-panel');
+        S.intel = el('div', 'gzc-col gzc-panel').append(el('h3', null, 'New intel'), el('div', 'gzc-body'));
+        S.fleet = el('div', 'gzc-col gzc-panel').append(el('h3', null, 'Fleet · every device by its worst grade'),
+                                                    el('div', 'gzc-body'));
+        S.alerts = el('div', 'gzc-col gzc-panel').append(el('h3', null, 'Alerts'), el('div', 'gzc-body'));
+        S.vulns = el('div', 'gzc-vulns gzc-panel').append(el('h3', null, 'Vulnerabilities · devices by grade'),
+                                                     el('div', 'gzc-body'));
+        root.append(head, S.kpis, S.pipe, el('div', 'gzc-cols').append(S.intel, S.fleet, S.alerts), S.vulns);
         S.shade = el('div', 'gzc-shade').on('click', closeDrawer);
         S.drawer = el('div', 'gzc-drawer');
         root.append(S.shade, S.drawer);
         $(document).on('keydown', function (ev) { if (ev.key === 'Escape') { closeDrawer(); } });
+        var defs = [['exposed', 'Devices exposed', 'confirmed or likely', 'gzc-red'],
+                    ['cves', 'Exploited CVEs hitting us', 'with an exposed device', 'gzc-orange'],
+                    ['unknown', 'Unknown', 'a fact to collect', 'gzc-grey'],
+                    ['cover', 'Rule coverage', 'exposed CVEs with an enabled rule', 'gzc-blue'],
+                    ['seen', 'Attacks seen', 'log lines the hunt found', 'gzc-red'],
+                    ['cost', 'Model cost · live price', '', 'gzc-green']];
+        S.kpi = {};
+        defs.forEach(function (d) {
+            var v = el('div', 'gzc-kv', '–'), u = el('div', 'gzc-ku', d[2]);
+            S.kpi[d[0]] = {v: v, u: u};
+            S.kpis.append(opener(el('a', 'gzc-kpi gzc-panel ' + d[3]), 'kpi', d[0]).append(el('div', 'gzc-kt', d[1]), v, u));
+        });
     }
     function body(sec) { return sec.find('.gzc-body'); }
     function waitOrFail(sec, key, waiting) {
         if (failed[key]) { body(sec).empty().append(el('div', 'gzc-empty gzc-fail', 'Search failed: ' + key)); return true; }
-        if (data[key] === undefined) { body(sec).empty().append(el('div', 'gzk-skel')); return true; }
+        if (data[key] === undefined) { body(sec).empty().append(el('div', 'gzc-empty', 'Loading…')); return true; }
         if (!data[key].length) { body(sec).empty().append(el('div', 'gzc-empty', waiting)); return true; }
         return false;
-    }
-
-    // the viewer's Splunk theme, read from the page behind the view
-    function theme() {
-        var c = (window.getComputedStyle(document.body).backgroundColor || '').match(/\d+(\.\d+)?/g) || [255, 255, 255];
-        var lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
-        root.attr('data-theme', c.length > 3 && Number(c[3]) === 0 ? 'light' : (lum < 0.5 ? 'dark' : 'light'));
     }
 
     // ------------------------------------------------------------------ derived state
@@ -213,282 +190,250 @@ require([
         });
         return dev;
     }
-    function exposedCves() {
-        var ex = {};
-        (data.cases || []).forEach(function (c) { if (exposedGrade(c.grade)) { ex[c.cve_id] = 1; } });
-        return Object.keys(ex);
-    }
-    function ruleOf(cve) { return ((data.rules || []).filter(function (r) { return r.cve_id === cve; })[0] || {}).state || 'none'; }
 
-    // ------------------------------------------------------------------ KPI strip
-    function setKpi(key, value, base, state) {
-        var k = S.kpi[key], tile = k.v.parent(), old = prev.kpi[key];
-        k.u.text(base || '');
-        tile.toggleClass('gzk-bad', state === 'bad').toggleClass('gzk-warn', state === 'warn');
+    // ------------------------------------------------------------------ sections
+    function setKpi(key, value, numeric, under) {
+        var k = S.kpi[key], old = prev.kpi[key];
+        if (under !== undefined) { k.u.text(under); }
         if (old === value) { return; }
         prev.kpi[key] = value;
-        k.v.text(value);
-        if (old !== undefined) { tile.removeClass('gzk-changed'); void tile[0].offsetWidth; tile.addClass('gzk-changed'); }
+        if (numeric && typeof old === 'number') {
+            var t0 = null, from = old;
+            var step = function (ts) {
+                if (t0 === null) { t0 = ts; }
+                var p = Math.min(1, (ts - t0) / 600);
+                k.v.text(Math.round(from + (value - from) * p));
+                if (p < 1) { window.requestAnimationFrame(step); }
+            };
+            window.requestAnimationFrame(step);
+        } else {
+            k.v.text(value);
+        }
+        if (old !== undefined) {
+            var card = k.v.parent();
+            card.removeClass('gzc-bump');
+            void card[0].offsetWidth;
+            card.addClass('gzc-bump');
+        }
     }
+
     function renderKpis() {
         if (data.cases) {
             var dev = worstByDevice(), ids = Object.keys(dev);
-            var ex = ids.filter(function (i) { return exposedGrade(dev[i].grade); }).length;
-            var unk = ids.filter(function (i) { return dev[i].grade === 'unknown'; }).length;
-            setKpi('exposed', String(ex), 'of ' + ids.length, ex ? 'bad' : '');
-            setKpi('unknown', String(unk), 'to collect', unk ? 'warn' : '');
+            var ex = ids.filter(function (i) { return exposedGrade(dev[i].grade); });
+            setKpi('exposed', ex.length, true, 'confirmed or likely · of ' + ids.length + ' graded');
+            var hitCves = {};
+            data.cases.forEach(function (c) { if (exposedGrade(c.grade)) { hitCves[c.cve_id] = 1; } });
+            setKpi('cves', Object.keys(hitCves).length, true);
+            setKpi('unknown', ids.filter(function (i) { return dev[i].grade === 'unknown'; }).length, true);
             if (data.rules) {
-                var cv = exposedCves(), on = cv.filter(function (c) { return ruleOf(c) === 'enabled'; }).length;
-                setKpi('cover', cv.length ? on + ' of ' + cv.length : '—', 'CVEs', on < cv.length ? 'warn' : '');
+                var exCves = {}, on = {};
+                data.cases.forEach(function (c) { if (exposedGrade(c.grade)) { exCves[c.cve_id] = 1; } });
+                data.rules.forEach(function (r) { if (r.state === 'enabled') { on[r.cve_id] = 1; } });
+                var n = Object.keys(exCves).length;
+                var covered = Object.keys(exCves).filter(function (c) { return on[c]; }).length;
+                setKpi('cover', covered + ' / ' + n, false);
             }
         }
         if (data.hits) {
             var ok = data.hits.filter(function (h) { return h.outcome === 'success'; }).length;
-            setKpi('seen', String(data.hits.length), ok + ' succeeded', ok ? 'bad' : (data.hits.length ? 'warn' : ''));
+            setKpi('seen', data.hits.length, true, ok + ' succeeded · ' + (data.hits.length - ok) + ' attempts');
         }
         if (data.llm) {
             var l = llmTotals(data.llm);
-            setKpi('cost', money(l.live), 'paid ' + money(l.paid), '');
+            setKpi('cost', money(l.live), false, 'paid ' + money(l.paid) + ' · ' + l.calls + ' model calls');
         }
     }
 
-    // ------------------------------------------------------------------ main view: CVE × device type
-    function renderMatrix() {
-        if (waitOrFail(S.matrix, 'cases', 'No exploited CVE checked yet')) { return; }
-        var types = {}, rows = {}, hitsBy = {};
-        (data.hits || []).forEach(function (h) { hitsBy[h.cve_id + '|' + h.device] = (hitsBy[h.cve_id + '|' + h.device] || '') + h.outcome; });
-        data.cases.forEach(function (c) {
-            var t = typeOf(c.device_type), r = rows[c.cve_id] || (rows[c.cve_id] = {cve: c.cve_id, cells: {}, c: 0, l: 0, u: 0});
-            var cell = r.cells[t] || (r.cells[t] = {confirmed: 0, likely: 0, unknown: 0, n: 0, hit: '', success: false});
-            cell.n += 1;
-            if (cell[c.grade] !== undefined) { cell[c.grade] += 1; }
-            if (c.grade === 'confirmed') { r.c += 1; } else if (c.grade === 'likely') { r.l += 1; } else if (c.grade === 'unknown') { r.u += 1; }
-            var hk = hitsBy[c.cve_id + '|' + c.device];
-            if (hk) { cell.hit = 'hit'; if (hk.indexOf('success') >= 0) { cell.success = true; } }
-            types[t] = 1;
-        });
-        var list = Object.keys(rows).map(function (k) { return rows[k]; })
-            .filter(function (r) { return r.c + r.l + r.u > 0; })
-            .sort(function (a, b) { return (b.c - a.c) || (b.l - a.l) || (b.u - a.u); });
-        var b = body(S.matrix).empty();
-        if (!list.length) { b.append(el('div', 'gzc-empty', 'No exploited CVE reaches the fleet')); return; }
-        var cols = Object.keys(TYPE_LABEL).filter(function (t) { return types[t]; });
-        var g = el('div', 'gzk-matrix').css('grid-template-columns', 'minmax(220px, 1.4fr) repeat(' + cols.length + ', minmax(52px, 1fr)) 92px');
-        g.append(el('div', 'gzk-mh'));
-        cols.forEach(function (t) { g.append(el('div', 'gzk-mh gzk-mh-type').attr('title', TYPE_LABEL[t]).append(icon(t), el('span', null, TYPE_LABEL[t]))); });
-        g.append(el('div', 'gzk-mh gzk-mh-rule', 'Rule'));
-        list.forEach(function (r) {
-            var cd = cardOf(r.cve);
-            g.append(el('div', 'gzk-mrow').append(cveLink('gzk-cve', r.cve), el('span', 'gzk-mprod', cd.name || cd.product || '')));
-            cols.forEach(function (t) {
-                var c = r.cells[t];
-                if (!c) { g.append(el('div', 'gzk-cell gzk-cell-none')); return; }
-                var ex = c.confirmed + c.likely;
-                var tier = c.success ? 'hot' : (c.confirmed ? 'bad' : (c.likely ? 'warn' : (c.unknown ? 'missing' : 'ok')));
-                var tip = r.cve + ' · ' + TYPE_LABEL[t] + ' · ' + [c.confirmed && c.confirmed + ' confirmed', c.likely && c.likely + ' likely',
-                    c.unknown && c.unknown + ' unknown'].filter(Boolean).join(', ') + (ex || c.unknown ? '' : 'none exposed') +
-                    ' · ' + c.n + ' checked' + (c.hit ? (c.success ? ' · attack succeeded' : ' · attack attempted') : '');
-                var txt = ex ? String(ex) : (c.unknown ? '?' + c.unknown : '');
-                var cell = opener(el('a', 'gzk-cell gzk-t-' + tier), 'cell', {cve: r.cve, type: t}).attr('title', tip)
-                    .append(el('span', 'gzk-cell-n', txt));
-                if (c.hit) { cell.append(el('span', 'gzk-cell-hit', c.success ? '▲' : '△')); }
-                g.append(cell);
-            });
-            var st = ruleOf(r.cve);
-            g.append(opener(el('a', 'gzk-rule gzk-rule-' + st, st === 'none' ? 'No rule' : st), 'cve', r.cve)
-                .attr('title', st === 'enabled' ? 'Detection rule enabled' : 'Open the CVE to review its detection rule'));
-        });
-        var legend = el('div', 'gzk-legend').append(
-            el('span').append(el('i', 'gzk-sw gzk-t-bad'), 'Confirmed'), el('span').append(el('i', 'gzk-sw gzk-t-warn'), 'Likely'),
-            el('span').append(el('i', 'gzk-sw gzk-t-missing'), 'Unknown'), el('span').append(el('b', 'gzk-sw-hit', '▲'), 'Attack'));
-        S.matrix.find('.gzk-card-h .gzk-legend').remove();
-        S.matrix.find('.gzk-card-h').append(legend);
-        b.append(g);
-    }
-
-    function drawCell(x) {
-        var rows = (data.cases || []).filter(function (c) { return c.cve_id === x.cve && typeOf(c.device_type) === x.type; })
-            .sort(function (a, b) { return (RANK[b.grade] - RANK[a.grade]) || String(a.hostname).localeCompare(String(b.hostname)); });
-        var hits = {};
-        (data.hits || []).filter(function (h) { return h.cve_id === x.cve; }).forEach(function (h) { (hits[h.device] = hits[h.device] || []).push(h); });
-        S.drawer.append(el('div', 'gzc-dkind', TYPE_LABEL[x.type] + 's'), el('div', 'gzc-dtitle').append(cveLink('gzc-cve', x.cve)),
-                        el('div', 'gzc-dsub', cardOf(x.cve).name || ''));
-        S.drawer.append(section(rows.length + ' checked').append(table(['Device', 'Grade', 'Attack', 'Why'], rows.map(function (c) {
-            var h = (hits[c.device] || [])[0];
-            return [devLink('gzc-host', c.hostname || c.device, c.device), gradeChip(c.grade, c.cve_id, c.device),
-                    h ? gradeChip('hit-' + h.outcome, c.cve_id, c.device, h.log_id).text(h.outcome) : '—', c.reason || ''];
-        }))));
-    }
-
-    // ------------------------------------------------------------------ needs attention: noun · number · action
-    function renderAttention() {
-        if (waitOrFail(S.attn, 'cases', 'No exploited CVE checked yet')) { return; }
-        var items = [], dev = worstByDevice();
-        (data.hits || []).filter(function (h) { return h.outcome === 'success'; }).forEach(function (h) {
-            items.push(['bad', 'Attack succeeded', h.hostname || h.device, h.cve_id, 'Logs', 'event', {grade: 'hit-success', cve: h.cve_id, device: h.device, log: h.log_id}]);
-        });
-        var att = {};
-        (data.hits || []).filter(function (h) { return h.outcome !== 'success'; }).forEach(function (h) {
-            var k = h.device + '|' + h.cve_id;
-            att[k] = att[k] || {h: h, n: 0}; att[k].n += 1;
-        });
-        Object.keys(att).forEach(function (k) {
-            var a = att[k];
-            items.push(['warn', a.n + ' attack attempt' + (a.n > 1 ? 's' : ''), a.h.hostname || a.h.device, a.h.cve_id, 'Logs', 'event',
-                        {grade: 'hit-attempt', cve: a.h.cve_id, device: a.h.device, log: a.h.log_id}]);
-        });
-        (data.cases || []).filter(function (c) { return c.grade === 'confirmed'; }).forEach(function (c) {
-            items.push(['bad', 'Confirmed', c.hostname || c.device, c.cve_id, 'Why', 'event', {grade: 'confirmed', cve: c.cve_id, device: c.device}]);
-        });
-        exposedCves().filter(function (c) { return ruleOf(c) !== 'enabled'; }).forEach(function (c) {
-            items.push(['warn', ruleOf(c) === 'draft' ? 'Rule draft' : 'No rule', '', c, 'Rule', 'cve', c]);
-        });
-        var likely = Object.keys(dev).filter(function (i) { return dev[i].grade === 'likely'; }).length;
-        if (likely) { items.push(['warn', likely + ' likely', '', '', 'List', 'grade', 'likely']); }
-        var unk = Object.keys(dev).filter(function (i) { return dev[i].grade === 'unknown'; }).length;
-        if (unk) { items.push(['muted', unk + ' unknown', '', '', 'Collect', 'kpi', 'unknown']); }
-        var b = body(S.attn).empty();
-        S.attn.find('.gzk-count').remove();
-        S.attn.find('.gzk-card-h').append(el('span', 'gzk-count', String(items.length)));
-        if (!items.length) { b.append(el('div', 'gzc-empty', 'Nothing exposed')); return; }
-        items.forEach(function (it) {
-            b.append(opener(el('a', 'gzk-attn gzk-attn-' + it[0]), it[5], it[6]).append(
-                el('span', 'gzk-attn-mark'),
-                el('span', 'gzk-attn-what', it[1]),
-                el('span', 'gzk-attn-on').append(it[2] ? el('span', 'gzk-attn-host', it[2]) : null, it[3] ? el('span', 'gzk-attn-cve', it[3]) : null),
-                el('span', 'gzk-attn-act', it[4])));
-        });
-    }
-
-    // ------------------------------------------------------------------ fleet (zoom and scroll)
-    var zoom = 30;
-    function setZoom(z) {
-        zoom = Math.max(18, Math.min(64, z));
-        S.fleet.find('.gzc-grid').css('--z', zoom + 'px');
-        S.fleet.find('.gzc-zoom-val').text(Math.round(100 * zoom / 30) + '%');
-    }
-    function renderFleet() {
-        if (waitOrFail(S.fleet, 'cases', 'No device graded yet')) { return; }
-        var vpOld = S.fleet.find('.gzc-vp'), top = vpOld.scrollTop() || 0, left = vpOld.scrollLeft() || 0;
-        var dev = worstByDevice(), first = prev.fleet === null, old = prev.fleet || {}, now = {};
-        var list = Object.keys(dev).map(function (k) { return dev[k]; }).sort(function (a, b) {
-            return (RANK[b.grade] - RANK[a.grade]) || String(a.hostname).localeCompare(String(b.hostname));
-        });
-        var counts = {}, grid = el('div', 'gzc-grid').css('--z', zoom + 'px');
-        list.forEach(function (d) {
-            now[d.device] = d.grade;
-            counts[d.grade] = (counts[d.grade] || 0) + 1;
-            var sq = devLink('gzc-sq gzk-g-' + d.grade, null, d.device)
-                .attr('title', d.hostname + ' · ' + TYPE_LABEL[typeOf(d.type)] + ' · ' + LABEL[d.grade]).append(icon(d.type));
-            if (!first && old[d.device] !== d.grade) { sq.addClass('gzk-changed'); }
-            grid.append(sq);
-        });
-        var legend = el('div', 'gzk-legend');
-        GRADES.forEach(function (g) {
-            if (counts[g]) { legend.append(opener(el('a'), 'grade', g).append(el('i', 'gzk-sw gzk-g-' + g), LABEL[g] + ' ', el('b', null, String(counts[g])))); }
-        });
-        var tools = el('div', 'gzc-zoom').append(
-            el('button', 'gzc-zbtn', '−').attr('title', 'Zoom out').on('click', function () { setZoom(zoom - 6); }),
-            el('span', 'gzc-zoom-val', Math.round(100 * zoom / 30) + '%'),
-            el('button', 'gzc-zbtn', '+').attr('title', 'Zoom in').on('click', function () { setZoom(zoom + 6); }),
-            el('button', 'gzc-zbtn', 'Fit').attr('title', 'Whole fleet').on('click', function () { setZoom(30); }));
-        var vp = el('div', 'gzc-vp').append(grid).on('wheel', function (ev) {
-            var e = ev.originalEvent;
-            if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom(zoom + (e.deltaY < 0 ? 3 : -3)); }
-        });
-        body(S.fleet).empty().append(el('div', 'gzc-fleet-top').append(legend, tools), vp);
-        vp.scrollTop(top); vp.scrollLeft(left);
-        prev.fleet = now;
-    }
-
-    // ------------------------------------------------------------------ agents: state by shape, the work as a number
+    // what each agent has done so far, as one number and a short label, from the rows
     function agentWork(a) {
         var cases = data.cases || [], ver = data.verdicts || [], is = (data.intelstats || [])[0] || {};
         var vsum = function (pred) { return sum(ver.filter(pred), 'count'); };
         var n = function (v) { return String(Number(v) || 0); };
         switch (a) {
-        case 'scout': return [n(is.entries), 'entries', n(is.deep) + ' read closely'];
-        case 'librarian': return [n(vsum(function (v) { return v.agent === 'librarian'; })), 'facts',
+        case 'scout': return [n(is.entries), 'entries found · ' + n(is.deep) + ' read closely'];
+        case 'librarian': return [n(vsum(function (v) { return v.agent === 'librarian'; })), 'facts read · ' +
             n(vsum(function (v) { return v.agent === 'librarian' && v.verdict === 'supported'; })) + ' accepted'];
-        case 'gatekeeper': return [n(vsum(function () { return true; })), 'checks',
+        case 'gatekeeper': return [n(vsum(function () { return true; })), 'claims checked · ' +
             n(vsum(function (v) { return v.verdict === 'unsupported'; })) + ' rejected'];
-        case 'compactor': return [n(is.cards), 'cards', n(is.cves) + ' CVEs'];
-        case 'profiler': return [n(Object.keys(worstByDevice()).length), 'devices', 'profiled'];
+        case 'compactor': return [n(is.cards), 'intel cards · ' + n(is.cves) + ' CVEs'];
+        case 'profiler': return [n(Object.keys(worstByDevice()).length), 'devices profiled'];
         case 'correlator':
             var rl = cases.filter(function (c) { return c.decided_by === 'rule'; }).length;
-            return [n(cases.length), 'grades', Math.round(100 * rl / Math.max(cases.length, 1)) + '% by rules'];
-        case 'hunter': return [n((data.hits || []).length), 'hits', 'in the logs'];
+            return [n(cases.length), 'grades · ' + Math.round(100 * rl / Math.max(cases.length, 1)) + '% by rules'];
+        case 'hunter': return [n((data.hits || []).length), 'attacks found in the logs'];
         case 'scorer':
             var sc = (data.scores || []).filter(function (x) { return x.agreement !== undefined && x.agreement !== ''; });
-            return [sc.length ? pct(sc[sc.length - 1].agreement) : '—', 'agreement', 'latest run'];
+            return [sc.length ? pct(sc[sc.length - 1].agreement) : '–', 'agreement, latest run'];
         }
-        return ['', '', ''];
+        return ['', ''];
     }
-    function renderAgents() {
+
+    function renderPipeline() {
         var state = {};
         (data.agents || []).forEach(function (a) { state[a.agent] = a.state || 'idle'; });
-        var b = body(S.agents).empty();
+        S.pipe.empty().append(el('div', 'gzc-pipe-cap').append(
+            el('span', 'gzc-pipe-title', 'How a new CVE becomes a graded fleet'),
+            el('span', 'gzc-dsub', ' · each agent: what it did so far and what it cost · click one for its decisions and checks')));
+        var row = el('div', 'gzc-pipe-row');
         PIPELINE.forEach(function (a, i) {
             var s = state[a] || 'idle', w = agentWork(a);
             var t = llmTotals((data.llm || []).filter(function (m) { return m.agent === a; }));
-            b.append(opener(el('a', 'gzk-agent gzk-s-' + s), 'agent', a).attr('title', ROLE[a] + ' · ' + s).append(
-                el('span', 'gzk-step-n', String(i + 1)),
-                el('span', 'gzk-state'),
-                el('span', 'gzk-agent-name', a.charAt(0).toUpperCase() + a.slice(1)),
-                el('span', 'gzk-agent-num').append(el('b', null, w[0]), ' ' + w[1]),
-                el('span', 'gzk-agent-sub', w[2]),
-                el('span', 'gzk-agent-cost', t.calls ? money(t.live) : '$0')));
+            if (i) {
+                var arrow = el('div', 'gzc-arrow' + (s === 'working' ? ' gzc-arrow-on' : ''));
+                for (var k = 0; k < 3; k++) { arrow.append(el('span', 'gzc-dotflow').css('animation-delay', (k * 0.5) + 's')); }
+                row.append(arrow);
+            }
+            row.append(opener(el('a', 'gzc-node gzc-' + s), 'agent', a).append(
+                el('div', 'gzc-node-head').append(el('span', 'gzc-node-name', a.charAt(0).toUpperCase() + a.slice(1)),
+                                                  el('span', 'gzc-state gzc-state-' + s, s === 'working' ? 'working' : s)),
+                el('div', 'gzc-node-num', w[0]),
+                el('div', 'gzc-node-role', w[1]),
+                el('div', 'gzc-node-cost', t.calls ? money(t.live) + ' · ' + t.calls + ' calls' : 'no model · $0')));
         });
+        S.pipe.append(row);
     }
 
-    // ------------------------------------------------------------------ intel and alerts: recent activity
     function renderIntel() {
-        if (waitOrFail(S.intel, 'intel', 'Intel appears here when the Scout reads its first entry')) { return; }
+        if (waitOrFail(S.intel, 'intel', 'Waiting for the first feed entry…')) { return; }
         var first = prev.intel === null, seen = prev.intel || {}, now = {};
         var b = body(S.intel), keep = b.scrollTop();
         b.empty();
-        data.intel.forEach(function (r) {
+        data.intel.forEach(function (r, i) {
             now[r.cve_id] = 1;
-            var row = el('div', 'gzk-feed');
-            if (!first && !seen[r.cve_id]) { row.addClass('gzk-new'); }
-            row.append(el('span', 'gzk-feed-t', hhmmss(r._time)), cveLink('gzk-cve', r.cve_id),
-                       el('span', 'gzk-feed-name', r.name || r.product || ''),
-                       r.why ? el('span', 'gzk-chip', String(r.why).replace(/^rule:\s*/, '')).attr('title', r.why) : el('span'));
-            b.append(row);
+            var card = el('div', 'gzc-card');
+            if (first || !seen[r.cve_id]) { card.addClass('gzc-enter').css('animation-delay', (first ? i * 90 : 0) + 'ms'); }
+            card.append(el('div', 'gzc-card-top').append(cveLink('gzc-cve', r.cve_id),
+                                                         el('span', 'gzc-time', hhmmss(r._time))),
+                        el('div', 'gzc-card-name', r.name || r.product || ''),
+                        el('div', 'gzc-chips').append(r.why ? el('span', 'gzc-chip', r.why) : null,
+                                                      r.card_action ? el('span', 'gzc-chip gzc-chip-ok', r.card_action) : null));
+            b.append(card);
         });
         b.scrollTop(keep);
         prev.intel = now;
     }
+
+    var zoom = 34;
+    function setZoom(z) {
+        zoom = Math.max(18, Math.min(72, z));
+        S.fleet.find('.gzc-grid').css('--z', zoom + 'px');
+        S.fleet.find('.gzc-zoom-val').text(Math.round(100 * zoom / 34) + '%');
+    }
+    function renderFleet() {
+        if (waitOrFail(S.fleet, 'cases', 'Waiting for the first grades…')) { return; }
+        var vpOld = S.fleet.find('.gzc-vp'), top = vpOld.scrollTop() || 0, left = vpOld.scrollLeft() || 0;
+        var dev = worstByDevice(), first = prev.fleet === null, old = prev.fleet || {}, now = {};
+        var list = Object.keys(dev).map(function (k) { return dev[k]; }).sort(function (a, b) {
+            return (RANK[b.grade] - RANK[a.grade]) || String(a.hostname).localeCompare(String(b.hostname));
+        });
+        var counts = {};
+        var grid = el('div', 'gzc-grid').css('--z', zoom + 'px');
+        list.forEach(function (d) {
+            now[d.device] = d.grade;
+            counts[d.grade] = (counts[d.grade] || 0) + 1;
+            var sq = devLink('gzc-sq gzc-bg-' + d.grade, null, d.device)
+                .attr('title', d.hostname + ' · ' + TYPE_LABEL[typeOf(d.type)] + ' · ' + LABEL[d.grade]).append(icon(d.type));
+            if (!first && old[d.device] !== d.grade) { sq.addClass('gzc-pulse'); }
+            grid.append(sq);
+        });
+        var legend = el('div', 'gzc-legend');
+        GRADES.forEach(function (g) {
+            legend.append(opener(el('a', 'gzc-key'), 'grade', g).append(el('span', 'gzc-dot gzc-bg-' + g),
+                                                     el('span', null, LABEL[g] + ' ' + (counts[g] || 0))));
+        });
+        var types = {};
+        list.forEach(function (d) { types[typeOf(d.type)] = (types[typeOf(d.type)] || 0) + 1; });
+        var tl = el('div', 'gzc-legend gzc-types');
+        Object.keys(TYPE_LABEL).forEach(function (t) {
+            if (types[t]) { tl.append(el('span', 'gzc-key').append(el('span', 'gzc-ticon').append(icon(t)), el('span', null, TYPE_LABEL[t] + ' ' + types[t]))); }
+        });
+        var tools = el('div', 'gzc-zoom').append(
+            el('button', 'gzc-zbtn', '−').attr('title', 'Zoom out').on('click', function () { setZoom(zoom - 8); }),
+            el('span', 'gzc-zoom-val', Math.round(100 * zoom / 34) + '%'),
+            el('button', 'gzc-zbtn', '+').attr('title', 'Zoom in').on('click', function () { setZoom(zoom + 8); }),
+            el('button', 'gzc-zbtn gzc-zfit', 'Fit').attr('title', 'Back to the whole fleet').on('click', function () { setZoom(34); }));
+        var vp = el('div', 'gzc-vp').append(grid).on('wheel', function (ev) {
+            var e = ev.originalEvent;
+            if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom(zoom + (e.deltaY < 0 ? 4 : -4)); }
+        });
+        body(S.fleet).empty().append(el('div', 'gzc-fleet-top').append(legend, tools), vp, tl);
+        vp.scrollTop(top); vp.scrollLeft(left);
+        prev.fleet = now;
+    }
+
     function renderAlerts() {
         if (failed.cases || failed.hits) { body(S.alerts).empty().append(el('div', 'gzc-empty gzc-fail', 'Search failed: alerts')); return; }
-        if (data.cases === undefined || data.hits === undefined) { body(S.alerts).empty().append(el('div', 'gzk-skel')); return; }
+        if (data.cases === undefined || data.hits === undefined) { body(S.alerts).empty().append(el('div', 'gzc-empty', 'Loading…')); return; }
         var rows = [];
         data.cases.forEach(function (c) {
             if (exposedGrade(c.grade)) {
                 rows.push({key: 'c|' + c.cve_id + '|' + c.device, t: c._time, what: c.grade, label: LABEL[c.grade],
-                           cve: c.cve_id, device: c.device, host: c.hostname});
+                           cve: c.cve_id, device: c.device, host: c.hostname, detail: c.reason});
             }
         });
         data.hits.forEach(function (h) {
             rows.push({key: 'h|' + h.cve_id + '|' + h.device + '|' + h.log_id, t: h._time, what: 'hit-' + h.outcome,
-                       label: h.outcome === 'success' ? 'Attack' : 'Attempt', cve: h.cve_id, device: h.device, host: h.hostname, log: h.log_id});
+                       label: 'Hit · ' + h.outcome, cve: h.cve_id, device: h.device, host: h.hostname, log: h.log_id,
+                       detail: (h.indicator || '') + (h.src_ip ? ' from ' + h.src_ip : '')});
         });
-        if (!rows.length) { body(S.alerts).empty().append(el('div', 'gzc-empty', 'No exposed device and no attack')); return; }
+        if (!rows.length) {
+            body(S.alerts).empty().append(el('div', 'gzc-empty', failed.cases || failed.hits ? 'Search failed: alerts'
+                                                                                         : 'No alerts yet. Quiet is good.'));
+            return;
+        }
         rows.sort(function (a, b) { return String(b.t).localeCompare(String(a.t)); });
         var first = prev.alerts === null, seen = prev.alerts || {}, now = {};
         var b = body(S.alerts), keep = b.scrollTop();
         b.empty();
-        rows.slice(0, 60).forEach(function (r) {
+        rows.slice(0, 60).forEach(function (r, i) {
             now[r.key] = 1;
-            var row = el('div', 'gzk-feed');
-            if (!first && !seen[r.key]) { row.addClass('gzk-new'); }
-            row.append(el('span', 'gzk-feed-t', hhmmss(r.t)), gradeChip(r.what, r.cve, r.device, r.log).text(r.label),
-                       devLink('gzk-host', r.host || r.device, r.device), cveLink('gzk-cve gzk-cve-sm', r.cve));
+            var row = el('div', 'gzc-alert');
+            if (first || !seen[r.key]) { row.addClass('gzc-enter').css('animation-delay', (first ? i * 70 : 0) + 'ms'); }
+            if (r.what === 'hit-success' && !first && !seen[r.key]) { row.addClass('gzc-flash'); }
+            row.append(gradeChip(r.what, r.cve, r.device, r.log).text(r.label),
+                       el('div', 'gzc-alert-main').append(
+                           el('div').append(devLink('gzc-host', r.host || r.device, r.device), ' ',
+                                            cveLink('gzc-cve-sm', r.cve)),
+                           el('div', 'gzc-alert-detail', r.detail || '')),
+                       el('span', 'gzc-time', hhmmss(r.t)));
             b.append(row);
         });
         b.scrollTop(keep);
         prev.alerts = now;
     }
+
+    function renderVulns() {
+        if (waitOrFail(S.vulns, 'cases', 'Waiting for the first exploited CVE…')) { return; }
+        var by = {}, rule = {}, hits = {}, card = {};
+        (data.rules || []).forEach(function (r) { rule[r.cve_id] = r.state; });
+        (data.hits || []).forEach(function (h) { hits[h.cve_id] = (hits[h.cve_id] || 0) + 1; });
+        (data.cards || []).forEach(function (c) { card[c.cve_id] = c; });
+        data.cases.forEach(function (c) {
+            var v = by[c.cve_id] || (by[c.cve_id] = {cve: c.cve_id, confirmed: 0, likely: 0, unknown: 0});
+            if (v[c.grade] !== undefined) { v[c.grade] += 1; }
+        });
+        var list = Object.keys(by).map(function (k) { return by[k]; })
+            .filter(function (v) { return v.confirmed + v.likely + v.unknown > 0; })
+            .sort(function (a, b) { return (b.confirmed - a.confirmed) || (b.likely - a.likely) || (b.unknown - a.unknown); });
+        var max = Math.max.apply(null, list.map(function (v) { return v.confirmed + v.likely + v.unknown; }).concat([1]));
+        var b = body(S.vulns).empty();
+        if (!list.length) { b.append(el('div', 'gzc-empty', 'No exploited CVE reaches the fleet.')); return; }
+        list.slice(0, 4).forEach(function (v) {
+            var bar = el('div', 'gzc-bar');
+            ['confirmed', 'likely', 'unknown'].forEach(function (g) {
+                if (v[g]) { bar.append(el('span', 'gzc-seg gzc-bg-' + g, v[g]).css('width', (100 * v[g] / max) + '%')); }
+            });
+            var c = card[v.cve] || {}, st = rule[v.cve] || 'none';
+            b.append(el('div', 'gzc-vrow').append(
+                el('div', 'gzc-vname').append(cveLink('gzc-cve', v.cve),
+                                              el('div', 'gzc-vprod', c.name || c.product || '')),
+                bar,
+                el('span', 'gzc-rule gzc-rule-' + st, 'Rule: ' + st),
+                el('span', 'gzc-vhits' + (hits[v.cve] ? ' gzc-vhits-on' : ''), (hits[v.cve] || 0) + ' hits')));
+        });
+    }
+
 
     // ------------------------------------------------------------------ details panel (on this page)
     var DO_FIRST = {
@@ -523,7 +468,7 @@ require([
         var top = S.drawer.scrollTop(), evTop = S.drawer.find('.gzc-evlist').scrollTop() || 0;
         S.drawer.empty().append(el('button', 'gzc-close', '×').attr('title', 'Close (Esc)').on('click', closeDrawer));
         ({device: drawDevice, cve: drawCve, kpi: drawKpi, agent: drawAgent, stats: drawStats, event: drawEvent,
-          grade: drawGrade, cell: drawCell})[drawerView.kind](drawerView.id);
+          grade: drawGrade})[drawerView.kind](drawerView.id);
         if (drawerView.kind === 'event') {
             var hit = S.drawer.find('.gzc-ev-focus').first(), lst = S.drawer.find('.gzc-evlist');
             if (hit.length && !drawerView.jumped) {
@@ -616,7 +561,14 @@ require([
                         el('div', 'gzc-dtitle gzc-mono', cve),
                         el('div', 'gzc-dname', c.name || ''),
                         el('div', 'gzc-dsub', [c.vendor, c.product].filter(Boolean).join(' · ')));
+        // the record itself, so a CVE with little data still says what it is and where to read it
+        if (c.description) { S.drawer.append(el('div', 'gzc-desc', c.description)); }
+        if (/^https:\/\//.test(String(c.link || ''))) {
+            S.drawer.append(el('a', 'gzc-record', 'Open the record ↗').attr({href: c.link, target: '_blank', rel: 'noopener noreferrer'})
+                .attr('title', c.link));
+        }
         var facts = el('div', 'gzc-dfacts');
+        if (c.status) { facts.append(kv('Record status', c.status)); }
         if (c.cvss) { facts.append(kv('CVSS', c.cvss)); }
         facts.append(kv('In CISA KEV', String(c.in_kev) === 'true' ? 'yes' + (c.date_added ? ', since ' + c.date_added : '') : 'no'));
         if (c.fixed) { facts.append(kv('Fixed in', c.fixed)); }
@@ -662,6 +614,18 @@ require([
         if (sc.length) {
             S.drawer.append(section('Accuracy of its runs').append(scoreTable(sc)));
         }
+        var pages = (data.sources || []).filter(function (x) { return x.cve_id === cve; });
+        var ps = section('Pages read · ' + pages.length);
+        if (!pages.length) { ps.append(el('div', 'gzc-empty', 'No page read yet.')); }
+        pages.forEach(function (x) {
+            var ok = /^https:\/\//.test(String(x.url || '')), kept = String(x.kept) === 'true';
+            ps.append(el('div', 'gzc-page' + (kept ? '' : ' gzc-page-off')).append(
+                ok ? el('a', 'gzc-page-url', x.domain || x.url).attr({href: x.url, target: '_blank', rel: 'noopener noreferrer', title: x.url})
+                   : el('span', 'gzc-page-url', x.domain || x.kind || 'page'),
+                el('span', 'gzc-dsub', [kept ? 'kept' : 'turned down', x.facts ? x.facts + ' facts' : null, kept ? null : x.reason]
+                    .filter(Boolean).join(' · '))));
+        });
+        S.drawer.append(ps);
         var tl = (data.timeline || []).filter(function (x) { return x.cve_id === cve; });
         var ts = section('Timeline · the world\'s events and ours');
         if (!tl.length) { ts.append(el('div', 'gzc-empty', 'No events recorded.')); }
@@ -690,7 +654,7 @@ require([
         if (evCache[safe]) { return evCache[safe]; }
         var c = evCache[safe] = {rows: null, failed: false};
         evSeq += 1;
-        var sm = new SearchManager({id: 'gzk_ev_' + evSeq, search: 'index=gz_web sourcetype="gz:web" host="' + safe + '" ' +
+        var sm = new SearchManager({id: 'gzc_ev_' + evSeq, search: 'index=gz_web sourcetype="gz:web" host="' + safe + '" ' +
             '| sort 0 _time | head 300 | table _time log_id src_ip method path status user_agent upload_filename',
             earliest_time: '0', latest_time: 'now', preview: false, cache: false, autostart: true});
         var res = sm.data('results', {count: 0, output_mode: 'json_rows'});
@@ -914,7 +878,6 @@ require([
             }))));
     }
 
-
     // ------------------------------------------------------------------ render
     var pending = false;
     function render() {
@@ -922,24 +885,19 @@ require([
         pending = true;
         window.requestAnimationFrame(function () {
             pending = false;
-            theme();
-            S.clock.text(hhmmss());
-            // a section is rebuilt only when its own rows changed
+            S.clock.text('updated ' + hhmmss());
+            // a section is rebuilt only when its own rows changed, so running animations play to their end
             [['kpis', renderKpis, ['cases', 'rules', 'hits', 'llm']],
-             ['matrix', renderMatrix, ['cases', 'hits', 'rules', 'cards']],
-             ['attn', renderAttention, ['cases', 'hits', 'rules']],
-             ['fleet', renderFleet, ['cases']],
-             ['agents', renderAgents, ['agents', 'llm', 'verdicts', 'intelstats', 'cases', 'hits', 'scores']],
-             ['intel', renderIntel, ['intel']], ['alerts', renderAlerts, ['cases', 'hits']],
-             ['drawer', renderDrawer, Object.keys(managers)]
+             ['pipe', renderPipeline, ['agents', 'llm', 'verdicts', 'intelstats', 'cases', 'hits', 'scores']],
+             ['intel', renderIntel, ['intel']], ['fleet', renderFleet, ['cases']], ['alerts', renderAlerts, ['cases', 'hits']],
+             ['vulns', renderVulns, ['cases', 'rules', 'hits', 'cards']], ['drawer', renderDrawer, Object.keys(managers)]
             ].forEach(function (x) {
                 var sig = x[2].map(function (k) { return (failed[k] ? 'F' : '') + JSON.stringify(data[k]); }).join('|');
                 if (sigs[x[0]] === sig) { return; }
                 sigs[x[0]] = sig;
-                try { x[1](); } catch (e) { if (window.console) { window.console.warn('gz_command_calm ' + x[0] + ': ' + e); } }
+                try { x[1](); } catch (e) { if (window.console) { window.console.warn('gz_command ' + x[0] + ': ' + e); } }
             });
         });
     }
     skeleton();
-    theme();
 });

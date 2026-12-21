@@ -144,3 +144,43 @@ def test_autonomy_off_starts_nothing(conn, monkeypatch):
     assert out["started"] == []
     b = conn.execute("SELECT note, autonomy FROM beats WHERE beat_id = %s", (out["beat_id"],)).fetchone()
     assert b["autonomy"] is False and "autonomy is off" in b["note"]
+
+
+HW_CARD = {"products": [{"product": "Gadget"}], "affected": [{"from": "4.0", "to_excluding": "4.9", "product": "Gadget"}],
+           "fixed": ["4.9"], "deployment": [{"mode": "any", "risk": "network reach is enough"}],
+           "preconditions": [{"kind": "hardware", "key": "AVX-512 (VBMI)", "value": "present"},
+                             {"kind": "runtime_flag", "key": "JIT compilation", "value": "enabled"},
+                             {"kind": "deployment", "key": "network access", "value": "attacker has network access"}],
+           "mitigations": [{"kind": "config", "key": "-XX:-UseFeature", "value": "disabled"}],
+           "scoped": [{"field": "fixed", "scope": "Red Hat builds", "value": {"version": "4.8"}}]}
+
+
+def _hw(did, **kw):
+    f = Facts(did, True, product="Gadget", version="4.5", exposure="user_networks", cpu_arch="x86_64",
+              cpu_flags=["avx2", "avx512f", "avx512_vbmi"], mitigations={"-XX:-UseFeature": False})
+    for k, v in kw.items():
+        setattr(f, k, v)
+    return f
+
+
+def test_every_precondition_verified_gives_confirmed():
+    g = correlator.rules(HW_CARD, _hw("A"))
+    assert g.grade == "confirmed" and "cpu" in g.uses and "exposure" in g.uses
+
+
+def test_distribution_build_without_a_stated_fix_is_at_most_likely():
+    g = correlator.rules(HW_CARD, _hw("B", build="Ubuntu-1ubuntu1", packager="ubuntu"))
+    assert g.grade == "likely" and g.collect and "backport" in g.reason
+
+
+def test_distribution_with_its_own_stated_fix_is_compared_not_capped():
+    below = correlator.rules(HW_CARD, _hw("C", build="Red_Hat-4.5-1", packager="hat"))
+    assert below.grade == "confirmed"
+    above = correlator.rules(HW_CARD, _hw("D", version="4.8.1", build="Red_Hat-4.8.1-1", packager="hat"))
+    assert above.grade == "not_affected"
+
+
+def test_unverifiable_precondition_kind_is_not_confirmed_by_this_rule():
+    card = dict(HW_CARD, preconditions=HW_CARD["preconditions"] + [{"kind": "setting", "key": "x", "value": "On"}])
+    g = correlator.rules(card, _hw("E"))
+    assert g is None or g.grade != "confirmed"

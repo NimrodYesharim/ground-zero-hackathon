@@ -1273,7 +1273,367 @@
     "https://nvd.nist.gov/vuln/detail/CVE-2026-129458"
    ],
    "recorded_at": 1797855099.7524827
+  },
+  {
+   "cve_id": "CVE-2026-129459",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "Missing Authorization in Apache StreamPipes allows an authenticated user to retrieve pipeline metadata associated with a data-lake measurement without the intended resource permissions. A legacy single-item endpoint searches pipeline metadata across users and matches the measurement name without enforcing the supplied pipeline identifier. Exposed information includes pipeline identifiers, names and event schemas.\n\nThis issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-129459"
+   ],
+   "recorded_at": 1797855644.9692733
+  },
+  {
+   "cve_id": "CVE-2026-129460",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "Missing Authorization in Apache StreamPipes allows authenticated users without pipeline-write or adapter-write privileges to delete shared pipeline element templates by identifier. Templates are intentionally shared resources, but their deletion lacked the general privilege gate used for other template-management operations.\u00a0\n\nThis issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-129460"
+   ],
+   "recorded_at": 1797855644.9692762
+  },
+  {
+   "cve_id": "CVE-2026-129508",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "In Apache Airflow, the list backfills API endpoint checked permissions against the Dag named in the request body but returned the backfills of the Dag named in the query string. An authenticated user who could read the runs of any one Dag could read other Dags' backfills, including their run configuration. Users are advised to upgrade to Apache Airflow 3.4.1 or later.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-129508"
+   ],
+   "recorded_at": 1797855644.9692771
+  },
+  {
+   "cve_id": "CVE-2026-130013",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "In Apache CXF, the Aegis databinding created SOAP-encoded arrays at the size declared in the message\u2019s arrayType attribute, regardless of how many elements the message actually contained. An unauthenticated attacker could send a small request declaring a very large array, causing the server to allocate large amounts of memory. A few such requests could exhaust the heap and make the service unavailable, and on JVMs configured to exit on OutOfMemoryError a single request could terminate the process. Only services using the Aegis databinding with the SOAP 1.1 encoded type mapping (RPC/encoded) are affected.\n\nUsers are recommended to upgrade to versions 4.2.5 or 4.1.0 or 3.6.14, which limits the declared size of each array and the total declared size of all arrays in a message to 1,000,000 elements by default. The limits can be changed with the org.apache.cxf.aegis.encoded.maxArrayElements and org.apache.cxf.aegis.encoded.maxTotalArrayElements properties.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-130013"
+   ],
+   "recorded_at": 1797855644.9692776
+  },
+  {
+   "cve_id": "CVE-2026-130642",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "The CORBA binding read the length of a CORBA sequence from the incoming message and allocated memory for it before reading any of the data, without checking it against the sequence\u2019s declared bound. An unauthenticated attacker could send a small request declaring a very large sequence, causing the server to allocate large amounts of memory and potentially exhausting the heap and making the service unavailable. A malicious server could do the same to a CXF CORBA client. Users are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-130642"
+   ],
+   "recorded_at": 1797855644.969278
+  },
+  {
+   "cve_id": "CVE-2026-136121",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.4,
+   "description": "Incomplete list of disallowed inputs in the SecureUberspector of Apache\nVelocity Engine 1.5 through 2.4.1 allows a template author to read JVM\nsystem properties via Integer.getInteger(), Long.getLong() and\nBoolean.getBoolean().\n\nApplications that let untrusted users write templates are exposed even with\nthe SecureUberspector enabled. Only values that these methods can parse are\ndisclosed, and no code execution is possible this way.\n\nUsers are recommended to upgrade to version 2.5, which fixes the issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-136121"
+   ],
+   "recorded_at": 1797855644.969279
+  },
+  {
+   "cve_id": "CVE-2026-140277",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "In Apache Airflow, the Human-in-the-loop (HITL) detail API endpoints checked only the HITL detail permission and not Task Instance read, so an authenticated user allowed to read HITL details for a Dag could obtain details of task instances they were not permitted to read. This is an incomplete fix of CVE-2026-38743: users who applied the fix for CVE-2026-38743 should also apply this one. Users are advised to upgrade to Apache Airflow 3.4.1 or later.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-140277"
+   ],
+   "recorded_at": 1797855644.9692795
+  },
+  {
+   "cve_id": "CVE-2026-140278",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "In Apache Airflow, logout revoked only one of several same-named `_token` cookies set at different paths (for example after a deployment moved from / to a subpath). An attacker who already held the other token kept API access after the user logged out, until that token expired. This is an incomplete fix of CVE-2026-86473: users who applied the fix for CVE-2026-86473 should also apply this one. Users are advised to upgrade to Apache Airflow 3.4.1 or later.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-140278"
+   ],
+   "recorded_at": 1797855644.9692798
+  },
+  {
+   "cve_id": "CVE-2026-140279",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "In Apache Airflow, when the periodic revoked-token cleanup ran within `[api_auth] jwt_leeway` (default 10 seconds) of a logged-out token's expiry, the API accepted that token again. Anyone holding a copy of a user's token after logout could use it to get a new token without signing in. Users are advised to upgrade to Apache Airflow 3.4.1 or later.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-140279"
+   ],
+   "recorded_at": 1797855644.96928
+  },
+  {
+   "cve_id": "CVE-2026-141273",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.1,
+   "description": "When a SOAP endpoint\u2019s WS-SecurityPolicy contains a SamlToken assertion but no Transport, Symmetric or Asymmetric binding, Apache CXF validates the SAML assertion without applying the configured audience restriction checks, the SAML OneTimeUse replay cache, or certificate revocation checking. As a result, a validly signed SAML assertion issued by a trusted issuer for a different service is accepted, and its subject becomes the authenticated caller. This happens in the default configuration, and explicitly setting security.audience-restrictions does not prevent it.\nUsers are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-141273"
+   ],
+   "recorded_at": 1797855644.9692805
+  },
+  {
+   "cve_id": "CVE-2026-141964",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 1.8,
+   "description": "Joomla Extension - joomlacontenteditor.net - Iframe and embed sandbox bypass in the Media plugin in Joomla Content Editor (JCE) 2.9.72-2.9.99.16, 3.0.0-3.0.7 - The Media plugin could output iframe, object and embed elements loading content from another origin without a sandbox, as a crafted iframe URL could bypass the \"Local Only\" and \"Supported Media\" settings and elements nested in video or audio elements were not checked against the plugin settings.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-141964"
+   ],
+   "recorded_at": 1797855644.9692807
+  },
+  {
+   "cve_id": "CVE-2026-142142",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.0,
+   "description": "Joomla Extension - fabrikar.com - Remote code execution via user placeholders in evaluated templates in Fabrik 1.0.0-4.7.9, 5.0.0-5.5.0 - User placeholders such as {$my->name} were inserted into evaluated PHP and SQL templates without escaping, allowing a registered user to execute arbitrary PHP code by setting a crafted display name if an administrator uses such a placeholder in an evaluated template.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-142142"
+   ],
+   "recorded_at": 1797855644.969281
+  },
+  {
+   "cve_id": "CVE-2026-142143",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.3,
+   "description": "Joomla Extension - fabrikar.com - Unauthenticated access to migration backups and restore script in Fabrik Migrate < 5.28.0 - The migration tool stored database backups and a restore script in an unprotected, predictably named folder in the web root. The restore script disclosed its own access token, allowing unauthenticated attackers to download the backups and access the restore functionality.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-142143"
+   ],
+   "recorded_at": 1797855644.9692814
+  },
+  {
+   "cve_id": "CVE-2026-144897",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.9,
+   "description": "Boolean-based blind SQL injection in the order management functionality of the NACEX module for PrestaShop. The module includes the order ID in an SQL query without proper validation. An unauthenticated remote attacker could infer data from the database based on differences in the application's responses.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-144897"
+   ],
+   "recorded_at": 1797855644.9692817
+  },
+  {
+   "cve_id": "CVE-2026-144898",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.9,
+   "description": "Time-based blind SQL injection in the shopping cart management functionality of the NACEX module for PrestaShop. The module concatenates a shopping cart value into an SQL query without proper validation. An unauthenticated remote attacker could manipulate the database response time.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-144898"
+   ],
+   "recorded_at": 1797855644.9692822
+  },
+  {
+   "cve_id": "CVE-2026-144899",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.2,
+   "description": "Exposure of sensitive information in the log files of the NACEX module for PrestaShop. The module stores NACEX service login credentials in plain text in these files, together with customers' contact and delivery details, order references and error messages. An unauthenticated remote attacker could access these files and obtain their contents.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-144899"
+   ],
+   "recorded_at": 1797855644.9692826
+  },
+  {
+   "cve_id": "CVE-2026-144900",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.1,
+   "description": "Reflected cross-site scripting (XSS) in the NACEX module for PrestaShop. The module embeds request values in the HTML page without proper encoding. If a victim interacts with a crafted request, arbitrary JavaScript code could be executed in their browser.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-144900"
+   ],
+   "recorded_at": 1797855644.9692829
+  },
+  {
+   "cve_id": "CVE-2026-144929",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.4,
+   "description": "Missing Authorization in the web analytics configuration services in Apache OFBiz 24.09 before 24.09.08 on all platforms allows a remote authenticated back-office user with only view access to the Content application to store JavaScript that runs in the browser of every user who opens a back-office page, including administrators, via the create and update web analytics configuration requests, which did not enforce an update permission. Users are recommended to upgrade to version 24.09.08, which fixes this issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-144929"
+   ],
+   "recorded_at": 1797855644.9692833
+  },
+  {
+   "cve_id": "CVE-2026-144932",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') in the order search screen of the Order Manager in Apache OFBiz 24.09 before 24.09.08 on all platforms allows a remote attacker to execute arbitrary JavaScript in the browser of a back-office user with order view access, via the hideFields request parameter, which is reflected without encoding into a javascript: link that the victim activates. Users are recommended to upgrade to version 24.09.08, which fixes this issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-144932"
+   ],
+   "recorded_at": 1797855644.9692836
+  },
+  {
+   "cve_id": "CVE-2026-145151",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.8,
+   "description": "In Apache CXF, the OAuth2 DefaultEncryptingOAuthDataProvider and DefaultEncryptingCodeDataProvider, and JoseSessionTokenProvider, serialize token, authorization code and session state using separator characters without escaping the values. A user whose login name contains one of these characters, or a client that supplies a crafted value in an authorization request, can cause the stored state to be read back with a different user subject, and so obtain an access token or authorization code for another user. Deployments using the JPA or JCache data providers or JWT access tokens are not affected.\nUsers are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue. Users who cannot upgrade can switch to the JPA or JCache data providers or to JWT access tokens.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-145151"
+   ],
+   "recorded_at": 1797855644.9692838
+  },
+  {
+   "cve_id": "CVE-2026-145155",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.8,
+   "description": "When a SOAP endpoint is secured with a WS-SecurityPolicy SamlToken policy without a security binding, and the request is processed in the default (DOM, non-streaming) mode, the SamlTokenInterceptor validates the signature of the SAML assertion without applying the subject DN constraints configured via the security.subject.cert.constraints property. If the signature trust store contains a CA certificate, and security.subject.cert.constraints is used to restrict which certificates issued by that CA may sign SAML assertions (for example, to the certificate of a particular STS or IdP), then an attacker who holds the private key of any other certificate issued by that CA can sign an assertion with an arbitrary subject and attributes, and it will be accepted. The streaming (StAX) interceptor installed for the same policy enforces the constraints correctly.\nUsers are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14 which fix this issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-145155"
+   ],
+   "recorded_at": 1797855644.969284
+  },
+  {
+   "cve_id": "CVE-2026-145508",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.3,
+   "description": "Joomla Extension - fabrikar.com - Row access restriction bypass in Fabrik 1.0.0-4.7.9, 5.0.0-5.5.0 - Restrictions configured to limit list access to single rows were not enforced for all requests, allowing unauthenticated users to access rows outside the configured restriction.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-145508"
+   ],
+   "recorded_at": 1797855644.9692848
+  },
+  {
+   "cve_id": "CVE-2026-145509",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.9,
+   "description": "Joomla Extension - fabrikar.com - Unrestricted event dispatch in pluginAjax in Fabrik 1.0.0-4.7.9 - The pluginAjax task dispatched plugin events without restricting which events could be triggered, allowing unauthenticated users to invoke arbitrary plugin event handlers.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-145509"
+   ],
+   "recorded_at": 1797855644.969285
+  },
+  {
+   "cve_id": "CVE-2026-145510",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.3,
+   "description": "Joomla Extension - fabrikar.com - Unauthorized data disclosure via autofill form plugin in Fabrik 1.0.0-4.7.9 - The autofill form plugin returned record data without verifying the requesting user's access rights, allowing unauthenticated users to read data they are not authorized to view.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-145510"
+   ],
+   "recorded_at": 1797855644.9692857
   }
  ],
- "updated": 1797855099.7524834
+ "updated": 1797855793.6459324
 }

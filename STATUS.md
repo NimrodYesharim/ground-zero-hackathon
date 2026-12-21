@@ -4,16 +4,25 @@ Updated at the end of every slice. Read this first in a new session.
 
 ## Now
 
-- **Slice 5 (offline and recordings): gate 5 passed at 14:19.** The day's definition of done holds on PHP2Shell,
-  with offline mode (`GZ_OFFLINE=1`) standing in for Wi-Fi off:
-  - online, clean start: two demos in a row, runs 1 and 2, each started by the heartbeat from its own feed entry;
-    agreement 91% (keyed 32 of 127), 0 wrongly confirmed, $0;
-  - online, empty intel store, no human action: 11 real KEV CVEs became cards; the live session is recorded;
-  - offline, two clean starts: identical score, 20 decisions row for row and 127 grades (replay check digest
-    `207fe409054d4af7` both times), 0 offline misses, $0, about 28 s per demo; the live session replays and the
-    page says "replay"; health check ALL PASS offline.
-- **Still for Nimi:** the real Wi-Fi-off run at the rehearsal, and T086's spot check of 20 accepted facts by a person.
-- **Next:** slice 6, Java4Shell (its card has no indicators; agreement 75% on 8 keyed devices).
+- **Slice 6 (Java4Shell): gate 6 passed at 14:50.** Online and offline from a clean start: Java4Shell
+  agreement **100%** (keyed 8 of 127), 0 wrongly confirmed, all 127 devices by rules, $0; PHP2Shell unchanged
+  on all 127 devices (replay digest `207fe409054d4af7` as before). Two general rules, no scenario named:
+  a distribution's own build with no fix stated for it is at most likely; confirmed when every precondition
+  (hardware, network reach, runtime flags) is verified by a device fact.
+- **Cut (Nimi, through the dialog):** T080, a held-back device joining the fleet (spec 017 user story 4, its cut order).
+- **Next:** slice 7, the Splunk dashboard from `docs/13-splunk-dashboard.md` and rule creation.
+
+## What works (slice 6)
+
+| Task | State | Check shown |
+|---|---|---|
+| T051 Java4Shell run | done, no hunt | the run starts by itself from `demo java4shell`; card with a passage behind every field; planted claim rejected at stage 1. Its pages publish no indicators and the stored logs hold no Java lines, so the Hunter says "the card carries no indicators; no log search" (no cross-check to show) |
+| T052 hardware cases | done | present: LNX-012/013 confirmed citing `lscpu` flags with avx512_vbmi; absent: LNX-016/017, WIN-006 not affected citing the flags; other architecture: LNX-014/037 (aarch64) not affected; not collected: FW-006 unknown |
+| T053 fix in rules | done | distribution-build cap and all-preconditions-verified rule; PHP2Shell's 127 grades unchanged; 4 new tests |
+| T054 offline | done | offline clean start: same score, replay check PASS (digest `8af740721445c7bb`), $0, no model call needed |
+| T055 page | done | both scenarios on the run bar; each run opens with its own card, grades and score |
+| T080 device joins | cut | Nimi, through the dialog |
+| T056 gate 6 | done | both demo commands print their scores (above); tagged gate-6 |
 
 ## What works (slice 5)
 
@@ -213,6 +222,10 @@ run 4  java4shell  mode=online  status=finished
 - Recordings of earlier prompt versions remain in `data/recordings/` (unused, small).
 
 ## Decisions and defaults taken
+
+- **T080 cut (Nimi, through the dialog):** a held-back device joining the fleet is not built.
+- **Distribution builds (mine, spec 005 story 2.2):** a build whose package names the device's own
+  distribution, with no fix stated for that distribution, is at most likely and its changelog is requested.
 
 - **Score scope (Nimi, through the dialog):** only the devices the key lists for the CVE are scored, and the
   coverage is shown ("keyed 32 of 127").

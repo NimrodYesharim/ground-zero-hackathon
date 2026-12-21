@@ -138,12 +138,17 @@ def rules(card: dict[str, Any], f: Facts) -> Grade | None:
         return Grade("not_affected", "rule", f"{f.product} {v} is at or above the fix {fixes[0]}",
                      ["fixed release"], ["product"])
     trace = [f"{f.product} {v} in an affected range"]
-    for sc in card.get("scoped", []):
-        if sc.get("field") != "fixed" or not f.packager:
-            continue
+    scoped_for_me = [sc for sc in card.get("scoped", []) if sc.get("field") == "fixed" and f.packager
+                     and tokens(sc.get("scope") or (sc.get("value") or {}).get("packager")) & {f.packager}]
+    if f.packager and not scoped_for_me:
+        # the card states nothing for this distribution's builds: a backport cannot be ruled out
+        capped = Grade("likely", "rule", f"{f.packager} build {f.build}: the card states no fix for this "
+                       "distribution's builds, so a backport cannot be ruled out", trace + ["distribution build, "
+                       "no stated fix: at most likely"], ["product", "build"],
+                       collect=f"collect the {f.packager} package changelog for this CVE")
+        return _cap(rules(card, _without_packager(f)), capped)
+    for sc in scoped_for_me:
         val = sc.get("value") or {}
-        if not tokens(sc.get("scope") or val.get("packager")) & {f.packager}:
-            continue
         if val.get("version"):
             if not versions.parse(v) < versions.parse(_base(val["version"])):
                 return Grade("not_affected", "rule", f"{f.packager} build at or above its fix {val['version']}",
@@ -171,6 +176,9 @@ def rules(card: dict[str, Any], f: Facts) -> Grade | None:
         if dt and dt <= tokens(mode) and "no precondition" in risk:
             return Grade("confirmed", "rule", f"{f.product} {v} runs as {f.deployment}; the card says: {d.get('risk')}",
                          trace + ["deployment needs no preconditions"], ["product", "deployment", "exposure"])
+    allv = _all_verified(card, f, trace)
+    if allv:
+        return allv
     pre = [p for p in card.get("preconditions", []) if p.get("kind") in ("setting", "config") and p.get("key")
            and p.get("value") not in (None, "")]
     seen = [p for p in pre if f.settings.get(p["key"]) is not None]
@@ -180,6 +188,42 @@ def rules(card: dict[str, Any], f: Facts) -> Grade | None:
                      + ", ".join(f"{p['key']} = {f.settings[p['key']]}" for p in negated),
                      trace + ["blocking settings"], ["product"] + [f"setting:{p['key']}" for p in negated])
     return None
+
+
+OFF_WORDS = {"off", "0", "false", "disabled", "no", "none"}
+
+
+def _all_verified(card: dict[str, Any], f: Facts, trace: list[str]) -> Grade | None:
+    """Confirmed only when every precondition on the card is verified by a device fact. Kinds this can verify:
+    hardware (the CPU check passed), deployment by network reach (the device is reachable), and runtime
+    flags (the device's flags were read and none turns the flag off). Any other kind: not this rule."""
+    pres = card.get("preconditions") or []
+    if not pres:
+        return None
+    why, uses = [], ["product"]
+    for p in pres:
+        kind = (p.get("kind") or "").lower()
+        if kind == "hardware":
+            if not f.cpu_flags:
+                return None
+            why.append(f"the CPU has {p.get('key')}")
+            uses.append("cpu")
+        elif kind == "deployment" and "network" in tokens(f"{p.get('key')} {p.get('value')}"):
+            if (f.exposure or "").lower() in ("", "isolated", "offline", "air_gapped", "airgapped"):
+                return None
+            why.append(f"reachable over the network ({f.exposure})")
+            uses.append("exposure")
+        elif kind == "runtime_flag":
+            if not f.mitigations:            # the runtime flags were not read
+                return None
+            s = f.settings.get(p.get("key") or "")
+            if s is not None and _norm(s) in OFF_WORDS:
+                return None
+            why.append(f"no flag turns off {p.get('key')}")
+        else:
+            return None
+    return Grade("confirmed", "rule", f"{f.product} {f.version}: every precondition on the card is verified: "
+                 + "; ".join(why), trace + ["all preconditions verified by device facts"], sorted(set(uses)))
 
 
 # ---------------------------------------------------------------------------------------------

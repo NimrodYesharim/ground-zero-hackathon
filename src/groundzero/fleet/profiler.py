@@ -231,6 +231,13 @@ def profile(dev: dict[str, Any], names: list[str], card: dict[str, Any], keys: l
         if f.build and f.version and f.build != f.version and os_words & tokens(pk):
             f.packager = sorted(os_words & tokens(pk))[0]
             f.proofs["build"] = _proof(did, "build", f"{dev.get('os')}: package {f.build}")
+    # a build whose package string names the device's own distribution is that distribution's build,
+    # even when the card says nothing about it (then a backport cannot be ruled out)
+    if f.packager is None and f.build and f.version and f.build != f.version:
+        own = sorted(w for w in os_words & tokens(f.build) if w.isalpha() and len(w) > 2 and w != "linux")
+        if own:
+            f.packager = own[0]
+            f.proofs["build"] = _proof(did, "build", f"{dev.get('os')}: package {f.build}")
     for k in keys:
         got = _setting(dev, k)
         f.settings[k] = got[0] if got else None

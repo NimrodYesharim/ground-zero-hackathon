@@ -4,12 +4,36 @@ Updated at the end of every slice. Read this first in a new session.
 
 ## Now
 
-- **Slice 4 (hunt, Splunk search, page): gate 4 passed at 13:52** on a clean start. `demo php2shell`: the
-  Hunter searched every device in **Splunk** (search id recorded), the cross-check against the stored logs
-  gave the same 9 lines, 2 devices exploited and 1 refused attempt, each outcome a supported claim citing
-  its lines; agreement 91%, 0 wrongly confirmed, $0. The page followed the run live with no reload.
-- **Also:** 11 real KEV CVEs became cards with no human hand (spec 018); triage now gates only the run.
-- **Next:** T045 audit of slices 1 to 4 requirement by requirement, then slice 5 (offline and recordings).
+- **Slice 5 (offline and recordings): gate 5 passed at 14:19.** The day's definition of done holds on PHP2Shell,
+  with offline mode (`GZ_OFFLINE=1`) standing in for Wi-Fi off:
+  - online, clean start: two demos in a row, runs 1 and 2, each started by the heartbeat from its own feed entry;
+    agreement 91% (keyed 32 of 127), 0 wrongly confirmed, $0;
+  - online, empty intel store, no human action: 11 real KEV CVEs became cards; the live session is recorded;
+  - offline, two clean starts: identical score, 20 decisions row for row and 127 grades (replay check digest
+    `207fe409054d4af7` both times), 0 offline misses, $0, about 28 s per demo; the live session replays and the
+    page says "replay"; health check ALL PASS offline.
+- **Still for Nimi:** the real Wi-Fi-off run at the rehearsal, and T086's spot check of 20 accepted facts by a person.
+- **Next:** slice 6, Java4Shell (its card has no indicators; agreement 75% on 8 keyed devices).
+
+## What works (slice 5)
+
+| Task | State | Check shown |
+|---|---|---|
+| T046 recordings | done | 207 recorded answers committed with their prompt versions; budget $2 written (Nimi), no new paid pass needed |
+| T047 offline | done | `GZ_OFFLINE=1`: zero live model calls (llm_calls all replayed), the Scout fetches nothing outside and replays the recorded session; Splunk stays on |
+| T048 two offline runs | done | `python -m groundzero.ops.replay_check php2shell`: same digest twice, PASS; it fails on a miss, never skips |
+| T049 model drop | done | test: a failed live call switches the rest of the run to recordings, unrecorded items pending, run mode offline with the note; demo and page show it; each run tries live again |
+| T079 decisions replay | done | 20 decision rows equal row for row across two offline clean starts (claim ids left out: row numbers) |
+| T085 live and replay | partly | online live; offline replays the recorded session with "replay" on the page; spent budget stops live calls (test); the recorded example (`mode: replay`, button on the live view) replays the session, but on a store that already holds it nothing new appears: it plays from its start only from an empty intel store |
+| T086 rehearsal check | partly | 11 real cards within 2 minutes, 50 of 50 facts supported by the Gatekeeper; the person's spot check of 20 facts is Nimi's |
+| T050 gate 5 | done | above; tagged gate-5 |
+
+Audit fixes from T045 (agent read of slices 1 to 4): repeated demo now starts a run per publish; planted claim
+rejected at stage 1; proofs from stored hits when the Splunk cross-check differs; keyed coverage shown (Nimi);
+replay check takes the scenario as an argument. Open from the audit: key isolation is checked from the smoke
+container only; no analyst override of an unsupported claim (003 FR-006); intel-phase claims not in the
+run's hallucination rates (006 FR-003); the Correlator's claim cites version and deployment, not the
+judgment's settings (005 FR-005).
 
 ## What works (slice 4)
 
@@ -189,6 +213,11 @@ run 4  java4shell  mode=online  status=finished
 - Recordings of earlier prompt versions remain in `data/recordings/` (unused, small).
 
 ## Decisions and defaults taken
+
+- **Score scope (Nimi, through the dialog):** only the devices the key lists for the CVE are scored, and the
+  coverage is shown ("keyed 32 of 127").
+- **A demo publish is a new feed entry (mine, spec 017):** each publish starts one run; runs are keyed by entry and card version.
+- **The live session is named `live`** (`GZ_LIVE_SESSION`); its pages and entries are committed for the offline replay.
 
 - **Cards for every deep-look CVE (mine, from spec 018 story 1, scenario 3):** the Librarian reads every
   triaged CVE's pages; triage decides only whether devices are graded. This replaces my slice 3 default

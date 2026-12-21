@@ -1,0 +1,1279 @@
+{
+ "session": "live",
+ "started": 1797855099.7520957,
+ "entries": [
+  {
+   "cve_id": "CVE-2026-152070",
+   "feed": "kev",
+   "name": "Acronis Backup Improper Authorization Vulnerability",
+   "vendor": "Acronis",
+   "product": "Acronis Backup",
+   "date_added": "2026-12-18",
+   "in_kev": true,
+   "description": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-152070"
+   ],
+   "recorded_at": 1797855099.7521067
+  },
+  {
+   "cve_id": "CVE-2026-152079",
+   "feed": "kev",
+   "name": "Acronis Backup OS Command Injection Vulnerability",
+   "vendor": "Acronis",
+   "product": "Acronis Backup",
+   "date_added": "2026-12-18",
+   "in_kev": true,
+   "description": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-152079"
+   ],
+   "recorded_at": 1797855099.7521114
+  },
+  {
+   "cve_id": "CVE-2026-146888",
+   "feed": "kev",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-12-18",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
+   ],
+   "recorded_at": 1797855099.7521124
+  },
+  {
+   "cve_id": "CVE-2026-146879",
+   "feed": "kev",
+   "name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-12-18",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
+   ],
+   "recorded_at": 1797855099.7521129
+  },
+  {
+   "cve_id": "CVE-2026-146868",
+   "feed": "kev",
+   "name": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab and MiVoice",
+   "date_added": "2026-12-18",
+   "in_kev": true,
+   "description": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
+   ],
+   "recorded_at": 1797855099.7521136
+  },
+  {
+   "cve_id": "CVE-2026-146859",
+   "feed": "kev",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-12-18",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-146859"
+   ],
+   "recorded_at": 1797855099.752115
+  },
+  {
+   "cve_id": "CVE-2026-146857",
+   "feed": "kev",
+   "name": "Mitel MiCollab SQL Injection Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-12-18",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-146857"
+   ],
+   "recorded_at": 1797855099.7521152
+  },
+  {
+   "cve_id": "CVE-2026-155117",
+   "feed": "kev",
+   "name": "Mitel MiCollab Untrusted Search Path Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-12-18",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-155117"
+   ],
+   "recorded_at": 1797855099.7521157
+  },
+  {
+   "cve_id": "CVE-2026-155111",
+   "feed": "kev",
+   "name": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-12-18",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
+   ],
+   "recorded_at": 1797855099.7521162
+  },
+  {
+   "cve_id": "CVE-2026-155112",
+   "feed": "kev",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-12-18",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and availability of the system.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-155112"
+   ],
+   "recorded_at": 1797855099.7521167
+  },
+  {
+   "cve_id": "CVE-2026-151754",
+   "feed": "kev",
+   "name": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+   "vendor": "Barracuda Networks",
+   "product": "Email Security Gateway (ESG)",
+   "date_added": "2026-12-17",
+   "in_kev": true,
+   "description": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151754"
+   ],
+   "recorded_at": 1797855099.7521172
+  },
+  {
+   "cve_id": "CVE-2026-154269",
+   "feed": "kev",
+   "name": "Drupal Core Missing Authorization Vulnerability",
+   "vendor": "Drupal",
+   "product": "Core",
+   "date_added": "2026-12-17",
+   "in_kev": true,
+   "description": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
+   ],
+   "recorded_at": 1797855099.7521174
+  },
+  {
+   "cve_id": "CVE-2026-133146",
+   "feed": "kev",
+   "name": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+   "vendor": "Ping Identity",
+   "product": "PingAM",
+   "date_added": "2026-12-17",
+   "in_kev": true,
+   "description": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133146"
+   ],
+   "recorded_at": 1797855099.752118
+  },
+  {
+   "cve_id": "CVE-2022-32793",
+   "feed": "kev",
+   "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+   "vendor": "Apple",
+   "product": "Multiple Products",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2022-32793"
+   ],
+   "recorded_at": 1797855099.7521186
+  },
+  {
+   "cve_id": "CVE-2022-26771",
+   "feed": "kev",
+   "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+   "vendor": "Apple",
+   "product": "Multiple Products",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2022-26771"
+   ],
+   "recorded_at": 1797855099.7521188
+  },
+  {
+   "cve_id": "CVE-2024-3157",
+   "feed": "kev",
+   "name": "Google Chromium Out-of-Bounds Write Vulnerability",
+   "vendor": "Google",
+   "product": "Chromium",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2024-3157"
+   ],
+   "recorded_at": 1797855099.752119
+  },
+  {
+   "cve_id": "CVE-2026-120017",
+   "feed": "kev",
+   "name": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+   "vendor": "SAP",
+   "product": "NetWeaver AS ABAP and ABAP Platform",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-120017"
+   ],
+   "recorded_at": 1797855099.7521205
+  },
+  {
+   "cve_id": "CVE-2025-29927",
+   "feed": "kev",
+   "name": "Vercel Next.js Improper Authorization Vulnerability",
+   "vendor": "Vercel",
+   "product": "Next.js",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "\"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2025-29927"
+   ],
+   "recorded_at": 1797855099.752121
+  },
+  {
+   "cve_id": "CVE-2026-86934",
+   "feed": "kev",
+   "name": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+   "vendor": "Claris",
+   "product": "FileMaker Server",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-86934"
+   ],
+   "recorded_at": 1797855099.7521217
+  },
+  {
+   "cve_id": "CVE-2026-58072",
+   "feed": "kev",
+   "name": "Veeam Service Provider Console Path Traversal Vulnerability",
+   "vendor": "Veeam",
+   "product": "Service Provider Console",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-58072"
+   ],
+   "recorded_at": 1797855099.7524378
+  },
+  {
+   "cve_id": "CVE-2026-58073",
+   "feed": "kev",
+   "name": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "vendor": "Veeam",
+   "product": "Service Provider Console",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent\u2019s credentials.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-58073"
+   ],
+   "recorded_at": 1797855099.752441
+  },
+  {
+   "cve_id": "CVE-2026-41225",
+   "feed": "kev",
+   "name": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+   "vendor": "F5",
+   "product": "BIG-IP",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-41225"
+   ],
+   "recorded_at": 1797855099.7524416
+  },
+  {
+   "cve_id": "CVE-2025-54249",
+   "feed": "kev",
+   "name": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+   "vendor": "Adobe",
+   "product": "Experience Manager",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2025-54249"
+   ],
+   "recorded_at": 1797855099.7524421
+  },
+  {
+   "cve_id": "CVE-2025-4576",
+   "feed": "kev",
+   "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+   "vendor": "Liferay",
+   "product": "Portal and DXP",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry\u2019s cover image caption. The script could execute in a user\u2019s browser.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2025-4576"
+   ],
+   "recorded_at": 1797855099.7524424
+  },
+  {
+   "cve_id": "CVE-2025-4123",
+   "feed": "kev",
+   "name": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+   "vendor": "Grafana",
+   "product": "Grafana",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user\u2019s browser. If the Grafana Image Renderer plugin is installed, the open redirect could also enable server-side request forgery and unauthorized reading of resources.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2025-4123"
+   ],
+   "recorded_at": 1797855099.7524426
+  },
+  {
+   "cve_id": "CVE-2025-4388",
+   "feed": "kev",
+   "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+   "vendor": "Liferay",
+   "product": "Portal and DXP",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the Marketplace App Manager component that could allow an unauthenticated remote attacker to inject JavaScript that executes in a user\u2019s browser.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2025-4388"
+   ],
+   "recorded_at": 1797855099.7524433
+  },
+  {
+   "cve_id": "CVE-2025-46337",
+   "feed": "kev",
+   "name": "ADOdb SQL Injection Vulnerability",
+   "vendor": "ADOdb",
+   "product": "ADOdb",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "ADOdb contains an SQL injection vulnerability that could allow an attacker to execute arbitrary SQL statements when an application connects to a PostgreSQL database and passes user-supplied data to the affected pg_insert_id() method.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2025-46337"
+   ],
+   "recorded_at": 1797855099.7524438
+  },
+  {
+   "cve_id": "CVE-2024-38474",
+   "feed": "kev",
+   "name": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+   "vendor": "Apache",
+   "product": "HTTP Server",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI. Exploitability depends on the server\u2019s rewrite rules and configuration.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2024-38474"
+   ],
+   "recorded_at": 1797855099.7524443
+  },
+  {
+   "cve_id": "CVE-2024-25608",
+   "feed": "kev",
+   "name": "Liferay Portal and DXP Open Redirect Vulnerability",
+   "vendor": "Liferay",
+   "product": "Portal and DXP",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2024-25608"
+   ],
+   "recorded_at": 1797855099.7524445
+  },
+  {
+   "cve_id": "CVE-2024-37152",
+   "feed": "kev",
+   "name": "Argo Project Argo CD Improper Authentication Vulnerability",
+   "vendor": "Argo Project",
+   "product": "Argo CD",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2024-37152"
+   ],
+   "recorded_at": 1797855099.7524447
+  },
+  {
+   "cve_id": "CVE-2023-45648",
+   "feed": "kev",
+   "name": "Apache Tomcat Improper Input Validation Vulnerability",
+   "vendor": "Apache",
+   "product": "Tomcat",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Apache Tomcat contains an improper input validation vulnerability in the parsing of HTTP trailer headers. An unauthenticated remote attacker can submit a specially crafted invalid trailer header that may cause Tomcat to treat a single request as multiple requests, potentially enabling HTTP request smuggling when Tomcat is deployed behind a reverse proxy.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2023-45648"
+   ],
+   "recorded_at": 1797855099.7524455
+  },
+  {
+   "cve_id": "CVE-2022-0342",
+   "feed": "kev",
+   "name": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+   "vendor": "Zyxel",
+   "product": "Multiple Firewalls",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass web authentication and obtain administrative access to an affected device.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2022-0342"
+   ],
+   "recorded_at": 1797855099.7524464
+  },
+  {
+   "cve_id": "CVE-2026-142383",
+   "feed": "kev",
+   "name": "Fortinet FortiWeb Path Traversal Vulnerability",
+   "vendor": "Fortinet",
+   "product": "FortiWeb",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-142383"
+   ],
+   "recorded_at": 1797855099.752447
+  },
+  {
+   "cve_id": "CVE-2026-131524",
+   "feed": "kev",
+   "name": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+   "vendor": "Cisco",
+   "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+   ],
+   "recorded_at": 1797855099.7524478
+  },
+  {
+   "cve_id": "CVE-2026-145705",
+   "feed": "kev",
+   "name": "Microsoft Windows Out-of-bounds Read Vulnerability",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "date_added": "2026-12-16",
+   "in_kev": true,
+   "description": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+   ],
+   "recorded_at": 1797855099.7524521
+  },
+  {
+   "cve_id": "CVE-2026-142119",
+   "feed": "kev",
+   "name": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+   "vendor": "ONLYOFFICE",
+   "product": "Workspace",
+   "date_added": "2026-12-15",
+   "in_kev": true,
+   "description": "ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
+   ],
+   "recorded_at": 1797855099.7524526
+  },
+  {
+   "cve_id": "CVE-2026-123903",
+   "feed": "kev",
+   "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+   "vendor": "Broadcom",
+   "product": "VMware vCenter Server",
+   "date_added": "2026-12-15",
+   "in_kev": true,
+   "description": "Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged directory operations, potentially allowing administrator account creation and access to sensitive vCenter SSO information.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
+   ],
+   "recorded_at": 1797855099.752453
+  },
+  {
+   "cve_id": "CVE-2026-140097",
+   "feed": "kev",
+   "name": "Vite Improper Encoding or Escaping of Output Vulnerability",
+   "vendor": "Vite",
+   "product": "Vite",
+   "date_added": "2026-12-11",
+   "in_kev": true,
+   "description": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+   ],
+   "recorded_at": 1797855099.7524536
+  },
+  {
+   "cve_id": "CVE-2026-136858",
+   "feed": "kev",
+   "name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+   "vendor": "JetBrains",
+   "product": "TeamCity",
+   "date_added": "2026-12-10",
+   "in_kev": true,
+   "description": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+   ],
+   "recorded_at": 1797855099.7524538
+  },
+  {
+   "cve_id": "CVE-2026-147577",
+   "feed": "kev",
+   "name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+   "vendor": "Fortinet",
+   "product": "FortiAnalyzer and FortiManager",
+   "date_added": "2026-12-10",
+   "in_kev": true,
+   "description": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
+   ],
+   "recorded_at": 1797855099.752454
+  },
+  {
+   "cve_id": "CVE-2026-0342",
+   "feed": "kev",
+   "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+   "vendor": "Palo Alto Networks",
+   "product": "PAN-OS",
+   "date_added": "2026-12-10",
+   "in_kev": true,
+   "description": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-0342"
+   ],
+   "recorded_at": 1797855099.7524548
+  },
+  {
+   "cve_id": "CVE-2026-105519",
+   "feed": "kev",
+   "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "date_added": "2026-12-10",
+   "in_kev": true,
+   "description": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-105519"
+   ],
+   "recorded_at": 1797855099.7524552
+  },
+  {
+   "cve_id": "CVE-2026-23871",
+   "feed": "kev",
+   "name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+   "vendor": "Meta Platforms",
+   "product": "WhatsApp",
+   "date_added": "2026-12-09",
+   "in_kev": true,
+   "description": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-23871"
+   ],
+   "recorded_at": 1797855099.7524555
+  },
+  {
+   "cve_id": "CVE-2026-52910",
+   "feed": "kev",
+   "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+   "vendor": "Linux",
+   "product": "Kernel",
+   "date_added": "2026-12-09",
+   "in_kev": true,
+   "description": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-52910"
+   ],
+   "recorded_at": 1797855099.752457
+  },
+  {
+   "cve_id": "CVE-2026-142748",
+   "feed": "kev",
+   "name": "Microsoft .NET Framework Code Injection Vulnerability",
+   "vendor": "Microsoft",
+   "product": ".NET Framework",
+   "date_added": "2026-12-09",
+   "in_kev": true,
+   "description": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+   ],
+   "recorded_at": 1797855099.7524574
+  },
+  {
+   "cve_id": "CVE-2026-145717",
+   "feed": "kev",
+   "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+   "vendor": "F5",
+   "product": "BIG-IP APM",
+   "date_added": "2026-12-09",
+   "in_kev": true,
+   "description": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
+   ],
+   "recorded_at": 1797855099.752458
+  },
+  {
+   "cve_id": "CVE-2026-144435",
+   "feed": "kev",
+   "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+   "vendor": "F5",
+   "product": "AI Guardrails and Red Team",
+   "date_added": "2026-12-09",
+   "in_kev": true,
+   "description": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-144435"
+   ],
+   "recorded_at": 1797855099.7524583
+  },
+  {
+   "cve_id": "CVE-2026-131530",
+   "feed": "kev",
+   "name": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+   "vendor": "Cisco",
+   "product": "Secure Email Gateway",
+   "date_added": "2026-12-09",
+   "in_kev": true,
+   "description": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level command execution on the underlying operating system.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-131530"
+   ],
+   "recorded_at": 1797855099.7524588
+  },
+  {
+   "cve_id": "CVE-2026-101124",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.8,
+   "description": "A flaw was found in StackRox (Red Hat Advanced Cluster Security). The Central Clusters and Collection gRPC services authorize any valid sensor service certificate for sensitive methods, including cluster update and deletion, without binding the request to the cluster identity in the certificate. A remote attacker who obtains a sensor certificate or init bundle from one secured cluster can enumerate, modify, or delete other clusters managed by the same Central instance, and can change collections used for policy and vulnerability report scoping.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-101124"
+   ],
+   "recorded_at": 1797855099.7524593
+  },
+  {
+   "cve_id": "CVE-2026-103318",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.3,
+   "description": "Stored cross-site scripting in NagVis hover menus, labels and context menus in Checkmk versions 2.5.0 before 2.5.0p21, 2.4.0 before 2.4.0p42 and 2.3.0 (EOL) allows a user who can influence the output of a service shown on a NagVis map to execute arbitrary JavaScript in the browser of anyone viewing the map, for example when hovering over the object. Check output and object names were displayed without escaping.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-103318"
+   ],
+   "recorded_at": 1797855099.752461
+  },
+  {
+   "cve_id": "CVE-2026-107173",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.7,
+   "description": "Cross-site scripting in the mobile GUI in Checkmk versions 2.5.0 before 2.5.0p21, 2.4.0 before 2.4.0p42 and 2.3.0 (EOL) allows an attacker to execute arbitrary JavaScript in the browser of a logged-in user who opens a crafted link to the mobile GUI, in the context of that user's session. The bundled jQuery Mobile loaded the URL given in the location hash via AJAX and inserted the response into the page, so the link could point to a Checkmk page that reflects user input.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-107173"
+   ],
+   "recorded_at": 1797855099.7524626
+  },
+  {
+   "cve_id": "CVE-2026-110511",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 2.3,
+   "description": "Cross-site request forgery (CSRF) in the stop, delete and acknowledge actions for background jobs in Checkmk <2.5.0p16, <2.4.0p38, <2.3.0p51 and 2.2.0 (EOL) allows an unauthenticated attacker to stop, delete or acknowledge background jobs, such as service discovery or activate changes, on behalf of an authenticated user who visits a malicious link.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-110511"
+   ],
+   "recorded_at": 1797855099.752463
+  },
+  {
+   "cve_id": "CVE-2026-110512",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Missing authorization in the AJAX endpoint for rescheduling checks and, in Checkmk 2.5.0, the internal REST API endpoint for rescheduling host checks in Checkmk <2.5.0p22, <2.4.0p44 and 2.3.0 (EOL) allows an authenticated user with permission to reschedule checks to force the execution of checks on hosts and services they are not a contact for and cannot see.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-110512"
+   ],
+   "recorded_at": 1797855099.7524633
+  },
+  {
+   "cve_id": "CVE-2026-123725",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Origin validation error in the WebSocket handshake in Posit Shiny for R before 1.16.0 allows a remote unauthenticated attacker to open a fully functional application session from an unrelated origin and drive its inputs via a cross-origin WebSocket connection opened by a page the victim visits.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-123725"
+   ],
+   "recorded_at": 1797855099.752464
+  },
+  {
+   "cve_id": "CVE-2026-123729",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.7,
+   "description": "Improper limitation of a pathname to a restricted directory ('path traversal') in the fileInput file input in Posit Shiny for R 0.1.5 before 1.16.0 allows a remote unauthenticated attacker to read any file readable by the R process via a crafted datapath value supplied in a WebSocket input message.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-123729"
+   ],
+   "recorded_at": 1797855099.7524645
+  },
+  {
+   "cve_id": "CVE-2026-123794",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.8,
+   "description": "In Apache CXF, OAuthScopesFilter stored @Scopes rules by method name only, so overloaded or overridden JAX-RS resource methods could share one rule. As a result, a method requiring a privileged scope could be invoked with a token holding only a weaker scope. Users are recommended to upgrade to 4.2.5, 4.1.10 or 3.6.14, which fix the issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-123794"
+   ],
+   "recorded_at": 1797855099.752465
+  },
+  {
+   "cve_id": "CVE-2026-135912",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.8,
+   "description": "Apache CXF\u2019s JMS transport refuses inbound ObjectMessages unless allowObjectMessages is enabled, but it always read inbound StreamMessages with StreamMessage.readObject(). With JMS providers whose StreamMessage implementation can decode serialized Java objects, such as the RabbitMQ JMS client in its default configuration, an attacker who can publish messages to a destination consumed by a CXF JMS endpoint or client can trigger Java deserialization, even when allowObjectMessages is disabled. This happens before CXF\u2019s security interceptors run. It may lead to remote code execution if a suitable gadget chain is on the classpath. Providers that limit StreamMessage to the primitive types the JMS specification allows are not affected. Users are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-135912"
+   ],
+   "recorded_at": 1797855099.7524655
+  },
+  {
+   "cve_id": "CVE-2026-140019",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.1,
+   "description": "A path traversal vulnerability was found in oc-mirror's v1 engine. When importing a mirror archive with oc-mirror --v1 --from on a disconnected host, the unarchive() function writes each archive entry to a path computed without validating that it remains inside the destination directory. A crafted mirror archive can exploit this to write files with attacker-controlled content and permissions at arbitrary locations on the host performing the import, potentially leading to code execution with the privileges of the oc-mirror process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-140019"
+   ],
+   "recorded_at": 1797855099.752466
+  },
+  {
+   "cve_id": "CVE-2026-141963",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "Joomla Extension - joomlacontenteditor.net - File actions not confined to the profile's directories in Joomla Content Editor (JCE) 2.9.90-2.9.99.16, 3.0.0-3.0.7 - The JCE filesystem used by the File Browser, Image Manager and other plugins did not check that requested paths are inside the directories set in the user's JCE profile, allowing an authenticated user with filesystem access to rename, delete, overwrite and upload files of the allowed types anywhere under the site root.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-141963"
+   ],
+   "recorded_at": 1797855099.7524664
+  },
+  {
+   "cve_id": "CVE-2026-148997",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.3,
+   "description": "Missing Authentication for Critical Function in tika-grpc in Apache Tika 3.0.0-BETA2 through 3.3.2, 4.0.0-alpha-1 and 4.0.0-beta-1 \n  on all platforms allows a client with network access to call the gRPC service without a client certificate via a server started \n  with --client-auth-required but without a readable --trust-cert-collection file, or with --client-auth-required but without \n  --secure.\n\n  Users are recommended to upgrade to version 3.3.3 or 4.0.0, which fixes this issue. Users who cannot upgrade should confirm that \n  both --secure and a valid --trust-cert-collection are set.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-148997"
+   ],
+   "recorded_at": 1797855099.7524667
+  },
+  {
+   "cve_id": "CVE-2026-149049",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.3,
+   "description": "Improper Certificate Validation in tika-server in Apache Tika 4.0.0-alpha-1 and 4.0.0-beta-1 on all platforms allows a client \n  holding a certificate issued by any public certificate authority to authenticate to the server via a configuration in which \n  clientAuthenticationRequired is true and the trust store is missing or incompletely configured. In that configuration the server \n  started and validated client certificates against the JVM's default trust store. Apache Tika 3.x is not affected.\n\n  Users are recommended to upgrade to version 4.0.0, which fixes this issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-149049"
+   ],
+   "recorded_at": 1797855099.752467
+  },
+  {
+   "cve_id": "CVE-2026-149050",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.9,
+   "description": "Allocation of Resources Without Limits or Throttling in RecursiveParserWrapper in Apache Tika 3.0.0-BETA2 through 3.3.3 and \n  4.0.0-alpha-1 through 4.1.0 on all platforms allows an attacker who can supply a file to exceed the documented limits on \n  nested-package depth and output expansion ratio via a crafted file parsed through the /rmeta endpoint of tika-server or tika-app \n  -J. The limits were applied on other parse paths but not on this one.\n\n  Apache Tika does not treat resource exhaustion inside a single parse as a vulnerability in general; this issue is accepted because \n  a documented limit was not applied.\n\n  Users are recommended to upgrade to version 3.4.0 or 4.2.0, which fixes this issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-149050"
+   ],
+   "recorded_at": 1797855099.7524674
+  },
+  {
+   "cve_id": "CVE-2026-149053",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.9,
+   "description": "Allocation of Resources Without Limits or Throttling in tika-server in Apache Tika 4.0.0 through 4.1.0 on all platforms allows a \n  client to consume temporary disk space beyond the configured maxRequestSizeBytes limit via a request body sent with chunked \n  transfer encoding. The server rejected the over-limit request, but the remainder of the body was still read and written to \n  temporary storage.\n\n  Clients of tika-server are expected to be trusted; this issue is accepted because a limit set by the operator was not applied.\n\n  Users are recommended to upgrade to version 4.2.0, which fixes this issue. Users who cannot upgrade can enforce a request-size \n  limit at a reverse proxy.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-149053"
+   ],
+   "recorded_at": 1797855099.7524676
+  },
+  {
+   "cve_id": "CVE-2026-149058",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.3,
+   "description": "External Control of File Name or Path in the Tesseract OCR parser in Apache Tika 1.7 through 3.3.3 and 4.0.0-alpha-1 through 4.2.0 \n  on all platforms allows an attacker who can supply a file to obtain the recognized text of other image files readable by the Tika \n  process, and to learn whether a given path exists, via a crafted file that is not an image. Tika passed such files to the tesseract\n  program, which treats input it does not recognize as an image as a list of image file paths and runs OCR on each. The crafted file\n  may be embedded in another document. Only files that Tesseract can decode as images are exposed, and only installations where \n  Tesseract is installed and OCR is enabled are affected.\n\n  Users are recommended to upgrade to version 3.4.0 or 4.3.0, which fixes this issue. Users who cannot upgrade can turn OCR off or \n  run Tika where Tesseract is not installed.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-149058"
+   ],
+   "recorded_at": 1797855099.7524679
+  },
+  {
+   "cve_id": "CVE-2026-150395",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "A flaw was found in 389-ds-base. An unauthenticated remote attacker could exploit an input normalization issue by sending a specially crafted directory modification request containing line feed characters. This causes the server to miscalculate memory lengths and read past memory boundaries, allowing the attacker to deduce sensitive heap memory contents (temporary system memory) through differences in server error responses.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-150395"
+   ],
+   "recorded_at": 1797855099.7524686
+  },
+  {
+   "cve_id": "CVE-2026-151106",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 10.0,
+   "description": "A flaw has been found in BlackVue K970X Plus 1.003. This issue affects the function main of the file /res/System/www/blackvue_log.cgi of the component Boa CGI. Executing a manipulation of the argument path can lead to stack-based buffer overflow. The attack can be launched remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151106"
+   ],
+   "recorded_at": 1797855099.7524693
+  },
+  {
+   "cve_id": "CVE-2026-151107",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "A vulnerability has been found in FusionPBX up to 5.6.5. Impacted is an unknown function of the file app/sip_status/cmd.php. The manipulation of the argument action leads to cross-site request forgery. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used. The identifier of the patch is 94c39a4b8d63822e50193be66570b3b27ea5496d/b05e205255dd64795396f1f678bde161b69482c6/f2ad9cd11d8eff406b1f8fcb940952b01ff2c8ca/7c7af61af92d083908d3d128b096ef75331118b9/7fc3c10845cf56e0689ecedfe5bc8d16ba0fb98b. Applying a patch is the recommended action to fix this issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151107"
+   ],
+   "recorded_at": 1797855099.7524695
+  },
+  {
+   "cve_id": "CVE-2026-151108",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "A vulnerability was found in MSI Gaming App 6.2.0.98. The affected element is an unknown function in the library WinRing0x64.sys of the component WinRing0 Kernel Driver. The manipulation results in incorrect privilege assignment. The attack must be initiated from a local position. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151108"
+   ],
+   "recorded_at": 1797855099.75247
+  },
+  {
+   "cve_id": "CVE-2026-151109",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.8,
+   "description": "A vulnerability was determined in CXWorld CapFrameX up to 1.9.2. The impacted element is an unknown function in the library WinRing0x64.sys of the component PMC Reader Plugin. This manipulation causes incorrect privilege assignment. The attack needs to be launched locally. The complexity of an attack is rather high. The exploitability is regarded as difficult. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151109"
+   ],
+   "recorded_at": 1797855099.7524703
+  },
+  {
+   "cve_id": "CVE-2026-151237",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.8,
+   "description": "A flaw was found in Evince. The incomplete fix for CVE-2026-46529 quoted attacker-influenced values passed to ev_spawn(), but g_app_info_create_from_commandline() still expands desktop-entry field codes such as %f before argument splitting, even inside quotes. A crafted document can cause the document path to be substituted unquoted and split into additional arguments when the path contains spaces, enabling argument injection when a user clicks a malicious link.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151237"
+   ],
+   "recorded_at": 1797855099.7524707
+  },
+  {
+   "cve_id": "CVE-2026-90956",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 2.3,
+   "description": "Incorrect authorization in the \"Disabled services\" ruleset in Checkmk <2.5.0p16, <2.4.0p39 and <2.3.0p52 allows an authenticated user whose role holds \"Manage services\" but neither \"Rulesets\" nor \"Service discovery: Disabled services\" to create, edit and delete \"Disabled services\" rules through the Setup search or a direct link to the ruleset, and thereby disable services just like the service discovery does.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-90956"
+   ],
+   "recorded_at": 1797855099.7524712
+  },
+  {
+   "cve_id": "CVE-2026-92878",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 2.1,
+   "description": "Exposure of resource to wrong sphere in Checkmk <2.5.0p15 and 2.4.0p12 to <2.4.0p39 with multi-tenancy causes the CA certificates manually added to the \"Trusted certificate authorities for SSL\" global setting on the central site to be distributed to all remote sites regardless of the customer they belong to, so that a CA administered by one customer is trusted by the sites of every other customer.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-92878"
+   ],
+   "recorded_at": 1797855099.752472
+  },
+  {
+   "cve_id": "CVE-2026-101030",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "The Apache Airflow connections API masked secrets in Connection `extra` fields by matching field names against a fixed list, which did not cover several credential fields that providers declare as secrets (for example `kube_config`, `keytab`, `certificate`, `oauth`, `routing_key` and `write_key`). A user with permission to read connections could retrieve these credentials in cleartext through the connections API, although Airflow 3 treats connection credentials as write-only. This is a further incomplete fix for CVE-2026-25219 and CVE-2026-45192; users who upgraded for those must upgrade again. Users are advised to upgrade to apache-airflow 3.4.1 or later.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-101030"
+   ],
+   "recorded_at": 1797855099.7524724
+  },
+  {
+   "cve_id": "CVE-2026-101297",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "Missing Authorization vulnerability in Apache StreamPipes.\n\nThe REST endpoints for managing roles and privileges did not enforce\nthe intended administrator-only authorization check.\u00a0\n\nThis issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the\nissue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-101297"
+   ],
+   "recorded_at": 1797855099.7524729
+  },
+  {
+   "cve_id": "CVE-2026-102470",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.9,
+   "description": "A Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) vulnerability in Teknopars Bili\u015fim Teknolojileri San. Ve Tic. Ltd. \u015eti. Alpemix allows an attacker to perform cryptanalysis.\n\n\n\nThis issue affects Alpemix on the following platforms:\n\n  *  \n\nDesktop operating systems: Windows (versions prior to V5.5), macOS (versions prior to V2.7), and Linux (versions prior to V1.2 and V1.3).\n\n\n  *  \n\nMobile operating systems: iOS (versions prior to 2.8.0) and Android (versions prior to 1.2.6).",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-102470"
+   ],
+   "recorded_at": 1797855099.752473
+  },
+  {
+   "cve_id": "CVE-2026-102482",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.8,
+   "description": "When OAuth login is enabled, accounts provisioned from identity provider claims were not checked for conflicts with existing accounts.\nA user of the configured identity provider could be authenticated as an existing account.\n\nThis issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the issue. Administrators should also check for duplicate accounts with the same username.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-102482"
+   ],
+   "recorded_at": 1797855099.7524734
+  },
+  {
+   "cve_id": "CVE-2026-103240",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "Missing Authorization vulnerability in the compact adapter API of Apache StreamPipes.\n\nAn authenticated user with the privilege to create adapters, but without the privilege to manage pipelines, can create and start a pipeline by requesting that the adapter's data be persisted.\n\nThis issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-103240"
+   ],
+   "recorded_at": 1797855099.7524738
+  },
+  {
+   "cve_id": "CVE-2026-103874",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.4,
+   "description": "Missing Authorization vulnerability in the pipeline element REST API of Apache StreamPipes.\n\n\n\n\nAn authenticated user with the general privilege to read or write pipeline elements, but without permission on a specific data stream, data processor or data sink, can read, modify or delete that element by addressing it by its id.\n\n\n\n\nThis issue affects Apache StreamPipes: from 0.95.0 before 0.99.0.\n\n\n\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-103874"
+   ],
+   "recorded_at": 1797855099.752477
+  },
+  {
+   "cve_id": "CVE-2026-104987",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.1,
+   "description": "Improper Neutralization of Special Elements in Data Query Logic vulnerability in Apache StreamPipes.\n\n\n\n\nThis issue affects Apache StreamPipes: from 0.90.0 before 0.99.0.\n\n\n\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-104987"
+   ],
+   "recorded_at": 1797855099.7524772
+  },
+  {
+   "cve_id": "CVE-2026-105940",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.8,
+   "description": "Deserialization of untrusted data vulnerability in Apache StreamPipes.\n\n\n\nWith OAuth login enabled, unauthenticated attackers can trigger Java deserialization of a crafted cookie, leading to denial of service and server-side request forgery.\n\n\n\nThis issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.\n\n\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-105940"
+   ],
+   "recorded_at": 1797855099.7524776
+  },
+  {
+   "cve_id": "CVE-2026-10049",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "Improper input validation vulnerability in ABB 800xA, Control Software for AC 800M (AC 800M Controller Firmware; AC 800M High Integrity Controller Firmware module), ABB Compact Product Suite - Control and I/O (Compact Control Builder module), and ABB Control Builder Safe (AC 800M High Integrity Controller Firmware module).\n\nThis issue affects 800xA, Control Software for AC 800M: from 6.0.0-0 through 6.0.0-4, from 6.1.0-0 through 6.1.1-2, 6.2, and 7.0.0-0; Compact Product Suite - Control and I/O: from 6.0.0-0 through 6.0.0-4, from 6.1.0-0 through 6.1.1-2, 6.2, and 7.0.0-0; Control Builder Safe: 2.0, 3.0, and 3.1.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-10049"
+   ],
+   "recorded_at": 1797855099.7524781
+  },
+  {
+   "cve_id": "CVE-2026-111983",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.1,
+   "description": "Access Control List bypass in Default RSS Generator in Apache JSPWIKI 2.12.5 and earlier and 3.0.0 on all platforms allows access to information that may bypass page level access control lists via the RSS and ATOM feeds (if enabled).\nUsers are recommended to upgrade to version 2.12.6 or 3.0.1 which fixes this issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-111983"
+   ],
+   "recorded_at": 1797855099.7524788
+  },
+  {
+   "cve_id": "CVE-2026-118950",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "The JSONP support in Apache CXF's JAX-RS providers (JsonpInInterceptor, JsonpPreStreamInterceptor and JsonpJaxrsWriterInterceptor) does not validate the callback name taken from the \"_jsonp\" query parameter. The value is written verbatim at the start of the response, which is served as JavaScript from the service's own origin.\n\nAn attacker who can get a victim to load such a URL can inject arbitrary JavaScript into the response, for example:\n\n  GET /service/books/123?_jsonp=alert(document.domain)//\n\nThis can be used to get around a Content Security Policy that allows scripts from the service's origin (script-src 'self') when combined with an HTML injection on that origin, or to mount Reflected File Download attacks. Only deployments that have registered the JSONP interceptors are affected. They are not enabled by default.\n\nUsers are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-118950"
+   ],
+   "recorded_at": 1797855099.7524793
+  },
+  {
+   "cve_id": "CVE-2026-123795",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.1,
+   "description": "In Apache CXF, ClaimsAuthorizingInterceptor stored @Claim rules by method name only, and recorded an empty rule for every method without a @Claim annotation. As a result, an unannotated overload could remove the claim requirements of an annotated method with the same name, and @Claim annotations declared on interfaces were ignored, allowing any authenticated caller to invoke the protected method regardless of their claims. Users are recommended to upgrade to 4.2.5, 4.1.10 or 3.6.14, which fix the issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-123795"
+   ],
+   "recorded_at": 1797855099.7524798
+  },
+  {
+   "cve_id": "CVE-2026-124847",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Missing authorization of monitoring history entries of the class \"External command\" in Livestatus in Checkmk versions 2.5.0 before 2.5.0p22, 2.4.0 before 2.4.0p44 and 2.3.0 (EOL) allows users without the permission \"See all host and services\" to read these entries for all hosts and services of a site, for example by adding the column \"Log: complete message\" to a copy of the view \"Search history\". The entries reveal host and service names, contact names, states, check output, notification errors and comment texts.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-124847"
+   ],
+   "recorded_at": 1797855099.75248
+  },
+  {
+   "cve_id": "CVE-2026-126696",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "When Apache CXF reads a multipart message, such as a SOAP message with attachments or an MTOM message, it searches the body for the MIME boundary named in the message. The time this search takes grows with the length of the boundary multiplied by the size of the body. CXF did not limit the boundary\u2019s length, so an unauthenticated attacker could choose a very long boundary and send a large body built to defeat the search, using a lot of CPU time per request. A few such requests sent in parallel could make the service unavailable. CXF clients that read multipart responses are affected in the same way if the server is malicious.\u00a0Users are recommended to upgrade to 4.2.5, 4.1.10 or 3.6.14, which fix the issue.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-126696"
+   ],
+   "recorded_at": 1797855099.7524805
+  },
+  {
+   "cve_id": "CVE-2026-129457",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "Incorrect Authorization in Apache StreamPipes allows an authenticated user with pipeline-read privileges to retrieve recent status messages for a pipeline they are not permitted to access, if its identifier is known. The status endpoint checks the general privilege but omits the pipeline-specific permission check. \n\nThis issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-129457"
+   ],
+   "recorded_at": 1797855099.7524815
+  },
+  {
+   "cve_id": "CVE-2026-129458",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "Incorrect Authorization in Apache StreamPipes allows an authenticated user with adapter-write privileges to modify another user's adapter. The update endpoint checks access using a stream identifier supplied in the request, while updating the adapter identified independently in the same request. A caller able to supply the target adapter identifiers can substitute a permitted stream identifier and bypass the intended object-level check.\u00a0\n\nThis issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-129458"
+   ],
+   "recorded_at": 1797855099.7524827
+  }
+ ],
+ "updated": 1797855099.7524834
+}

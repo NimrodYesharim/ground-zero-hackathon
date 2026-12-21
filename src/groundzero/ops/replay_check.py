@@ -32,8 +32,14 @@ def main(scenario: str) -> int:
             "ORDER BY agent, kind, subject::text, action", (run["run_id"], run["cve_ids"])).fetchall()
         grades = conn.execute("SELECT device_id, grade FROM grades WHERE run_id = %s ORDER BY device_id",
                               (run["run_id"],)).fetchall()
-    decs = [{k: (float(v) if k == "probability" and v is not None else v) for k, v in dict(r).items() if k not in DROP}
-            for r in rows]
+    def norm(k, v):
+        if k == "probability" and v is not None:
+            return float(v)
+        if k == "subject" and isinstance(v, dict):   # claim ids are row numbers, not decisions
+            return {a: b for a, b in v.items() if a not in ("claims", "claim_ids")}
+        return v
+    decs = [{k: norm(k, v) for k, v in dict(r).items() if k not in DROP} for r in rows]
+    decs.sort(key=lambda d: json.dumps(d, sort_keys=True, default=str))
     sc = {k: (float(v) if isinstance(v, (int, float)) or hasattr(v, "as_integer_ratio") else v) for k, v in dict(score or {}).items()}
     body = json.dumps({"score": sc, "decisions": decs, "grades": [dict(g) for g in grades]}, sort_keys=True, default=str)
     digest = hashlib.sha256(body.encode()).hexdigest()[:16]

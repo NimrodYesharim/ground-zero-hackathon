@@ -294,3 +294,21 @@
 #gz-calm .gzk-dbar { position: absolute; left: 28px; right: 4px; bottom: 2px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
 #gz-calm .gzk-dbar > span { display: block; height: 100%; border-radius: 3px; }
 #gz-calm .gzk-dbar .gzk-g-unknown { border: 0; background: var(--muted); }
+
+/* side panel resize handle */
+#gz-calm .gzc-grip { position: fixed; top: 0; bottom: 0; width: 10px; z-index: 902; cursor: ew-resize; display: none; }
+#gz-calm .gzc-grip-on { display: block; }
+#gz-calm .gzc-grip::after { content: ""; position: absolute; left: 4px; top: 50%; width: 2px; height: 44px; margin-top: -22px; border-radius: 2px;
+  background: var(--muted); opacity: .5; transition: opacity .12s ease-out, height .12s ease-out; }
+#gz-calm .gzc-grip:hover::after, #gz-calm .gzc-grip:focus-visible::after { opacity: 1; height: 72px; margin-top: -36px; }
+#gz-calm .gzc-grip:focus-visible { outline: none; }
+body.gzc-resizing, body.gzc-resizing * { cursor: ew-resize !important; user-select: none !important; }
+body.gzc-resizing .gzc-drawer { transition: none !important; }
+
+/* bottom strip: hallucinations and statistics, smaller than the KPI strip */
+#gz-calm .gzk-qstrip { grid-template-columns: repeat(6, 1fr); margin-top: 16px; }
+#gz-calm .gzk-qtile { padding: 10px 16px; }
+#gz-calm .gzk-qtile .gzk-kt { font-size: 12px; }
+#gz-calm .gzk-qv { font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin: 1px 0; white-space: nowrap; }
+#gz-calm .gzk-qtile .gzk-ku { font-size: 12px; }
+#gz-calm .gzk-qtile.gzk-bad .gzk-qv { color: var(--down); }

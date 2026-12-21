@@ -62,3 +62,14 @@ def test_calm_view_has_no_count_up_and_follows_the_theme():
     assert "requestAnimationFrame(step)" not in js          # numbers are final on load, no count-up
     assert 'data-theme="dark"' in css and "prefers-reduced-motion" in css
     assert "gradient" not in css and "glow" not in css
+
+
+@pytest.mark.parametrize("view,root", VIEWS)
+def test_side_panel_can_be_stretched(view, root):
+    js, css = _static(view, "script").read_text(), _static(view, "stylesheet").read_text()
+    assert "gzc-grip" in js and "ew-resize" in css
+
+
+def test_calm_view_shows_hallucinations_and_statistics_at_the_bottom():
+    js = _static("gz_command_calm", "script").read_text()
+    assert "renderQuality" in js and "Hallucinations" in js

@@ -251,3 +251,13 @@ body, .dashboard-body, .main-section-body, .dashboard-row, .dashboard-cell, .das
 #gz-command .gzc-page { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 #gz-command .gzc-page-url { color: #9EC5FF !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #gz-command .gzc-page-off .gzc-page-url { color: var(--muted) !important; }
+
+/* side panel resize handle */
+#gz-command .gzc-grip { position: fixed; top: 0; bottom: 0; width: 10px; z-index: 902; cursor: ew-resize; display: none; }
+#gz-command .gzc-grip-on { display: block; }
+#gz-command .gzc-grip::after { content: ""; position: absolute; left: 4px; top: 50%; width: 2px; height: 44px; margin-top: -22px; border-radius: 2px;
+  background: #9CA3AF; opacity: .5; transition: opacity .12s ease-out, height .12s ease-out; }
+#gz-command .gzc-grip:hover::after, #gz-command .gzc-grip:focus-visible::after { opacity: 1; height: 72px; margin-top: -36px; }
+#gz-command .gzc-grip:focus-visible { outline: none; }
+body.gzc-resizing, body.gzc-resizing * { cursor: ew-resize !important; user-select: none !important; }
+body.gzc-resizing .gzc-drawer { transition: none !important; }

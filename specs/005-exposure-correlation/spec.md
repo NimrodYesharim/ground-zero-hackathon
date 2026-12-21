@@ -40,6 +40,8 @@ and proof.
 
 - Products bundled inside other software; several entries per CVE; end-of-life lines with no fix.
 - A device appears twice in sources: one grade per device per CVE per run.
+- Two devices on the same version but with different setting values, builds or reachability are
+  different variants and may get different grades (A25).
 
 ## Requirements *(mandatory)*
 
@@ -49,10 +51,19 @@ and proof.
 - **FR-004**: Every grade other than not affected MUST cite at least one proof.
 - **FR-005**: Model-decided grades MUST pass the Gatekeeper.
 - **FR-006**: The share of model-decided grades MUST be reported per run.
+- **FR-007** (A25): Devices MUST be grouped into variants by a fingerprint of every fact the card's
+  preconditions test (matched product, version, build or distribution, relevant setting values,
+  deployment mode, reachability, hidden version). Rules and the model grade a variant once; its
+  grade is copied to each of its devices as a case citing that device's own proof.
+- **FR-008** (A25): Device facts MUST be fetched by code through the read-only tools, with no model
+  call and no agent search loop. The product name match (D1, D6) runs once on the distinct
+  software names.
+- **FR-009** (A25): Grades MUST NOT be written into the intel card. Each run MUST record its device
+  count, its variant count and the number of variants sent to the model.
 
 ### Key Entities
 
-Proof (device fact), claim, case (grade).
+Proof (device fact), claim, variant (devices sharing one fingerprint), case (grade).
 
 ## Success Criteria *(mandatory)*
 

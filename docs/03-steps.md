@@ -132,7 +132,7 @@ Each step has a diagram in `docs/diagrams/`, as an image and as an editable draw
 - **What it is:** agent, rules first, typed judgment only when undecided.
 - **Purpose:** Grades all 127 devices for the CVE: confirmed, likely, mitigated, unknown or not affected, each with a rule trace and proof. A precondition of a new kind is decided by a Jev judgment citing the device fact.
 - **Reads:** Intel card (affected and fixed versions, preconditions); Device proofs (the facts the Profiler recorded).
-- **Parts:** Rules engine (version, backport, setting, module, reachability); Jev judgments (yes or no for each unverified precondition).
+- **Parts:** Variants (devices with the same fingerprint of tested facts are graded once, A25); Rules engine (version, backport, setting, module, reachability); Jev judgments (yes or no for each unverified precondition, once per undecided variant).
 - **Writes:** Cases (one grade per device, with its rule trace); Claims (every grade but "not affected" cites proof); Grade events (progress the page shows live).
 - **Gatekeeper:** A model-made grade counts only after its claim passes, for a yes and for a no.
 - **Model use:** Jev Noul judgment; code makes the decision from the answer. A refusal means unknown, never a guess.

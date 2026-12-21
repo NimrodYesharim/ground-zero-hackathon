@@ -47,9 +47,23 @@ def health(timeout: float = 5) -> tuple[bool, str]:
         h = r.json()["entry"][0]["content"]["health"]
     except Exception:
         h = "unknown"
+    if h == "red":
+        try:
+            d = requests.get(mgmt("/services/server/health/splunkd/details?output_mode=json"), auth=_auth(),
+                             verify=config.SPLUNK_VERIFY, timeout=timeout).json()["entry"][0]["content"]
+        except Exception:
+            d = {}
+        if only_resource_red(d):
+            return True, "splunkd health red only on resource usage (IO wait under emulation); it accepts data"
     if h not in ("green", "yellow"):
         return False, f"splunkd health is {h}"
     return True, f"splunkd health {h}"
+
+
+def only_resource_red(details: dict) -> bool:
+    """True when the only top-level feature that is red is Resource Usage: Splunk is slow, not down."""
+    red = [k for k, v in (details.get("features") or {}).items() if (v or {}).get("health") == "red"]
+    return red == ["Resource Usage"]
 
 
 def oneshot(spl: str, timeout: float = 30, count: int = 0) -> list[dict[str, Any]]:

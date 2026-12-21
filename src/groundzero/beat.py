@@ -58,6 +58,15 @@ def watch(beat_id: int | None) -> dict[str, Any]:
                  "FROM feed_entries WHERE deep_look ORDER BY cve_id, entry_id DESC")
     saw["new_entries"] = sum(_queue("triage", e["cve_id"], {"entry_id": e["entry_id"], "scenario": e["scenario"]},
                                     f"{e['content_hash'][:16]}:{sig}", beat_id) for e in entries)
+    # 1b. a CVE found not relevant before its card existed (a feed entry often names no product) is triaged again
+    #     once per card version, now with the card's products
+    rel_now = {r["cve_id"] for r in _q("SELECT DISTINCT cve_id FROM work_queue WHERE kind = 'triage' AND status = 'done'")}
+    skipped = [r["cve_id"] for r in _q("SELECT DISTINCT cve_id FROM work_queue WHERE kind = 'triage' AND status = 'skipped'")
+               if r["cve_id"] not in rel_now]
+    recheck = _q("SELECT c.cve_id, c.version, (SELECT max(entry_id) FROM feed_entries f WHERE f.cve_id = c.cve_id "
+                 "AND f.deep_look) AS entry_id FROM intel_cards_current c WHERE c.cve_id = ANY(%s)", (skipped,))
+    saw["recheck_with_card"] = sum(_queue("triage", c["cve_id"], {"entry_id": c["entry_id"], "card_version": c["version"]},
+                                          f"card:v{c['version']}:{sig}", beat_id) for c in recheck if c["entry_id"])
     # 2. triaged CVEs with unread source documents. Every deep-look CVE gets a card, relevant or not
     #    (spec 018 story 1, scenario 3); triage decides only whether its devices are graded.
     rel_ids = [r["cve_id"] for r in _q("SELECT DISTINCT cve_id FROM work_queue WHERE kind = 'triage' AND status = 'done'")]

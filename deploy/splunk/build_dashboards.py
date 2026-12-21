@@ -15,6 +15,7 @@ GRADE_COLORS = {"confirmed": "#E5484D", "likely": "#F5A623", "unknown": "#8B8D98
 STATE_COLORS = [{"match": "working", "value": "#3E8EF7"}, {"match": "done", "value": "#30A46C"},
                 {"match": "rejected", "value": "#E5484D"}, {"match": "idle", "value": "#3A3B42"}]
 ALL_TIME = {"earliest": "0", "latest": "now"}
+LOGO = "/en-US/static/app/groundzero/gz_logo_light.png"  # orange and grey: reads on light and dark
 # Splunk Web extracts only the fields a base search names, so every base search ends with this explicit table
 FIELDS = ("_time event_key rev sent_at sourcetype scenario run_id latest_run cve_id device hostname os device_type exposure "
           "grade exposed decided_by variant reason rule_trace collect facts approved log_id src_ip indicator "
@@ -77,6 +78,10 @@ class Dash:
         self.d["inputs"][key] = {"type": "input.dropdown", "title": title, "options": opts, "context": ctx,
                                  "dataSources": {"primary": ds}}
         self.d["layout"]["globalInputs"].append(key)
+
+    def logo(self, pos: tuple[int, int, int, int]) -> None:
+        """The Ground Zero logo where the title used to say the name."""
+        self.viz("t_logo", "splunk.image", pos, options={"src": LOGO, "preserveAspectRatio": True})
 
     def text(self, key: str, md: str, pos: tuple[int, int, int, int], size: int = 14) -> None:
         self.viz(key, "splunk.markdown", pos, options={"markdown": md, "fontSize": "custom", "customFontSize": size})
@@ -413,10 +418,11 @@ WORST = ('| eval rank=case(grade="confirmed", 5, grade="likely", 4, grade="unkno
 # ============================================================================================ overview
 def overview() -> dict:
     """The manager's one screen: how exposed we are, the alerts, new intel, exposure, cost."""
-    d = Dash("Ground Zero overview", "For a manager: exposure, rule coverage, exploited CVEs, alerts, new intel and cost.", 1080)
+    d = Dash("Overview", "For a manager: exposure, rule coverage, exploited CVEs, alerts, new intel and cost.", 1080)
     d.base("ds_o", LATEST + TABLE)
     d.base("ds_ollm", 'index=gz_runs sourcetype="gz:llm" | sort 0 - sent_at | dedup event_key' + TABLE, "5s")
-    d.text("t_title", "## Ground Zero · overview", (20, 4, 700, 46), 22)
+    d.logo((20, 10, 170, 31))
+    d.text("t_title", "## Overview", (200, 4, 520, 46), 22)
     d.text("t_links", "[Tiles](/app/groundzero/gz_tiles) · [Fleet](/app/groundzero/gz_fleet) · [Live](/app/groundzero/gz_live) · "
            "[Vulnerability](/app/groundzero/gz_vulnerability)", (1100, 14, 800, 36), 16)
     case = '| search sourcetype="gz:case"'

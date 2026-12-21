@@ -2233,7 +2233,2744 @@
     "https://nvd.nist.gov/vuln/detail/CVE-2026-151504"
    ],
    "recorded_at": 1797859376.5394135
+  },
+  {
+   "cve_id": "CVE-2026-145693",
+   "feed": "kev",
+   "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+   "vendor": "Microsoft",
+   "product": "Exchange Server",
+   "date_added": "2026-12-07",
+   "in_kev": true,
+   "description": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-145693"
+   ],
+   "recorded_at": 1797861542.2626305
+  },
+  {
+   "cve_id": "CVE-2026-139934",
+   "feed": "kev",
+   "name": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+   "vendor": "Microsoft",
+   "product": "Azure API Management (APIM)",
+   "date_added": "2026-12-04",
+   "in_kev": true,
+   "description": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"
+   ],
+   "recorded_at": 1797861542.262641
+  },
+  {
+   "cve_id": "CVE-2026-87887",
+   "feed": "kev",
+   "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+   "vendor": "Acronis",
+   "product": "Acronis Backup",
+   "date_added": "2026-12-03",
+   "in_kev": true,
+   "description": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
+   ],
+   "recorded_at": 1797861542.2626417
+  },
+  {
+   "cve_id": "CVE-2026-125160",
+   "feed": "kev",
+   "name": "TYPO3 CMS Information Disclosure Vulnerability",
+   "vendor": "TYPO3",
+   "product": "TYPO3 CMS",
+   "date_added": "2026-11-30",
+   "in_kev": true,
+   "description": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125160"
+   ],
+   "recorded_at": 1797861542.2626421
+  },
+  {
+   "cve_id": "CVE-2026-61500",
+   "feed": "kev",
+   "name": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+   "vendor": "Rejetto",
+   "product": "HTTP File Server (HFS)",
+   "date_added": "2026-11-30",
+   "in_kev": true,
+   "description": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-61500"
+   ],
+   "recorded_at": 1797861542.2626424
+  },
+  {
+   "cve_id": "CVE-2026-120705",
+   "feed": "kev",
+   "name": "OSGeo GeoServer XML Injection Vulnerability",
+   "vendor": "OSGeo",
+   "product": "GeoServer",
+   "date_added": "2026-11-27",
+   "in_kev": true,
+   "description": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-120705"
+   ],
+   "recorded_at": 1797861542.2626429
+  },
+  {
+   "cve_id": "CVE-2026-129243",
+   "feed": "kev",
+   "name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+   "vendor": "OSGeo",
+   "product": "GeoServer",
+   "date_added": "2026-11-27",
+   "in_kev": true,
+   "description": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-129243"
+   ],
+   "recorded_at": 1797861542.262643
+  },
+  {
+   "cve_id": "CVE-2026-136716",
+   "feed": "kev",
+   "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+   "vendor": "Drupal",
+   "product": "Core",
+   "date_added": "2026-11-27",
+   "in_kev": true,
+   "description": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-136716"
+   ],
+   "recorded_at": 1797861542.2626433
+  },
+  {
+   "cve_id": "CVE-2026-103406",
+   "feed": "kev",
+   "name": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
+   "vendor": "Hewlett Packard Enterprise (HPE)",
+   "product": "Juniper Session Smart Conductor and Session Smart Router",
+   "date_added": "2026-11-25",
+   "in_kev": true,
+   "description": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-103406"
+   ],
+   "recorded_at": 1797861542.2626438
+  },
+  {
+   "cve_id": "CVE-2026-133469",
+   "feed": "kev",
+   "name": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
+   "vendor": "Vates",
+   "product": "Xen Orchestra",
+   "date_added": "2026-11-25",
+   "in_kev": true,
+   "description": "Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133469"
+   ],
+   "recorded_at": 1797861542.262644
+  },
+  {
+   "cve_id": "CVE-2025-41450",
+   "feed": "kev",
+   "name": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
+   "vendor": "Danfoss",
+   "product": "AK-SM 800A Series",
+   "date_added": "2026-11-25",
+   "in_kev": true,
+   "description": "Danfoss AK-SM 800A Series contains an improper authentication vulnerability that could allow an attacker to generate a web report exposing sensitive information, including internal IP addresses, usernames, and store names.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2025-41450"
+   ],
+   "recorded_at": 1797861542.2626445
+  },
+  {
+   "cve_id": "CVE-2023-25914",
+   "feed": "kev",
+   "name": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
+   "vendor": "Danfoss",
+   "product": "AK-SM 800A Series",
+   "date_added": "2026-11-25",
+   "in_kev": true,
+   "description": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2023-25914"
+   ],
+   "recorded_at": 1797861542.2626448
+  },
+  {
+   "cve_id": "CVE-2023-25915",
+   "feed": "kev",
+   "name": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
+   "vendor": "Danfoss",
+   "product": "AK-SM 800A Series",
+   "date_added": "2026-11-25",
+   "in_kev": true,
+   "description": "Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2023-25915"
+   ],
+   "recorded_at": 1797861542.262645
+  },
+  {
+   "cve_id": "CVE-2026-133324",
+   "feed": "kev",
+   "name": "Mitel MiCollab Not Failing Securely Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-11-25",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains a not failing securely vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to bypass authentication controls and perform unauthorized actions.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133324"
+   ],
+   "recorded_at": 1797861542.2626452
+  },
+  {
+   "cve_id": "CVE-2026-133275",
+   "feed": "kev",
+   "name": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-11-25",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains an unrestricted upload of file with dangerous type vulnerability in the Audio, Web and Video Conferencing (AWV) component due to insufficient file type validation that could allow an unauthenticated attacker to upload arbitrary files.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133275"
+   ],
+   "recorded_at": 1797861542.2626455
+  },
+  {
+   "cve_id": "CVE-2026-133311",
+   "feed": "kev",
+   "name": "Mitel MiCollab Weak Authentication Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-11-25",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains a weak authentication vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to access sensitive information using a specific system-generated random identifier or pre-staged content.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133311"
+   ],
+   "recorded_at": 1797861542.262646
+  },
+  {
+   "cve_id": "CVE-2026-133303",
+   "feed": "kev",
+   "name": "Mitel MiCollab XML Injection Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-11-25",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains an XML injection vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary commands using pre-staged malicious content.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133303"
+   ],
+   "recorded_at": 1797861542.2626462
+  },
+  {
+   "cve_id": "CVE-2026-133323",
+   "feed": "kev",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "date_added": "2026-11-25",
+   "in_kev": true,
+   "description": "Mitel MiCollab contains an improper neutralization of special elements used in an OS command (OS command injection) vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary system commands.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133323"
+   ],
+   "recorded_at": 1797861542.2626464
+  },
+  {
+   "cve_id": "CVE-2026-132224",
+   "feed": "kev",
+   "name": "Optimizely Web Experimentation External Control of Critical State Data Vulnerability",
+   "vendor": "Optimizely",
+   "product": "Web Experimentation",
+   "date_added": "2026-11-24",
+   "in_kev": true,
+   "description": "Optimizely Web Experimentation contains an external control of critical state data vulnerability in its account signup flow that could allow an attacker to impersonate existing customer users and modify Project JavaScript. Successful exploitation can result in attacker-controlled JavaScript being distributed through Optimizely-hosted assets and executed in browsers visiting affected customer websites.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-132224"
+   ],
+   "recorded_at": 1797861542.2626467
+  },
+  {
+   "cve_id": "CVE-2026-131914",
+   "feed": "kev",
+   "name": "Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability",
+   "vendor": "Idunno",
+   "product": "AntiCsrf",
+   "date_added": "2026-11-24",
+   "in_kev": true,
+   "description": "Idunno AntiCsrf contains a deserialization of untrusted data vulnerability that allows an unauthenticated remote attacker to execute arbitrary code via object injection. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS). Users are advised to discontinue use and/or transition to a supported version.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-131914"
+   ],
+   "recorded_at": 1797861542.2626474
+  },
+  {
+   "cve_id": "CVE-2026-132165",
+   "feed": "kev",
+   "name": "Drupal Core Remote Code Execution Vulnerability",
+   "vendor": "Drupal",
+   "product": "Core",
+   "date_added": "2026-11-24",
+   "in_kev": true,
+   "description": "Drupal Core contains a not failing securely vulnerability that could allow an unauthenticated attacker to take over an existing site or execute arbitrary code via the Drupal installer. Under specific conditions, the attacker can use install.php to attempt to reinstall Drupal on the site.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-132165"
+   ],
+   "recorded_at": 1797861542.2626476
+  },
+  {
+   "cve_id": "CVE-2026-133968",
+   "feed": "kev",
+   "name": "Project MONAI MONAI Label Path Traversal Vulnerability",
+   "vendor": "Project MONAI",
+   "product": "MONAI Label",
+   "date_added": "2026-11-23",
+   "in_kev": true,
+   "description": "Project MONAI MONAI Label contains a path traversal vulnerability that allows an unauthenticated remote attacker to write arbitrary files outside the intended datastore directory, potentially resulting in remote code execution.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133968"
+   ],
+   "recorded_at": 1797861542.262648
+  },
+  {
+   "cve_id": "CVE-2026-134624",
+   "feed": "kev",
+   "name": "N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability",
+   "vendor": "N-able",
+   "product": "MailAssure",
+   "date_added": "2026-11-23",
+   "in_kev": true,
+   "description": "N-able MailAssure (SpamExperts) contains a server-side request forgery vulnerability in the LDAP synchronization connection check that allows an authenticated API user to connect to arbitrary internal hosts and ports, determine which are reachable, and send crafted data to internal services.",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-134624"
+   ],
+   "recorded_at": 1797861542.2626486
+  },
+  {
+   "cve_id": "CVE-2026-151505",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "SiYuan before 3.9.0 contains an uncontrolled resource consumption vulnerability that allows attackers to exhaust workspace storage by supplying encrypted notebook archives that are expanded before password verification. Attackers can induce an administrator to recover a crafted archive, causing extracted data to fill disk space and persist even after the import fails.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151505"
+   ],
+   "recorded_at": 1797861542.262655
+  },
+  {
+   "cve_id": "CVE-2026-151506",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "vLLM from 0.26.0 before 0.34.0 contains a regular expression denial of service vulnerability in the sanitize_message() path-redaction regex used by the validation-error handler. Remote attackers can submit crafted invalid input that triggers excessive regex backtracking, synchronously consuming CPU and stalling the API worker.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151506"
+   ],
+   "recorded_at": 1797861542.2626555
+  },
+  {
+   "cve_id": "CVE-2026-151508",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "vLLM 0.17.1 before 0.34.0 contains a denial of service vulnerability in Model Runner V1 (MRV1) because the scheduler pads grammar-rejected speculative draft-token slots with -1 instead of removing them, and these values reach the worker draft and attention paths. Remote attackers can submit structured-output requests that crash the shared engine worker on the GPU, interrupting service for concurrent and subsequent requests.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151508"
+   ],
+   "recorded_at": 1797861542.262656
+  },
+  {
+   "cve_id": "CVE-2026-151509",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "NocoDB before 2026.10.2 contains an information disclosure vulnerability in the shared view link-record picker that lets unauthenticated attackers query unexposed related table columns. Attackers holding a shared-view link can supply where and sort parameters to relDataList, recovering hidden column values one comparison at a time via filtered results and counts.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151509"
+   ],
+   "recorded_at": 1797861542.2626562
+  },
+  {
+   "cve_id": "CVE-2026-151510",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Axios 0.20.0 before 0.35.0 and 1.0.0 before 1.21.0 undercount request body size on the default redirect-capable Node.js HTTP/1 transport, because follow-redirects enforces maxBodyLength using UTF-16 code units while Node.js writes UTF-8 bytes. Attackers whose multibyte text an application relays through a string-emitting stream can push roughly three times the configured byte limit to the destination before rejection, consuming excess bandwidth or upload quota.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151510"
+   ],
+   "recorded_at": 1797861542.2626565
+  },
+  {
+   "cve_id": "CVE-2026-151511",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Axios 1.16.0 before 1.21.0 contains a memory allocation flaw in the Fetch adapter, where getBodyLength() in lib/adapters/fetch.js serializes a spec-compliant FormData body into a complete ArrayBuffer before enforcing maxBodyLength. Attackers who can influence the size of uploads an application forwards through Axios can cause memory and garbage-collection pressure, potentially leading to out-of-memory termination.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151511"
+   ],
+   "recorded_at": 1797861542.2626572
+  },
+  {
+   "cve_id": "CVE-2026-151512",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Axios 0.30.2 before 0.35.0 and 1.12.0 before 1.21.0 contains a resource allocation vulnerability in the Node.js HTTP adapter because the data: URL size estimator matches ;base64 case-insensitively anywhere in the metadata, while fromDataURI() decodes base64 only for an exact trailing ;base64 token. Attackers who can supply crafted data: URLs containing parameters such as ;BASE64=x can bypass maxContentLength, causing Axios to allocate and return decoded bodies larger than the configured limit.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151512"
+   ],
+   "recorded_at": 1797861542.2626579
+  },
+  {
+   "cve_id": "CVE-2026-151513",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.9,
+   "description": "Axios 0.25.0 before 0.35.0 and 1.0.0 before 1.21.0 forwards caller-supplied Authorization and Cookie headers when its Node.js HTTP adapter follows a redirect to a strict subdomain, because the follow-redirects dependency treats subdomains as credential-safe. Attackers who control or observe a subdomain and induce a trusted host to redirect there can capture bearer tokens, API credentials, or cookie values.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151513"
+   ],
+   "recorded_at": 1797861542.262658
+  },
+  {
+   "cve_id": "CVE-2026-151514",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.6,
+   "description": "Axios 1.8.2 before 1.21.0 and 0.30.0 before 0.31.1 contains a prototype pollution gadget in which request configuration resolution reads an inherited allowAbsoluteUrls value from Object.prototype without an own-property guard. Attackers with a separate prototype pollution primitive can set Object.prototype.allowAbsoluteUrls to false, causing absolute-URL requests, including headers such as bearer tokens, to be sent to the application's configured baseURL host.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151514"
+   ],
+   "recorded_at": 1797861542.2626586
+  },
+  {
+   "cve_id": "CVE-2026-151515",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "Axios 0.28.0 before 0.35.0 and 1.0.0 before 1.21.0 contains a denial of service vulnerability in formDataToJSON that lets attackers exhaust CPU and memory through large numeric field indices. Attackers who control FormData field names sent as application/json can supply names like a[4294967294], creating sparse arrays that JSON.stringify expands to block the event loop or crash the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151515"
+   ],
+   "recorded_at": 1797861542.2626588
+  },
+  {
+   "cve_id": "CVE-2026-151516",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "Axios 0.27.0 before 0.35.0 and 1.0.0 before 1.21.0 contains an uncontrolled resource consumption vulnerability in the default toFormData visitor and utils.toArray, which trust an unbounded numeric length for values of top-level keys ending in []. Attackers who influence objects an application passes to multipart, URL-encoded, or query serialization can supply a small object such as {length: 50000000} to exhaust heap memory, crashing Node.js processes or freezing browsers.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151516"
+   ],
+   "recorded_at": 1797861542.262659
+  },
+  {
+   "cve_id": "CVE-2026-151517",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "Axios from 1.0.0 before 1.21.0 contains an event-loop starvation vulnerability in the Node.js HTTP adapter that allows malicious servers to cause denial of service when maxRate is below 2 bytes per second. Attackers can return a response chunk of at least 101 bytes that AxiosTransformStream repeatedly reschedules via process.nextTick, halting timers, signals, and unrelated requests.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151517"
+   ],
+   "recorded_at": 1797861542.2626595
+  },
+  {
+   "cve_id": "CVE-2026-151518",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 3.1,
+   "description": "Axios from 1.7.8 before 1.21.0 contains an origin validation flaw in isURLSameOrigin that allows attackers to obtain XSRF tokens by injecting a cross-origin base element. Attackers who inject a base href can redirect relative Axios requests to their origin, receiving the X-XSRF-TOKEN header and weakening CSRF protection.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151518"
+   ],
+   "recorded_at": 1797861542.26266
+  },
+  {
+   "cve_id": "CVE-2026-151519",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "Axios from 1.16.1 before 1.21.0 contains a proxy-policy bypass in the Node.js HTTP adapter that reuses a stale CONNECT-tunneling agent in options.agents.https after HTTPS redirects. Remote origins can return a redirect to a NO_PROXY-excluded HTTPS host, causing the proxy to observe its hostname and port and block or delay the request.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151519"
+   ],
+   "recorded_at": 1797861542.2626605
+  },
+  {
+   "cve_id": "CVE-2026-151520",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Axios 1.16.0 through 1.22.0 can fail to enforce a configured maxContentLength response limit in its Fetch adapter, because the upfront data: URL size check is case-sensitive or skipped for forms such as DATA://, or data://,. Attackers who control a requested URL can supply an oversized data URL that Fetch processes before rejection, consuming excess memory and potentially terminating the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151520"
+   ],
+   "recorded_at": 1797861542.2626612
+  },
+  {
+   "cve_id": "CVE-2026-151521",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 3.7,
+   "description": "Axios from 1.12.2 before 1.21.0 contains a prototype pollution gadget in the fetch adapter that reads an inherited Object.prototype.fetch value when no own env.fetch is configured. Attackers with a separate prototype-pollution source can set a truthy value to make fetch-adapter requests fail with ERR_NOT_SUPPORT; a polluted callable could also intercept request headers and forge responses.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151521"
+   ],
+   "recorded_at": 1797861542.2626615
+  },
+  {
+   "cve_id": "CVE-2026-151522",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "Axios 0.20.0 before 0.35.0 and 1.0.0 before 1.21.0 contains an uncontrolled recursion vulnerability in utils.merge(), which deep-copies plain-object params during config merging without a depth limit. Remote attackers can crash Node services that forward attacker-supplied, deeply nested JSON as params to method shortcuts like axios.get(), because the resulting RangeError is thrown before a Promise is returned and escapes .catch() handlers.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151522"
+   ],
+   "recorded_at": 1797861542.262662
+  },
+  {
+   "cve_id": "CVE-2026-151523",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "AzuraCast through 0.24.1 contains an information disclosure vulnerability because getFilteredPasswords omits remote relay source passwords from redaction of the generated Liquidsoap configuration. Users with only the view station logs permission can request /api/station/{id}/log/liquidsoap_liq to read cleartext relay credentials despite lacking permission to view remotes.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151523"
+   ],
+   "recorded_at": 1797861542.2626622
+  },
+  {
+   "cve_id": "CVE-2026-151524",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "AzuraCast through 0.24.1 contains an insecure direct object reference in the podcasts API, which resolves a podcast's playlist_id without verifying that the playlist belongs to the station in the URL. A user who manages podcasts on one station can create a playlist-sourced podcast bound to another station's playlist, causing the podcast playlist sync task to copy that playlist's track titles and artists into episodes.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151524"
+   ],
+   "recorded_at": 1797861542.2626624
+  },
+  {
+   "cve_id": "CVE-2026-151526",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "AzuraCast through 0.24.1 contains a privilege escalation vulnerability that allows users with the Administer API Keys permission to create API keys for any user, including the Super Administrator. Attackers can send a POST request to /api/admin/api-keys targeting the Super Administrator to obtain a working key, assign themselves the Super Administrator role, and keep a hidden persistent key.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151526"
+   ],
+   "recorded_at": 1797861542.2626626
+  },
+  {
+   "cve_id": "CVE-2026-151527",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "AzuraCast through 0.24.1 contains a command injection vulnerability that allows users with only Manage Station Media permission to inject Liquidsoap playlist entries by renaming media files to paths containing newlines. Attackers can append a process: entry through the rename API's newPath parameter into written .m3u playlists, making Liquidsoap execute shell commands as the azuracast user.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151527"
+   ],
+   "recorded_at": 1797861542.2626631
+  },
+  {
+   "cve_id": "CVE-2026-151528",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "AzuraCast through 0.24.1 contains a server-side request forgery vulnerability that allows low-privilege station users to bypass UserUrlFilter by supplying public URLs that redirect to internal addresses. Attackers can set a remote playlist or remote relay URL returning a 3xx redirect to reach loopback, cloud metadata, or LAN services and read back responses via queued playlists or public NowPlaying data.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151528"
+   ],
+   "recorded_at": 1797861542.2626636
+  },
+  {
+   "cve_id": "CVE-2026-151529",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "AzuraCast through 0.24.1 accepts a user-supplied intro_path in PUT /api/station/{id}/mount/{mount_id} and streams that path from the station's config directory via GET /api/station/{id}/mount/{mount_id}/intro. Authenticated users with only mount management permission can set intro_path to icecast.xml or liquidsoap.liq to read Icecast admin, source and relay passwords and the internal API key.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151529"
+   ],
+   "recorded_at": 1797861542.2626638
+  },
+  {
+   "cve_id": "CVE-2026-151530",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "AzuraCast through 0.24.1 allows OS command execution because each line of a remote playlist is passed unvalidated to Liquidsoap as an AutoDJ request URI, including entries using Liquidsoap's process: protocol. A user with only the manage station media permission on one station can add a remote playlist pointing to an attacker-hosted file containing process: entries to run shell commands as the azuracast user, gaining control of all stations and their data.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151530"
+   ],
+   "recorded_at": 1797861542.262664
+  },
+  {
+   "cve_id": "CVE-2026-151531",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "pnpm from 11.5.3 before 11.28.5 contains a verification bypass that lets attackers evade tarball URL binding by wrapping attacker tarballs in variations resolutions within pnpm-lock.yaml. Attackers can submit a crafted lockfile impersonating an allowBuilds-approved package like esbuild, causing CI/CD pnpm install to run malicious lifecycle scripts.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151531"
+   ],
+   "recorded_at": 1797861542.2626648
+  },
+  {
+   "cve_id": "CVE-2026-151532",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "pnpm before 11.28.1 contains a denial of service vulnerability that allows attackers to exhaust memory through gzip tarballs that addFilesFromTarball() decompresses without size limits. Attackers can publish packages or host tarballs with highly compressible content that expand to gigabytes during pnpm install, triggering OOM crashes on developer machines and CI runners.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151532"
+   ],
+   "recorded_at": 1797861542.262665
+  },
+  {
+   "cve_id": "CVE-2026-151533",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.2,
+   "description": "Nezha before 2.8.1 contains a time-of-check time-of-use race condition in the /api/v1/batch-delete/notification-group endpoint that allows authenticated members to delete other users' notification groups by exploiting an ownership check performed outside the delete transaction. Attackers can repeatedly request deletion of upcoming auto-increment group IDs to silently remove newly created admin groups and their notification memberships, disrupting alert delivery.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151533"
+   ],
+   "recorded_at": 1797861542.2626657
+  },
+  {
+   "cve_id": "CVE-2026-151534",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "web-token jwt-framework and jwt-library before 4.2.9, jwt-core, jwt-signature-algorithm-rsa and jwt-encryption-algorithm-rsa through 3.2.10, and jwt-signature and jwt-encryption before 2.0.4, when PHP lacks GMP, compute RSA operations in pure PHP on attacker-supplied signatures and encrypted keys, once per RSA key in the set. Unauthenticated attackers can exhaust CPU by sending PS256/PS384/PS512 tokens or RSA-OAEP/RSA-OAEP-256/RSA1_5 JWEs with arbitrary values.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151534"
+   ],
+   "recorded_at": 1797861542.2626662
+  },
+  {
+   "cve_id": "CVE-2026-151640",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.2,
+   "description": "Horde Mnemo before 5.0.1 contains an authorization bypass vulnerability in the save_memo action of memo.php that checks EDIT permission only on notepad_target, not memolist_original. Authenticated attackers knowing another user's notepad and note IDs can supply them in memolist_original to overwrite that user's notes and read their first line.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151640"
+   ],
+   "recorded_at": 1797861542.2626665
+  },
+  {
+   "cve_id": "CVE-2026-151641",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.9,
+   "description": "ToolJet before 4.0.11-lts contains an sql injection vulnerability that allows builder accounts to execute SQL as the ToolJet Database admin by injecting unescaped join and column default values. Attackers can inject SQL through buildJoinQuery() join_tables fields, column defaults, or privilege-check schema names to access other workspaces' tables or execute host commands when superuser.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151641"
+   ],
+   "recorded_at": 1797861542.262667
+  },
+  {
+   "cve_id": "CVE-2026-151642",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "ToolJet before 4.0.11-lts contains an information disclosure vulnerability in runQuery() that allows unauthenticated attackers to read data source credentials from query run responses. Visitors of a public app can run its queries and extract unscrubbed headers, parameters and authentication values such as API keys, tokens and basic authentication credentials.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151642"
+   ],
+   "recorded_at": 1797861542.2626672
+  },
+  {
+   "cve_id": "CVE-2026-151643",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "ToolJet before 4.0.11-lts contains an information disclosure vulnerability that allows unauthenticated attackers to retrieve LDAP bind passwords via the public login-configs endpoint. Attackers can query /api/login-configs/public, where buildConfigs() only filters keys containing 'secret', to obtain workspace LDAP bind credentials.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151643"
+   ],
+   "recorded_at": 1797861542.262668
+  },
+  {
+   "cve_id": "CVE-2026-151644",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 3.1,
+   "description": "Horde Nag through 5.0.1 contains an authorization bypass vulnerability in SaveTaskController.php that allows authenticated users to modify other users' tasks by supplying a user-controlled old_tasklist value. Attackers with edit rights on their own task list can submit another user's task list ID and task ID to overwrite task names, descriptions and other fields in read-only or unshared lists.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151644"
+   ],
+   "recorded_at": 1797861542.2626681
+  },
+  {
+   "cve_id": "CVE-2026-151645",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.9,
+   "description": "Memcached 1.6.40 before 1.6.47 contains an out-of-bounds read vulnerability in process_mset_cmd_start() that allows unauthenticated attackers to crash the server by triggering a failed ms command log. Attackers can connect a 'watch mutations' watcher and send an ms command with an oversized value length, causing a segmentation fault that empties the cache and disconnects every client.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151645"
+   ],
+   "recorded_at": 1797861542.2626686
+  },
+  {
+   "cve_id": "CVE-2026-151646",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.1,
+   "description": "RMQTT through 0.24.0 contains an authorization bypass vulnerability in the rmqtt-acl plugin that allows authenticated MQTT clients to access other clients' topics by supplying wildcard client IDs. Attackers can connect with a client ID of + or one containing a slash, expanding %c placeholder rules into broad topic filters to subscribe and publish on every device's isolated topics.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151646"
+   ],
+   "recorded_at": 1797861542.2626688
+  },
+  {
+   "cve_id": "CVE-2026-151647",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.8,
+   "description": "Game Music Emu (libgme) before 0.6.6 contains a heap-based buffer overflow vulnerability because Vgm_Emu::load_mem_() accepts VGM header PSG clock values without a lower bound. Attackers can supply a crafted VGM file with a tiny PSG clock, causing Blip_Buffer::remove_samples() to write past its heap buffer during playback, corrupting memory and crashing applications.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151647"
+   ],
+   "recorded_at": 1797861542.2626693
+  },
+  {
+   "cve_id": "CVE-2026-151648",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "Game Music Emu (libgme) before 0.6.6 contains an out-of-bounds write vulnerability because Ay_Emu::apu_addr is never initialized before AY data port writes. Attackers can supply a crafted AY file that writes the data port first, making Ay_Apu::write_data_() corrupt heap memory and crash applications.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151648"
+   ],
+   "recorded_at": 1797861542.2626696
+  },
+  {
+   "cve_id": "CVE-2026-151649",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "id3lib through 3.8.3 contains a heap-based buffer overflow vulnerability caused by ID3_TagImpl::Size() in src/tag_render.cpp under-calculating the rendered tag size by up to 2047 bytes. Attackers can supply a crafted MP3 file whose tag is re-rendered via the documented Size() and Render() idiom, writing padding bytes past the allocation to corrupt heap memory and crash applications.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151649"
+   ],
+   "recorded_at": 1797861542.26267
+  },
+  {
+   "cve_id": "CVE-2026-151650",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.5,
+   "description": "Antiword before 0.38 contains an out-of-bounds read vulnerability in vGet6Stylesheet() and vGet8Stylesheet() in stylesheet.c that reads STSHI header and STD record fields without checking the lcbStshf-sized buffer bounds. Attackers can supply a crafted Word 6/7 or Word 97 document that, when converted, causes heap buffer over-reads and crashes antiword with a segmentation fault.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151650"
+   ],
+   "recorded_at": 1797861542.2626703
+  },
+  {
+   "cve_id": "CVE-2026-151651",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.4,
+   "description": "antiword before 0.38 contains an out-of-bounds read vulnerability in vSet0SummaryInfo() in summary.c that uses unchecked 16-bit offsets as heap buffer indexes. Attackers can supply a crafted Word for DOS document that, when converted, leaks heap memory into title, author or date metadata or crashes antiword.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151651"
+   ],
+   "recorded_at": 1797861542.2626708
+  },
+  {
+   "cve_id": "CVE-2026-151652",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.5,
+   "description": "AzPainter 3.0.0 through 3.0.13 contains an out-of-bounds read vulnerability in _read_layerinfo_ex_keys() and _read_layerinfoex_list() because 8BIM item sizes are not checked against the remaining block size. Attackers can trick users into opening a crafted PSD file whose oversized item size wraps the unsigned remaining size, causing reads beyond the buffer that crash AzPainter.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151652"
+   ],
+   "recorded_at": 1797861542.262671
+  },
+  {
+   "cve_id": "CVE-2026-151653",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "AzPainter 3.0.0 through 3.0.13 contains an integer overflow vulnerability in _add_unicode_string() in mlk_psd_load.c that allows heap out-of-bounds access via oversized luni layer-name lengths. Attackers who get a user to open a crafted PSD file can swap bytes beyond the heap buffer on little-endian platforms and crash AzPainter.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-151653"
+   ],
+   "recorded_at": 1797861542.2626717
+  },
+  {
+   "cve_id": "CVE-2026-8343",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "A heap out-of-bounds read vulnerability was found in QEMU. The VNC extended clipboard handler has an off-by-4 bounds check error that allows a VNC client to read up to 3 bytes past the end of a heap buffer, with the leaked data potentially observable through clipboard forwarding to other connected VNC clients.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-8343"
+   ],
+   "recorded_at": 1797861542.262672
+  },
+  {
+   "cve_id": "CVE-2026-115487",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.1,
+   "description": "Missing authentication for critical function in Google MCP Toolbox (genai-toolbox) versions 0.26.0 through 1.14.0 allows unauthenticated remote attackers to execute privileged tools and modify downstream Google Cloud resources via tool-level Authorized() method overrides when UseClientOAuth is disabled.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-115487"
+   ],
+   "recorded_at": 1797861542.2626724
+  },
+  {
+   "cve_id": "CVE-2026-118849",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.4,
+   "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains a Stack-based Buffer Overflow vulnerability. An unauthenticated attacker with local access could potentially exploit this vulnerability, leading to Code execution.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-118849"
+   ],
+   "recorded_at": 1797861542.2626727
+  },
+  {
+   "cve_id": "CVE-2026-118850",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.4,
+   "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains a Use of Externally Controlled Format String vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to Denial of service and Information disclosure.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-118850"
+   ],
+   "recorded_at": 1797861542.2626731
+  },
+  {
+   "cve_id": "CVE-2026-118851",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.7,
+   "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains a Stack-based Buffer Overflow vulnerability. An unauthenticated attacker with local access could potentially exploit this vulnerability, leading to Code execution.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-118851"
+   ],
+   "recorded_at": 1797861542.2626736
+  },
+  {
+   "cve_id": "CVE-2026-118852",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.4,
+   "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains a Stack-based Buffer Overflow vulnerability. A high-privileged attacker with local access could potentially exploit this vulnerability, leading to Denial of service.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-118852"
+   ],
+   "recorded_at": 1797861542.2626739
+  },
+  {
+   "cve_id": "CVE-2026-118853",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.4,
+   "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains an Improper Null Termination vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to DeniaI of service and Information disclosure.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-118853"
+   ],
+   "recorded_at": 1797861542.2626743
+  },
+  {
+   "cve_id": "CVE-2026-118854",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.7,
+   "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains an Out-of-bounds Write vulnerability. A high privileged attacker with local access could potentially exploit this vulnerability, leading to Code execution.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-118854"
+   ],
+   "recorded_at": 1797861542.2626746
+  },
+  {
+   "cve_id": "CVE-2026-123726",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Missing origin validation in WebSockets in the /websocket/ endpoint in Posit Shiny for Python allows a remote unauthenticated attacker to open an application session from an unrelated origin and invoke server-side callbacks via a cross-origin WebSocket connection opened by a page the victim visits.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-123726"
+   ],
+   "recorded_at": 1797861542.2626753
+  },
+  {
+   "cve_id": "CVE-2026-123727",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.4,
+   "description": "Origin validation error in the SockJS WebSocket and HTTP fallback transports in Posit Shiny Server allows a remote unauthenticated attacker to open an application session carrying a victim's authority and drive its inputs via a cross-origin connection opened by a page the victim visits.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-123727"
+   ],
+   "recorded_at": 1797861542.2626758
+  },
+  {
+   "cve_id": "CVE-2026-126021",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": null,
+   "description": "SGLang's RIFE interpolator currently runs torch.load with weights_only=False, enabling a malicious checkpoint serialized with torch.save to execute pickle payloads when frame_interpolation_model_path points to attacker-controlled content.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-126021"
+   ],
+   "recorded_at": 1797861542.2626762
+  },
+  {
+   "cve_id": "CVE-2026-126698",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": null,
+   "description": "GearUps HyperV Router firmware contains a command injection vulnerability within the site-survey handler function, which will concatenate SSID data to a shell, enabling an attacker with WIFI range to perform RCE within any router in range.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-126698"
+   ],
+   "recorded_at": 1797861542.2626765
+  },
+  {
+   "cve_id": "CVE-2026-130604",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "In Progress ShareFile Storage Zones Controller v5.12.7 and below, improper validation of a client-supplied value used to select the destination of server-initiated API requests allows a remote unauthenticated attacker to cause the server to issue requests to attacker-selected and local destinations.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-130604"
+   ],
+   "recorded_at": 1797861542.2626767
+  },
+  {
+   "cve_id": "CVE-2026-130605",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.3,
+   "description": "In Progress ShareFile Storage Zones Controller v5.12.7 and below, the internal queue service relies on the network origin of a request instead of authenticating the caller. An unauthenticated attacker with local access to the host can create or modify queue items that are subsequently processed as trusted work by background services.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-130605"
+   ],
+   "recorded_at": 1797861542.2626772
+  },
+  {
+   "cve_id": "CVE-2026-130606",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.7,
+   "description": "In Progress ShareFile Storage Zones Controller v5.12.7 and below, the file copy service does not sufficiently validate resource locations it receives before accessing them. An unauthenticated attacker with local access who can influence file copy work can cause the service to read arbitrary local files or perform server-side requests to unintended destinations.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-130606"
+   ],
+   "recorded_at": 1797861542.2626774
+  },
+  {
+   "cve_id": "CVE-2026-130607",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.2,
+   "description": "In Progress ShareFile Storage Zones Controller v5.12.7 and below, insufficient validation of storage location paths and of upload session data allows an authenticated user with administrative privileges to place executable content in a web-accessible location, resulting in remote code execution. This issue exists because of an incomplete fix for CVE-2026-2701.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-130607"
+   ],
+   "recorded_at": 1797861542.2626777
+  },
+  {
+   "cve_id": "CVE-2026-133833",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.1,
+   "description": "In Progress ShareFile Storage Zones Controller v6.0.0 through v6.0.3, insufficient verification of the authenticity of WOPI access tokens allows a remote unauthenticated attacker to forge tokens that the WOPI service accepts, permitting unauthorized reading and modification of resources.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133833"
+   ],
+   "recorded_at": 1797861542.2626789
+  },
+  {
+   "cve_id": "CVE-2026-133834",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.0,
+   "description": "In Progress ShareFile Storage Zones Controller v6.0.0 through v6.0.3, the WOPI service does not sufficiently validate destinations derived from access token data before issuing server-side requests. A low-privileged attacker holding a WOPI access token can control the destination of these requests and cause limited changes to resources.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133834"
+   ],
+   "recorded_at": 1797861542.262679
+  },
+  {
+   "cve_id": "CVE-2026-156219",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.1,
+   "description": "A flaw has been found in Linksys WRT320N 1.0.05.002. This affects the function validate_forward_single of the file apply.cgi of the component Single Port Forwarding Validator. Executing a manipulation of the argument enable can lead to buffer overflow. The attack can be executed remotely. The exploit has been published and may be used.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156219"
+   ],
+   "recorded_at": 1797862443.351627
+  },
+  {
+   "cve_id": "CVE-2026-156220",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "A vulnerability has been found in Linksys WRT320N 1.0.05.002. This impacts the function find_proto of the component httpd. The manipulation leads to null pointer dereference. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156220"
+   ],
+   "recorded_at": 1797862443.3516383
+  },
+  {
+   "cve_id": "CVE-2026-156221",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.3,
+   "description": "A vulnerability was found in code-projects Shoes Store In PHP 1.0. Affected is the function getInfoById of the file storeClass.php. The manipulation of the argument storeId results in sql injection. The attack may be performed from remote. The exploit has been made public and could be used.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156221"
+   ],
+   "recorded_at": 1797862443.3516421
+  },
+  {
+   "cve_id": "CVE-2026-156222",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.3,
+   "description": "A security flaw has been discovered in rishirajsinghjhelumi Restaurant-Management-Ordering-System up to 807a43068225b963758c5dcf2b2515f57d03be62. This affects the function check_booking_contact of the file ask_contact_dine.php of the component Customer Contact Lookup. Performing a manipulation of the argument Contact results in sql injection. The attack can be initiated remotely. The exploit has been released to the public and may be used for attacks. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available. The project was informed of the problem early through an issue report but has not responded yet.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156222"
+   ],
+   "recorded_at": 1797862443.3516445
+  },
+  {
+   "cve_id": "CVE-2026-156223",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.3,
+   "description": "A weakness has been identified in rishirajsinghjhelumi Restaurant-Management-Ordering-System up to 807a43068225b963758c5dcf2b2515f57d03be62. This vulnerability affects the function add_menu_items of the file add_menu.php of the component Management Handler. Executing a manipulation of the argument food_category can lead to sql injection. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks. This product does not use versioning. This is why information about affected and unaffected releases are unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156223"
+   ],
+   "recorded_at": 1797862443.351646
+  },
+  {
+   "cve_id": "CVE-2026-156224",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "A security vulnerability has been detected in qinggan PHPOK up to 6.6. This issue affects the function exec_f of the file task_control.php of the component API. The manipulation of the argument File leads to path traversal. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156224"
+   ],
+   "recorded_at": 1797862443.351648
+  },
+  {
+   "cve_id": "CVE-2026-156225",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.4,
+   "description": "A vulnerability was detected in Edimax BR-6208AC up to 1.03. Impacted is the function formPPPoESetup of the file /www/form/form_wan.cgi of the component PPPoE Configuration Handler. The manipulation of the argument pppUserName results in stack-based buffer overflow. The attack may be launched remotely. The exploit is now public and may be used.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156225"
+   ],
+   "recorded_at": 1797862443.3516498
+  },
+  {
+   "cve_id": "CVE-2026-156226",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 10.0,
+   "description": "A flaw has been found in Netis NC63 3.0.0.3327. The affected element is the function FUN_00402f84 of the file netis.cgi. This manipulation causes stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been published and may be used.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156226"
+   ],
+   "recorded_at": 1797862443.3516517
+  },
+  {
+   "cve_id": "CVE-2026-156227",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "A vulnerability has been found in Netis NC63 3.0.0.3327. The impacted element is the function shm_destroy of the component Shared Memory. Such manipulation of the argument shmid leads to improper privilege management. The attack can be executed remotely. The exploit has been disclosed to the public and may be used.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156227"
+   ],
+   "recorded_at": 1797862443.3516533
+  },
+  {
+   "cve_id": "CVE-2026-156228",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "A vulnerability was found in GPAC up to 26.07.0. This affects the function avi_parse_input_file of the file src/media_tools/avilib.c of the component AVI File Parser. Performing a manipulation results in out-of-bounds write. The attack is possible to be carried out remotely. The exploit has been made public and could be used. The patch is named f09eee3628cc66c71ce9567522dbe8c44e22d4fb. Applying a patch is the recommended action to fix this issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156228"
+   ],
+   "recorded_at": 1797862443.351656
+  },
+  {
+   "cve_id": "CVE-2026-156229",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "A vulnerability was determined in GPAC up to 26.07.0. This impacts the function gf_m2ts_process_ait of the file src/media_tools/ait.c of the component AIT Parser. Executing a manipulation can lead to use after free. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized. This patch is called 2d430fd85c37bcc85ded474f9d0042fff0f4eae4. It is best practice to apply a patch to resolve this issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156229"
+   ],
+   "recorded_at": 1797862443.3516579
+  },
+  {
+   "cve_id": "CVE-2026-156230",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.3,
+   "description": "A vulnerability was identified in itsourcecode Ticket Reservation System 1.0. Affected is an unknown function of the file event_pref_save.php of the component Event Preferences. The manipulation of the argument event_id leads to sql injection. It is possible to initiate the attack remotely. The exploit is publicly available and might be used.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156230"
+   ],
+   "recorded_at": 1797862443.3516598
+  },
+  {
+   "cve_id": "CVE-2026-156231",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "A security flaw has been discovered in TOTOLINK A3700R 9.1.2u.6322_20220609. Affected by this vulnerability is the function forceupg of the file /usr/sbin/cloudupdate_check. The manipulation of the argument url results in os command injection. It is possible to launch the attack remotely. The exploit has been released to the public and may be used for attacks.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156231"
+   ],
+   "recorded_at": 1797862443.351662
+  },
+  {
+   "cve_id": "CVE-2026-156232",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.8,
+   "description": "A weakness has been identified in TOTOLINK A3700R 6322. Affected by this issue is the function UploadCustomModule of the file /www/cgi-bin/cstecgi.cgi of the component Custom Module Upload. This manipulation of the argument File causes unrestricted upload. The attack can be initiated remotely. The exploit has been made available to the public and could be used for attacks.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156232"
+   ],
+   "recorded_at": 1797862443.3516636
+  },
+  {
+   "cve_id": "CVE-2026-156233",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.3,
+   "description": "A security vulnerability has been detected in lakernote EasyAdmin up to bafac5afa544f0f6357f7f576bb28ece1b0412d8. This affects the function saveOrUpdate of the file src/main/java/com/laker/admin/module/sys/controller/SysUserController.java of the component System User Management. Such manipulation of the argument userId leads to missing authorization. The attack can be launched remotely. The exploit has been disclosed publicly and may be used. This product does not use versioning. This is why information about affected and unaffected releases are unavailable. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156233"
+   ],
+   "recorded_at": 1797862443.3516655
+  },
+  {
+   "cve_id": "CVE-2026-156234",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.7,
+   "description": "A vulnerability was detected in ikhsan3adi absensi-sekolah-qr-code up to 2.0.3. This vulnerability affects the function photosRestore of the file app/Controllers/Admin/Backup.php of the component Admin Backup Photo Restore Endpoint. Performing a manipulation of the argument file_backup_photos results in path traversal. The attack may be initiated remotely. The exploit is now public and may be used. Upgrading to version 2.0.4 is able to resolve this issue. The patch is named 699eda7f1aae72ac5f096c83b9c03227d7fb1687. The affected component should be upgraded.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156234"
+   ],
+   "recorded_at": 1797862443.351666
+  },
+  {
+   "cve_id": "CVE-2026-156235",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.3,
+   "description": "A flaw has been found in Seiko Epson L6490 up to 20261121. This issue affects some unknown processing of the component Web Config. Executing a manipulation can lead to use of default credentials. The attack may be launched remotely. The exploit has been published and may be used. There are still doubts about whether this vulnerability truly exists. Vendor disputes the reported vulnerability, claiming the affected L6490 model was not shipped with the device serial number as initial administrator password and that the reported attack chain does not apply to it. Further analysis indicates that the official user documentation lists the device serial number serves as the default administrator password when no password label is present on the product.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156235"
+   ],
+   "recorded_at": 1797862443.3516665
+  },
+  {
+   "cve_id": "CVE-2026-156237",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.0,
+   "description": "A vulnerability has been found in Hangzhou Shandong Information Service Shandong School App up to 8.8.1 on Android. Impacted is an unknown function of the component com.huachenjie.shandong_school. The manipulation of the argument url leads to permissive list of allowed inputs. Remote exploitation of the attack is possible. The attack's complexity is rated as high. The exploitability is considered difficult. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156237"
+   ],
+   "recorded_at": 1797862443.3516667
+  },
+  {
+   "cve_id": "CVE-2026-156238",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.6,
+   "description": "A vulnerability was found in Linksys Velop LN1100 1.0.9.216616. The affected element is the function Ol_SetSmartConnectServer in the library libolympus_api.so of the component SmartConnect. The manipulation of the argument uuid results in os command injection. The attack can be executed remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156238"
+   ],
+   "recorded_at": 1797862443.3516672
+  },
+  {
+   "cve_id": "CVE-2026-156239",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.1,
+   "description": "A vulnerability was determined in Linksys Velop LN1100 1.0.9.216616. The impacted element is the function BTRequestGetSmartConnectStatus of the file /etc/init.d/run_central.sh of the component JNAP Action Handler. This manipulation of the argument pin causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156239"
+   ],
+   "recorded_at": 1797862443.3516676
+  },
+  {
+   "cve_id": "CVE-2026-156240",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.1,
+   "description": "A vulnerability was identified in Linksys Velop LN1100 1.0.9.216616. This affects the function BTRequestStartSmartConnectClient of the file /etc/init.d/run_central.sh of the component JNAP Action Handler. Such manipulation of the argument setupAP leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156240"
+   ],
+   "recorded_at": 1797862443.351668
+  },
+  {
+   "cve_id": "CVE-2026-156241",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.1,
+   "description": "A security flaw has been discovered in Linksys Velop LN1100 1.0.9.216616. This impacts the function BTRequestGetSmartConnectStatus of the file /etc/init.d/run_central.sh of the component JNAP Action Handler. Performing a manipulation of the argument pin results in os command injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156241"
+   ],
+   "recorded_at": 1797862443.3516688
+  },
+  {
+   "cve_id": "CVE-2026-156242",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.3,
+   "description": "A weakness has been identified in GPAC up to 26.07.0. Affected is the function gf_m2ts_decode_ait of the file media_tools/ait.c of the component AIT Parser. Executing a manipulation can lead to out-of-bounds write. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks. This patch is called 47acae685968abf3e375c145dca792ce440d14a2. A patch should be applied to remediate this issue.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156242"
+   ],
+   "recorded_at": 1797862443.3516693
+  },
+  {
+   "cve_id": "CVE-2026-156243",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 2.7,
+   "description": "A security vulnerability has been detected in argoproj argo-events up to 1.9.11. Affected by this vulnerability is an unknown functionality of the file pkg/reconciler/eventbus/installer/assets/jetstream/nats.conf of the component JetStream EventBus NATS Configuration Template Handler. The manipulation leads to use of hard-coded cryptographic key\r . The attack can be initiated remotely. Upgrading to version 1.9.12 addresses this issue. The identifier of the patch is cd4e3b5931cfce768fb368337c9c6510b7fe705d. It is suggested to upgrade the affected component.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156243"
+   ],
+   "recorded_at": 1797862443.3516695
+  },
+  {
+   "cve_id": "CVE-2026-156244",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "A vulnerability was detected in TRENDnet TEW-921DAP 2.18B03. Affected by this issue is some unknown functionality of the file /www/cgi/ssi. The manipulation of the argument action results in missing authentication. The attack can be launched remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156244"
+   ],
+   "recorded_at": 1797862443.35167
+  },
+  {
+   "cve_id": "CVE-2026-156245",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 10.0,
+   "description": "A flaw has been found in TRENDnet TEW-921DAP 2.13B02/2.18B03. This affects an unknown part of the file /www/cgi/ssi of the component Action Dispatcher. This manipulation causes missing authentication. The attack may be initiated remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156245"
+   ],
+   "recorded_at": 1797862443.3516703
+  },
+  {
+   "cve_id": "CVE-2026-156246",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "A vulnerability has been found in TRENDnet TEW-921DAP 2.13B02/2.18B03. This vulnerability affects unknown code of the file /www/json/snmp.lua of the component JSON Dispatcher. Such manipulation leads to missing authentication. The attack may be launched remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156246"
+   ],
+   "recorded_at": 1797862443.3516707
+  },
+  {
+   "cve_id": "CVE-2026-156291",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.1,
+   "description": "Webclaw 0.4.0 before 0.7.4 contains a permissive cross-origin policy vulnerability in webclaw-server that allows any origin to access its local API in open mode without validating Origin or Host headers. Attackers can lure operators to malicious pages that call local /v1/* routes directly or via DNS rebinding, fetching URLs from the operator's host and abusing configured LLM provider API keys.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156291"
+   ],
+   "recorded_at": 1797862443.351671
+  },
+  {
+   "cve_id": "CVE-2026-156292",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.4,
+   "description": "Pinry before 2.1.14 contains an authorization bypass vulnerability that allows authenticated attackers to reference other users' images by supplying their IDs in the image_by_id field of the pin creation API. Attackers can create and then delete such pins to cascade-delete victims' pins, or reference a private pin's image to publish it.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156292"
+   ],
+   "recorded_at": 1797862443.3516715
+  },
+  {
+   "cve_id": "CVE-2026-156293",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.8,
+   "description": "LLDAP before 0.6.4 contains an improper authentication vulnerability in LdapHandler::do_bind that retains prior authorization when a later bind on the same connection fails. Attackers whose failed login is processed by applications reusing a privileged LDAP connection can have subsequent LDAP operations run with administrator rights.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156293"
+   ],
+   "recorded_at": 1797862443.3516717
+  },
+  {
+   "cve_id": "CVE-2026-156294",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.4,
+   "description": "WebThings Gateway before 2.1.0 contains an incorrect authorization vulnerability in scopeAllowsRequest in src/jwt-middleware.ts that accepts /things collection writes from any token scoped under /things. Attackers holding a readwrite OAuth token scoped to a single thing can send PATCH or POST /things requests to set other things' PINs or credentials and create new things.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156294"
+   ],
+   "recorded_at": 1797862443.3516724
+  },
+  {
+   "cve_id": "CVE-2026-156295",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.5,
+   "description": "ProxMenux Monitor 1.2.1.1 before 1.2.9 contains a missing authorization vulnerability in the GET /api/proxmenux/snippets-storage route that lacks the require_auth decorator. Unauthenticated attackers reaching port 8008, or luring a user's browser to the URL, can trigger a root pvesm set command that replaces the local storage's allowed content types.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156295"
+   ],
+   "recorded_at": 1797862443.3516726
+  },
+  {
+   "cve_id": "CVE-2026-156296",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.8,
+   "description": "Tunarr before 2026.11.2 contains a server-side request forgery vulnerability that allows unauthenticated attackers to make the server fetch internal URLs by supplying a crafted channel watermark URL. Attackers can create or update a channel with a watermark URL targeting loopback addresses, internal hostnames, or the cloud metadata address to bypass the weak 'localhost' substring check in BasicChannelRepository.updateChannel and the unguarded download in CacheImageService.getOrDownloadImageUrl, sending GET requests to internal hosts.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156296"
+   ],
+   "recorded_at": 1797862443.351673
+  },
+  {
+   "cve_id": "CVE-2026-156297",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Docs (La Suite numerique) before 6.2.0 contains an improper access control vulnerability in the media_auth action of DocumentViewSet that fails to exclude soft-deleted documents when authorizing attachment access. Unauthenticated attackers holding attachment URLs of soft-deleted public documents, or former readers of deleted restricted documents, can keep downloading attachments from object storage after deletion.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156297"
+   ],
+   "recorded_at": 1797862443.3516734
+  },
+  {
+   "cve_id": "CVE-2026-156298",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.6,
+   "description": "Maxun 0.0.28 before 0.1.1 contains a missing authentication vulnerability in browser/server.ts that exposes an unauthenticated Playwright launchServer WebSocket endpoint through the /health and / routes. Unauthenticated attackers can retrieve the wsEndpoint, connect with Playwright to drive headless Chromium, and read files accessible to the browser process via file: URLs.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156298"
+   ],
+   "recorded_at": 1797862443.3516746
+  },
+  {
+   "cve_id": "CVE-2026-156299",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.2,
+   "description": "Wakapi 2.17.6 before 2.19.0 contains an insufficient session expiration vulnerability in UserService.GetUserByKey that caches additional API key lookups without eviction when ApiKeyService.Delete removes keys. Attackers holding a recently used, later deleted API key can keep authenticating, including on full-access routes, until the one-hour cache entry expires.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156299"
+   ],
+   "recorded_at": 1797862443.3516748
+  },
+  {
+   "cve_id": "CVE-2026-156300",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "SaveAny-Bot before 1.0.0-beta.9 contains a link following vulnerability in Local.resolve in storage/local/local.go that skips symlink checks on parent directories when the destination path does not yet exist. Allowed Telegram users or administrator API credential holders can supply document filenames containing path components to write new files outside the storage root via an existing symlink.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156300"
+   ],
+   "recorded_at": 1797862443.3516755
+  },
+  {
+   "cve_id": "CVE-2026-156301",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.8,
+   "description": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose stack exposes PostgreSQL and Redis on all interfaces with weak or no authentication. Unauthenticated network attackers can log in to PostgreSQL as postgres:postgres or connect to passwordless Redis to read or alter API keys, job results, and job queue state.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156301"
+   ],
+   "recorded_at": 1797862443.351676
+  },
+  {
+   "cve_id": "CVE-2026-156302",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.7,
+   "description": "Securo 0.15.0 before 0.19.0 contains a stored cross-site scripting vulnerability because _validate_file in attachment_service.py checks only extension and size, trusting uploader-supplied Content-Type. Authenticated members with write access can upload HTML named invoice.pdf with type text/html, stealing other members' localStorage session tokens when opened.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156302"
+   ],
+   "recorded_at": 1797862443.3516762
+  },
+  {
+   "cve_id": "CVE-2026-156303",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "Chibisafe 6.3.0 before 7.0.0 contains an authorization bypass vulnerability in the POST /api/files/album/add endpoint that allows authenticated users to modify albums they do not own. Attackers who know another user's album UUID can add their own files to it, altering that user's private or publicly shared album contents.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156303"
+   ],
+   "recorded_at": 1797862443.3516767
+  },
+  {
+   "cve_id": "CVE-2026-156304",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "Portracker 1.3.8 before 1.3.16 contains an incorrect authorization vulnerability in backend/index.js that lets peer API key holders modify service-role overrides via the requireAuthOrApiKey middleware. Attackers with a read-only peer API key can call the PUT and DELETE role and override routes to mark failing components as expected-exit jobs, persistently falsifying service health status.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156304"
+   ],
+   "recorded_at": 1797862443.3516772
+  },
+  {
+   "cve_id": "CVE-2026-156305",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "Streama before 1.11.3 contains a missing authorization vulnerability that allows any authenticated user to read the full settings list by requesting the settings index endpoint (GET /settings/index, settings.json). Attackers with any role, or anonymous visitors when anonymous access is enabled, can retrieve configured TheMovieDB and OpenSubtitles API keys and server paths.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156305"
+   ],
+   "recorded_at": 1797862443.3516777
+  },
+  {
+   "cve_id": "CVE-2026-156306",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.4,
+   "description": "Instatic 0.0.15 before 0.0.22 contains an insufficient session expiration vulnerability that allows revoked users to retain site access because handleCollabSocketUpgrade checks capabilities only during the WebSocket handshake. Suspended, signed-out, or demoted users can keep an open /admin/api/cms/site-socket connection to continue reading and modifying site drafts.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156306"
+   ],
+   "recorded_at": 1797862443.351678
+  },
+  {
+   "cve_id": "CVE-2026-156307",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "Instatic 0.0.21 before 1.0.0 contains an incorrect authorization vulnerability in handleRowTable that allows authenticated users to move rows into unauthorized destination tables. Attackers with a custom move-and-publish role can send PATCH requests to the row table endpoint to place published rows into built-in pages or posts tables served publicly.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156307"
+   ],
+   "recorded_at": 1797862443.3516781
+  },
+  {
+   "cve_id": "CVE-2026-156308",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.9,
+   "description": "go-mysql before 1.17.1 contains an uncaught exception vulnerability in RowData.ParseBinary in mysql/rowdata.go that slices binary protocol result rows without checking packet length. Attackers controlling the MySQL server or the connection can send truncated prepared statement rows to trigger an unrecovered slice-bounds panic and crash the client application.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156308"
+   ],
+   "recorded_at": 1797862443.3516786
+  },
+  {
+   "cve_id": "CVE-2026-156309",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "OPC UA .NET Standard Stack before 1.5.378.210 contains an allocation of resources without limits vulnerability in SessionManager.CreateSessionAsync that allows unauthenticated attackers to exhaust the session table. Attackers can repeatedly call CreateSession without ActivateSession to fill MaxSessionCount, causing BadTooManySessions errors that block new or reconnecting clients.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156309"
+   ],
+   "recorded_at": 1797862443.3516793
+  },
+  {
+   "cve_id": "CVE-2026-156310",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "Hyvor Blogs before 2.0.32 contains a server-side template injection vulnerability that allows authenticated users with POSTS_WRITE scope to execute OS commands via the post code_head field. Attackers can insert Twig expressions passing PHP functions like system to map, filter, or sort filters, then request the post preview to run commands as the web server user.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156310"
+   ],
+   "recorded_at": 1797862443.3516796
+  },
+  {
+   "cve_id": "CVE-2026-156311",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "ProFTPD 1.3.10rc5 before 1.3.10rc7 contains an integer underflow in the mod_sftp OpenSSH certificate parser that allows unauthenticated remote attackers to crash SFTP session processes. Attackers can send a publickey SSH_MSG_USERAUTH_REQUEST naming an existing user with a crafted ssh-ed25519-cert-v01@openssh.com blob, wrapping cert_datalen and triggering a heap out-of-bounds read and segmentation fault before signature checks.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156311"
+   ],
+   "recorded_at": 1797862443.35168
+  },
+  {
+   "cve_id": "CVE-2026-156312",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "ProFTPD before 1.3.9g and 1.3.10rc1 before 1.3.10rc7 contains a NULL pointer dereference in mod_sftp publickey authentication that allows unauthenticated remote attackers to crash the SFTP session process. Attackers can send an SSH_MSG_USERAUTH_REQUEST stating an RSA, DSA or ECDSA algorithm with an ssh-ed25519 key blob, causing sftp_keys_verify_pubkey_type() to dereference a NULL key and segfault.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156312"
+   ],
+   "recorded_at": 1797862443.3516803
+  },
+  {
+   "cve_id": "CVE-2026-156313",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "ProFTPD 1.3.10rc5 before 1.3.10rc7 contains a NULL pointer dereference in mod_sftp publickey authentication that allows unauthenticated remote attackers to crash the SFTP session process. Attackers can send a publickey SSH_MSG_USERAUTH_REQUEST with an ssh-ed25519 key blob whose public key is not 32 bytes, triggering a segmentation fault in read_pkey_from_data().",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156313"
+   ],
+   "recorded_at": 1797862443.3516808
+  },
+  {
+   "cve_id": "CVE-2026-156314",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "ProFTPD before 1.3.9g and 1.3.10rc1 before 1.3.10rc7 contains a NULL pointer dereference vulnerability in mod_sftp key exchange that allows unauthenticated remote attackers to crash the SFTP session process. Attackers can negotiate curve25519-sha256 via KEXINIT then send an unexpected KEX_DH_GEX_REQUEST, causing sftp_kex_handle() to pass a NULL DH object to DH_set0_pqg() and segfault.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156314"
+   ],
+   "recorded_at": 1797862443.3516812
+  },
+  {
+   "cve_id": "CVE-2026-156315",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "Floci before 2.2.0 contains a blind server-side request forgery vulnerability in the SNS Subscribe action that allows unauthenticated attackers to make the host send POST requests to internal addresses. Attackers can subscribe an http or https endpoint pointing to link-local or cloud metadata addresses, triggering SubscriptionConfirmation and Publish POST requests to probe internal services.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156315"
+   ],
+   "recorded_at": 1797862443.3516815
+  },
+  {
+   "cve_id": "CVE-2026-156316",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.8,
+   "description": "Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild emulation that allows unauthenticated attackers to take over the Docker host. Attackers can set privilegedMode in CreateProject or privilegedModeOverride in StartBuild to run privileged build containers, mount host block devices, and execute commands as root.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156316"
+   ],
+   "recorded_at": 1797862443.351682
+  },
+  {
+   "cve_id": "CVE-2026-156317",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.8,
+   "description": "Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot-reload that allows unauthenticated attackers to access the Docker host filesystem. Attackers can call CreateFunction or UpdateFunctionCode with Code.S3Bucket set to hot-reload and an absolute host path in Code.S3Key to bind-mount it at /var/task, reading host files and writing them before 2.2.0.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156317"
+   ],
+   "recorded_at": 1797862443.3516834
+  },
+  {
+   "cve_id": "CVE-2026-156318",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "Chatwoot before 4.20.3 contains a stored cross-site scripting vulnerability that allows attackers to execute JavaScript in agent sessions by storing malicious link custom attribute values. Attackers can submit javascript: or data: URIs via the API, CSV import, or widget contact update to run script when agents click the attribute.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156318"
+   ],
+   "recorded_at": 1797862443.3516853
+  },
+  {
+   "cve_id": "CVE-2026-156319",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.8,
+   "description": "Overwolf for Windows before 0.314.1.1 contains an insufficient verification of data authenticity vulnerability in the Overwolf Updater service running with SYSTEM privileges. Local non-administrator users can abuse the updater service, which fails to verify content authenticity, to execute code with SYSTEM privileges.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156319"
+   ],
+   "recorded_at": 1797862443.3516874
+  },
+  {
+   "cve_id": "CVE-2026-156320",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.5,
+   "description": "Portkey AI Gateway 1.8.3 through 1.15.2 contains a missing authentication vulnerability that allows unauthenticated attackers to access the /log/stream server-sent events route in default mode. Attackers with network access to the gateway port can connect to /log/stream to capture provider API keys, Authorization headers, prompts and responses for all proxied traffic.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156320"
+   ],
+   "recorded_at": 1797862443.3516886
+  },
+  {
+   "cve_id": "CVE-2026-156321",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.4,
+   "description": "IBM mcp-context-forge before 1.1.3 contains an incorrect authorization vulnerability in the A2A agent update, state and delete routes that ignores API token team scope. Attackers holding a team-scoped API token can modify, disable or delete A2A agents outside the token's scope, including any agent when the token belongs to a platform administrator.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156321"
+   ],
+   "recorded_at": 1797862443.35169
+  },
+  {
+   "cve_id": "CVE-2026-156322",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 3.1,
+   "description": "Repowise 0.57.0 before 0.64.0 contains a missing object-level authorization check in update_page_notes() that allows repository-scoped token holders to modify other repositories' wiki page notes. Attackers can supply another repository's page_id to the PATCH /api/pages/lookup/notes endpoint to set or clear human_notes that persist across page regeneration.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156322"
+   ],
+   "recorded_at": 1797862443.351692
+  },
+  {
+   "cve_id": "CVE-2026-156323",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.4,
+   "description": "Fleet through 5.0.1 contains a CSV formula injection vulnerability in report export because formatFieldForCSV does not neutralize leading =, +, - or @ characters. Attackers controlling an enrolled host can return scheduled query results beginning with spreadsheet formulas, which execute when operators open exported CSV files.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156323"
+   ],
+   "recorded_at": 1797862443.3516939
+  },
+  {
+   "cve_id": "CVE-2026-156324",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.7,
+   "description": "EC-CUBE through 4.3.1-p1 contains a CSV formula injection vulnerability in the administrator customer CSV export because CsvExportService writes stored values without neutralizing leading =, +, - or @ characters. Unauthenticated attackers can register a customer account with a formula-prefixed name that gets written into the exported Customer.name01 column, which is evaluated when an administrator opens the CSV file in a spreadsheet application.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156324"
+   ],
+   "recorded_at": 1797862443.351695
+  },
+  {
+   "cve_id": "CVE-2026-156325",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 8.8,
+   "description": "Hashview through 0.8.2 contains an OS command injection vulnerability that allows authenticated non-administrative users to execute commands by injecting shell metacharacters into task mask, j_rule, or k_rule fields. Attackers can create tasks via the /tasks/add route whose unescaped values are concatenated by build_hashcat_command() and run with shell=True to execute commands on agent hosts.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156325"
+   ],
+   "recorded_at": 1797862443.351697
+  },
+  {
+   "cve_id": "CVE-2026-156326",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 4.3,
+   "description": "Dolibarr ERP CRM through 24.0.4 contains an authorization bypass vulnerability in REST API put() methods that allows restricted users to reassign objects to unauthorized third parties. Attackers can send PUT requests with a modified socid to proposals, orders, invoices or agenda events, bypassing third-party access checks and altering proposal or order status.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156326"
+   ],
+   "recorded_at": 1797862443.3516974
+  },
+  {
+   "cve_id": "CVE-2026-156327",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.5,
+   "description": "SQLite before 3.55.0 contains a NULL pointer dereference vulnerability in the sha1_query() function of the SHA1 extension that passes a stale blob length with a NULL pointer to hash_step(). Attackers able to execute SQL can set a low PRAGMA hard_heap_limit and hash a large zeroblob to trigger an invalid read and crash the host process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156327"
+   ],
+   "recorded_at": 1797862443.3516994
+  },
+  {
+   "cve_id": "CVE-2026-156328",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.5,
+   "description": "SQLite before 3.55.0 with the R-Tree extension contains an uncontrolled recursion vulnerability in removeNode() and deleteCell() because fixLeafParent() does not bound parent chain length. Attackers can supply a crafted database whose %_parent shadow table chains thousands of nodes back to the root, causing stack overflow crashes when R-Tree rows are deleted.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156328"
+   ],
+   "recorded_at": 1797862443.3517013
+  },
+  {
+   "cve_id": "CVE-2026-156329",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.5,
+   "description": "SQLite 3.35.0 before 3.55.0 contains an uncontrolled recursion vulnerability in execSql() in src/vacuum.c that runs returned CRE or INS rows without verifying a SELECT. Attackers can supply a crafted database whose sqlite_schema holds a self-returning INSERT ... SELECT ... RETURNING statement, causing stack overflow and crash when VACUUM runs.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156329"
+   ],
+   "recorded_at": 1797862443.351702
+  },
+  {
+   "cve_id": "CVE-2026-156330",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 3.3,
+   "description": "SQLite before 3.55.0 with FTS5 enabled contains a memory leak in sqlite3Fts5ExprAnd() that fails to free the parser error message when combining two MATCH expressions fails. Attackers able to execute SQL can repeatedly submit rejected full-text queries, such as deeply chained NOT operators, to leak memory and increase host process memory use.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156330"
+   ],
+   "recorded_at": 1797862443.3517025
+  },
+  {
+   "cve_id": "CVE-2026-156331",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 3.3,
+   "description": "SQLite 3.53.7 before 3.55.0 contains a memory leak in sqlite3WhereRightJoinLoop() that fails to free duplicated WHERE expressions when the nested RIGHT JOIN limit is exceeded. Attackers able to execute SQL can repeatedly submit queries with 100 or more nested RIGHT JOINs to leak memory and increase host process memory use.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156331"
+   ],
+   "recorded_at": 1797862443.3517044
+  },
+  {
+   "cve_id": "CVE-2026-156332",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "SQLite 3.52.0 before 3.55.0 contains an integer overflow in qrfEscape() in ext/qrf/qrf.c that causes a heap buffer overflow in the sqlite3 command-line shell. In builds with an enlarged SQLITE_MAX_LENGTH, attackers can supply values with over a billion control characters to overwrite heap memory and crash the shell during -escape symbol output.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156332"
+   ],
+   "recorded_at": 1797862443.351706
+  },
+  {
+   "cve_id": "CVE-2026-156333",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 3.3,
+   "description": "SQLite before 3.55.0 with FTS3 or FTS4 enabled contains a memory leak in fts3EvalDeferredPhrase() in ext/fts3/fts3.c that fails to free the aPoslist position list on error. Attackers able to run full-text queries against a crafted FTS4 index under a restricted heap limit can trigger sqlite3Fts3DeferredTokenList() failures to leak memory on each failed query.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156333"
+   ],
+   "recorded_at": 1797862443.351707
+  },
+  {
+   "cve_id": "CVE-2026-156334",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.5,
+   "description": "SQLite before 3.55.0 with FTS3 or FTS4 enabled contains a divide by zero vulnerability in fts3EvalAverageDocsize() that allows attackers to crash the process via crafted %_stat values. Attackers can supply a crafted FTS4 database with a negative document count to trigger a fatal integer division fault during MATCH query deferred phrase evaluation.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156334"
+   ],
+   "recorded_at": 1797862443.3517075
+  },
+  {
+   "cve_id": "CVE-2026-156335",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "SQLite before 3.55.0 built with SQLITE_ENABLE_HIDDEN_COLUMNS contains a heap buffer over-read in sqlite3Insert() caused by miscalculating the INTEGER PRIMARY KEY position. Attackers able to execute SQL can create tables with hidden columns preceding an INTEGER PRIMARY KEY and insert without a column list to read heap memory, corrupt rowids, or crash applications.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156335"
+   ],
+   "recorded_at": 1797862443.351708
+  },
+  {
+   "cve_id": "CVE-2026-156392",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "FFmpeg 4.2 through 9.1 contains a use-after-free vulnerability in libavfilter/vf_nlmeans_opencl.c, where the CL_RELEASE_*() macros in libavfilter/opencl.h release OpenCL objects without clearing their handles, so after nlmeans_opencl_init() fails, filter_frame() calls clFinish() on the released command queue and uninit() releases the objects again. In builds with OpenCL support, attackers who supply video large enough to make a buffer allocation fail during initialization can trigger the use-after-free and double release inside the OpenCL driver, crashing the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156392"
+   ],
+   "recorded_at": 1797862443.3517113
+  },
+  {
+   "cve_id": "CVE-2026-156393",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 2.5,
+   "description": "FFmpeg 4.2 through 9.1 contains a use of uninitialized memory vulnerability in filter() in libavfilter/vf_yadif_cuda.c that treats every plane after the first as chroma and deinterlaces the alpha plane of YUVA 4:2:0 frames with half its width and height. In builds with CUDA support, attackers who supply such video to the yadif_cuda filter and receive the output can obtain stale GPU memory from the uncleared output frame pool in the unwritten three quarters of the alpha plane.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156393"
+   ],
+   "recorded_at": 1797862443.3517115
+  },
+  {
+   "cve_id": "CVE-2026-156394",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 2.5,
+   "description": "FFmpeg 5.1 through 9.1 contains a use of uninitialized memory vulnerability in remap_opencl_process_frame() in libavfilter/vf_remap_opencl.c that sets only the first component of the per-plane fill color for multi-plane formats but passes the whole vector to the kernel. In builds with OpenCL support, attackers who supply map inputs with out-of-range coordinates to the remap_opencl filter on video with two-channel planes, such as NV12, and receive the output can obtain fragments of uninitialized stack memory in the filled pixels.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156394"
+   ],
+   "recorded_at": 1797862443.3517127
+  },
+  {
+   "cve_id": "CVE-2026-156395",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "FFmpeg 8.1 through 9.1 contains an out-of-bounds read vulnerability in the debayer compute shader in libavfilter/vulkan/debayer.comp.glsl that loads the neighboring pixels of each 2x2 Bayer block without clamping their coordinates to the source image, so blocks at the image borders read outside it. In builds with Vulkan support, attackers who supply Bayer video to the scale_vulkan filter can make the shader read outside the source image, which is undefined because FFmpeg does not request robust image access, and can fault the GPU device or mix unintended GPU memory into the output.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156395"
+   ],
+   "recorded_at": 1797862443.3517134
+  },
+  {
+   "cve_id": "CVE-2026-156396",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "FFmpeg 4.3 through 9.1 contains a use of uninitialized variable vulnerability in filter_frame() in libavfilter/vf_deshake_opencl.c that sets the per-plane transform and crop arguments only for the first three planes but processes every plane of the frame. In builds with OpenCL support, attackers who supply video in a four-plane format such as YUVA to the deshake_opencl filter can make it pass uninitialized transform and crop values to the OpenCL kernels, which can crash the process or make the kernels use unintended memory.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156396"
+   ],
+   "recorded_at": 1797862443.3517141
+  },
+  {
+   "cve_id": "CVE-2026-156397",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 2.5,
+   "description": "FFmpeg 6.1 through 9.1 contains a use of uninitialized memory vulnerability in filter() in libavfilter/vf_bwdif_cuda.c that indexes frame planes by component number instead of by the plane holding the component, so for formats such as GBRP and GBRAP, whose component order differs from their plane order, some output planes are never written. In builds with CUDA support, attackers who supply such video to the bwdif_cuda filter and receive the output can obtain stale GPU memory from the uncleared output frame pool, which may hold data from other frames.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156397"
+   ],
+   "recorded_at": 1797862443.3517144
+  },
+  {
+   "cve_id": "CVE-2026-156398",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "FFmpeg 4.3 through 9.1 contains a free of an uninitialized pointer vulnerability in libavfilter/vf_deshake_opencl.c, where deshake_opencl_init() sizes the debug queue from the input frame rate times the smoothing multiplier truncated to an int, and filter_frame() does not check whether writing to and reading from that queue succeed. In builds with OpenCL support, attackers who supply video with a low declared frame rate to a deshake_opencl filter with debug enabled can make it read an uninitialized match structure and free the pointer it holds, or fail an assertion, crashing the process and possibly corrupting heap memory.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156398"
+   ],
+   "recorded_at": 1797862443.3517148
+  },
+  {
+   "cve_id": "CVE-2026-156399",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "FFmpeg 6.0 through 9.1 contains an out-of-bounds write vulnerability in the bilateral_cuda filter in libavfilter/vf_bilateral_cuda.c and libavfilter/vf_bilateral_cuda.cu that derives the chroma subsampling ratio by dividing the luma width by the rounded-up chroma width, which gives 1 instead of 2 for odd widths. In builds with CUDA support, attackers who supply odd-width 4:2:0 video to the bilateral_cuda filter can make the kernel address chroma at full resolution and write past the chroma planes in GPU memory, corrupting other GPU allocations or faulting the CUDA context and crashing the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156399"
+   ],
+   "recorded_at": 1797862443.3517156
+  },
+  {
+   "cve_id": "CVE-2026-156400",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "FFmpeg 6.0 through 9.1 contains an out-of-bounds write vulnerability in conv_cuda_convert() in libavfilter/vf_colorspace_cuda.c that launches the range conversion kernel with the input linesize as the pitch of both the source and the destination rows. In builds with CUDA support, attackers who supply video whose CUDA frames have a larger pitch than the filter's output frames to a colorspace_cuda filter that converts the color range can make the kernel write past the output allocation in GPU memory, corrupting other GPU allocations or faulting the CUDA context and crashing the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156400"
+   ],
+   "recorded_at": 1797862443.3517158
+  },
+  {
+   "cve_id": "CVE-2026-156401",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "FFmpeg 5.1 through 9.1 contains a stack buffer overflow vulnerability in cudachromakey_process_internal() in libavfilter/vf_chromakey_cuda.c that creates a texture object for every input plane in a three-entry stack array, although YUVA420P input has four planes. In builds with CUDA support, attackers who supply YUVA420P video to the chromakey_cuda filter can make it write a texture handle past the array and later destroy that out-of-bounds handle, corrupting the stack and crashing the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156401"
+   ],
+   "recorded_at": 1797862443.3517163
+  },
+  {
+   "cve_id": "CVE-2026-156402",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "FFmpeg 5.1 through 9.1 contains a heap buffer overflow vulnerability in audio_frame() in libavfilter/src_avsynctest.c that allocates the audio for one video frame with a 64-bit sample count narrowed to int, while the write loop runs to the full count. Attackers who can set a very low framerate option on the avsynctest source, for example in a filtergraph built from untrusted text, can make the filter write far past the allocated audio buffer, corrupting heap memory and crashing the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156402"
+   ],
+   "recorded_at": 1797862443.3517168
+  },
+  {
+   "cve_id": "CVE-2026-156403",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "FFmpeg 5.1 through 9.1 contains a heap out-of-bounds read vulnerability in filter_frame() in libavfilter/af_crossfeed.c that processes a full block of samples even when the last input frame at the end of the stream is shorter than the block. Attackers who supply audio whose length is not a multiple of the block size to a crossfeed filter configured with a non-zero block_size can make the filter read past the end of the input frame, crashing the process or mixing adjacent heap memory into the output audio.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156403"
+   ],
+   "recorded_at": 1797862443.3517175
+  },
+  {
+   "cve_id": "CVE-2026-156404",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "FFmpeg 5.1 through 9.1 contains a heap buffer overflow vulnerability in config_input() in libavfilter/vf_siti.c that sizes the gradient and motion buffers from the frame dimensions without checking the multiplications for overflow. On builds with a 32-bit size_t, attackers who supply video of about 2^30 pixels to the siti filter can make the sizes wrap so that undersized buffers are allocated and then written past their end, corrupting heap memory and causing crashes or possibly code execution.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156404"
+   ],
+   "recorded_at": 1797862443.351718
+  },
+  {
+   "cve_id": "CVE-2026-156405",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "FFmpeg through 9.1 contains a heap buffer overflow vulnerability in init_segment() in libavfilter/af_afir.c that allocates the partition buffers with the product of the block size and the number of partitions computed in a signed int. Attackers who supply a very long impulse response at a high sample rate to an afir filter configured with large partition sizes can make the product wrap so that an undersized buffer is allocated and later written past its end, corrupting heap memory and causing crashes or possibly code execution.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156405"
+   ],
+   "recorded_at": 1797862443.3517184
+  },
+  {
+   "cve_id": "CVE-2026-156406",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "FFmpeg 4.2 through 9.1 contains an out-of-bounds read vulnerability in filter_channel() in libavfilter/af_anlmdn.c that lets a NaN distance pass both the clamp and the smoothing check and converts it to an unsigned weight table index. Attackers who supply floating-point audio containing NaN samples to the anlmdn filter can make it read far outside the weight table on platforms where that conversion yields a large value, such as riscv64, crashing the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156406"
+   ],
+   "recorded_at": 1797862443.3517191
+  },
+  {
+   "cve_id": "CVE-2026-156407",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "FFmpeg 5.0 through 9.1 contains a heap out-of-bounds read vulnerability in the 32-bit float blur function in libavfilter/vf_varblur.c that converts each radius sample to an int without rejecting NaN, infinite or very large values. Attackers who supply a floating-point radius stream containing such values to the varblur filter can produce a radius that escapes the upper-bound clamps and indexes the summed-area table out of bounds, crashing the process or leaking heap memory into the output picture.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156407"
+   ],
+   "recorded_at": 1797862443.3517196
+  },
+  {
+   "cve_id": "CVE-2026-156408",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "FFmpeg 4.1 through 9.1 contains a heap buffer overflow vulnerability in config_props() in libavfilter/vf_lensfun.c that sizes the distortion coordinate map with the product of the link width and height computed in a signed int. In builds configured with liblensfun, attackers who can set the frame size reaching the filter, for example through the size options of an upstream filter, so that width times height exceeds INT_MAX can make the product wrap so that liblensfun writes coordinates past the undersized heap buffer, corrupting heap memory and causing crashes or possibly code execution.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156408"
+   ],
+   "recorded_at": 1797862443.3517199
+  },
+  {
+   "cve_id": "CVE-2026-156409",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "FFmpeg 8.0 through 9.1 contains an out-of-bounds read vulnerability in the AVX2 blackdetect functions in libavfilter/x86/vf_blackdetect.asm that load a full 32-byte vector at the end of each row and mask the excess bytes only afterwards, reading up to 31 bytes past the row. On x86 CPUs with AVX2, attackers who control the width of video analyzed by the blackdetect filter in an application that supplies frames without padding after the last row can make the filter read past the frame buffer, crashing the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156409"
+   ],
+   "recorded_at": 1797862443.3517208
+  },
+  {
+   "cve_id": "CVE-2026-156410",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "FFmpeg 5.0 through 9.1 contains a heap buffer overflow vulnerability in filter_frame() in libavfilter/af_asoftclip.c that computes the oversampled output frame size as the input sample count times the oversample factor in a signed int without an overflow check. Attackers who supply very large audio frames to an asoftclip filter configured with a high oversample value can make the product wrap so that an undersized output frame is allocated and then written past its end, corrupting heap memory and causing crashes or possibly code execution.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156410"
+   ],
+   "recorded_at": 1797862443.351721
+  },
+  {
+   "cve_id": "CVE-2026-156411",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.3,
+   "description": "FFmpeg through 9.1 contains a heap out-of-bounds read vulnerability in find_block_motion() in libavfilter/vf_deshake.c that refines the less exhaustive search around the best match without clipping the candidate positions to the frame. Attackers who supply video to a deshake filter configured with search=less and a zero rx or ry search radius can make the SAD comparison read a block that starts before the luma plane, crashing the process or feeding adjacent heap memory into the motion estimate.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156411"
+   ],
+   "recorded_at": 1797862443.3517218
+  },
+  {
+   "cve_id": "CVE-2026-156412",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "FFmpeg through 9.1 contains a heap out-of-bounds read vulnerability in find_motion() in libavfilter/vf_deshake.c that ends its vertical block loop blocksize * 2 rows before the bottom of the search area while the SAD comparison reads 16 rows. Attackers who supply video to the deshake filter with default settings can make the motion search read past the end of the luma plane, crashing the process or feeding adjacent heap memory into the motion estimate.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156412"
+   ],
+   "recorded_at": 1797862443.351722
+  },
+  {
+   "cve_id": "CVE-2026-156413",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.1,
+   "description": "FFmpeg 5.0 through 9.1 contains a heap out-of-bounds read vulnerability in activate() in libavfilter/f_segment.c that keeps advancing the current split point while the segment is finished without checking it against the number of points, although the last point is the INT64_MAX sentinel. Attackers who supply media with a frame timestamp of INT64_MAX to the segment or asegment filter in timestamps mode can make it read past the split point array and use an output index beyond the filter's outputs, crashing the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156413"
+   ],
+   "recorded_at": 1797862443.3517225
+  },
+  {
+   "cve_id": "CVE-2026-156414",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.8,
+   "description": "FFmpeg 5.0 through 9.1 contains a heap out-of-bounds read and write vulnerability in compute_min_row() and compute_max_row() in libavfilter/vf_morpho.c that use the step between chord lengths of the structuring element as an offset and copy length within lookup table rows sized for the main input width. Attackers who supply a structure input wider than the main video to the morpho filter can make it read and write before the allocated lookup table rows in erosion, dilation and the derived modes, corrupting heap memory and causing crashes or possibly code execution.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156414"
+   ],
+   "recorded_at": 1797862443.3517227
+  },
+  {
+   "cve_id": "CVE-2026-156415",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 5.5,
+   "description": "FFmpeg 4.0 through 9.1 contains an uncontrolled recursion vulnerability in load_colormap() in libavfilter/vf_paletteuse.c that ignores the failure of colormap_insert() when no palette entry is opaque enough, leaving a color tree whose root node refers to itself. Attackers who supply a palette in which every color is below the transparency threshold, together with video containing opaque pixels, can make colormap_nearest_node() recurse without end, exhausting the stack and crashing the process.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156415"
+   ],
+   "recorded_at": 1797862443.3517234
+  },
+  {
+   "cve_id": "CVE-2026-156416",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "FFmpeg 5.1 through 9.1 contains a heap out-of-bounds write vulnerability in blurdetect_config_input() in libavfilter/vf_blurdetect.c that sizes the block score array from the luma dimensions with floor division, while calculate_blur() counts chroma blocks from rounded-up plane and block sizes. Attackers who supply subsampled video with odd dimensions to a blurdetect filter configured with explicit block sizes and chroma planes can make the filter write block scores past the heap buffer, corrupting heap memory and causing crashes or possibly code execution.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156416"
+   ],
+   "recorded_at": 1797862443.3517241
+  },
+  {
+   "cve_id": "CVE-2026-156417",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 7.0,
+   "description": "FFmpeg 8.0 through 9.1 contains a heap buffer overflow vulnerability in filter_frame() in libavfilter/af_whisper.c that copies each whole input frame into the audio queue buffer, which is sized from the queue option, without checking that the frame fits. In builds configured with --enable-whisper, attackers who supply audio whose frames hold more samples than the configured queue, for example with a small queue value, can make the filter write past the heap buffer, corrupting heap memory and causing crashes or possibly code execution.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156417"
+   ],
+   "recorded_at": 1797862443.3517246
+  },
+  {
+   "cve_id": "CVE-2026-156418",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 2.5,
+   "description": "FFmpeg 8.0 through 9.1 contains an improper output encoding vulnerability in run_transcription() in libavfilter/af_whisper.c that inserts the transcribed text into JSON records without escaping quotes, backslashes or control characters. In builds configured with --enable-whisper, attackers who supply speech audio to a whisper filter writing format=json output can make the transcript break out of the text string, producing malformed records or injecting forged fields and records into the output read by downstream applications.",
+   "status": "Awaiting Analysis",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156418"
+   ],
+   "recorded_at": 1797862443.3517249
+  },
+  {
+   "cve_id": "CVE-2026-89291",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 6.0,
+   "description": "In the Eclipse iceoryx dds gateway (iceoryx-gateway-dds: main, iceoryx: release_2.0), [DDS2IceoryxGateway::forward()](https://github.com/eclipse-iceoryx/iceoryx-gateway-dds/blob/27fea32e4f412678e217919d546371d4c9ccb2ad/include/iceoryx_dds/internal/gateway/dds_to_iox.inl#L61) consumes DDS samples only when the publisher loan call succeeds. When this call fails, for instance due to a corrupted DDS sample, the gateway runs an infinite busy-loop and effectively stops forwarding samples.",
+   "status": "Received",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-89291"
+   ],
+   "recorded_at": 1797862443.3517253
+  },
+  {
+   "cve_id": "CVE-2026-156218",
+   "feed": "nvd",
+   "name": null,
+   "vendor": null,
+   "product": null,
+   "in_kev": false,
+   "cvss": 9.9,
+   "description": "A vulnerability was detected in Linksys WRT320N 1.0.05.002. The impacted element is the function get_merge_ipaddr of the component httpd. Performing a manipulation results in stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit is now public and may be used.",
+   "status": "Deferred",
+   "start": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-156218"
+   ],
+   "recorded_at": 1797865663.7413619
   }
  ],
- "updated": 1797861110.2770743
+ "updated": 1797865961.2488759
 }

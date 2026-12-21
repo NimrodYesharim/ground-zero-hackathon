@@ -58,10 +58,13 @@ def watch(beat_id: int | None) -> dict[str, Any]:
                  "FROM feed_entries WHERE deep_look ORDER BY cve_id, entry_id DESC")
     saw["new_entries"] = sum(_queue("triage", e["cve_id"], {"entry_id": e["entry_id"], "scenario": e["scenario"]},
                                     f"{e['content_hash'][:16]}:{sig}", beat_id) for e in entries)
-    # 2. relevant CVEs with unread source documents
+    # 2. triaged CVEs with unread source documents. Every deep-look CVE gets a card, relevant or not
+    #    (spec 018 story 1, scenario 3); triage decides only whether its devices are graded.
     rel_ids = [r["cve_id"] for r in _q("SELECT DISTINCT cve_id FROM work_queue WHERE kind = 'triage' AND status = 'done'")]
+    triaged = [r["cve_id"] for r in _q("SELECT DISTINCT cve_id FROM work_queue WHERE kind = 'triage' "
+                                       "AND status IN ('done', 'skipped')")]
     unread = _q("SELECT cve_id, count(*) AS n, max(doc_id) AS last FROM source_docs WHERE read_at IS NULL "
-                "AND cve_id = ANY(%s) GROUP BY 1", (rel_ids,))
+                "AND cve_id = ANY(%s) GROUP BY 1", (triaged,))
     for u in unread:
         _queue("intel", u["cve_id"], {"unread": u["n"]}, f"doc:{u['last']}", beat_id)
     saw["unread_docs"] = sum(u["n"] for u in unread)

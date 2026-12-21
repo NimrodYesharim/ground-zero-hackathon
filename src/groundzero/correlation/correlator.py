@@ -236,6 +236,8 @@ def correlate(cve_id: str, card: dict[str, Any], facts: list[Facts], run_id: int
         k = variant_key(fp)
         variants.setdefault(k, []).append(f)
         fps[k] = fp
+    from groundzero.correlation.unknown_kinds import Checker
+    unknown = Checker(card, cve_id, run_id, bucket)
     model_variants = 0
     counts = {g: 0 for g in GRADES}
     by_model = 0
@@ -248,7 +250,9 @@ def correlate(cve_id: str, card: dict[str, Any], facts: list[Facts], run_id: int
             g = _cap(j, g) if g is not None else j
         if g.grade == "likely" and requests and g.decided_by == "rule":
             g.collect = g.collect or "; ".join(requests.values())
+        g_variant = g
         for f in members:
+            g = unknown.check(f.device_id, g_variant, f.proofs) if f.present else g_variant
             pids = sorted({f.proofs[u] for u in g.uses if u in f.proofs} or set(f.proofs.values()))
             with db.connect() as conn:
                 conn.execute(
@@ -260,6 +264,7 @@ def correlate(cve_id: str, card: dict[str, Any], facts: list[Facts], run_id: int
                 _case(conn, f.device_id, cve_id, g, run_id, pids)
             counts[g.grade] += 1
             by_model += g.decided_by == "model"
+        g = g_variant
         if rep.present:
             runs.event(run_id, "correlator", "grade", {"cve_id": cve_id, "variant": k, "devices": [m.device_id for m in members],
                                                        "grade": g.grade, "decided_by": g.decided_by, "reason": g.reason})

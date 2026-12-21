@@ -86,3 +86,10 @@ body.dce-dark #gz-tiles, .theme-dark #gz-tiles, [data-theme="dark"] #gz-tiles { 
 .theme-dark #gz-tiles .gz-collect, [data-theme="dark"] #gz-tiles .gz-collect { background: #3a3220; }
 .theme-dark #gz-tiles .gz-here, [data-theme="dark"] #gz-tiles .gz-here { color: #e4e7eb; }
 .theme-dark #gz-tiles .gz-none, [data-theme="dark"] #gz-tiles .gz-none { background: #1f2329; color: #9aa5b1; border-color: #3e4750; }
+
+/* brand: the light logo on light, the dark logo on dark */
+.gz-brand { padding: 2px 2px 14px; }
+.gz-brand img { height: 34px; width: auto; }
+.gz-brand .gz-logo-dark { display: none; }
+.theme-dark .gz-brand .gz-logo-light, [data-theme="dark"] .gz-brand .gz-logo-light, body.dce-dark .gz-brand .gz-logo-light { display: none; }
+.theme-dark .gz-brand .gz-logo-dark, [data-theme="dark"] .gz-brand .gz-logo-dark, body.dce-dark .gz-brand .gz-logo-dark { display: inline; }

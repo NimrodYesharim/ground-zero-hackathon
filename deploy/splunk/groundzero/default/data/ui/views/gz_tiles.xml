@@ -4,6 +4,7 @@
   <row>
     <panel>
       <html>
+        <div class="gz-brand"><img class="gz-logo-light" src="/static/app/groundzero/gz_logo_light.png" alt="Ground Zero"/><img class="gz-logo-dark" src="/static/app/groundzero/gz_logo_dark.png" alt="Ground Zero"/></div>
         <div id="gz-tiles"><div class="gz-loading">Loading the vulnerabilities…</div></div>
       </html>
     </panel>

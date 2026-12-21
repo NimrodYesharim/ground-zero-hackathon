@@ -26,3 +26,16 @@ def test_command_view_inserts_row_text_as_text():
     js = (APP / "appserver/static/gz_command.js").read_text()
     assert ".html(" not in js and "innerHTML" not in js
     assert not re.search(r"expected|story|golden", js)
+
+
+def test_command_view_queries_have_no_leading_search_word():
+    # SplunkJS's SearchManager adds "search" itself; a second one becomes a literal term and matches nothing
+    js = (APP / "appserver/static/gz_command.js").read_text()
+    assert "search: 'search " not in js
+    assert not re.search(r"search\('\w+', 'search ", js)
+
+
+def test_command_view_clicks_stay_on_the_page():
+    js = (APP / "appserver/static/gz_command.js").read_text()
+    assert not re.search(r"gz_(vulnerability|device|tiles|overview|fleet|live)\b", js)
+    assert "window.location" not in js and "openDrawer" in js

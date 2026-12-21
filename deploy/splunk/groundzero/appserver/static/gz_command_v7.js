@@ -100,7 +100,7 @@ require([
     search('hits', 'sourcetype="gz:hit"' + LATEST + '| table _time cve_id device hostname outcome indicator src_ip log_id');
     search('rules', 'sourcetype="gz:rule"' + LATEST + '| table cve_id state spl saved_search tp fp');
     search('intel', 'sourcetype="gz:intel" kind="entry" deep_look="true" | sort 0 - sent_at | dedup event_key ' +
-           '| sort 0 - _time | dedup cve_id | head 6 | table _time cve_id name product why card_action');
+           '| sort 0 - _time | dedup cve_id | head 30 | table _time cve_id name product why card_action');
     search('cards', 'sourcetype="gz:intel" | sort 0 - _time | stats first(name) AS name first(product) AS product first(vendor) AS vendor first(cvss) AS cvss '
            + 'first(in_kev) AS in_kev first(date_added) AS date_added first(fixed) AS fixed by cve_id');
     search('next', 'sourcetype="gz:next"' + LATEST + '| sort 0 cve_id order | table cve_id order action cites');
@@ -291,7 +291,8 @@ require([
     function renderIntel() {
         if (waitOrFail(S.intel, 'intel', 'Waiting for the first feed entry…')) { return; }
         var first = prev.intel === null, seen = prev.intel || {}, now = {};
-        var b = body(S.intel).empty();
+        var b = body(S.intel), keep = b.scrollTop();
+        b.empty();
         data.intel.forEach(function (r, i) {
             now[r.cve_id] = 1;
             var card = el('div', 'gzc-card');
@@ -303,6 +304,7 @@ require([
                                                       r.card_action ? el('span', 'gzc-chip gzc-chip-ok', r.card_action) : null));
             b.append(card);
         });
+        b.scrollTop(keep);
         prev.intel = now;
     }
 
@@ -375,8 +377,9 @@ require([
         }
         rows.sort(function (a, b) { return String(b.t).localeCompare(String(a.t)); });
         var first = prev.alerts === null, seen = prev.alerts || {}, now = {};
-        var b = body(S.alerts).empty();
-        rows.slice(0, 10).forEach(function (r, i) {
+        var b = body(S.alerts), keep = b.scrollTop();
+        b.empty();
+        rows.slice(0, 60).forEach(function (r, i) {
             now[r.key] = 1;
             var row = el('div', 'gzc-alert');
             if (first || !seen[r.key]) { row.addClass('gzc-enter').css('animation-delay', (first ? i * 70 : 0) + 'ms'); }
@@ -389,6 +392,7 @@ require([
                        el('span', 'gzc-time', hhmmss(r.t)));
             b.append(row);
         });
+        b.scrollTop(keep);
         prev.alerts = now;
     }
 

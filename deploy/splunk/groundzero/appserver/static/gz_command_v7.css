@@ -218,3 +218,9 @@ body, .dashboard-body, .main-section-body, .dashboard-row, .dashboard-cell, .das
 #gz-command .gzc-sq { width: var(--z, 34px); height: var(--z, 34px); border-radius: calc(var(--z, 34px) * .2); }
 #gz-command .gzc-sq svg { width: calc(var(--z, 34px) * .62); height: calc(var(--z, 34px) * .62); }
 #gz-command .gzc-sq:hover { transform: scale(1.2); }
+
+/* new intel and alerts scroll inside their columns */
+#gz-command .gzc-col { display: flex; flex-direction: column; }
+#gz-command .gzc-col > .gzc-body { flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px; }
+#gz-command .gzc-col > .gzc-body::-webkit-scrollbar, #gz-command .gzc-vp::-webkit-scrollbar, #gz-command .gzc-drawer::-webkit-scrollbar { width: 8px; height: 8px; }
+#gz-command .gzc-col > .gzc-body::-webkit-scrollbar-thumb, #gz-command .gzc-vp::-webkit-scrollbar-thumb, #gz-command .gzc-drawer::-webkit-scrollbar-thumb { background: #2A3446; border-radius: 4px; }

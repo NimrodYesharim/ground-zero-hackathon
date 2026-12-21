@@ -1,0 +1,11 @@
+<dashboard version="1.1" script="gz_command.js" stylesheet="gz_command.css" hideEdit="true" hideTitle="true" hideFilters="true">
+  <label>Ground Zero command</label>
+  <description>How open we are to exploited CVEs, live: new intel, the agents at work, every device by its worst grade, alerts and cost. Every value comes from the gz_runs index.</description>
+  <row>
+    <panel>
+      <html>
+        <div id="gz-command"><div class="gzc-loading">Loading Ground Zero…</div></div>
+      </html>
+    </panel>
+  </row>
+</dashboard>

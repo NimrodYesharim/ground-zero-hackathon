@@ -94,6 +94,24 @@ def _hardware(card: dict[str, Any], f: Facts) -> Grade | None:
     return None
 
 
+def _without_packager(f: Facts) -> Facts:
+    from dataclasses import replace
+    return replace(f, packager=None)
+
+
+def _cap(rest: Grade | None, capped: Grade) -> Grade:
+    """A grade that a backport could undo: confirmed becomes likely, and the reasons are kept together."""
+    if rest is None:   # the judgment path decides, then the cap applies there
+        capped.decided_by = "pending-cap"
+        return capped
+    if rest.grade in ("confirmed", "likely"):
+        return Grade("likely", rest.decided_by, f"{capped.reason}; otherwise: {rest.reason}",
+                     capped.trace + rest.trace, sorted(set(capped.uses + rest.uses)), collect=capped.collect,
+                     claim_ids=rest.claim_ids)
+    rest.collect = rest.collect or capped.collect
+    return rest
+
+
 def rules(card: dict[str, Any], f: Facts) -> Grade | None:
     """The rule chain. Returns a grade, or None when only a judgment can decide."""
     if not f.present:
@@ -131,10 +149,13 @@ def rules(card: dict[str, Any], f: Facts) -> Grade | None:
                 return Grade("not_affected", "rule", f"{f.packager} build at or above its fix {val['version']}",
                              trace + ["packager's fixed release"], ["product", "build"])
         else:
-            return Grade("unknown", "rule", f"{f.packager} backports fixes into builds that keep the upstream number "
-                         f"({f.build}); the backport status was not collected",
-                         trace + ["backported build possible"], ["product", "build"],
-                         collect=val.get("check") or "collect the package changelog for this CVE")
+            # a backport may have fixed it and the upstream number cannot tell: never confirmed (spec 005
+            # story 2.2); the rest of the chain decides, capped at likely, and the changelog is requested
+            capped = Grade("likely", "rule", f"{f.packager} build {f.build}: fixes may be backported, the upstream "
+                           "number cannot tell", trace + ["backported build possible: at most likely"],
+                           ["product", "build"], collect=val.get("check") or "collect the package changelog")
+            rest = rules(card, _without_packager(f))
+            return _cap(rest, capped)
     if hw:   # flags not collected
         return Grade(hw.grade, "rule", hw.reason, trace + hw.trace, ["product", "cpu"], collect=hw.collect)
     on = [t for t, present in f.mitigations.items() if present]
@@ -179,7 +200,8 @@ def _judge(card: dict[str, Any], f: Facts, cve_id: str, run_id: int, bucket: str
     if blocked == "yes":
         g, why = "mitigated", "model: a setting on the device switches off what every exploit path needs"
     elif high == "yes":
-        g, why = "confirmed", "model: the device fits the card's high-risk deployment condition"
+        g, why = "likely", ("model: the device fits the card's high-risk condition, which the collected facts "
+                            "cannot verify")
     else:
         g, why = "likely", f"model: vulnerable version, no blocking setting (blocked {blocked}, high risk {high})"
     uses = ["product"] + (["deployment"] if "deployment" in f.proofs else []) + \
@@ -220,9 +242,10 @@ def correlate(cve_id: str, card: dict[str, Any], facts: list[Facts], run_id: int
     for k, members in sorted(variants.items(), key=lambda kv: (not kv[1][0].present, kv[0])):
         rep = members[0]
         g = rules(card, rep)
-        if g is None:
+        if g is None or g.decided_by == "pending-cap":
             model_variants += 1
-            g = _judge(card, rep, cve_id, run_id, bucket, len(members))
+            j = _judge(card, _without_packager(rep), cve_id, run_id, bucket, len(members))
+            g = _cap(j, g) if g is not None else j
         if g.grade == "likely" and requests and g.decided_by == "rule":
             g.collect = g.collect or "; ".join(requests.values())
         for f in members:

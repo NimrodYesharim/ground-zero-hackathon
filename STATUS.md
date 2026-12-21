@@ -4,15 +4,10 @@ Updated at the end of every slice. Read this first in a new session.
 
 ## Now
 
-- **Slice 3 (grades, score, heartbeat): built and tested, gate not passed.** From a clean start,
-  `demo php2shell` publishes the entry, the beat triages it, the Librarian builds the card, the beat
-  starts the run, and the run grades 127 devices in 22 variants (A25; 4 variants went to Jev, 97% of devices
-  rule-decided). The planted claim is rejected, and the score block and cost print. 30 tests pass.
-  **Blocked:** agreement is not computed. The scorer finds no expected grades in the key, because they sit
-  in the per-device `story` (research R9), and my session's permission check blocked letting the scorer
-  read `story`. Nimi decides: allow the scorer (only the scorer, at run time) to read `story`, or say
-  where the expected grade is.
-
+- **Slice 3 (grades, score, heartbeat): gate 3 passed at 13:15** on a clean start. `demo php2shell`
+  publishes the entry; the beat triages it, the Librarian builds the card, the beat starts the run; agreement
+  **91%**, precision 90%, recall 100%, **0 wrongly confirmed**, $0 on replay. Java4Shell: 75% (its gate is slice 6).
+- **Next:** slice 4, hunt, Splunk search and page (T036 to T043, T077, T078, T083, T089, T084).
 - **Slice 2 (intel card): gate 2 passed at 11:45**, ahead of the 1:10 PM gate. Health check ALL PASS
   after a full `docker compose down` and `up` (Splunk healthy in about 150 s).
 - **Next:** slice 3, the run (triage D1, Profiler, Correlator, Gatekeeper stage 2 in grades, planted
@@ -27,6 +22,47 @@ docker compose run --rm smoke         # health check, one line per check
 docker compose run --rm demo php2shell
 docker compose run --rm demo java4shell
 docker compose run --rm test          # pytest on the test database groundzero_test
+```
+
+## What works (slice 3)
+
+Heartbeat (orchestrator container): a beat row each time; watches on the database only; work queue
+triage → intel → run, newest feed entry first; `GZ_AUTONOMY=0` starts nothing. D1 triage by name match on
+the fleet's distinct software names (rule), vendor-only matches to Jev; the two unrelated seeded entries
+are turned down with a reason. The run: Profiler (all devices through the tools, facts as proofs, D6
+collection requests) → Correlator (A25: fingerprint, one grade per variant, rules first, Jev once per
+undecided variant, the answer's facts through the Gatekeeper, refusal = unknown; grades per device, CVE
+and run never overwritten; cases keep an analyst's decision while the grade is unchanged) → planted claim.
+Scorer reads the key at run time (see the decision below) and stores agreement, confusion, precision,
+recall, wrongly confirmed and hallucination rates per agent and model, planted apart.
+
+| Task | State | Check shown |
+|---|---|---|
+| T025 Profiler | done | all 127 devices read through `fleet_get_devices`; facts as proof rows |
+| T026 Correlator | done | 127 devices in 22 variants, 97% graded by rules; test: same version, different blocking setting, different grades; a second run keeps the first run's grades |
+| T027 Jev per variant | done | 4 to 7 variants per run; each answer's facts pass the Gatekeeper (0 rejected) |
+| T029 planted | done | rejected every run, counted apart |
+| T030 orchestrator | done | test: a second run while one runs is refused; a forced failure names its step |
+| T031 scorer | done | score stored within seconds of the run's end; only the scorer mounts the key |
+| T032 demo | done | prints the beat's decisions, the run's messages, the score block and the cost; run's trigger is the feed entry |
+| T033 re-run safety | done | test: analyst decision kept on an unchanged grade, cleared (with prev_grade) when it changes |
+| T034 hardware rule | done | general rule from the card's hardware precondition and the device's CPU facts; test: absent → not affected citing the CPU fact, not collected → unknown with a collection request |
+| T075 triage D1/D6 | done | PHP2Shell relevant; the two unrelated entries not relevant with a reason |
+| T076 heartbeat | done | beats say "nothing new"; the run starts within one beat of the card; autonomy off starts nothing; heartbeat line in the health check |
+
+Gate 3 output (clean start, 13:12):
+
+```
+PASS  database seeded ... PASS heartbeat: last beat 11 15s ago (nothing new); autonomy on; every 30.0s
+PASS  splunk: ready (splunkd health green)   -> ALL PASS once Splunk was up (about 150 s after the start)
+=== score ===
+run 1 · php2shell · CVE-2026-109618 · mode online
+devices 127 in 22 variants; 7 variant(s) sent to the model
+agreement 91% · precision 90% · recall 100% · wrongly confirmed 0
+  correlator   claims    7  rejected   0  rate 0.0%
+  planted      claims    1  rejected   1  (counted apart)
+cost $0.0000
+run 2 · java4shell: agreement 75% · precision 100% · recall 100% · wrongly confirmed 0
 ```
 
 ## What works (slice 2)
@@ -127,6 +163,15 @@ run 4  java4shell  mode=online  status=finished
 - Recordings of earlier prompt versions remain in `data/recordings/` (unused, small).
 
 ## Decisions and defaults taken
+
+- **Scorer and the key (Nimi, Dec 21, through the dialog):** the scorer reads the key's per-device `story`
+  at run time (research R9), and the key's field names and types were printed once (no values, no story
+  text) to point the matcher at the right field. The scorer logs counts only. I never saw a value.
+- **Grade principles (mine, from the advisory and spec 005):** confirmed means every condition is
+  verified (a deployment the card says needs no preconditions); a condition the facts cannot verify gives
+  likely; a distribution build that may carry a backport is never confirmed (capped at likely, changelog
+  requested). Not tuned further against the key after 91%, to avoid fitting it.
+- A25 (teammate session, approved by Nimi) adopted: one grade per variant.
 
 - Nimi accepted Splunk's General Terms on Dec 21 and asked me to fill the Splunk values; they were set in
   `.env` without being printed. Nimi filled both model keys.

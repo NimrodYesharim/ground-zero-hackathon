@@ -54,8 +54,8 @@ def fleet_links() -> list[dict[str, Any]]:
 @server.tool()
 def intel_get_sources(cve_id: str) -> list[dict[str, Any]]:
     """The stored source documents for a CVE, without their text."""
-    return _rows("SELECT doc_id, cve_id, source, url, simulated, sha256, fetched_at FROM source_docs "
-                 "WHERE cve_id = %s ORDER BY doc_id", (cve_id,))
+    return _rows("SELECT doc_id, cve_id, source, kind, url, simulated, sha256, fetched_at, read_at, entry_id "
+                 "FROM source_docs WHERE cve_id = %s ORDER BY doc_id", (cve_id,))
 
 
 @server.tool()
@@ -88,6 +88,28 @@ def intel_get_cve(cve_id: str) -> dict[str, Any] | None:
     rows = _rows("SELECT cve_id, name, title, description, vendor, product, cwe, cvss, epss, kev_added, "
                  "published, refs FROM cves WHERE cve_id = %s", (cve_id,))
     return rows[0] if rows else None
+
+
+@server.tool()
+def intel_get_entry(cve_id: str) -> dict[str, Any] | None:
+    """The newest feed entry the Scout stored for a CVE."""
+    rows = _rows("SELECT entry_id, cve_id, feed, scenario, entry, deep_look, reason, first_seen FROM feed_entries "
+                 "WHERE cve_id = %s ORDER BY entry_id DESC LIMIT 1", (cve_id,))
+    return rows[0] if rows else None
+
+
+@server.tool()
+def evidence_get_claims(cve_id: str, agent: str | None = None, run_id: int | None = None) -> list[dict[str, Any]]:
+    """Claims about a CVE, with verdicts, optionally for one agent or one run."""
+    sql = "SELECT * FROM claims WHERE subject->>'cve_id' = %s"
+    params: list[Any] = [cve_id]
+    if agent:
+        sql += " AND agent = %s"
+        params.append(agent)
+    if run_id is not None:
+        sql += " AND run_id = %s"
+        params.append(run_id)
+    return _rows(sql + " ORDER BY claim_id", tuple(params))
 
 
 @server.tool()

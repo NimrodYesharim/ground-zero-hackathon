@@ -20,5 +20,5 @@ COPY deploy /app/deploy
 COPY tests /app/tests
 COPY pyproject.toml /app/pyproject.toml
 
-RUN useradd --create-home --uid 10001 gz && chown -R gz /app/data
+RUN useradd --create-home --uid 10001 gz && mkdir -p /scout /feed /app/data/recordings && chown -R gz /app/data /scout /feed
 USER gz

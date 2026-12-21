@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 from typing import Any
 
 from mcp import Client
@@ -36,13 +37,21 @@ def _parse(result: Any) -> Any:
     return parsed[0] if len(parsed) == 1 else parsed
 
 
+def _target():
+    """The tool server: over HTTP, or in-process for tests on the test database (same tools, same role)."""
+    if os.environ.get("GZ_TOOLS_INPROCESS") == "1":
+        from groundzero.tools.mcp_server import server
+        return server
+    return config.TOOLS_URL
+
+
 async def _acall(name: str, args: dict[str, Any]) -> Any:
-    async with Client(config.TOOLS_URL) as client:
+    async with Client(_target()) as client:
         return _parse(await client.call_tool(name, args))
 
 
 async def _alist() -> list[str]:
-    async with Client(config.TOOLS_URL) as client:
+    async with Client(_target()) as client:
         res = await client.list_tools()
         return [t.name for t in res.tools]
 

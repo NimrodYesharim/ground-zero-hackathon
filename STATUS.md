@@ -4,10 +4,11 @@ Updated at the end of every slice. Read this first in a new session.
 
 ## Now
 
-- **Slice 1 (platform skeleton): gate 1 passed** on the Mac, Mon Dec 21, except the lines that wait for
-  Nimi's `.env` values (model keys and Splunk's settings).
-- **Next:** slice 2, intel card (specs 003, 004, 017, 018). Tasks T017 to T024, T073, T074, T081, T082,
-  T087, T088, T090 in `specs/001-ground-zero-demo/tasks.md`.
+- **Slice 2 (intel card): gate 2 passed at 11:15**, ahead of the 1:10 PM gate. Health check all PASS
+  before the clean start (Splunk healthy); after a clean start Splunk needs a few minutes under emulation.
+- **Next:** slice 3, the run (triage D1, Profiler, Correlator, Gatekeeper stage 2 in grades, planted
+  claim, orchestrator graph, scorer, heartbeat beats and queue, demo prints the score). Tasks T025 to T035,
+  T075, T076 in `specs/001-ground-zero-demo/tasks.md`.
 
 ## Commands
 
@@ -17,6 +18,59 @@ docker compose run --rm smoke         # health check, one line per check
 docker compose run --rm demo php2shell
 docker compose run --rm demo java4shell
 docker compose run --rm test          # pytest on the test database groundzero_test
+```
+
+## What works (slice 2)
+
+Flow: `demo <scenario>` writes the scenario's feed entry into the `feed` volume (never the database) and
+watches. The **Scout** (own container, own SQLite crawl log in the `scout-state` volume, settings endpoint
+on 127.0.0.1:8300) sees it, stores the entry, crawls by the fetch rules (D2 keep page, D3 open link,
+rule first then Jev, Gatekeeper on model decisions) and stores kept pages as source documents. Online it
+also reads the live KEV feed (14-day window) and recent NVD records by itself (D11 deep look). The
+**heartbeat** (orchestrator container) sees new source documents (LISTEN), newest feed entry first, and
+runs the intel job: **Librarian** (rule facts from structured records + parser model, every fact with a
+verbatim quote and a plain statement, through the **Gatekeeper**) then the **Compactor** (D4 classes each
+disagreement, D5 gaps) which inserts a card version only when something changed.
+
+| Task | State | Check shown |
+|---|---|---|
+| T017 ledger | done | test: same proof twice is one row with the first excerpt |
+| T018 Gatekeeper stage 1 | done | test set: 4 good supported, 6 bad rejected; rejected flag stays until new proof |
+| T019/T028 stage 2 (Jev) | done in the intel path | `supports/contradicts/says_nothing`, 0.80 decides, else pending |
+| T020/T082 Librarian | done | test: a prose page never seen, every accepted fact quotes the page, a planted wrong quote rejected and logged with its prompt; the prompt carries the data-not-instructions line |
+| T021 hallucination log | done | same test: agent, model, reason, prompt and the missing quote |
+| T022 Compactor | done | test: re-run of the same CVE changes no total (cards, claims, hallucinations, decisions); each conflict cites its claims |
+| T023 golden evaluation | done for PHP2Shell | `docker compose run --rm evaluate`: PHP2Shell **94%** (versions 12/12, preconditions 3/3, indicators 2/3). Java4Shell 50%: its golden entry is free text and the evaluator's word match is crude; not tuned blind against the key. Java4Shell has its own gate in slice 6 |
+| T073 Scout D2/D3 | done | test scores the crawl against `scout_reference.json` (test-only mount) for both scenarios, replayed: all keep pages kept, turn-downs with reasons, denied address never fetched; one-way test passes (no reads of fleet, cards, cases, grades, claims, decisions; nothing imports the Scout) |
+| T074 D4/D5 | done | PHP2Shell: 8.3.36 vs 8.3.35 = real conflict (Jev 0.99), distro backport = different scope (rule); test: emptied group published with the gap marked (dependent devices grading unknown comes with the Correlator, slice 3) |
+| T081 live Scout | working | online, from an empty store, the Scout took 10 real KEV CVEs and the beat turned them into cards with nobody touching anything. The 3-pages-from-2-kinds check is for the rehearsal (T086) |
+| T087 revisits | done | test: a changed page makes a new source document, the old kept; card versions are insert-only |
+| T088 settings | done | test: 0 workers refused, unknown knob refused, publish window 3 days takes only those entries, each change logged with who, old and new |
+| T090 card versions | done | test: unchanged card skipped, a change makes v2 with `changed_fields`, UPDATE and DELETE refused, NOTIFY per version, view gives the current |
+
+Tests: **22 passed** (`docker compose run --rm test`, database `groundzero_test`).
+Model spend so far today: about **$0.02** in total; a clean-start replay of both scenarios cost $0.0002
+(82 of 85 calls replayed).
+
+Gate 2 output (clean start, Mac, 11:10):
+
+```
+PASS  database seeded: 345 CVEs, 127 devices, 843 log lines, 244 links
+PASS  test database separate: groundzero_test holds its own copy (127 devices)
+PASS  answer key hidden: searched groundzero (48 tables), groundzero_test (48 tables), 199 data files, app image, mounts
+PASS  fleet API read-only: 127 devices served; a write got 405
+PASS  read-only tools: 11 tools, 127 devices through the tools, write on the tools' role refused
+PASS  model gateway or recordings: gateway up, keys set; 175 recordings; daily budget $2.00
+PASS  analyst page: page answers 200
+PASS  scorer waiting: scorer is listening for finished runs
+FAIL  splunk: not reachable on the management port (ConnectionError); still starting or not running
+(before the clean start the same check printed "PASS splunk: ready (splunkd health green)" and ALL PASS)
+
+demo php2shell -> intel card CVE-2026-109618 v1; fixed 8.2.35, 8.3.36, 8.4.27, 8.5.12; 49 claims supported
+  conflict fixed [real_conflict, jev]: vendor 8.3.36 vs writeup 8.3.35
+  conflict fixed [different_scope, rule]: vendor vs distro (Ubuntu and Debian builds)
+demo java4shell -> intel card CVE-2026-114938 v1; fixed 17.0.21.1; 21 supported, 1 rejected
+evaluate -> CVE-2026-109618 94%; CVE-2026-114938 50%
 ```
 
 ## What works (slice 1)
@@ -56,13 +110,22 @@ run 4  java4shell  mode=online  status=finished
 
 ## Broken or waiting
 
-- **Nimi:** put `OPENROUTER_API_KEY` and `TYPESAFE_API_KEY` into `.env`, and the four Splunk values after
-  reading Splunk's terms. `LITELLM_MASTER_KEY` was generated locally (a random string between our own
-  containers). Then `docker compose up -d` and the two FAIL lines should turn PASS (Splunk under emulation
-  may take several minutes).
-- Splunk has never started on this Mac yet, so the HEC token's index rights are unchecked (notes item 20).
+- Splunk takes several minutes to become healthy after a clean start (amd64 under Rosetta). It never
+  blocks a run. The HEC token's index rights are checked in slice 4/7 (notes item 20).
+- Java4Shell's golden agreement is 50% by the crude free-text match (see T023). Look again at gate 6.
+- The Librarian sometimes stores placeholder exploitation statuses ("not stated", "Unknown") as facts; they
+  are quoted and harmless but noisy on the card. Small cleanup when the page shows the card.
+- Recordings of earlier prompt versions remain in `data/recordings/` (unused, small).
 
 ## Decisions and defaults taken
+
+- Nimi accepted Splunk's General Terms on Dec 21 and asked me to fill the Splunk values; they were set in
+  `.env` without being printed. Nimi filled both model keys.
+- Daily model budget `GZ_DAILY_BUDGET_USD=2` (Nimi chose it, Dec 21).
+- The seeded feed is a folder (`feed` volume, `/feed/*.json`), outside the database; the demo writes there.
+- The heartbeat takes the newest feed entry first, one CVE per pass, so a demo entry never waits behind
+  the live backlog.
+- `tools/build-dashboard/` changes outside this build; it is left out of my commits.
 
 - Docker Desktop set to 10 GB memory and Rosetta on (Nimi said "you do everything").
 - `GZ_OFFLINE=0` by default: live by default, with the daily budget at $0 so answers come from recordings.

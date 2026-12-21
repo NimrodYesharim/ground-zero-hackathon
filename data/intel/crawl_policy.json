@@ -38,7 +38,9 @@
     "unit42.paloaltonetworks.com/*",
     "www.huntress.com/*",
     "www.mandiant.com/*",
-    "cloud.google.com/blog/*"
+    "cloud.google.com/blog/*",
+    "www.oracle.com/*",
+    "example.org/*"
   ],
   "vendor": [
     "github.com/*/security/advisories/*",
@@ -46,7 +48,8 @@
     "php.net/*",
     "msrc.microsoft.com/*",
     "sec.cloudapps.cisco.com/*",
-    "cert-portal.siemens.com/*"
+    "cert-portal.siemens.com/*",
+    "www.oracle.com/*"
   ],
   "distro": [
     "ubuntu.com/security/*",
@@ -54,5 +57,27 @@
     "lists.debian.org/*",
     "access.redhat.com/*",
     "bugzilla.redhat.com/*"
-  ]
+  ],
+  "official": [
+    "nvd.nist.gov/*",
+    "www.cve.org/*",
+    "cve.org/*"
+  ],
+  "kev": [
+    "www.cisa.gov/*",
+    "cisa.gov/*"
+  ],
+  "nvd": [
+    "nvd.nist.gov/*"
+  ],
+  "deep_look": {
+    "in_kev": true,
+    "cvss_min": 9.0,
+    "epss_min": 0.5
+  },
+  "revisit": {
+    "feed_interval_minutes": 15,
+    "revisit_hours": 6,
+    "demo_revisit_minutes": 2
+  }
 }

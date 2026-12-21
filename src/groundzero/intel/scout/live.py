@@ -1,0 +1,116 @@
+"""Live feeds for the Scout: CISA KEV (with the publish-window backfill) and recent NVD records.
+
+Feed addresses come from data/intel/feeds.json. NVD records are rendered to text in the same
+form as a seeded record, so the Librarian's structured-record rule reads both the same way.
+"""
+from __future__ import annotations
+
+import json
+import os
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from groundzero.intel.scout import fetch
+
+NVD_DETAIL = __import__("re").compile(r"^https://nvd\.nist\.gov/vuln/detail/(CVE-\d{4}-\d{4,7})$", __import__("re").I)
+FEEDS_FILE = Path(os.environ.get("GZ_FEEDS_FILE", "/app/data/intel/feeds.json"))
+
+
+def _feeds() -> dict[str, Any]:
+    return json.loads(FEEDS_FILE.read_text())
+
+
+def _get_json(fetcher: fetch.LiveFetcher, url: str) -> Any | None:
+    status, body, _ = fetcher.get(url)
+    if status != 200 or not body:
+        return None
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError:
+        return None
+
+
+def nvd_record(fetcher: fetch.LiveFetcher, cve_id: str) -> dict[str, Any] | None:
+    base = _feeds()["nvd"]["url"]
+    data = _get_json(fetcher, f"{base}?cveId={cve_id}")
+    vulns = (data or {}).get("vulnerabilities") or []
+    return vulns[0]["cve"] if vulns else None
+
+
+def render_nvd(cve: dict[str, Any]) -> tuple[str, list[str], dict[str, Any]]:
+    """Text in the seeded record's form, the reference links, and the facts for D11."""
+    cve_id = cve["id"]
+    desc = next((d["value"] for d in cve.get("descriptions", []) if d.get("lang") == "en"), "")
+    cvss = None
+    for key in ("cvssMetricV31", "cvssMetricV40", "cvssMetricV30"):
+        for m in (cve.get("metrics") or {}).get(key, []):
+            cvss = cvss or m.get("cvssData", {}).get("baseScore")
+    cwes = [d["value"] for w in cve.get("weaknesses", []) for d in w.get("description", [])]
+    lines = [f"{cve_id} Detail", f"Published: {cve.get('published', '')[:10]}", f"Description: {desc}"]
+    if cvss is not None:
+        lines.append(f"CVSS base score: {cvss}")
+    if cwes:
+        lines.append("Weakness: " + ", ".join(sorted(set(cwes))))
+    lines += ["", "Known affected software configurations"]
+    for conf in cve.get("configurations", []):
+        for node in conf.get("nodes", []):
+            for m in node.get("cpeMatch", []):
+                if not m.get("vulnerable"):
+                    continue
+                s = m.get("criteria", "")
+                if m.get("versionStartIncluding"):
+                    s += f"  from {m['versionStartIncluding']} (including)"
+                if m.get("versionStartExcluding"):
+                    s += f"  from {m['versionStartExcluding']} (excluding)"
+                if m.get("versionEndExcluding"):
+                    s += f" up to {m['versionEndExcluding']} (excluding)"
+                if m.get("versionEndIncluding"):
+                    s += f" up to {m['versionEndIncluding']} (including)"
+                lines.append(s)
+    refs = [r["url"] for r in cve.get("references", []) if r.get("url")]
+    facts = {"cvss": cvss, "description": desc, "status": cve.get("vulnStatus", "")}
+    return "\n".join(lines), refs, facts
+
+
+def read_feeds(settings: dict[str, Any], state) -> list[dict[str, Any]]:
+    """New live entries within the publish window. Each entry's start pages are its NVD record's
+    references; the NVD record itself is served to the crawl as its first page."""
+    fetcher = fetch.LiveFetcher(settings)
+    feeds = _feeds()
+    window = datetime.now(timezone.utc) - timedelta(days=int(settings["publish_window_days"]))
+    entries: list[dict[str, Any]] = []
+    kev_ids: set[str] = set()
+    if settings.get("feeds", {}).get("kev"):
+        data = _get_json(fetcher, feeds["kev"]["url"])
+        state.log_fetch(feeds["kev"]["url"], None, "ok" if data else "failed", "KEV feed")
+        for v in (data or {}).get("vulnerabilities", []):
+            try:
+                added = datetime.fromisoformat(v["dateAdded"]).replace(tzinfo=timezone.utc)
+            except (KeyError, ValueError):
+                continue
+            if added < window:
+                continue
+            kev_ids.add(v["cveID"])
+            entries.append({"cve_id": v["cveID"], "feed": "kev", "name": v.get("vulnerabilityName"),
+                            "vendor": v.get("vendorProject"), "product": v.get("product"),
+                            "date_added": v.get("dateAdded"), "in_kev": True,
+                            "description": v.get("shortDescription", ""),
+                            "start": [f"https://nvd.nist.gov/vuln/detail/{v['cveID']}"]})
+    if settings.get("feeds", {}).get("nvd") and int(settings.get("nvd_recent_max", 0)) > 0:
+        base = feeds["nvd"]["url"]
+        start = max(window, datetime.now(timezone.utc) - timedelta(days=7))  # NVD allows short windows only
+        url = (f"{base}?pubStartDate={start.strftime('%Y-%m-%dT%H:%M:%S.000')}"
+               f"&pubEndDate={datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000')}"
+               f"&resultsPerPage={int(settings['nvd_recent_max'])}")
+        data = _get_json(fetcher, url)
+        state.log_fetch(url, None, "ok" if data else "failed", "NVD recent records")
+        for item in (data or {}).get("vulnerabilities", []):
+            cve = item["cve"]
+            if cve["id"] in kev_ids:
+                continue
+            _, _, facts = render_nvd(cve)
+            entries.append({"cve_id": cve["id"], "feed": "nvd", "name": None, "vendor": None, "product": None,
+                            "in_kev": False, "cvss": facts["cvss"], "description": facts["description"],
+                            "status": facts["status"], "start": [f"https://nvd.nist.gov/vuln/detail/{cve['id']}"]})
+    return entries

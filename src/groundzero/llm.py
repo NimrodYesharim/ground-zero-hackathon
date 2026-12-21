@@ -201,7 +201,10 @@ def chat(role: str, messages: list[dict[str, str]], *, run_id: int | None = None
     content = (choice.get("message") or {}).get("content")
     finish = choice.get("finish_reason") or ""
     refusal = (choice.get("message") or {}).get("refusal")
-    stop = "refusal" if (refusal or finish == "content_filter" or not content) else "end_turn"
+    if finish == "length":
+        stop = "error"  # cut off at the token cap: not an answer, never recorded
+    else:
+        stop = "refusal" if (refusal or finish == "content_filter" or not content) else "end_turn"
     usage = data.get("usage") or {}
     tin, tout = int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0))
     cost = _cost(role, tin, tout)

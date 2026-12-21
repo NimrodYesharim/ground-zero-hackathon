@@ -66,6 +66,32 @@ services:
       <<: *app-deps
       cyfleet: {condition: service_started}
 
+  scout:
+    <<: *app
+    command: ["python", "-m", "groundzero.intel.scout.service"]
+    environment:
+      <<: *app-env
+      TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:-}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}
+    volumes:
+      - feed:/feed:ro                         # the seeded feed, outside the database
+      - scout-state:/scout                    # the Scout's own crawl log and settings
+      - ./data/recordings:/app/data/recordings
+    ports: ["127.0.0.1:8300:8300"]
+
+  orchestrator:
+    <<: *app
+    command: ["python", "-m", "groundzero.beat"]
+    environment:
+      <<: *app-env
+      TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:-}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}
+    volumes:
+      - ./data/recordings:/app/data/recordings
+    depends_on:
+      <<: *app-deps
+      tools: {condition: service_started}
+
   litellm:
     image: ghcr.io/berriai/litellm:v1.108.32@sha256:82cf850efed986f1ccef9a0b1d4c05b142636a33c13fca14e740fe7d0e1ce735
     command: ["--config", "/config/litellm.yaml", "--port", "4000"]
@@ -142,13 +168,24 @@ services:
       - ./data/intel:/eval:ro
     restart: "no"
 
+  evaluate:
+    <<: *app
+    profiles: [cli]
+    entrypoint: ["python", "-m", "groundzero.ops.evaluate"]
+    volumes:
+      - ./data/intel:/eval:ro                 # the golden record, read only by this evaluation
+
   demo:
     <<: *app
     profiles: [cli]
     entrypoint: ["python", "-m", "groundzero.ops.demo"]
+    volumes:
+      - feed:/feed                            # the demo publishes feed entries here, never into the database
     restart: "no"
 
 volumes:
   pgdata:
+  feed:
+  scout-state:
   splunk-var:
   splunk-etc:
